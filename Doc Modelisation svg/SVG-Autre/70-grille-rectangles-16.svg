@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="70-grille-rectangles-16" data-nodes="2">
+  <title>70-grille-rectangles-16</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="75" y="65" width="305" height="320" rx="22" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="90" y="80" width="275" height="165" rx="14" fill="#FDECEF"/><text x="227" y="165" text-anchor="middle" fill="#E0485A" font-size="13" font-weight="700">Visuel 01</text>
+  <rect x="147" y="225" width="160" height="36" rx="18" fill="#E0485A"/><text x="227" y="248" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Titre 01</text>
+  <text x="227" y="305" text-anchor="middle" fill="#64748B" font-size="13">Description sous l'étiquette</text>
+  <rect x="420" y="65" width="305" height="320" rx="22" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="435" y="80" width="275" height="165" rx="14" fill="#FADADD"/><text x="572" y="165" text-anchor="middle" fill="#C23044" font-size="13" font-weight="700">Visuel 02</text>
+  <rect x="492" y="225" width="160" height="36" rx="18" fill="#E0485A"/><text x="572" y="248" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Titre 02</text>
+  <text x="572" y="305" text-anchor="middle" fill="#64748B" font-size="13">Description sous l'étiquette</text>
+</svg>

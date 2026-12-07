@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="50-comparaison-deux-cercles-15" data-nodes="2">
+  <title>50-comparaison-deux-cercles-15</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <polygon points="335,70 675,70 615,220 275,220" fill="#FADADD"/>
+  <polygon points="185,230 525,230 465,380 125,380" fill="#F06A7A"/>
+  <circle cx="435" cy="185" r="24" fill="#E0485A" stroke="#fff" stroke-width="3"/><text x="435" y="191" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">01</text>
+  <circle cx="365" cy="265" r="24" fill="#E0485A" stroke="#fff" stroke-width="3"/><text x="365" y="271" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">02</text>
+  <text x="245" y="155" text-anchor="end" fill="#1E293B" font-size="15" font-weight="700">Bloc supérieur</text><text x="245" y="175" text-anchor="end" fill="#64748B" font-size="12">Texte explicatif 01</text>
+  <text x="555" y="310" text-anchor="start" fill="#1E293B" font-size="15" font-weight="700">Bloc inférieur</text><text x="555" y="330" text-anchor="start" fill="#64748B" font-size="12">Texte explicatif 02</text>
+</svg>

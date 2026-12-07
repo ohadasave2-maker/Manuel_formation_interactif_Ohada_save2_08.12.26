@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="27-schema-rectangles-3" data-nodes="2">
+  <title>27-schema-rectangles-3</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <path d="M75,75 Q240,105 395,75 V330 Q240,360 75,330 Z" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M405,75 Q560,105 725,75 V330 Q560,360 405,330 Z" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M75,330 Q240,360 395,330 L395,346 Q240,376 75,346 Z" fill="#E0485A"/>
+  <path d="M405,330 Q560,360 725,330 L725,346 Q560,376 405,346 Z" fill="#E0485A"/>
+  <text x="235" y="190" text-anchor="middle" fill="#1E293B" font-size="18" font-weight="700">Page 01 : Théorie</text><text x="235" y="225" text-anchor="middle" fill="#64748B" font-size="13">Norme ou principe de référence</text>
+  <text x="565" y="190" text-anchor="middle" fill="#1E293B" font-size="18" font-weight="700">Page 02 : Pratique</text><text x="565" y="225" text-anchor="middle" fill="#64748B" font-size="13">Application sur le terrain</text>
+</svg>

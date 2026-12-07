@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="03-hub-cercles" data-nodes="2">
+  <title>03-hub-cercles</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <circle cx="240" cy="225" r="145" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="240" cy="225" r="95" fill="#E0485A"/><text x="240" y="220" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Sujet</text><text x="240" y="242" text-anchor="middle" fill="#FDECEF" font-size="12">principal</text>
+  <circle cx="368" cy="155" r="20" fill="#E0485A" stroke="#fff" stroke-width="3"/><text x="368" y="160" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">01</text>
+  <circle cx="368" cy="295" r="20" fill="#E0485A" stroke="#fff" stroke-width="3"/><text x="368" y="300" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">02</text>
+  <text x="415" y="148" fill="#E0485A" font-size="16" font-weight="700">Branche 01</text><text x="415" y="170" fill="#64748B" font-size="12">Explication détaillée du point 1</text>
+  <text x="415" y="288" fill="#E0485A" font-size="16" font-weight="700">Branche 02</text><text x="415" y="310" fill="#64748B" font-size="12">Explication détaillée du point 2</text>
+</svg>

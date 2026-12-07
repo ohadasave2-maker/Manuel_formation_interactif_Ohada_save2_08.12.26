@@ -1,0 +1,136 @@
+{
+  "timestamp": "2026-12-06T23:51:54.590Z",
+  "kind": "cours",
+  "itemId": "A6-M2",
+  "section": {
+    "title": "Troisième Ligne : l’Audit Interne",
+    "course": "CIA Part 1",
+    "chapter": "A6 - Assurance et conseil",
+    "groupId": "A6",
+    "slideNumber": 6,
+    "itemCode": "A6.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Assurance vs Conseil",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "assurance",
+      "conseil",
+      "opinion",
+      "accompagnement"
+    ]
+  },
+  "selection": {
+    "svgId": "47-comparaison-deux-cercles-13",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/47-comparaison-deux-cercles-13.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Socle",
+      "adapted": "Audit interne",
+      "length": 13,
+      "position": {
+        "x": 400,
+        "y": 335,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 245,
+        "y": 211,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 555,
+        "y": 211,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Pilier 01",
+      "adapted": "Assurance",
+      "length": 9,
+      "position": {
+        "x": 210,
+        "y": 198,
+        "fontSize": 15
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_4",
+      "original": "Description gauche",
+      "adapted": "Opinion sur preuves",
+      "length": 19,
+      "position": {
+        "x": 210,
+        "y": 220,
+        "fontSize": 12
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_5",
+      "original": "Pilier 02",
+      "adapted": "Conseil",
+      "length": 7,
+      "position": {
+        "x": 590,
+        "y": 198,
+        "fontSize": 15
+      },
+      "maxChars": 21
+    },
+    {
+      "zone": "zone_6",
+      "original": "Description droite",
+      "adapted": "Avis sans décider",
+      "length": 17,
+      "position": {
+        "x": 590,
+        "y": 220,
+        "fontSize": 12
+      },
+      "maxChars": 26
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a6-m2-adapted.svg",
+    "a6-m2-podia.html",
+    "a6-m2-schoolmaker.md",
+    "a6-m2-udemy.html",
+    "a6-m2-traceability.json"
+  ]
+}

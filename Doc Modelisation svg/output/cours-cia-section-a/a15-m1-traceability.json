@@ -1,0 +1,317 @@
+{
+  "timestamp": "2026-12-06T23:51:54.615Z",
+  "kind": "cours",
+  "itemId": "A15-M1",
+  "section": {
+    "title": "Synthèse et Astuces pour l’Examen CIA",
+    "course": "CIA Part 1",
+    "chapter": "A15 - Tableau de mémorisation",
+    "groupId": "A15",
+    "slideNumber": 15,
+    "itemCode": "A15.1",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Synthèse en 5 acteurs du Modèle",
+    "elementCount": 5,
+    "structure": "matricielle",
+    "keywords": [
+      "gouvernance",
+      "1re ligne",
+      "2e ligne",
+      "3e ligne",
+      "externes"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (23)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (23).svg",
+    "family": "grille",
+    "realNodes": 5,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille grille compatible structure matricielle, 5 nœuds pour 5 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA Partie 2 — Anatomie d'une FRAP (Normes 14.2 à 14.4)",
+      "adapted": "A15.1 — Tableau des 5 Acteurs CIA",
+      "length": 33,
+      "position": {
+        "x": 400,
+        "y": 32,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Exemple concret sur le processus « Sécurité de la trésorerie caisse »",
+      "adapted": "Synthèse pour l’examen CIA (Normes 2025)",
+      "length": 40,
+      "position": {
+        "x": 400,
+        "y": 54,
+        "fontSize": 12.5
+      },
+      "maxChars": 53
+    },
+    {
+      "zone": "zone_2",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 180,
+        "y": 110,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Problème",
+      "adapted": "Gouvernance",
+      "length": 11,
+      "position": {
+        "x": 278,
+        "y": 101,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_4",
+      "original": "Synthèse du dysfonctionnement majeur identifié",
+      "adapted": "Redevabilité ultime, supervision, intégrité, transparence",
+      "length": 57,
+      "position": {
+        "x": 278,
+        "y": 119,
+        "fontSize": 12
+      },
+      "maxChars": 69
+    },
+    {
+      "zone": "zone_5",
+      "original": "Ex. : Absence de contrôle indépendant sur les inventaires physiques de caisse.",
+      "adapted": "Au-dessus des lignes ; établit audit et délègue.",
+      "length": 48,
+      "position": {
+        "x": 180,
+        "y": 182,
+        "fontSize": 11.5
+      },
+      "maxChars": 57
+    },
+    {
+      "zone": "zone_6",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 278,
+        "y": 173,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_7",
+      "original": "Constat (Faits)",
+      "adapted": "1re Ligne",
+      "length": 9,
+      "position": {
+        "x": 278,
+        "y": 191,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_8",
+      "original": "Preuves chiffrées, datées et vérifiables (Norme 14.1)",
+      "adapted": "Propriétaire risques ; conduit activités & contrôles",
+      "length": 52,
+      "position": {
+        "x": 180,
+        "y": 254,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_9",
+      "original": "Ex. : Sur 5 PV testés au T1, 1 PV montre un écart de 50 000 FCFA non signé par le responsable.",
+      "adapted": "Direction opérationnelle ; rend compte à la DG.",
+      "length": 47,
+      "position": {
+        "x": 278,
+        "y": 245,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_10",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 278,
+        "y": 263,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_11",
+      "original": "Causes",
+      "adapted": "2e Ligne",
+      "length": 8,
+      "position": {
+        "x": 180,
+        "y": 326,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_12",
+      "original": "Origine réelle de l'écart par rapport au critère attendu",
+      "adapted": "Expertise, soutien, suivi et remise en question",
+      "length": 47,
+      "position": {
+        "x": 278,
+        "y": 317,
+        "fontSize": 12
+      },
+      "maxChars": 69
+    },
+    {
+      "zone": "zone_13",
+      "original": "Ex. : Le caissier réalise seul le comptage sans double signature ni passage du chef comptable.",
+      "adapted": "Membre direction (risques, conformité, qualité).",
+      "length": 48,
+      "position": {
+        "x": 278,
+        "y": 335,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_14",
+      "original": "4",
+      "adapted": "4",
+      "length": 1,
+      "position": {
+        "x": 180,
+        "y": 398,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_15",
+      "original": "Conséquences",
+      "adapted": "3e Ligne (Audit)",
+      "length": 16,
+      "position": {
+        "x": 278,
+        "y": 389,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_16",
+      "original": "Risque financier, comptable ou opérationnel encouru",
+      "adapted": "Assurance et conseil indépendants, sans gestion",
+      "length": 47,
+      "position": {
+        "x": 278,
+        "y": 407,
+        "fontSize": 12
+      },
+      "maxChars": 69
+    },
+    {
+      "zone": "zone_17",
+      "original": "Ex. : Risque de détournement d'espèces et solde de trésorerie inexact dans les comptes.",
+      "adapted": "Rattachée Conseil (6.1–6.3, 7.1).",
+      "length": 33,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 11.5
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_18",
+      "original": "5",
+      "adapted": "5",
+      "length": 1,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_19",
+      "original": "Recommandation",
+      "adapted": "Externes",
+      "length": 8,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_20",
+      "original": "Action concrète, réaliste, assortie d'un responsable et d'un délai",
+      "adapted": "CAC, régulateurs, certificateurs",
+      "length": 32,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 12
+      },
+      "maxChars": 36
+    },
+    {
+      "zone": "zone_21",
+      "original": "Ex. : Instaurer un comptage contradictoire mensuel cosigné et justifier tout écart sous 48 h.",
+      "adapted": "Hors lignes ; carte (Norme 9.5).",
+      "length": 32,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 11.5
+      },
+      "maxChars": 37
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a15-m1-adapted.svg",
+    "a15-m1-podia.html",
+    "a15-m1-schoolmaker.md",
+    "a15-m1-udemy.html",
+    "a15-m1-traceability.json"
+  ]
+}

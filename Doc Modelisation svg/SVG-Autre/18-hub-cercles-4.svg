@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="18-hub-cercles-4" data-nodes="2">
+  <title>18-hub-cercles-4</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="70" y="75" width="330" height="300" fill="#E0485A"/>
+  <rect x="400" y="75" width="330" height="300" fill="#F06A7A"/>
+  <circle cx="235" cy="140" r="26" fill="#fff"/><rect x="225" y="130" width="20" height="20" rx="3" fill="none" stroke="#E0485A" stroke-width="2.5"/>
+  <text x="235" y="205" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Titre 01</text><text x="235" y="240" text-anchor="middle" fill="#FDECEF" font-size="13">Description du bloc gauche</text>
+  <circle cx="565" cy="140" r="26" fill="#fff"/><circle cx="565" cy="140" r="10" fill="none" stroke="#F06A7A" stroke-width="2.5"/>
+  <text x="565" y="205" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Titre 02</text><text x="565" y="240" text-anchor="middle" fill="#FDECEF" font-size="13">Description du bloc droit</text>
+</svg>

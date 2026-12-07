@@ -1,0 +1,353 @@
+{
+  "timestamp": "2026-12-06T23:51:54.613Z",
+  "kind": "cours",
+  "itemId": "A14-M2",
+  "section": {
+    "title": "Illustration pour l’Auditeur Senior : le Risque de Crédit",
+    "course": "CIA Part 1",
+    "chapter": "A14 - Cas de la caisse",
+    "groupId": "A14",
+    "slideNumber": 14,
+    "itemCode": "A14.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Cas Caisse sur les 3 Lignes (A14.3)",
+    "elementCount": 6,
+    "structure": "cyclique",
+    "keywords": [
+      "caisse",
+      "1re ligne",
+      "2e ligne",
+      "3e ligne",
+      "rapprochement"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (27)",
+    "templatePath": "Doc Modelisation svg/SVG-Cycle/ai_studio_code (27).svg",
+    "family": "cycle",
+    "realNodes": 6,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille cycle compatible structure cyclique, 6 nœuds pour 6 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CAS PRATIQUE CIA PARTIE 2 · AUDIT DE LA SÉCURITÉ DE LA CAISSE EN 6 TESTS",
+      "adapted": "CAS PRATIQUE A14.3 · LA CAISSE SUR LES 3 LIGNES",
+      "length": 47,
+      "position": {
+        "x": 400,
+        "y": 28,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 210,
+        "y": 66,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_2",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 210,
+        "y": 83,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_3",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 210,
+        "y": 98,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_4",
+      "original": "4",
+      "adapted": "4",
+      "length": 1,
+      "position": {
+        "x": 510,
+        "y": 66,
+        "fontSize": 13
+      },
+      "maxChars": 34
+    },
+    {
+      "zone": "zone_5",
+      "original": "5",
+      "adapted": "5",
+      "length": 1,
+      "position": {
+        "x": 510,
+        "y": 83,
+        "fontSize": 11
+      },
+      "maxChars": 40
+    },
+    {
+      "zone": "zone_6",
+      "original": "6",
+      "adapted": "6",
+      "length": 1,
+      "position": {
+        "x": 510,
+        "y": 98,
+        "fontSize": 11
+      },
+      "maxChars": 40
+    },
+    {
+      "zone": "zone_7",
+      "original": "Séparation des tâches",
+      "adapted": "1re Ligne : Caissier",
+      "length": 20,
+      "position": {
+        "x": 510,
+        "y": 176,
+        "fontSize": 13
+      },
+      "maxChars": 34
+    },
+    {
+      "zone": "zone_8",
+      "original": "Le caissier qui encaisse ne passe",
+      "adapted": "Encaisse et décaisse selon",
+      "length": 26,
+      "position": {
+        "x": 510,
+        "y": 193,
+        "fontSize": 11
+      },
+      "maxChars": 40
+    },
+    {
+      "zone": "zone_9",
+      "original": "pas les écritures en comptabilité.",
+      "adapted": "les procédures autorisées.",
+      "length": 26,
+      "position": {
+        "x": 510,
+        "y": 208,
+        "fontSize": 11
+      },
+      "maxChars": 40
+    },
+    {
+      "zone": "zone_10",
+      "original": "Sécurité physique &amp; plafond",
+      "adapted": "1re Ligne : Chef comptable",
+      "length": 26,
+      "position": {
+        "x": 210,
+        "y": 176,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_11",
+      "original": "Coffre scellé, accès restreint et",
+      "adapted": "Réalise l’arrêté quotidien et",
+      "length": 29,
+      "position": {
+        "x": 210,
+        "y": 193,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_12",
+      "original": "respect du plafond d'encaisse autorisé.",
+      "adapted": "le rapprochement de caisse.",
+      "length": 27,
+      "position": {
+        "x": 210,
+        "y": 208,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_13",
+      "original": "Pièces justificatives signées",
+      "adapted": "2e Ligne : Contrôle gestion",
+      "length": 27,
+      "position": {
+        "x": 260,
+        "y": 382,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_14",
+      "original": "Aucune sortie d'espèces sans bon",
+      "adapted": "Suit les écarts et vérifie",
+      "length": 26,
+      "position": {
+        "x": 260,
+        "y": 399,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_15",
+      "original": "approuvé avant le paiement.",
+      "adapted": "les plafonds d’encaisse.",
+      "length": 24,
+      "position": {
+        "x": 260,
+        "y": 414,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_16",
+      "original": "Inventaire physique inopiné",
+      "adapted": "3e Ligne : Audit inopiné",
+      "length": 24,
+      "position": {
+        "x": 560,
+        "y": 382,
+        "fontSize": 13
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_17",
+      "original": "Comptage surprise des billets et",
+      "adapted": "Procède au comptage physique",
+      "length": 28,
+      "position": {
+        "x": 560,
+        "y": 399,
+        "fontSize": 11
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_18",
+      "original": "PV d'inventaire signé par deux témoins.",
+      "adapted": "surprise et teste les PV.",
+      "length": 25,
+      "position": {
+        "x": 560,
+        "y": 414,
+        "fontSize": 11
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_19",
+      "original": "Rapprochement &amp; écarts",
+      "adapted": "3e Ligne : Constat & Cause",
+      "length": 26,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_20",
+      "original": "Solde physique = brouillard de caisse",
+      "adapted": "Identifie les faiblesses de",
+      "length": 27,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 11
+      },
+      "maxChars": 39
+    },
+    {
+      "zone": "zone_21",
+      "original": "= compte 57 (SYSCOHADA révisé).",
+      "adapted": "contrôle sans gérer la caisse.",
+      "length": 30,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 11
+      },
+      "maxChars": 39
+    },
+    {
+      "zone": "zone_22",
+      "original": "Versement rapide en banque",
+      "adapted": "Conseil & Remédiation",
+      "length": 21,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_23",
+      "original": "Contrôler les bordereaux de dépôt et",
+      "adapted": "Recommande des actions suivies",
+      "length": 30,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 11
+      },
+      "maxChars": 39
+    },
+    {
+      "zone": "zone_24",
+      "original": "les délais entre recette et banque.",
+      "adapted": "par l’audit (Norme 15.2).",
+      "length": 25,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 11
+      },
+      "maxChars": 39
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a14-m2-adapted.svg",
+    "a14-m2-podia.html",
+    "a14-m2-schoolmaker.md",
+    "a14-m2-udemy.html",
+    "a14-m2-traceability.json"
+  ]
+}

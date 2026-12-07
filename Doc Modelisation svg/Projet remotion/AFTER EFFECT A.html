@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>E-Audit Pro — Reproduction des 4 Montages Caméra 3D After Effects</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      gap: 12px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scene-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scene-tabs button {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .scene-tabs button.active { background: #e58536; color: #fff; border-color: #e58536; }
+    .upload-btn {
+      background: #c81010;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upload-btn input { display: none; }
+    .stage {
+      width: 100%;
+      max-width: 1080px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at 82% 18%, #f4a259 0%, #e58536 55%, #d67222 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+    canvas { width: 100% !important; height: 100% !important; display: block; }
+    .fade-black {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1e293b;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .hud button {
+      background: #e58536;
+      color: #fff;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hud button.alt { background: #334155; }
+    .track { width: 320px; height: 7px; background: #334155; border-radius: 4px; overflow: hidden; cursor: pointer; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e58536, #facc15); }
+    .time { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 92px; text-align: right; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="scene-tabs" id="tabs">
+      <button data-t="0" class="active">1. Lead Balance (0–7s)</button>
+      <button data-t="7.2">2. Orbite Programme (7–14s)</button>
+      <button data-t="14.2">3. Flyover Dossier (14–20s)</button>
+      <button data-t="20.5">4. Rise + Macro Cut (20–28s)</button>
+    </div>
+    <label class="upload-btn">
+      Importer mes captures (Lead, Programme, Dossier)
+      <input type="file" id="imgUpload" accept="image/*" multiple />
+    </label>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="c3d"></canvas>
+    <div class="fade-black" id="fadeBlack"></div>
+  </div>
+
+  <div class="hud">
+    <button id="playBtn">Pause</button>
+    <button id="replayBtn" class="alt">Tout rejouer (28s)</button>
+    <div class="track" id="scrubTrack"><div class="fill" id="scrubFill"></div></div>
+    <span class="time" id="timeLbl">00:00 / 00:28</span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const DURATION = 28.0;
+    const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const prog = (t, t0, d) => clamp((t - t0) / d);
+    const eo = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+    // =========================================================================
+    // 1. RECONSTITUTION HD DES 3 ÉCRANS DE VOS NOUVEAUX MONTAGES
+    // =========================================================================
+
+    // Écran 0 : Lead Balance SYSCOHADA Révisé (Montage 1)
+    function makeLeadBalanceTex() {
+      const c = document.createElement("canvas");
+      c.width = 1600; c.height = 1000;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, 1600, 1000);
+
+      // Header app
+      ctx.fillStyle = "#F8FAFC"; ctx.fillRect(0, 0, 1600, 56);
+      ctx.strokeStyle = "#E2E8F0"; ctx.strokeRect(0, 0, 1600, 56);
+      ctx.fillStyle = "#EC4899"; ctx.beginPath(); ctx.arc(44, 28, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#334155"; ctx.font = "bold 18px Arial"; ctx.fillText("E-audit", 66, 34);
+      ctx.fillStyle = "#64748B"; ctx.font = "16px Arial"; ctx.fillText("Ange", 1500, 34);
+
+      ctx.fillStyle = "#475569"; ctx.font = "bold 20px Arial"; ctx.fillText("Résultats Lead Balance", 270, 128);
+
+      // Bannière rouge bordeaux Lead par Section
+      const bx = 250, bw = 1100;
+      ctx.fillStyle = "#8B0000";
+      ctx.beginPath(); ctx.roundRect(bx, 152, bw, 96, 10); ctx.fill();
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 26px Arial"; ctx.textAlign = "center";
+      ctx.fillText("Lead par Section Comptable - SYSCOHADA Révisé", bx + bw / 2, 196);
+      ctx.fillStyle = "#FCA5A5"; ctx.font = "17px Arial";
+      ctx.fillText("Analyse comparative BALANCE N vs BALANCE N-1", bx + bw / 2, 226);
+      ctx.textAlign = "left";
+
+      // Barre bleu nuit COMPTES DE BILAN
+      ctx.fillStyle = "#1E293B"; ctx.fillRect(bx, 270, bw, 50);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 20px Arial"; ctx.fillText("COMPTES DE BILAN", bx + 28, 302);
+      ctx.fillStyle = "#EFF6FF"; ctx.fillRect(bx, 320, bw, 46);
+      ctx.fillStyle = "#0284C7"; ctx.font = "bold 18px Arial"; ctx.fillText("ACTIF", bx + 28, 350);
+      ctx.fillStyle = "#F1F5F9"; ctx.fillRect(bx, 366, bw, 46);
+      ctx.fillStyle = "#1E293B"; ctx.font = "bold 18px Arial"; ctx.fillText("Actif Immobilisé (9 comptes)", bx + 48, 396);
+
+      // Ligne Totaux
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(bx, 412, bw, 48);
+      ctx.strokeStyle = "#E2E8F0"; ctx.strokeRect(bx, 412, bw, 48);
+      ctx.fillStyle = "#0F172A"; ctx.font = "bold 17px Arial";
+      ctx.fillText("Total BALANCE N : 586 199 896,00", bx + 28, 442);
+      ctx.fillText("Total BALANCE N-1 : 635 775 896,00", bx + 380, 442);
+      ctx.fillStyle = "#DC2626";
+      ctx.fillText("Écart : -49 576 000,00", bx + 750, 442);
+
+      // En-tête tableau noir
+      ctx.fillStyle = "#0F172A"; ctx.fillRect(bx + 20, 470, bw - 40, 42);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 15px Arial";
+      const cols = [["Compte", 36], ["Intitulé", 130], ["Solde BALANCE N", 480], ["Solde BALANCE N-1", 670], ["Écart", 880], ["Var %", 970]];
+      cols.forEach(([t, ox]) => ctx.fillText(t, bx + ox, 497));
+
+      const comptes = [
+        ["235100", "INSTALLATIONS GENERALES", "247 437 892,00", "247 437 892,00"],
+        ["244100", "MATERIEL DE BUREAU", "29 246 946,00", "29 246 946,00"],
+        ["244200", "MATERIEL INFORMATIQUE", "156 382 475,00", "156 382 475,00"],
+        ["244400", "MOBILIER DE BUREAU", "47 868 110,00", "47 868 110,00"],
+        ["244700", "MOBILIER ET MAT. LOGEMENTS", "38 529 045,00", "38 529 045,00"],
+        ["245800", "MATERIEL ROULANT MOTOS", "1 236 000,00", "1 236 000,00"],
+        ["275000", "DEPOTS ET CAUTIONNEMENTS", "66 234 000,00", "66 234 000,00"]
+      ];
+      comptes.forEach((r, i) => {
+        const y = 512 + i * 48;
+        ctx.fillStyle = i % 2 === 0 ? "#FFFFFF" : "#F8FAFC";
+        ctx.fillRect(bx + 20, y, bw - 40, 48);
+        ctx.strokeStyle = "#E2E8F0"; ctx.strokeRect(bx + 20, y, bw - 40, 48);
+        ctx.fillStyle = "#1E293B"; ctx.font = "15px Arial";
+        ctx.fillText(r[0], bx + 36, y + 30);
+        ctx.fillText(r[1], bx + 130, y + 30);
+        ctx.fillText(r[2], bx + 480, y + 30);
+        ctx.fillText(r[3], bx + 670, y + 30);
+        ctx.fillStyle = "#16A34A"; ctx.font = "bold 15px Arial";
+        ctx.fillText("0,00", bx + 880, y + 30);
+        ctx.fillText("0.00%", bx + 970, y + 30);
+      });
+
+      // Barre prompt bas
+      ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(420, 900, 760, 56, 28); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#94A3B8"; ctx.font = "18px Arial"; ctx.fillText("/Demarrer E-audit pro", 460, 935);
+
+      const tx = new THREE.CanvasTexture(c);
+      tx.encoding = THREE.sRGBEncoding;
+      return tx;
+    }
+
+    // Écran 1 : Programme de travail avec barre latérale (Montage 2)
+    function makeProgrammeTex() {
+      const c = document.createElement("canvas");
+      c.width = 1600; c.height = 1000;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, 1600, 1000);
+
+      // Sidebar gauche
+      ctx.fillStyle = "#FAFAFA"; ctx.fillRect(0, 0, 220, 1000);
+      ctx.strokeStyle = "#E2E8F0"; ctx.strokeRect(0, 0, 220, 1000);
+      ctx.fillStyle = "#1E293B"; ctx.font = "bold 20px Arial"; ctx.fillText("E-audit", 36, 46);
+      ["Dashboard", "Chat", "Dossier", "Database", "Gestion Électro"].forEach((item, i) => {
+        ctx.fillStyle = i === 1 ? "#FDECEF" : "transparent";
+        if (i === 1) ctx.fillRect(14, 84 + i * 44, 190, 36);
+        ctx.fillStyle = i === 1 ? "#C81010" : "#475569";
+        ctx.font = "16px Arial";
+        ctx.fillText(item, 40, 108 + i * 44);
+      });
+
+      // Tables centrales
+      const mx = 420, mw = 860;
+      ctx.fillStyle = "#8B0000"; ctx.fillRect(mx, 80, mw, 44);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 17px Arial";
+      ctx.fillText("Rubrique", mx + 20, 108); ctx.fillText("Description", mx + 260, 108);
+      [["Étape de mission", "Programme de travail"], ["Norme", "13.6 Programme de travail"], ["Méthode", "Méthode des contrôles audit par les points de contrôle"], ["Référence", "Prg-K-02-001"]].forEach((r, i) => {
+        const y = 124 + i * 40;
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(mx, y, mw, 40);
+        ctx.strokeStyle = "#CBD5E1"; ctx.strokeRect(mx, y, mw, 40);
+        ctx.fillStyle = "#475569"; ctx.font = "bold 15px Arial"; ctx.fillText(r[0], mx + 20, y + 25);
+        ctx.fillStyle = "#0F172A"; ctx.font = "15px Arial"; ctx.fillText(r[1], mx + 260, y + 25);
+      });
+
+      const ty = 305;
+      ctx.fillStyle = "#8B0000"; ctx.fillRect(mx, ty, mw, 44);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 15px Arial";
+      const cw = [50, 200, 210, 240, 160];
+      let x0 = mx;
+      ["no", "Point de contrôle", "Risque", "Contrôle audit", "Document"].forEach((col, i) => {
+        ctx.fillText(col, x0 + 12, ty + 28);
+        x0 += cw[i];
+      });
+      const rows = [
+        ["1", "Conformité solde physique", "Détournement d'espèces", "Comptage par deux personnes", "PV d'inventaire"],
+        ["2", "Double signature sur PV", "Erreur ou fraude non détectée", "Vérifier signatures contradictoires", "PV inventaire signé"],
+        ["3", "Fréquence des inventaires", "Cumul d'écarts non détectés", "Vérifier planning et réalisation", "Planning inventaires"],
+        ["4", "Justification des écarts", "Non-régularisation d'écarts", "Rapprocher écarts et justificatifs", "Brouillard caisse"]
+      ];
+      rows.forEach((r, i) => {
+        const y = ty + 44 + i * 105;
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(mx, y, mw, 105);
+        ctx.strokeStyle = "#CBD5E1"; ctx.strokeRect(mx, y, mw, 105);
+        let rx = mx;
+        r.forEach((cell, j) => {
+          ctx.fillStyle = "#1E293B"; ctx.font = "15px Arial";
+          ctx.fillText(cell.slice(0, 26), rx + 12, y + 40);
+          rx += cw[j];
+        });
+      });
+
+      // Barre prompt bas
+      ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(450, 820, 800, 56, 28); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#94A3B8"; ctx.font = "17px Arial"; ctx.fillText("/Demarrer E-audit pro", 490, 854);
+
+      const tx = new THREE.CanvasTexture(c);
+      tx.encoding = THREE.sRGBEncoding;
+      return tx;
+    }
+
+    // Écran 2 : Dossier de Travail / Menu FFA style tableur (Montages 3 & 4)
+    function makeDossierTravauxTex() {
+      const c = document.createElement("canvas");
+      c.width = 1600; c.height = 1000;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#F1F5F9"; ctx.fillRect(0, 0, 1600, 1000);
+
+      // Bandeau gris haut "MENU" / "DOSSIER DE TRAVAIL"
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(20, 20, 290, 960);
+      ctx.fillStyle = "#E2E8F0"; ctx.fillRect(325, 20, 1255, 86);
+      ctx.fillStyle = "#475569"; ctx.font = "bold 44px Arial"; ctx.fillText("MENU", 42, 82);
+      ctx.fillText("DOSSIER DE TRAVAIL", 840, 80);
+
+      // Arborescence MENU gauche
+      const menuItems = [
+        ["PHASE DE PREPARATION", true], ["CHARTE", false], ["PLAN ANNUEL", false], ["PLANNING", false],
+        ["LETTRE", false], ["REUNION OUVERTURE", false], ["ACTIVITE", false], ["LANCEMENT", false],
+        ["CARTOGRAPHIE", false], ["REFERENTIEL", false], ["TABLEAU FFA", "active"], ["ORIENTATION", false],
+        ["PROGRAMME", false], ["PHASE DE REALISATION", true], ["COUVERTURE", false], ["FRAP", false],
+        ["SYNTHESE", false], ["PHASE DE CONCLUSION", true], ["RAPPORT PROVISOIRE", false], ["RAPPORT FINAL", false], ["SUIVI DES RECOS", false]
+      ];
+      menuItems.forEach(([lbl, state], i) => {
+        const y = 132 + i * 38;
+        if (state === "active") {
+          ctx.fillStyle = "#BAE6FD"; ctx.fillRect(28, y - 22, 274, 30);
+        }
+        if (state !== true) {
+          ctx.fillStyle = "#EA580C"; ctx.fillRect(36, y - 16, 18, 18);
+        }
+        ctx.fillStyle = state === true ? "#0F172A" : "#334155";
+        ctx.font = state === true ? "bold 15px Arial" : "15px Arial";
+        ctx.fillText(lbl, state === true ? 34 : 64, y);
+      });
+
+      // Grille Tableau FFA
+      const gx = 325, gy = 122;
+      ctx.fillStyle = "#F8FAFC"; ctx.fillRect(gx, gy, 1255, 42);
+      ctx.strokeStyle = "#CBD5E1"; ctx.strokeRect(gx, gy, 1255, 42);
+      ctx.fillStyle = "#1E293B"; ctx.font = "bold 14px Arial";
+      const hCols = [["NO", 20], ["DOMAINE", 95], ["OBJECTIF_DE_CONTROLE", 285], ["RISQUE", 620], ["CONTROLE_CLE", 890], ["FAIBLESSE", 1140]];
+      hCols.forEach(([t, ox]) => ctx.fillText(t, gx + ox, gy + 26));
+
+      const rows = [
+        ["1439", "Analyse du dossier de crédit et décision", "Les procédures doivent donner l'assurance de la pertinence...", "Analyse erronée du dossier de crédit", "Vérification authenticité pièces reçues", "Faiblesse"],
+        ["1440", "Analyse du dossier de crédit et décision", "Les procédures doivent donner l'assurance de la suffisance...", "Non-conformité par rapport à la politique", "Conformité des états financiers", "Faiblesse"],
+        ["1441", "Introduction du dossier de crédit", "Les procédures doivent donner l'assurance de la fiabilité...", "Erreur d'enregistrement des dossiers", "Contrôle des demandes et dossiers", "Faiblesse"],
+        ["1442", "Analyse du dossier de crédit", "Les procédures doivent donner l'assurance de la pertinence...", "Analyse erronée du dossier de crédit", "Examen des documents reçus", "Faiblesse"],
+        ["1443", "Analyse du dossier de crédit", "Les procédures doivent donner l'assurance de la pertinence...", "Information erronée sur les revenus", "Vérification situation compte client", "Faiblesse"],
+        ["1444", "Gestion administrative des dossiers", "Les procédures doivent donner l'assurance de la fiabilité...", "La garantie ne couvre pas la période", "Évaluation du support garantie", "Faiblesse"],
+        ["1445", "Suivi et recouvrement des crédits", "Les procédures doivent donner l'assurance de la régularité...", "Risque opérationnel de suivi", "Suivi régularité des échéances", "Faiblesse"],
+        ["1446", "Introduction du dossier de crédit", "Les procédures doivent donner l'assurance de la fiabilité...", "Non enregistrement des demandes", "Rapprochement dossier / comité", "Faiblesse"],
+        ["1447", "Analyse du dossier de crédit", "Les procédures doivent donner l'assurance de la pertinence...", "Montage frauduleux / Collusion client", "Contrôle régularité salaire client", "Faiblesse"]
+      ];
+
+      rows.forEach((r, i) => {
+        const y = gy + 42 + i * 90;
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(gx, y, 1255, 90);
+        ctx.strokeStyle = "#CBD5E1"; ctx.strokeRect(gx, y, 1255, 90);
+        ctx.fillStyle = i === 0 ? "#E0F2FE" : "#FFFFFF";
+        ctx.fillRect(gx + 1, y + 1, 78, 88);
+        ctx.fillStyle = "#0F172A"; ctx.font = "15px Arial";
+        ctx.fillText(r[0], gx + 20, y + 36);
+        ctx.fillText(r[1].slice(0, 22), gx + 95, y + 36);
+        ctx.fillText(r[2].slice(0, 38), gx + 285, y + 36);
+        ctx.fillText(r[3].slice(0, 30), gx + 620, y + 36);
+        ctx.fillText(r[4].slice(0, 28), gx + 890, y + 36);
+        ctx.fillStyle = "#64748B"; ctx.fillText(r[5], gx + 1140, y + 36);
+      });
+
+      const tx = new THREE.CanvasTexture(c);
+      tx.encoding = THREE.sRGBEncoding;
+      return tx;
+    }
+
+    // Masque coins arrondis + ombre douce
+    function makeRoundedAlphaMap() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = "#FFF";
+      ctx.beginPath(); ctx.roundRect(4, 4, 504, 504, 24); ctx.fill();
+      return new THREE.CanvasTexture(c);
+    }
+
+    function makeShadowTex() {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "rgba(15, 23, 42, 0.25)";
+      ctx.filter = "blur(14px)";
+      ctx.beginPath(); ctx.roundRect(26, 26, 204, 204, 24); ctx.fill();
+      return new THREE.CanvasTexture(c);
+    }
+
+    // =========================================================================
+    // 2. SCÈNE THREE.JS (CARTE UI 3D ARRONDIE SUR FOND STUDIO ORANGE)
+    // =========================================================================
+    const canvas = document.getElementById("c3d");
+    const stageEl = document.getElementById("stage");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+    const textures = [makeLeadBalanceTex(), makeProgrammeTex(), makeDossierTravauxTex()];
+    textures.forEach((tx) => { tx.anisotropy = maxAniso; });
+    const alphaMap = makeRoundedAlphaMap();
+    const shadowTex = makeShadowTex();
+
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 100);
+
+    // Carte 3D principale
+    const cardGroup = new THREE.Group();
+    const screenMat = new THREE.MeshBasicMaterial({ map: textures[0], alphaMap, transparent: true });
+    const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 5.0), screenMat);
+    screenMesh.position.z = 0.03;
+    cardGroup.add(screenMesh);
+
+    const backingMat = new THREE.MeshBasicMaterial({ color: 0xffffff, alphaMap, transparent: true });
+    const backingMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.18, 5.18), backingMat);
+    backingMesh.position.z = 0;
+    cardGroup.add(backingMesh);
+
+    const shadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(9.2, 6.2),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+    );
+    shadowMesh.position.set(0.18, -0.22, -0.35);
+    cardGroup.add(shadowMesh);
+    scene.add(cardGroup);
+
+    // Upload des vraies captures utilisateur
+    document.getElementById("imgUpload").addEventListener("change", (ev) => {
+      const files = [...ev.target.files].slice(0, 3);
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const tx = new THREE.Texture(img);
+            tx.encoding = THREE.sRGBEncoding;
+            tx.anisotropy = maxAniso;
+            tx.needsUpdate = true;
+            textures[idx] = tx;
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // =========================================================================
+    // 3. CHORÉGRAPHIE DES 4 MONTAGES EXACTEMENT COMME VOS VIDÉOS
+    // =========================================================================
+    const fadeEl = document.getElementById("fadeBlack");
+    const tabBtns = [...document.querySelectorAll("#tabs button")];
+
+    function renderAt(t) {
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      if (w > 0) { renderer.setSize(w, h, false); cam.aspect = w / h; }
+
+      let activeTab = 0;
+      let fade = 0;
+
+      if (t < 7.0) {
+        // --- MONTAGE 1 : LEAD BALANCE (Plongée depuis le haut orange + sway 3D) ---
+        activeTab = 0;
+        screenMat.map = textures[0];
+        const enter = eo(prog(t, 0.0, 2.2));
+        const sway = Math.sin(prog(t, 2.0, 5.0) * Math.PI * 1.3);
+        const zoomIn = eio(prog(t, 2.0, 4.5));
+
+        cardGroup.position.set(0, lerp(-3.6, 0.0, enter), 0);
+        cardGroup.rotation.set(lerp(0.18, 0.02, enter) - sway * 0.03, sway * 0.14, lerp(0.05, 0, enter));
+
+        cam.fov = lerp(42, 34, zoomIn);
+        cam.position.set(sway * 0.4, lerp(1.9, 0.15, enter) - zoomIn * 0.3, lerp(5.4, 4.1, zoomIn));
+        cam.lookAt(0, lerp(1.0, 0.1, enter) - zoomIn * 0.35, 0);
+
+        if (t > 6.5) fade = prog(t, 6.5, 0.5);
+
+      } else if (t < 14.0) {
+        // --- MONTAGE 2 : PROGRAMME DE TRAVAIL (Orbite 3D sur fond orange) ---
+        activeTab = 1;
+        screenMat.map = textures[1];
+        if (t < 7.4) fade = 1 - prog(t, 7.0, 0.4);
+
+        const k = eio(prog(t, 7.0, 7.0));
+        cardGroup.position.set(0, 0, 0);
+        // Passe doucement de l'angle gauche (+16°) vers le centre puis la droite (-12°)
+        cardGroup.rotation.set(0.04, lerp(0.28, -0.22, k), lerp(-0.05, 0.03, k));
+
+        cam.fov = 38;
+        cam.position.set(lerp(-0.9, 0.6, k), lerp(0.2, -0.1, k), lerp(7.2, 6.2, k));
+        cam.lookAt(0, 0, 0);
+
+      } else if (t < 20.5) {
+        // --- MONTAGE 3 : DOSSIER DE TRAVAIL (Survol diagonal 3D jusqu'à sortie) ---
+        activeTab = 2;
+        screenMat.map = textures[2];
+        const k = eio(prog(t, 14.0, 6.3));
+
+        cardGroup.position.set(0, 0, 0);
+        cardGroup.rotation.set(0.22, -0.20, -0.14);
+
+        cam.fov = 36;
+        // La caméra descend en diagonale droite, faisant sortir la feuille par le haut gauche
+        cam.position.set(lerp(-1.6, 0.9, k), lerp(1.5, -4.8, k), lerp(3.8, 4.2, k));
+        cam.lookAt(lerp(-1.8, 0.8, k), lerp(1.1, -4.9, k), 0);
+
+      } else {
+        // --- MONTAGE 4 : DOSSIER RISE-IN (20.5-24s) + COUPE MACRO OPPOSÉE (24-28s) ---
+        activeTab = 3;
+        screenMat.map = textures[2];
+
+        if (t < 24.0) {
+          // 1re partie : entrée par le bas droit
+          const k = eo(prog(t, 20.5, 3.2));
+          cardGroup.position.set(lerp(2.2, 0.2, k), lerp(-4.2, -0.3, k), 0);
+          cardGroup.rotation.set(0.14, -0.18, 0.04);
+          cam.fov = 38;
+          cam.position.set(lerp(-0.5, -1.1, k), lerp(0.8, 1.3, k), 4.6);
+          cam.lookAt(-1.1, 1.0, 0);
+        } else {
+          // 2e partie : coupe nette sur gros plan macro dans l'angle inverse
+          const k = eio(prog(t, 24.0, 3.8));
+          cardGroup.position.set(0, 0, 0);
+          cardGroup.rotation.set(0.16, 0.22, -0.06);
+          cam.fov = 33;
+          cam.position.set(lerp(-0.8, 1.2, k), lerp(1.3, -4.6, k), 3.3);
+          cam.lookAt(lerp(-0.6, 1.0, k), lerp(1.1, -4.7, k), 0);
+        }
+      }
+
+      tabBtns.forEach((b, i) => b.classList.toggle("active", i === activeTab));
+      fadeEl.style.opacity = String(clamp(fade));
+      cam.updateProjectionMatrix();
+      renderer.render(scene, cam);
+    }
+
+    // =========================================================================
+    // 4. CONTRÔLES & BOUCLE
+    // =========================================================================
+    let elapsed = 0, playing = true, lastTs = null;
+    const playBtn = document.getElementById("playBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const scrubTrack = document.getElementById("scrubTrack");
+    const scrubFill = document.getElementById("scrubFill");
+    const timeLbl = document.getElementById("timeLbl");
+
+    tabBtns.forEach((btn) => {
+      btn.onclick = () => {
+        elapsed = Number(btn.dataset.t);
+        playing = true;
+        playBtn.textContent = "Pause";
+        renderAt(elapsed);
+      };
+    });
+
+    function tick(ts) {
+      if (lastTs !== null && playing) {
+        elapsed += (ts - lastTs) / 1000;
+        if (elapsed >= DURATION) elapsed = 0; // boucle fluide
+      }
+      lastTs = ts;
+      renderAt(elapsed);
+      scrubFill.style.width = `${(elapsed / DURATION) * 100}%`;
+      timeLbl.textContent = `00:${String(Math.floor(elapsed)).padStart(2, "0")} / 00:28`;
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? "Pause" : "Lecture"; };
+    replayBtn.onclick = () => { elapsed = 0; playing = true; playBtn.textContent = "Pause"; };
+    scrubTrack.onclick = (e) => {
+      const r = scrubTrack.getBoundingClientRect();
+      elapsed = clamp((e.clientX - r.left) / r.width) * DURATION;
+      renderAt(elapsed);
+    };
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

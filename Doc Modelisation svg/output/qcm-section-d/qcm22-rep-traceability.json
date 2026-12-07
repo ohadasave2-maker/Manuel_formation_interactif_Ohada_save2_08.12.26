@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.678Z",
+  "kind": "qcm",
+  "itemId": "QCM22-REP",
+  "section": {
+    "title": "CIA Partie 1 · Section D — Triangle de la fraude",
+    "course": "CIA Part 1",
+    "chapter": "QCM 22 - Norme 14.3",
+    "groupId": "D-Q22",
+    "slideNumber": null,
+    "itemCode": "D-Q22",
+    "qcmCorrectKey": "C"
+  },
+  "analysis": {
+    "concept": "Critères d’évaluation d’un constat de fraude (Norme 14.3)",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "norme 14.3",
+      "probabilité",
+      "impact",
+      "risque résiduel"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (12)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (12).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 255,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 295,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_3",
+      "original": "Étape 1",
+      "adapted": "Probabilité (14.3)",
+      "length": 18,
+      "position": {
+        "x": 295,
+        "y": 150,
+        "fontSize": 17
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_4",
+      "original": "Description courte et",
+      "adapted": "L’absence de séparation",
+      "length": 23,
+      "position": {
+        "x": 505,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_5",
+      "original": "action clé attendue.",
+      "adapted": "des tâches l’augmente.",
+      "length": 22,
+      "position": {
+        "x": 505,
+        "y": 150,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_6",
+      "original": "Étape 2",
+      "adapted": "Impact potentiel",
+      "length": 16,
+      "position": {
+        "x": 605,
+        "y": 255,
+        "fontSize": 17
+      },
+      "maxChars": 17
+    },
+    {
+      "zone": "zone_7",
+      "original": "Description courte et",
+      "adapted": "Exposition financière,",
+      "length": 22,
+      "position": {
+        "x": 605,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 22
+    },
+    {
+      "zone": "zone_8",
+      "original": "action clé attendue.",
+      "adapted": "juridique et réputation.",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_9",
+      "original": "Étape 3",
+      "adapted": "Contrôles existants",
+      "length": 19,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 17
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_10",
+      "original": "Description courte et",
+      "adapted": "Évaluer risque résiduel",
+      "length": 23,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "action clé attendue.",
+      "adapted": "sans se fier ancienneté.",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "qcm22-rep-adapted.svg",
+    "qcm22-rep-podia.html",
+    "qcm22-rep-schoolmaker.md",
+    "qcm22-rep-udemy.html",
+    "qcm22-rep-traceability.json"
+  ]
+}

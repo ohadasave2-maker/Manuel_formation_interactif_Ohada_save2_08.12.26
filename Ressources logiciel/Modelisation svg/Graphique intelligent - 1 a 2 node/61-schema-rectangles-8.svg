@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="61-schema-rectangles-8" data-nodes="2">
+  <title>61-schema-rectangles-8</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <ellipse cx="400" cy="315" rx="220" ry="62" fill="none" stroke="#FADADD" stroke-width="2"/>
+  <polygon points="315,105 380,145 380,315 315,340" fill="#E0485A"/>
+  <text x="348" y="232" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">01</text>
+  <polygon points="485,105 420,145 420,315 485,340" fill="#F06A7A"/>
+  <text x="452" y="232" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">02</text>
+  <line x1="230" y1="165" x2="315" y2="165" stroke="#E0485A" stroke-width="1.5"/>
+  <line x1="485" y1="165" x2="570" y2="165" stroke="#E0485A" stroke-width="1.5"/>
+  <text x="215" y="160" text-anchor="end" fill="#E0485A" font-size="16" font-weight="700">Volet 01</text><text x="215" y="182" text-anchor="end" fill="#64748B" font-size="12">Panneau gauche</text>
+  <text x="585" y="160" text-anchor="start" fill="#E0485A" font-size="16" font-weight="700">Volet 02</text><text x="585" y="182" text-anchor="start" fill="#64748B" font-size="12">Panneau droit</text>
+</svg>

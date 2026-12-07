@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="02-cercle-central" data-nodes="2">
+  <title>02-cercle-central</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <polygon points="360,155 130,155 75,225 130,295 360,295" fill="#FDECEF"/>
+  <polygon points="440,155 670,155 725,225 670,295 440,295" fill="#FDECEF"/>
+  <circle cx="400" cy="225" r="80" fill="#E0485A"/><text x="400" y="220" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Titre</text><text x="400" y="242" text-anchor="middle" fill="#FDECEF" font-size="12">central</text>
+  <text x="220" y="218" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="700">Volet 01</text><text x="220" y="242" text-anchor="middle" fill="#64748B" font-size="12">Contenu synthétique gauche</text>
+  <text x="580" y="218" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="700">Volet 02</text><text x="580" y="242" text-anchor="middle" fill="#64748B" font-size="12">Contenu synthétique droite</text>
+</svg>

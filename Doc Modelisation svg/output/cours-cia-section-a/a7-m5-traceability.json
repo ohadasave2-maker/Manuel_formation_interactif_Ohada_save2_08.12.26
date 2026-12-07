@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.634Z",
+  "kind": "cours",
+  "itemId": "A7-M5",
+  "section": {
+    "title": "Distinction Fondamentale Direction vs Audit Interne",
+    "course": "CIA Part 1",
+    "chapter": "A7 - Responsabilité Audit",
+    "groupId": "A7",
+    "slideNumber": 7,
+    "itemCode": "A7.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Périmètre strict de l’Audit interne",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "évaluer",
+      "conseiller",
+      "suivre",
+      "jamais gérer"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (8)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (8).svg",
+    "family": "pyramide",
+    "realNodes": 4,
+    "scalable": false,
+    "matchScore": 0.88,
+    "reason": "Famille pyramide compatible structure hierarchique, 4 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 332,
+        "y": 161,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 248,
+        "y": 138,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 248,
+        "y": 168,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_3",
+      "original": "Règle n°1",
+      "adapted": "Évaluer objectivement",
+      "length": 21,
+      "position": {
+        "x": 468,
+        "y": 161,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "Règle n°2",
+      "adapted": "Conseiller sans gérer",
+      "length": 21,
+      "position": {
+        "x": 552,
+        "y": 138,
+        "fontSize": 15
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_5",
+      "original": "Règle n°3",
+      "adapted": "Suivre (Norme 15.2)",
+      "length": 19,
+      "position": {
+        "x": 552,
+        "y": 168,
+        "fontSize": 15
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_6",
+      "original": "Explication claire du premier point de contrôle ou principe normatif.",
+      "adapted": "Tester adéquation et efficacité des contrôles.",
+      "length": 46,
+      "position": {
+        "x": 332,
+        "y": 299,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_7",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Audit ciblé sur risques.",
+      "length": 30,
+      "position": {
+        "x": 248,
+        "y": 282,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_8",
+      "original": "Explication claire du deuxième point de contrôle ou principe normatif.",
+      "adapted": "Recommander sans rédiger ni",
+      "length": 27,
+      "position": {
+        "x": 248,
+        "y": 312,
+        "fontSize": 14
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_9",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Avis de conception.",
+      "length": 25,
+      "position": {
+        "x": 468,
+        "y": 299,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_10",
+      "original": "Explication claire du troisième point de contrôle ou principe normatif.",
+      "adapted": "Vérifier mise en œuvre.",
+      "length": 23,
+      "position": {
+        "x": 552,
+        "y": 282,
+        "fontSize": 14
+      },
+      "maxChars": 27
+    },
+    {
+      "zone": "zone_11",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Clôture des constats.",
+      "length": 27,
+      "position": {
+        "x": 552,
+        "y": 312,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a7-m5-adapted.svg",
+    "a7-m5-podia.html",
+    "a7-m5-schoolmaker.md",
+    "a7-m5-udemy.html",
+    "a7-m5-traceability.json"
+  ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <polygon points="88,78 730,78 712,158 70,158" fill="#F1F5F9"/>
+  <polygon points="88,185 730,185 712,265 70,265" fill="#E0485A"/>
+  <polygon points="88,292 730,292 712,372 70,372" fill="#F1F5F9"/>
+
+  <text x="400" y="124" text-anchor="middle" font-size="17" font-weight="700" fill="#1E293B">Niveau 1 — Risque faible : contrôle standard</text>
+  <text x="400" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">Niveau 2 — Risque moyen : point d'attention prioritaire</text>
+  <text x="400" y="338" text-anchor="middle" font-size="17" font-weight="700" fill="#1E293B">Niveau 3 — Risque critique : intervention immédiate</text>
+</svg>

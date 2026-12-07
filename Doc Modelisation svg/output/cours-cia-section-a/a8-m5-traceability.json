@@ -1,0 +1,209 @@
+{
+  "timestamp": "2026-12-06T23:51:54.639Z",
+  "kind": "cours",
+  "itemId": "A8-M5",
+  "section": {
+    "title": "Indépendance de l’Audit vis-à-vis de la Direction",
+    "course": "CIA Part 1",
+    "chapter": "A8 - Objectivité individuelle",
+    "groupId": "A8",
+    "slideNumber": 8,
+    "itemCode": "A8.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Exigences de l’objectivité individuelle",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "norme 2.1",
+      "norme 2.2",
+      "objectivité",
+      "conflit intérêt",
+      "carence"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (3)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (3).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Noyau",
+      "adapted": "Norme 2.1",
+      "length": 9,
+      "position": {
+        "x": 400,
+        "y": 238,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Objectivité",
+      "length": 11,
+      "position": {
+        "x": 400,
+        "y": 259,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 400,
+        "y": 134,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 300,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 500,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_5",
+      "original": "Sommet 1 — Titre clé",
+      "adapted": "Attitude impartiale (2.1)",
+      "length": 25,
+      "position": {
+        "x": 400,
+        "y": 60,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_6",
+      "original": "Expliquez ici le premier pilier structurant.",
+      "adapted": "Éviter conflits réels, potentiels ou apparents.",
+      "length": 47,
+      "position": {
+        "x": 400,
+        "y": 82,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_7",
+      "original": "Sommet 2 — Titre clé",
+      "adapted": "Délai de carence (2.2)",
+      "length": 22,
+      "position": {
+        "x": 248,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_8",
+      "original": "Expliquez ici le deuxième",
+      "adapted": "Ne pas auditer un processus",
+      "length": 27,
+      "position": {
+        "x": 248,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_9",
+      "original": "pilier complémentaire.",
+      "adapted": "géré il y a moins d’1 an.",
+      "length": 25,
+      "position": {
+        "x": 248,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_10",
+      "original": "Sommet 3 — Titre clé",
+      "adapted": "Signalement au RAI",
+      "length": 18,
+      "position": {
+        "x": 552,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_11",
+      "original": "Expliquez ici le troisième",
+      "adapted": "Déclarer tout lien ou biais",
+      "length": 27,
+      "position": {
+        "x": 552,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_12",
+      "original": "pilier complémentaire.",
+      "adapted": "et réaffecter l’auditeur.",
+      "length": 25,
+      "position": {
+        "x": 552,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a8-m5-adapted.svg",
+    "a8-m5-podia.html",
+    "a8-m5-schoolmaker.md",
+    "a8-m5-udemy.html",
+    "a8-m5-traceability.json"
+  ]
+}

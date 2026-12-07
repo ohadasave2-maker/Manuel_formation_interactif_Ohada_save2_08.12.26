@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="67-comparaison-deux-cercles-22" data-nodes="2">
+  <title>67-comparaison-deux-cercles-22</title>
+  <defs><linearGradient id="g43l" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#FADADD"/><stop offset="100%" stop-color="#fff"/></linearGradient>
+  <linearGradient id="g43r" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FADADD"/><stop offset="100%" stop-color="#fff"/></linearGradient></defs>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="60" y="175" width="310" height="100" rx="12" fill="url(#g43l)"/>
+  <rect x="430" y="175" width="310" height="100" rx="12" fill="url(#g43r)"/>
+  <circle cx="400" cy="225" r="76" fill="#FDECEF"/><circle cx="400" cy="225" r="58" fill="#E0485A"/>
+  <path d="M380,210 Q400,220 400,242 Q400,220 420,210 L420,235 Q400,245 380,235 Z" fill="#fff"/>
+  <rect x="75" y="185" width="76" height="26" rx="13" fill="#E0485A"/><text x="113" y="203" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Titre 01</text>
+  <text x="75" y="232" fill="#64748B" font-size="12">Explication du premier volet</text>
+  <rect x="649" y="185" width="76" height="26" rx="13" fill="#E0485A"/><text x="687" y="203" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Titre 02</text>
+  <text x="725" y="232" text-anchor="end" fill="#64748B" font-size="12">Explication du second volet</text>
+</svg>

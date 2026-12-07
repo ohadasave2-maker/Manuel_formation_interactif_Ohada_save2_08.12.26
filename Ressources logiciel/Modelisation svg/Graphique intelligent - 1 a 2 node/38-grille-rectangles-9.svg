@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="38-grille-rectangles-9" data-nodes="2">
+  <title>38-grille-rectangles-9</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="70" y="218" width="625" height="14" rx="4" fill="#E0485A"/><polygon points="690,206 730,225 690,244" fill="#E0485A"/>
+  <rect x="145" y="100" width="32" height="32" rx="4" fill="#E0485A"/><text x="161" y="121" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">01</text>
+  <text x="190" y="122" fill="#E0485A" font-size="18" font-weight="700">Étape initiale</text><text x="145" y="158" fill="#64748B" font-size="13">Explication placée au-dessus de la ligne.</text>
+  <line x1="161" y1="185" x2="161" y2="218" stroke="#E0485A" stroke-width="2"/>
+  <rect x="445" y="290" width="32" height="32" rx="4" fill="#E0485A"/><text x="461" y="311" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">02</text>
+  <text x="490" y="312" fill="#E0485A" font-size="18" font-weight="700">Étape suivante</text><text x="445" y="348" fill="#64748B" font-size="13">Explication placée sous la ligne.</text>
+  <line x1="461" y1="232" x2="461" y2="270" stroke="#E0485A" stroke-width="2"/>
+</svg>

@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.647Z",
+  "kind": "cours",
+  "itemId": "A10-M5",
+  "section": {
+    "title": "Coordination avec les Autres Prestataires d’Assurance",
+    "course": "CIA Part 1",
+    "chapter": "A10 - Illustration SSI",
+    "groupId": "A10",
+    "slideNumber": 10,
+    "itemCode": "A10.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Coordination SSI : DSI, RSSI, Auditeur ISO 27001",
+    "elementCount": 3,
+    "structure": "matricielle",
+    "keywords": [
+      "ssi",
+      "iso 27001",
+      "rssi",
+      "assurance combinée"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (8)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (8).svg",
+    "family": "grille",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille grille compatible structure matricielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 110,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 230,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 350,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Règle n°1",
+      "adapted": "DSI (1re Ligne)",
+      "length": 15,
+      "position": {
+        "x": 284,
+        "y": 100,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_4",
+      "original": "Règle n°2",
+      "adapted": "RSSI (2e Ligne)",
+      "length": 15,
+      "position": {
+        "x": 284,
+        "y": 122,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_5",
+      "original": "Règle n°3",
+      "adapted": "Certif. ISO 27001",
+      "length": 17,
+      "position": {
+        "x": 284,
+        "y": 220,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_6",
+      "original": "Explication claire du premier point de contrôle ou principe normatif.",
+      "adapted": "Auto-évaluations techniques mais dépendantes du métier.",
+      "length": 55,
+      "position": {
+        "x": 284,
+        "y": 242,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Utile comme contexte, peu indépendant.",
+      "length": 44,
+      "position": {
+        "x": 284,
+        "y": 340,
+        "fontSize": 13
+      },
+      "maxChars": 63
+    },
+    {
+      "zone": "zone_8",
+      "original": "Explication claire du deuxième point de contrôle ou principe normatif.",
+      "adapted": "Revue conformité utile mais centrée sur le siège.",
+      "length": 49,
+      "position": {
+        "x": 284,
+        "y": 362,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_9",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Lacune sur filiales.",
+      "length": 26,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_10",
+      "original": "Explication claire du troisième point de contrôle ou principe normatif.",
+      "adapted": "Source externe fiable ;",
+      "length": 23,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_11",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "audit teste les filiales.",
+      "length": 25,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a10-m5-adapted.svg",
+    "a10-m5-podia.html",
+    "a10-m5-schoolmaker.md",
+    "a10-m5-udemy.html",
+    "a10-m5-traceability.json"
+  ]
+}

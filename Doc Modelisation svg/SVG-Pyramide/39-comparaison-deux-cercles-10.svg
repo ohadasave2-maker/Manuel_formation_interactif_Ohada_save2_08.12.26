@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="39-comparaison-deux-cercles-10" data-nodes="2">
+  <title>39-comparaison-deux-cercles-10</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <path d="M90,125 H525 A50,50 0 0,1 525,225 H275 A50,50 0 0,0 275,325 H690" fill="none" stroke="#E0485A" stroke-width="12" stroke-linecap="round"/>
+  <polygon points="685,308 725,325 685,342" fill="#E0485A"/>
+  <circle cx="385" cy="125" r="22" fill="#fff" stroke="#E0485A" stroke-width="4"/><text x="385" y="131" text-anchor="middle" fill="#E0485A" font-size="15" font-weight="700">1</text>
+  <text x="385" y="88" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="700">Étape 01</text><text x="385" y="172" text-anchor="middle" fill="#64748B" font-size="12">Départ du processus</text>
+  <circle cx="415" cy="325" r="22" fill="#fff" stroke="#E0485A" stroke-width="4"/><text x="415" y="331" text-anchor="middle" fill="#E0485A" font-size="15" font-weight="700">2</text>
+  <text x="415" y="288" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="700">Étape 02</text><text x="415" y="372" text-anchor="middle" fill="#64748B" font-size="12">Aboutissement du processus</text>
+</svg>

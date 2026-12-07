@@ -1,0 +1,184 @@
+{
+  "timestamp": "2026-12-06T23:51:54.666Z",
+  "kind": "qcm",
+  "itemId": "QCM06-REP",
+  "section": {
+    "title": "CIA Partie 1 · Section D — Triangle de la fraude",
+    "course": "CIA Part 1",
+    "chapter": "QCM 06 - Auteurs de la fraude",
+    "groupId": "D-Q06",
+    "slideNumber": null,
+    "itemCode": "D-Q06",
+    "qcmCorrectKey": "B"
+  },
+  "analysis": {
+    "concept": "Auteurs internes et externes de la fraude",
+    "elementCount": 4,
+    "structure": "centralisee",
+    "keywords": [
+      "internes",
+      "externes",
+      "personnes",
+      "organisations"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (1)",
+    "templatePath": "Doc Modelisation svg/SVG-Hub/ai_studio_code (1).svg",
+    "family": "hub",
+    "realNodes": 4,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille hub compatible structure centralisee, 4 nœuds pour 4 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Concept",
+      "adapted": "QCM 06",
+      "length": 6,
+      "position": {
+        "x": 175,
+        "y": 220,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Rép. B",
+      "length": 6,
+      "position": {
+        "x": 175,
+        "y": 244,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 83,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_3",
+      "original": "Premier pilier du thème",
+      "adapted": "Personnes internes",
+      "length": 18,
+      "position": {
+        "x": 370,
+        "y": 83,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_4",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Dirigeants, managers ou employés de l’entité.",
+      "length": 45,
+      "position": {
+        "x": 370,
+        "y": 116,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_5",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 213,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_6",
+      "original": "Deuxième pilier du thème",
+      "adapted": "Tiers & Organisations externes",
+      "length": 30,
+      "position": {
+        "x": 370,
+        "y": 213,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_7",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Fournisseurs, clients ou partenaires externes.",
+      "length": 46,
+      "position": {
+        "x": 370,
+        "y": 246,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_9",
+      "original": "Troisième pilier du thème",
+      "adapted": "Collusion interne / externe",
+      "length": 27,
+      "position": {
+        "x": 370,
+        "y": 343,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_10",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Entente de plusieurs acteurs contre l’entité.",
+      "length": 45,
+      "position": {
+        "x": 370,
+        "y": 376,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "qcm06-rep-adapted.svg",
+    "qcm06-rep-podia.html",
+    "qcm06-rep-schoolmaker.md",
+    "qcm06-rep-udemy.html",
+    "qcm06-rep-traceability.json"
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="55-comparaison-deux-cercles-17" data-nodes="2">
+  <title>55-comparaison-deux-cercles-17</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <ellipse cx="400" cy="225" rx="185" ry="52" transform="rotate(-10 400 225)" fill="none" stroke="#F06A7A" stroke-width="1.5"/>
+  <polygon points="400,95 330,225 400,225" fill="#F48B96"/><polygon points="400,95 470,225 400,225" fill="#E0485A"/>
+  <polygon points="400,355 330,225 400,225" fill="#F06A7A"/><polygon points="400,355 470,225 400,225" fill="#C23044"/>
+  <text x="400" y="230" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Noyau</text>
+  <circle cx="215" cy="255" r="18" fill="#E0485A"/><text x="215" y="261" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">01</text>
+  <circle cx="585" cy="195" r="18" fill="#E0485A"/><text x="585" y="201" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">02</text>
+  <text x="180" y="250" text-anchor="end" fill="#E0485A" font-size="15" font-weight="700">Facteur 01</text><text x="180" y="270" text-anchor="end" fill="#64748B" font-size="12">Explication gauche</text>
+  <text x="620" y="190" text-anchor="start" fill="#E0485A" font-size="15" font-weight="700">Facteur 02</text><text x="620" y="210" text-anchor="start" fill="#64748B" font-size="12">Explication droite</text>
+</svg>

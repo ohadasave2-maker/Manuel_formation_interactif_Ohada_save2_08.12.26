@@ -1,0 +1,185 @@
+{
+  "timestamp": "2026-12-06T23:51:54.651Z",
+  "kind": "cours",
+  "itemId": "A12-M5",
+  "section": {
+    "title": "Gestion de l’Acceptation des Risques par la Direction",
+    "course": "CIA Part 1",
+    "chapter": "A12 - Communication résultats",
+    "groupId": "A12",
+    "slideNumber": 12,
+    "itemCode": "A12.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Contenu du rapport de résultats (Norme 11.3)",
+    "elementCount": 4,
+    "structure": "centralisee",
+    "keywords": [
+      "norme 11.3",
+      "constats",
+      "causes",
+      "opinion",
+      "conseil"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (1)",
+    "templatePath": "Doc Modelisation svg/SVG-Hub/ai_studio_code (1).svg",
+    "family": "hub",
+    "realNodes": 4,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille hub compatible structure centralisee, 4 nœuds pour 4 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Concept",
+      "adapted": "Norme 11.3",
+      "length": 10,
+      "position": {
+        "x": 175,
+        "y": 220,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Résultats",
+      "length": 9,
+      "position": {
+        "x": 175,
+        "y": 244,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 83,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_3",
+      "original": "Premier pilier du thème",
+      "adapted": "Objet & Critères",
+      "length": 16,
+      "position": {
+        "x": 370,
+        "y": 83,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_4",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Périmètre, objectifs de mission et référentiel.",
+      "length": 47,
+      "position": {
+        "x": 370,
+        "y": 116,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_5",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 213,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_6",
+      "original": "Deuxième pilier du thème",
+      "adapted": "Constats & Causes",
+      "length": 17,
+      "position": {
+        "x": 370,
+        "y": 213,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_7",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Faits, écarts, causes racines et effets mesurés.",
+      "length": 48,
+      "position": {
+        "x": 370,
+        "y": 246,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_9",
+      "original": "Troisième pilier du thème",
+      "adapted": "Opinion & Actions",
+      "length": 17,
+      "position": {
+        "x": 370,
+        "y": 343,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_10",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Conclusion globale et plans d’action avec délais.",
+      "length": 49,
+      "position": {
+        "x": 370,
+        "y": 376,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a12-m5-adapted.svg",
+    "a12-m5-podia.html",
+    "a12-m5-schoolmaker.md",
+    "a12-m5-udemy.html",
+    "a12-m5-traceability.json"
+  ]
+}

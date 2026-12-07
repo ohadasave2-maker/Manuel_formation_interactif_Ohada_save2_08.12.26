@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-06T23:51:54.651Z",
+  "kind": "cours",
+  "itemId": "A13-M3",
+  "section": {
+    "title": "Pièges d’Examen et Zones Grises",
+    "course": "CIA Part 1",
+    "chapter": "A13 - Missions conseil",
+    "groupId": "A13",
+    "slideNumber": 13,
+    "itemCode": "A13.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Limites des missions de conseil en audit interne",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "missions conseil",
+      "permis",
+      "interdit",
+      "indépendance"
+    ]
+  },
+  "selection": {
+    "svgId": "35-comparaison-deux-cercles-9",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/35-comparaison-deux-cercles-9.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 1,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 150,
+        "y": 156,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Premier principe",
+      "adapted": "Conseil permis (A13.2)",
+      "length": 22,
+      "position": {
+        "x": 215,
+        "y": 142,
+        "fontSize": 17
+      },
+      "maxChars": 49
+    },
+    {
+      "zone": "zone_2",
+      "original": "Description complète dans la barre claire supérieure.",
+      "adapted": "Avis conception, formation, bonnes pratiques (sauvegardes).",
+      "length": 59,
+      "position": {
+        "x": 215,
+        "y": 168,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 150,
+        "y": 306,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_4",
+      "original": "Second principe",
+      "adapted": "Limite à ne jamais franchir",
+      "length": 27,
+      "position": {
+        "x": 215,
+        "y": 292,
+        "fontSize": 17
+      },
+      "maxChars": 49
+    },
+    {
+      "zone": "zone_5",
+      "original": "Description complète dans la barre pleine inférieure.",
+      "adapted": "Décider à la place du manager ou rédiger seul procédure.",
+      "length": 56,
+      "position": {
+        "x": 215,
+        "y": 318,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a13-m3-adapted.svg",
+    "a13-m3-podia.html",
+    "a13-m3-schoolmaker.md",
+    "a13-m3-udemy.html",
+    "a13-m3-traceability.json"
+  ]
+}

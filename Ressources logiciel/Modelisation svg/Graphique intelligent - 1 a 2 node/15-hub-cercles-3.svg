@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="15-hub-cercles-3" data-nodes="2">
+  <title>15-hub-cercles-3</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="85" y="110" width="295" height="250" rx="14" fill="#F1F5F9"/>
+  <circle cx="325" cy="115" r="52" fill="#E2E8F0" stroke="#fff" stroke-width="4"/><circle cx="325" cy="102" r="16" fill="#94A3B8"/><path d="M298,142 A28,22 0 0,1 352,142" fill="#94A3B8"/>
+  <rect x="55" y="155" width="185" height="36" rx="4" fill="#E0485A"/><text x="72" y="179" fill="#fff" font-size="14" font-weight="700">Acteur / Titre 01</text>
+  <text x="105" y="235" fill="#475569" font-size="13">Rôle et responsabilités associées.</text>
+  <rect x="445" y="110" width="295" height="250" rx="14" fill="#F1F5F9"/>
+  <circle cx="685" cy="115" r="52" fill="#E2E8F0" stroke="#fff" stroke-width="4"/><circle cx="685" cy="102" r="16" fill="#94A3B8"/><path d="M658,142 A28,22 0 0,1 712,142" fill="#94A3B8"/>
+  <rect x="415" y="155" width="185" height="36" rx="4" fill="#E0485A"/><text x="432" y="179" fill="#fff" font-size="14" font-weight="700">Acteur / Titre 02</text>
+  <text x="465" y="235" fill="#475569" font-size="13">Rôle et responsabilités associées.</text>
+</svg>

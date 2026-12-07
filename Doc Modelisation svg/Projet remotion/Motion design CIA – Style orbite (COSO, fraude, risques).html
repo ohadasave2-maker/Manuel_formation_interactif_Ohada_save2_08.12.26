@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion design CIA – Style orbite</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap">
+<style>
+:root{--bg:#f6f7f9;--fg:#1E293B;--mut:#64748B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--fg:#e2e8f0;--mut:#94a3b8}}
+:root[data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--mut:#94a3b8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Quicksand,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px}
+.tabs,.bar{width:100%;max-width:960px;display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.bar{margin:12px 0 0;flex-wrap:nowrap}
+.stage{width:100%;max-width:960px;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+svg{display:block;width:100%;height:auto;font-family:Quicksand,"Segoe UI",Arial,sans-serif}
+button{background:#8B0000;color:#fff;border:0;border-radius:20px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button{background:transparent;color:var(--fg);border:2px solid #8B0000}.tabs button.on{background:#8B0000;color:#fff}
+input[type=range]{flex:1;accent-color:#EC4899}
+#tc{font-variant-numeric:tabular-nums;color:var(--mut);min-width:84px;text-align:right}
+</style>
+</head>
+<body>
+<div class="tabs" id="tabs"></div>
+<div class="stage"><svg id="v" viewBox="0 0 1920 1080">
+<defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>
+<clipPath id="ch"><rect x="0" y="100" width="1920" height="170"/></clipPath></defs>
+<g id="root"></g>
+<line x1="160" y1="1048" x2="1760" y2="1048" stroke="#fff" stroke-opacity=".15" stroke-width="4"/><line id="hf" x1="160" y1="1048" x2="160" y2="1048" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>
+</svg></div>
+<div class="bar"><button id="pp">Pause</button><button id="rp">Rejouer</button><input id="sl" type="range" min="0" max="20" step="0.01" value="0" aria-label="Position"><span id="tc">0.0 / 20 s</span></div>
+<script>
+const $=s=>document.querySelector(s),C=x=>Math.min(1,Math.max(0,x)),D=20,CX=960,CY=640;
+const ex=x=>x>=1?1:1-Math.pow(2,-10*x),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d,f=ex)=>f(C((t-a)/d));
+const CF=[
+{tab:'COSO',c1:'#7C5CFF',c2:'#B8A6FF',b1:'#1d1340',b2:'#08060f',title:'LES 5 COMPOSANTES COSO',R:265,
+ st:[['Environnement de contrôle','Intégrité, éthique, gouvernance'],['Évaluation des risques','Identifier et analyser'],['Activités de contrôle','Politiques et procédures'],['Information et communication','Données fiables'],['Pilotage','Évaluations continues']],
+ fin:['✓','Un seul système','Cinq composantes, un système']},
+{tab:'Triangle de la fraude',c1:'#14B8A6',c2:'#8BE9DC',b1:'#0b2d33',b2:'#050d10',title:'LE TRIANGLE DE LA FRAUDE',R:265,
+ st:[['Pression','Un besoin financier ressenti'],['Opportunité','Une faiblesse de contrôle'],['Rationalisation','« Je le mérite »']],
+ fin:['!','Réduire l’opportunité','Le contrôle agit sur l’opportunité']},
+{tab:'Réponses au risque',c1:'#E0485A',c2:'#F78CA0',b1:'#3b0a17',b2:'#12060a',title:'LES RÉPONSES AU RISQUE',R:265,
+ st:[['Éviter','Cesser l’activité risquée'],['Réduire','Mettre en place des contrôles'],['Partager','Assurance, sous-traitance'],['Accepter','Surveiller le risque']],
+ fin:['∞','Bien choisir','Selon l’appétence au risque']}];
+const ang=(k,n)=>-Math.PI/2+2*Math.PI*k/n;
+const defs=CF.map((c,i)=>`<linearGradient id="gp${i}" x1="0" x2="1"><stop offset="0" stop-color="${c.c1}"/><stop offset="1" stop-color="${c.c2}"/></linearGradient><radialGradient id="bg${i}" cx=".35" cy=".4" r="1"><stop offset="0" stop-color="${c.b1}"/><stop offset="1" stop-color="${c.b2}"/></radialGradient>`).join('');
+$('#v defs').insertAdjacentHTML('beforeend',defs);
+$('#root').innerHTML=CF.map((c,i)=>{const n=c.st.length,R=c.R,pts=c.st.map((s,k)=>`${CX+R*Math.cos(ang(k,n))},${CY+R*Math.sin(ang(k,n))}`).join(' ');
+ return `<g id="a${i}"><rect width="1920" height="1080" fill="url(#bg${i})"/>
+<circle id="o${i}0" r="380" fill="${c.c1}" opacity=".28" filter="url(#bl)"/><circle id="o${i}1" r="300" fill="${c.c2}" opacity=".16" filter="url(#bl)"/>
+<g clip-path="url(#ch)"><text id="t${i}" x="140" y="220" font-size="110" font-weight="700" fill="#fff">${c.title}</text></g>
+<circle id="r${i}" cx="${CX}" cy="${CY}" r="${R+62}" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="3 18" stroke-linecap="round"/>
+<polygon id="y${i}" points="${pts}" fill="${c.c1}" fill-opacity=".1" stroke="${c.c2}" stroke-opacity=".5" stroke-width="2"/>
+<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="10"/>
+<circle id="p${i}" cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="url(#gp${i})" stroke-width="12" stroke-linecap="round" transform="rotate(-90 ${CX} ${CY})" pathLength="1" stroke-dasharray="1"/>
+<circle id="gl${i}" r="34" fill="${c.c2}" opacity=".7" filter="url(#bl)"/><circle id="dt${i}" r="14" fill="#fff"/>
+${c.st.map((s,k)=>{const a=ang(k,n),x=CX+R*Math.cos(a),y=CY+R*Math.sin(a),lc=Math.cos(a),lx=CX+(R+62)*lc,ly=CY+(R+62)*Math.sin(a)+12+22*Math.sin(a),an=lc>.3?'start':lc<-.3?'end':'middle';
+ return `<g id="s${i}${k}"><circle id="h${i}${k}" cx="${x}" cy="${y}" r="60" fill="${c.c1}" opacity="0" filter="url(#bl)"/><circle cx="${x}" cy="${y}" r="34" fill="url(#gp${i})"/><text x="${x}" y="${y+11}" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">${k+1}</text></g>
+ <text id="l${i}${k}" x="${lx}" y="${ly}" text-anchor="${an}" font-size="36" font-weight="700" fill="#fff">${s[0]}</text>`}).join('')}
+<g id="c${i}"><text id="cn${i}" x="${CX}" y="${CY+30}" text-anchor="middle" font-size="170" font-weight="700" fill="none" stroke="${c.c2}" stroke-width="3"></text><text id="cm${i}" x="${CX}" y="${CY+100}" text-anchor="middle" font-size="40" font-weight="700" fill="#fff"></text><text id="cs${i}" x="${CX}" y="${CY+146}" text-anchor="middle" font-size="27" fill="${c.c2}"></text></g></g>`}).join('');
+const set=(id,o)=>{const e=$(id);for(const k in o)e.setAttribute(k,o[k])};
+function R(i,l){const c=CF[i],n=c.st.length,Rr=c.R,seg=12/n,pr=C((l-3)/12),a=ang(0,n)+2*Math.PI*pr;
+ $('#t'+i).setAttribute('transform',`translate(0 ${230*(1-p(l,.2,1.1))})`);
+ set('#o'+i+'0',{cx:700+120*Math.sin(l*.4),cy:500+80*Math.cos(l*.3)});set('#o'+i+'1',{cx:1300+100*Math.cos(l*.35),cy:800+60*Math.sin(l*.5)});
+ set('#r'+i,{transform:`rotate(${l*6} ${CX} ${CY})`,opacity:p(l,.8,1)});
+ $('#p'+i).style.strokeDashoffset=1-pr;
+ const run=l>3&&l<15.3,dx=CX+Rr*Math.cos(a),dy=CY+Rr*Math.sin(a);set('#dt'+i,{cx:dx,cy:dy,opacity:run?1:0});set('#gl'+i,{cx:dx,cy:dy,opacity:run?.8:0});
+ set('#y'+i,{opacity:p(l,15.5,1.2)});
+ const k=Math.min(n-1,Math.max(0,Math.floor((l-3)/seg))),fin=l>=15.5;
+ c.st.forEach((s,j)=>{const t0=3+j*seg,u=p(l,t0-.3,.8,eb),act=!fin&&k===j&&l>=3;
+  set('#s'+i+j,{transform:`translate(${CX} ${CY}) scale(${u}) translate(${-CX} ${-CY})`,opacity:C(u*3)});
+  set('#h'+i+j,{opacity:act?.55+.3*Math.sin(l*5):fin?.3:0});set('#l'+i+j,{opacity:p(l,t0,.6)*(act||fin||l<3?1:.55)})});
+ const loc=fin?l-15.5:l-3-k*seg,u=p(loc,0,.9),vis=l>=3?1:0,d=c.fin;
+ $('#cn'+i).textContent=fin?d[0]:'0'+(k+1);$('#cm'+i).textContent=fin?d[1]:'';$('#cs'+i).textContent=fin?d[2]:c.st[k][1];
+ set('#cn'+i,{});set('#c'+i,{opacity:vis*u,transform:`translate(0 ${(1-u)*40})`});
+ if(fin){$('#cn'+i).setAttribute('y',CY-10);}else $('#cn'+i).setAttribute('y',CY+30);
+ $('#cm'+i).setAttribute('y',CY+70);$('#cs'+i).setAttribute('y',fin?CY+118:CY+110);
+ if(fin)$('#cm'+i).setAttribute('opacity',1);}
+let cur=0,t=0,play=true,last=performance.now();
+CF.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.tab;b.onclick=()=>{cur=i;t=0;play=true;$('#pp').textContent='Pause'};$('#tabs').appendChild(b)});
+function render(){[...$('#tabs').children].forEach((b,i)=>b.classList.toggle('on',i==cur));CF.forEach((c,i)=>$('#a'+i).style.display=i==cur?'':'none');
+ R(cur,t);$('#hf').setAttribute('x2',160+1600*t/D);$('#sl').value=t;$('#tc').textContent=t.toFixed(1)+' / 20 s'}
+function loop(n){if(play){t+=(n-last)/1000;if(t>=D){t=D;play=false;$('#pp').textContent='Lecture'}}last=n;render();requestAnimationFrame(loop)}
+$('#pp').onclick=()=>{if(t>=D)t=0;play=!play;$('#pp').textContent=play?'Pause':'Lecture'};
+$('#rp').onclick=()=>{t=0;play=true;$('#pp').textContent='Pause'};
+$('#sl').oninput=e=>{t=+e.target.value;play=false;$('#pp').textContent='Lecture'};
+requestAnimationFrame(n=>{last=n;loop(n)});
+</script>
+</body>
+</html>

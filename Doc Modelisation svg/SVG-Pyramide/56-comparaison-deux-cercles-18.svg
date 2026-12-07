@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="56-comparaison-deux-cercles-18" data-nodes="2">
+  <title>56-comparaison-deux-cercles-18</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <path d="M400,110 A115,115 0 1,1 295,270" fill="none" stroke="#F06A7A" stroke-width="2"/>
+  <polygon points="295,270 287,258 303,260" fill="#F06A7A"/>
+  <circle cx="400" cy="225" r="82" fill="#E0485A"/>
+  <text x="400" y="220" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Titre</text><text x="400" y="242" text-anchor="middle" fill="#FDECEF" font-size="12">central</text>
+  <circle cx="458" cy="162" r="18" fill="#fff" stroke="#E0485A" stroke-width="2"/><path d="M452,167 L463,156 L466,159 L455,170 Z" fill="#E0485A"/>
+  <text x="255" y="218" text-anchor="end" fill="#1E293B" font-size="15" font-weight="700">Point 01</text><text x="255" y="240" text-anchor="end" fill="#64748B" font-size="12">Description gauche</text>
+  <text x="545" y="218" text-anchor="start" fill="#1E293B" font-size="15" font-weight="700">Point 02</text><text x="545" y="240" text-anchor="start" fill="#64748B" font-size="12">Description droite</text>
+</svg>

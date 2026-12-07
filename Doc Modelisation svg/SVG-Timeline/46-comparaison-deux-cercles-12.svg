@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="46-comparaison-deux-cercles-12" data-nodes="2">
+  <title>46-comparaison-deux-cercles-12</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <polygon points="400,55 290,215 400,215" fill="#F48B96"/><polygon points="400,55 510,215 400,215" fill="#E0485A"/>
+  <polygon points="400,395 290,235 400,235" fill="#F06A7A"/><polygon points="400,395 510,235 400,235" fill="#C23044"/>
+  <text x="400" y="185" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">01</text>
+  <text x="400" y="280" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">02</text>
+  <line x1="230" y1="140" x2="342" y2="140" stroke="#E0485A" stroke-width="1.5"/><circle cx="342" cy="140" r="4" fill="#E0485A"/>
+  <line x1="458" y1="310" x2="570" y2="310" stroke="#E0485A" stroke-width="1.5"/><circle cx="458" cy="310" r="4" fill="#E0485A"/>
+  <text x="215" y="135" text-anchor="end" fill="#E0485A" font-size="16" font-weight="700">Sommet 01</text><text x="215" y="157" text-anchor="end" fill="#64748B" font-size="12">Niveau supérieur / Stratégique</text>
+  <text x="585" y="305" text-anchor="start" fill="#E0485A" font-size="16" font-weight="700">Base 02</text><text x="585" y="327" text-anchor="start" fill="#64748B" font-size="12">Niveau inférieur / Opérationnel</text>
+</svg>

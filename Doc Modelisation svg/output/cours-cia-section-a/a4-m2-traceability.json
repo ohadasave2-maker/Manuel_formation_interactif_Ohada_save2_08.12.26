@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-06T23:51:54.581Z",
+  "kind": "cours",
+  "itemId": "A4-M2",
+  "section": {
+    "title": "Première Ligne : la Direction Opérationnelle",
+    "course": "CIA Part 1",
+    "chapter": "A4 - Propriété du contrôle",
+    "groupId": "A4",
+    "slideNumber": 4,
+    "itemCode": "A4.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Propriété des contrôles : Direction vs Audit",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "propriété",
+      "contrôle interne",
+      "direction",
+      "audit"
+    ]
+  },
+  "selection": {
+    "svgId": "35-comparaison-deux-cercles-9",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/35-comparaison-deux-cercles-9.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 1,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 150,
+        "y": 156,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Premier principe",
+      "adapted": "Direction (1re ligne) : Propriétaire",
+      "length": 36,
+      "position": {
+        "x": 215,
+        "y": 142,
+        "fontSize": 17
+      },
+      "maxChars": 49
+    },
+    {
+      "zone": "zone_2",
+      "original": "Description complète dans la barre claire supérieure.",
+      "adapted": "Conçoit, exploite et corrige les contrôles des processus.",
+      "length": 57,
+      "position": {
+        "x": 215,
+        "y": 168,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 150,
+        "y": 306,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_4",
+      "original": "Second principe",
+      "adapted": "Audit interne (3e ligne) : Évaluateur",
+      "length": 37,
+      "position": {
+        "x": 215,
+        "y": 292,
+        "fontSize": 17
+      },
+      "maxChars": 49
+    },
+    {
+      "zone": "zone_5",
+      "original": "Description complète dans la barre pleine inférieure.",
+      "adapted": "Évalue l’efficacité et recommande ; ne gère jamais.",
+      "length": 51,
+      "position": {
+        "x": 215,
+        "y": 318,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a4-m2-adapted.svg",
+    "a4-m2-podia.html",
+    "a4-m2-schoolmaker.md",
+    "a4-m2-udemy.html",
+    "a4-m2-traceability.json"
+  ]
+}

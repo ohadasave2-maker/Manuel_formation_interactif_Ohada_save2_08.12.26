@@ -1,0 +1,280 @@
+{
+  "timestamp": "2026-12-06T23:51:54.575Z",
+  "kind": "cours",
+  "itemId": "A3-M2",
+  "section": {
+    "title": "Le Rôle de l’Organe de Gouvernance",
+    "course": "CIA Part 1",
+    "chapter": "A3 - Chaîne de redevabilité",
+    "groupId": "A3",
+    "slideNumber": 3,
+    "itemCode": "A3.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Chaîne de redevabilité",
+    "elementCount": 4,
+    "structure": "hierarchique",
+    "keywords": [
+      "redevabilité",
+      "parties prenantes",
+      "conseil",
+      "délégation"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (18)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (18).svg",
+    "family": "pyramide",
+    "realNodes": 4,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 4 nœuds pour 4 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA PARTIE 2",
+      "adapted": "DOMAINE A3",
+      "length": 10,
+      "position": {
+        "x": 40,
+        "y": 38,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_1",
+      "original": "Conduite d'une mission d'audit interne (Normes 13, 14 &amp; 15)",
+      "adapted": "Chaîne de redevabilité et délégation (A3.2)",
+      "length": 43,
+      "position": {
+        "x": 40,
+        "y": 58,
+        "fontSize": 18
+      },
+      "maxChars": 46
+    },
+    {
+      "zone": "zone_2",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 332,
+        "y": 147,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 245,
+        "y": 118,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_4",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 245,
+        "y": 147,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_5",
+      "original": "Préparation",
+      "adapted": "Parties prenantes",
+      "length": 17,
+      "position": {
+        "x": 468,
+        "y": 147,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_6",
+      "original": "Normes 13.1 à 13.6",
+      "adapted": "Sommet de la chaîne",
+      "length": 19,
+      "position": {
+        "x": 555,
+        "y": 118,
+        "fontSize": 12
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_7",
+      "original": "Prise de connaissance, risques,",
+      "adapted": "Actionnaires ou citoyens",
+      "length": 24,
+      "position": {
+        "x": 555,
+        "y": 147,
+        "fontSize": 12.5
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_8",
+      "original": "périmètre &amp; programme de travail.",
+      "adapted": "confient le mandat.",
+      "length": 19,
+      "position": {
+        "x": 332,
+        "y": 283,
+        "fontSize": 12.5
+      },
+      "maxChars": 53
+    },
+    {
+      "zone": "zone_9",
+      "original": "Réalisation",
+      "adapted": "Organe gouvernance",
+      "length": 18,
+      "position": {
+        "x": 245,
+        "y": 262,
+        "fontSize": 16
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_10",
+      "original": "Normes 14.1, 14.2 &amp; 14.6",
+      "adapted": "Principe 2 & Norme 8.1",
+      "length": 22,
+      "position": {
+        "x": 245,
+        "y": 291,
+        "fontSize": 12
+      },
+      "maxChars": 34
+    },
+    {
+      "zone": "zone_11",
+      "original": "Tests de contrôle, feuilles de",
+      "adapted": "Délègue à la direction et",
+      "length": 25,
+      "position": {
+        "x": 468,
+        "y": 283,
+        "fontSize": 12.5
+      },
+      "maxChars": 53
+    },
+    {
+      "zone": "zone_12",
+      "original": "couverture &amp; preuves documentées.",
+      "adapted": "établit un audit indépendant.",
+      "length": 29,
+      "position": {
+        "x": 555,
+        "y": 262,
+        "fontSize": 12.5
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_13",
+      "original": "Conclusion",
+      "adapted": "Direction & Audit",
+      "length": 17,
+      "position": {
+        "x": 555,
+        "y": 291,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_14",
+      "original": "Normes 14.3 à 15.2",
+      "adapted": "Reddition ascendante",
+      "length": 20,
+      "position": {
+        "x": 60,
+        "y": 387,
+        "fontSize": 12
+      },
+      "maxChars": 69
+    },
+    {
+      "zone": "zone_15",
+      "original": "FRAP, réunion de clôture, rapport",
+      "adapted": "La direction rend compte ;",
+      "length": 26,
+      "position": {
+        "x": 60,
+        "y": 408,
+        "fontSize": 12.5
+      },
+      "maxChars": 66
+    },
+    {
+      "zone": "zone_16",
+      "original": "final &amp; suivi des recommandations.",
+      "adapted": "l’audit fournit l’assurance.",
+      "length": 28,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 12.5
+      },
+      "maxChars": 34
+    },
+    {
+      "zone": "zone_17",
+      "original": "Exemple caisse :",
+      "adapted": "Réflexe CIA :",
+      "length": 13,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 12.5
+      },
+      "maxChars": 34
+    },
+    {
+      "zone": "zone_18",
+      "original": "1. Cibler les écarts d'inventaire → 2. Recompter et rapprocher les PV → 3. Rédiger la FRAP et suivre l'action.",
+      "adapted": "Redevabilité ultime non délégable.",
+      "length": 34,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 12.5
+      },
+      "maxChars": 34
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a3-m2-adapted.svg",
+    "a3-m2-podia.html",
+    "a3-m2-schoolmaker.md",
+    "a3-m2-udemy.html",
+    "a3-m2-traceability.json"
+  ]
+}

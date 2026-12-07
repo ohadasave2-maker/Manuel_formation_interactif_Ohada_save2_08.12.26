@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.652Z",
+  "kind": "cours",
+  "itemId": "A13-M4",
+  "section": {
+    "title": "Pièges d’Examen et Zones Grises",
+    "course": "CIA Part 1",
+    "chapter": "A13 - Audit externalisé",
+    "groupId": "A13",
+    "slideNumber": 13,
+    "itemCode": "A13.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Gouvernance d’un audit interne externalisé",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "externalisation",
+      "cosourcing",
+      "rai",
+      "normes 2025"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (8)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (8).svg",
+    "family": "grille",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille grille compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 110,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 230,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 350,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Règle n°1",
+      "adapted": "Supervision par le RAI",
+      "length": 22,
+      "position": {
+        "x": 284,
+        "y": 100,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_4",
+      "original": "Règle n°2",
+      "adapted": "Indépendance Prestataire",
+      "length": 24,
+      "position": {
+        "x": 284,
+        "y": 122,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_5",
+      "original": "Règle n°3",
+      "adapted": "Liens avec le Conseil",
+      "length": 21,
+      "position": {
+        "x": 284,
+        "y": 220,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_6",
+      "original": "Explication claire du premier point de contrôle ou principe normatif.",
+      "adapted": "Le RAI reste responsable de la qualité et du plan.",
+      "length": 50,
+      "position": {
+        "x": 284,
+        "y": 242,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Valider méthodologie et conclusions livrées.",
+      "length": 50,
+      "position": {
+        "x": 284,
+        "y": 340,
+        "fontSize": 13
+      },
+      "maxChars": 63
+    },
+    {
+      "zone": "zone_8",
+      "original": "Explication claire du deuxième point de contrôle ou principe normatif.",
+      "adapted": "Vérifier que le cabinet n’est pas aussi conseiller DG.",
+      "length": 54,
+      "position": {
+        "x": 284,
+        "y": 362,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_9",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Pas d’auto-révision.",
+      "length": 26,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_10",
+      "original": "Explication claire du troisième point de contrôle ou principe normatif.",
+      "adapted": "Le prestataire ou RAI garde",
+      "length": 27,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_11",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "accès direct au Conseil.",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a13-m4-adapted.svg",
+    "a13-m4-podia.html",
+    "a13-m4-schoolmaker.md",
+    "a13-m4-udemy.html",
+    "a13-m4-traceability.json"
+  ]
+}

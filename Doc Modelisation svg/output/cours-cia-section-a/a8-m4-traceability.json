@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-12-06T23:51:54.637Z",
+  "kind": "cours",
+  "itemId": "A8-M4",
+  "section": {
+    "title": "Indépendance de l’Audit vis-à-vis de la Direction",
+    "course": "CIA Part 1",
+    "chapter": "A8 - Indépendance & Collaboration",
+    "groupId": "A8",
+    "slideNumber": 8,
+    "itemCode": "A8.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Équilibre entre indépendance et dialogue managérial",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "indépendance",
+      "collaboration",
+      "frontière",
+      "dialogue"
+    ]
+  },
+  "selection": {
+    "svgId": "01-comparaison-deux-cercles",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/01-comparaison-deux-cercles.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Titre",
+      "adapted": "Principe 5 IIA",
+      "length": 14,
+      "position": {
+        "x": 170,
+        "y": 220,
+        "fontSize": 20
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_1",
+      "original": "Sujet principal",
+      "adapted": "Dialogue sans gestion",
+      "length": 21,
+      "position": {
+        "x": 170,
+        "y": 244,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_2",
+      "original": "Axe 01",
+      "adapted": "Collaboration utile",
+      "length": 19,
+      "position": {
+        "x": 420,
+        "y": 160,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "Premier volet",
+      "adapted": "Partager analyses et plans",
+      "length": 26,
+      "position": {
+        "x": 520,
+        "y": 150,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_4",
+      "original": "Détail clé de l'axe 1",
+      "adapted": "Écoute, réunions, transparence",
+      "length": 30,
+      "position": {
+        "x": 520,
+        "y": 170,
+        "fontSize": 12
+      },
+      "maxChars": 36
+    },
+    {
+      "zone": "zone_5",
+      "original": "Axe 02",
+      "adapted": "Indépendance intacte",
+      "length": 20,
+      "position": {
+        "x": 420,
+        "y": 300,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_6",
+      "original": "Second volet",
+      "adapted": "Aucun pouvoir décisionnel",
+      "length": 25,
+      "position": {
+        "x": 520,
+        "y": 290,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_7",
+      "original": "Détail clé de l'axe 2",
+      "adapted": "Libre choix du périmètre & avis",
+      "length": 31,
+      "position": {
+        "x": 520,
+        "y": 310,
+        "fontSize": 12
+      },
+      "maxChars": 36
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a8-m4-adapted.svg",
+    "a8-m4-podia.html",
+    "a8-m4-schoolmaker.md",
+    "a8-m4-udemy.html",
+    "a8-m4-traceability.json"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-06T23:51:54.642Z",
+  "kind": "cours",
+  "itemId": "A9-M5",
+  "section": {
+    "title": "Relations et Collaboration entre les Lignes",
+    "course": "CIA Part 1",
+    "chapter": "A9 - Frontières préservées",
+    "groupId": "A9",
+    "slideNumber": 9,
+    "itemCode": "A9.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Ce qui est permis vs interdit dans la collaboration",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "frontières",
+      "permis",
+      "interdit",
+      "jugement audit"
+    ]
+  },
+  "selection": {
+    "svgId": "11-comparaison-deux-cercles-3",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/11-comparaison-deux-cercles-3.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 115,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "Titre 01",
+      "adapted": "Collaboration permise (A9.5)",
+      "length": 28,
+      "position": {
+        "x": 150,
+        "y": 141,
+        "fontSize": 18
+      },
+      "maxChars": 46
+    },
+    {
+      "zone": "zone_2",
+      "original": "Description synthétique de l'article 1.",
+      "adapted": "Utiliser analyses 2e ligne, coordonner plannings et comité.",
+      "length": 59,
+      "position": {
+        "x": 95,
+        "y": 195,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 470,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_4",
+      "original": "Titre 02",
+      "adapted": "Frontière stricte",
+      "length": 17,
+      "position": {
+        "x": 505,
+        "y": 141,
+        "fontSize": 18
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_5",
+      "original": "Description synthétique de l'article 2.",
+      "adapted": "Garder jugement indépendant.",
+      "length": 28,
+      "position": {
+        "x": 450,
+        "y": 195,
+        "fontSize": 13
+      },
+      "maxChars": 42
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a9-m5-adapted.svg",
+    "a9-m5-podia.html",
+    "a9-m5-schoolmaker.md",
+    "a9-m5-udemy.html",
+    "a9-m5-traceability.json"
+  ]
+}

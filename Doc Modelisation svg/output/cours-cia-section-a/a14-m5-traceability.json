@@ -1,0 +1,316 @@
+{
+  "timestamp": "2026-12-06T23:51:54.654Z",
+  "kind": "cours",
+  "itemId": "A14-M5",
+  "section": {
+    "title": "Application au Risque de Crédit et Gouvernance",
+    "course": "CIA Part 1",
+    "chapter": "A14 - Questions Senior",
+    "groupId": "A14",
+    "slideNumber": 14,
+    "itemCode": "A14.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Check-list en 5 questions d’analyse de gouvernance",
+    "elementCount": 5,
+    "structure": "matricielle",
+    "keywords": [
+      "auditeur senior",
+      "propriétaire",
+      "indépendance",
+      "tolérance"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (23)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (23).svg",
+    "family": "grille",
+    "realNodes": 5,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille grille compatible structure matricielle, 5 nœuds pour 5 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA Partie 2 — Anatomie d'une FRAP (Normes 14.2 à 14.4)",
+      "adapted": "A14.5 — 5 Questions Réflexes",
+      "length": 28,
+      "position": {
+        "x": 400,
+        "y": 32,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Exemple concret sur le processus « Sécurité de la trésorerie caisse »",
+      "adapted": "Grille d’analyse d’un cas pratique CIA",
+      "length": 38,
+      "position": {
+        "x": 400,
+        "y": 54,
+        "fontSize": 12.5
+      },
+      "maxChars": 53
+    },
+    {
+      "zone": "zone_2",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 180,
+        "y": 110,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Problème",
+      "adapted": "Q1 : Qui possède le risque ?",
+      "length": 28,
+      "position": {
+        "x": 278,
+        "y": 101,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_4",
+      "original": "Synthèse du dysfonctionnement majeur identifié",
+      "adapted": "Chercher l’opérationnel qui exécute et décide au jour le jour.",
+      "length": 62,
+      "position": {
+        "x": 278,
+        "y": 119,
+        "fontSize": 12
+      },
+      "maxChars": 69
+    },
+    {
+      "zone": "zone_5",
+      "original": "Ex. : Absence de contrôle indépendant sur les inventaires physiques de caisse.",
+      "adapted": "Ex. : Manager crédit = 1re ligne.",
+      "length": 33,
+      "position": {
+        "x": 180,
+        "y": 182,
+        "fontSize": 11.5
+      },
+      "maxChars": 57
+    },
+    {
+      "zone": "zone_6",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 278,
+        "y": 173,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_7",
+      "original": "Constat (Faits)",
+      "adapted": "Q2 : Qui outille et challenge ?",
+      "length": 31,
+      "position": {
+        "x": 278,
+        "y": 191,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_8",
+      "original": "Preuves chiffrées, datées et vérifiables (Norme 14.1)",
+      "adapted": "Repérer qui fixe normes, suit seuils et alerte la DG.",
+      "length": 53,
+      "position": {
+        "x": 180,
+        "y": 254,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_9",
+      "original": "Ex. : Sur 5 PV testés au T1, 1 PV montre un écart de 50 000 FCFA non signé par le responsable.",
+      "adapted": "Ex. : ERM / Conformité = 2e ligne.",
+      "length": 34,
+      "position": {
+        "x": 278,
+        "y": 245,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_10",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 278,
+        "y": 263,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_11",
+      "original": "Causes",
+      "adapted": "Q3 : Qui évalue avec indépendance ?",
+      "length": 35,
+      "position": {
+        "x": 180,
+        "y": 326,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_12",
+      "original": "Origine réelle de l'écart par rapport au critère attendu",
+      "adapted": "Vérifier l’équipe rattachée Conseil, sans tâche de gestion.",
+      "length": 59,
+      "position": {
+        "x": 278,
+        "y": 317,
+        "fontSize": 12
+      },
+      "maxChars": 69
+    },
+    {
+      "zone": "zone_13",
+      "original": "Ex. : Le caissier réalise seul le comptage sans double signature ni passage du chef comptable.",
+      "adapted": "Ex. : Audit interne = 3e ligne.",
+      "length": 31,
+      "position": {
+        "x": 278,
+        "y": 335,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_14",
+      "original": "4",
+      "adapted": "4",
+      "length": 1,
+      "position": {
+        "x": 180,
+        "y": 398,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_15",
+      "original": "Conséquences",
+      "adapted": "Q4 : L’accès est-il illimité ?",
+      "length": 30,
+      "position": {
+        "x": 278,
+        "y": 389,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_16",
+      "original": "Risque financier, comptable ou opérationnel encouru",
+      "adapted": "Tester tout blocage dossiers/agents.",
+      "length": 36,
+      "position": {
+        "x": 278,
+        "y": 407,
+        "fontSize": 12
+      },
+      "maxChars": 69
+    },
+    {
+      "zone": "zone_17",
+      "original": "Ex. : Risque de détournement d'espèces et solde de trésorerie inexact dans les comptes.",
+      "adapted": "Ex. : Escalade DG → Conseil.",
+      "length": 28,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 11.5
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_18",
+      "original": "5",
+      "adapted": "5",
+      "length": 1,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_19",
+      "original": "Recommandation",
+      "adapted": "Q5 : Qui accepte l’écart ?",
+      "length": 26,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_20",
+      "original": "Action concrète, réaliste, assortie d'un responsable et d'un délai",
+      "adapted": "Vérifier seuil et alerte 11.5.",
+      "length": 30,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 12
+      },
+      "maxChars": 36
+    },
+    {
+      "zone": "zone_21",
+      "original": "Ex. : Instaurer un comptage contradictoire mensuel cosigné et justifier tout écart sous 48 h.",
+      "adapted": "Ex. : Risque > tolérance.",
+      "length": 25,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 11.5
+      },
+      "maxChars": 37
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a14-m5-adapted.svg",
+    "a14-m5-podia.html",
+    "a14-m5-schoolmaker.md",
+    "a14-m5-udemy.html",
+    "a14-m5-traceability.json"
+  ]
+}

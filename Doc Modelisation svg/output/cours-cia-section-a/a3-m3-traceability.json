@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-12-06T23:51:54.577Z",
+  "kind": "cours",
+  "itemId": "A3-M3",
+  "section": {
+    "title": "Le Rôle de l’Organe de Gouvernance",
+    "course": "CIA Part 1",
+    "chapter": "A3 - Piège gouvernance vs direction",
+    "groupId": "A3",
+    "slideNumber": 3,
+    "itemCode": "A3.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Organe de gouvernance vs Direction générale",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "conseil",
+      "direction générale",
+      "supervision",
+      "exécution"
+    ]
+  },
+  "selection": {
+    "svgId": "20-comparaison-deux-cercles-5",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/20-comparaison-deux-cercles-5.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 1,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Titre 01",
+      "adapted": "Organe de gouvernance",
+      "length": 21,
+      "position": {
+        "x": 230,
+        "y": 155,
+        "fontSize": 17
+      },
+      "maxChars": 39
+    },
+    {
+      "zone": "zone_1",
+      "original": "Détail du cadre gauche",
+      "adapted": "Hors lignes · Supervise & approuve charte",
+      "length": 41,
+      "position": {
+        "x": 230,
+        "y": 195,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "Titre 02",
+      "adapted": "Direction générale",
+      "length": 18,
+      "position": {
+        "x": 570,
+        "y": 155,
+        "fontSize": 17
+      },
+      "maxChars": 39
+    },
+    {
+      "zone": "zone_3",
+      "original": "Détail du cadre droit",
+      "adapted": "Gère les opérations · Rend compte au Conseil",
+      "length": 44,
+      "position": {
+        "x": 570,
+        "y": 195,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a3-m3-adapted.svg",
+    "a3-m3-podia.html",
+    "a3-m3-schoolmaker.md",
+    "a3-m3-udemy.html",
+    "a3-m3-traceability.json"
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.632Z",
+  "kind": "cours",
+  "itemId": "A6-M5",
+  "section": {
+    "title": "Troisième Ligne : Audit Interne Indépendant",
+    "course": "CIA Part 1",
+    "chapter": "A6 - Reddition de comptes",
+    "groupId": "A6",
+    "slideNumber": 6,
+    "itemCode": "A6.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Reddition de comptes directe au Conseil",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "reddition de comptes",
+      "rai",
+      "conseil",
+      "opinion annuelle"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (12)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (12).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 255,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 295,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_3",
+      "original": "Étape 1",
+      "adapted": "Plan & Résultats",
+      "length": 16,
+      "position": {
+        "x": 295,
+        "y": 150,
+        "fontSize": 17
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_4",
+      "original": "Description courte et",
+      "adapted": "Avancement du plan et",
+      "length": 21,
+      "position": {
+        "x": 505,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_5",
+      "original": "action clé attendue.",
+      "adapted": "constats majeurs audit.",
+      "length": 23,
+      "position": {
+        "x": 505,
+        "y": 150,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_6",
+      "original": "Étape 2",
+      "adapted": "Suivi & Blocages",
+      "length": 16,
+      "position": {
+        "x": 605,
+        "y": 255,
+        "fontSize": 17
+      },
+      "maxChars": 17
+    },
+    {
+      "zone": "zone_7",
+      "original": "Description courte et",
+      "adapted": "Retards plans d’action",
+      "length": 22,
+      "position": {
+        "x": 605,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 22
+    },
+    {
+      "zone": "zone_8",
+      "original": "action clé attendue.",
+      "adapted": "et blocages signalés.",
+      "length": 21,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_9",
+      "original": "Étape 3",
+      "adapted": "Opinion au Conseil",
+      "length": 18,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 17
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_10",
+      "original": "Description courte et",
+      "adapted": "Évaluation globale de la",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "action clé attendue.",
+      "adapted": "gouvernance et maîtrise.",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a6-m5-adapted.svg",
+    "a6-m5-podia.html",
+    "a6-m5-schoolmaker.md",
+    "a6-m5-udemy.html",
+    "a6-m5-traceability.json"
+  ]
+}

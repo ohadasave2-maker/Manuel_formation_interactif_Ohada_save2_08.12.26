@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.610Z",
+  "kind": "cours",
+  "itemId": "A13-M2",
+  "section": {
+    "title": "Pièges et Zones Grises du Modèle",
+    "course": "CIA Part 1",
+    "chapter": "A13 - Mesures de sauvegarde",
+    "groupId": "A13",
+    "slideNumber": 13,
+    "itemCode": "A13.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "3 mesures de sauvegarde (Norme 7.1)",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "sauvegarde",
+      "cumul",
+      "carence",
+      "conseil"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (12)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (12).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 255,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 295,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_3",
+      "original": "Étape 1",
+      "adapted": "Transparence",
+      "length": 12,
+      "position": {
+        "x": 295,
+        "y": 150,
+        "fontSize": 17
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_4",
+      "original": "Description courte et",
+      "adapted": "Divulguer au Conseil",
+      "length": 20,
+      "position": {
+        "x": 505,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_5",
+      "original": "action clé attendue.",
+      "adapted": "la durée et le périmètre.",
+      "length": 25,
+      "position": {
+        "x": 505,
+        "y": 150,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_6",
+      "original": "Étape 2",
+      "adapted": "Revue externe",
+      "length": 13,
+      "position": {
+        "x": 605,
+        "y": 255,
+        "fontSize": 17
+      },
+      "maxChars": 17
+    },
+    {
+      "zone": "zone_7",
+      "original": "Description courte et",
+      "adapted": "Faire auditer par un",
+      "length": 20,
+      "position": {
+        "x": 605,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 22
+    },
+    {
+      "zone": "zone_8",
+      "original": "action clé attendue.",
+      "adapted": "tiers indépendant.",
+      "length": 18,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_9",
+      "original": "Étape 3",
+      "adapted": "Délai de carence",
+      "length": 16,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 17
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_10",
+      "original": "Description courte et",
+      "adapted": "Respecter 1 an avant",
+      "length": 20,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "action clé attendue.",
+      "adapted": "de réauditer (N.2.2).",
+      "length": 21,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a13-m2-adapted.svg",
+    "a13-m2-podia.html",
+    "a13-m2-schoolmaker.md",
+    "a13-m2-udemy.html",
+    "a13-m2-traceability.json"
+  ]
+}

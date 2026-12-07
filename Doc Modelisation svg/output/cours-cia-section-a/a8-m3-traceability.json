@@ -1,0 +1,195 @@
+{
+  "timestamp": "2026-12-06T23:51:54.598Z",
+  "kind": "cours",
+  "itemId": "A8-M3",
+  "section": {
+    "title": "Indépendance de l’Audit vis-à-vis de la Direction",
+    "course": "CIA Part 1",
+    "chapter": "A8 - Menaces typiques",
+    "groupId": "A8",
+    "slideNumber": 8,
+    "itemCode": "A8.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "3 menaces à l’indépendance",
+    "elementCount": 4,
+    "structure": "hierarchique",
+    "keywords": [
+      "limitation périmètre",
+      "auto-révision",
+      "cumul rôles"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (8)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (8).svg",
+    "family": "pyramide",
+    "realNodes": 4,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 4 nœuds pour 4 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 332,
+        "y": 161,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 248,
+        "y": 138,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 248,
+        "y": 168,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_3",
+      "original": "Règle n°1",
+      "adapted": "Périmètre limité",
+      "length": 16,
+      "position": {
+        "x": 468,
+        "y": 161,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "Règle n°2",
+      "adapted": "Auto-révision",
+      "length": 13,
+      "position": {
+        "x": 552,
+        "y": 138,
+        "fontSize": 15
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_5",
+      "original": "Règle n°3",
+      "adapted": "Cumul / Pressions",
+      "length": 17,
+      "position": {
+        "x": 552,
+        "y": 168,
+        "fontSize": 15
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_6",
+      "original": "Explication claire du premier point de contrôle ou principe normatif.",
+      "adapted": "Refus d’accès aux dossiers, agents ou sites.",
+      "length": 44,
+      "position": {
+        "x": 332,
+        "y": 299,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_7",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Invoquer la charte + Conseil.",
+      "length": 29,
+      "position": {
+        "x": 248,
+        "y": 282,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_8",
+      "original": "Explication claire du deuxième point de contrôle ou principe normatif.",
+      "adapted": "Auditer son propre travail.",
+      "length": 27,
+      "position": {
+        "x": 248,
+        "y": 312,
+        "fontSize": 14
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_9",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Carence d’1 an (Norme 2.2) et revue externe.",
+      "length": 44,
+      "position": {
+        "x": 468,
+        "y": 299,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_10",
+      "original": "Explication claire du troisième point de contrôle ou principe normatif.",
+      "adapted": "Cumul de rôles ou pression.",
+      "length": 27,
+      "position": {
+        "x": 552,
+        "y": 282,
+        "fontSize": 14
+      },
+      "maxChars": 27
+    },
+    {
+      "zone": "zone_11",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Mesures validées par Conseil.",
+      "length": 29,
+      "position": {
+        "x": 552,
+        "y": 312,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a8-m3-adapted.svg",
+    "a8-m3-podia.html",
+    "a8-m3-schoolmaker.md",
+    "a8-m3-udemy.html",
+    "a8-m3-traceability.json"
+  ]
+}

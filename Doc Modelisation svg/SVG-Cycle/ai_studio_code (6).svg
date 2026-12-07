@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <!-- Cartes grises -->
+  <rect x="52" y="118" width="216" height="250" rx="8" fill="#F3F4F6"/>
+  <rect x="292" y="118" width="216" height="250" rx="8" fill="#F3F4F6"/>
+  <rect x="532" y="118" width="216" height="250" rx="8" fill="#F3F4F6"/>
+
+  <!-- Badges carrés numérotés -->
+  <rect x="52" y="92" width="48" height="48" rx="4" fill="#E0485A"/>
+  <rect x="292" y="92" width="48" height="48" rx="4" fill="#E0485A"/>
+  <rect x="532" y="92" width="48" height="48" rx="4" fill="#E0485A"/>
+
+  <text x="76" y="123" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">01</text>
+  <text x="316" y="123" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">02</text>
+  <text x="556" y="123" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">03</text>
+
+  <!-- Contenu -->
+  <text x="72" y="176" font-size="17" font-weight="700" fill="#E0485A">Étape 1</text>
+  <line x1="72" y1="194" x2="248" y2="194" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="72" y="222" font-size="13" fill="#64748B">Point clé à retenir pour</text>
+  <text x="72" y="242" font-size="13" fill="#64748B">la réussite du QCM.</text>
+
+  <text x="312" y="176" font-size="17" font-weight="700" fill="#E0485A">Étape 2</text>
+  <line x1="312" y1="194" x2="488" y2="194" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="312" y="222" font-size="13" fill="#64748B">Méthode d'analyse et</text>
+  <text x="312" y="242" font-size="13" fill="#64748B">réflexe de terrain.</text>
+
+  <text x="552" y="176" font-size="17" font-weight="700" fill="#E0485A">Étape 3</text>
+  <line x1="552" y1="194" x2="728" y2="194" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="552" y="222" font-size="13" fill="#64748B">Validation finale et</text>
+  <text x="552" y="242" font-size="13" fill="#64748B">suivi des actions.</text>
+</svg>

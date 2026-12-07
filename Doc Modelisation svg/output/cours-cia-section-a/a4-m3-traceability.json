@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-12-06T23:51:54.624Z",
+  "kind": "cours",
+  "itemId": "A4-M3",
+  "section": {
+    "title": "Première Ligne : Opérations et Maîtrise des Risques",
+    "course": "CIA Part 1",
+    "chapter": "A4 - Définition 1re ligne",
+    "groupId": "A4",
+    "slideNumber": 4,
+    "itemCode": "A4.1",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Définition et périmètre de la Première Ligne",
+    "elementCount": 4,
+    "structure": "centralisee",
+    "keywords": [
+      "première ligne",
+      "propriétaire du risque",
+      "opérations"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (1)",
+    "templatePath": "Doc Modelisation svg/SVG-Hub/ai_studio_code (1).svg",
+    "family": "hub",
+    "realNodes": 4,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille hub compatible structure centralisee, 4 nœuds pour 4 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Concept",
+      "adapted": "1re Ligne",
+      "length": 9,
+      "position": {
+        "x": 175,
+        "y": 220,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Opérations",
+      "length": 10,
+      "position": {
+        "x": 175,
+        "y": 244,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 83,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_3",
+      "original": "Premier pilier du thème",
+      "adapted": "Propriétaire des risques",
+      "length": 24,
+      "position": {
+        "x": 370,
+        "y": 83,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_4",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Identifie, évalue et traite ses risques quotidiens.",
+      "length": 51,
+      "position": {
+        "x": 370,
+        "y": 116,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_5",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 213,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_6",
+      "original": "Deuxième pilier du thème",
+      "adapted": "Activités & Clients",
+      "length": 19,
+      "position": {
+        "x": 370,
+        "y": 213,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_7",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Fournit produits/services en cohérence stratégique.",
+      "length": 51,
+      "position": {
+        "x": 370,
+        "y": 246,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_9",
+      "original": "Troisième pilier du thème",
+      "adapted": "Dispositifs de maîtrise",
+      "length": 23,
+      "position": {
+        "x": 370,
+        "y": 343,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_10",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Conçoit contrôles et rend compte au Conseil.",
+      "length": 44,
+      "position": {
+        "x": 370,
+        "y": 376,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a4-m3-adapted.svg",
+    "a4-m3-podia.html",
+    "a4-m3-schoolmaker.md",
+    "a4-m3-udemy.html",
+    "a4-m3-traceability.json"
+  ]
+}

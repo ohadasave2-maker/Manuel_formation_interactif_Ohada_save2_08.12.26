@@ -1,0 +1,160 @@
+{
+  "timestamp": "2026-12-06T23:51:54.603Z",
+  "kind": "cours",
+  "itemId": "A12-M1",
+  "section": {
+    "title": "Acceptation des Risques et Redevabilité",
+    "course": "CIA Part 1",
+    "chapter": "A12 - Séquence escalade",
+    "groupId": "A12",
+    "slideNumber": 12,
+    "itemCode": "A12.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Escalade risque excessif (Norme 11.5)",
+    "elementCount": 3,
+    "structure": "sequentielle",
+    "keywords": [
+      "escalade",
+      "tolérance",
+      "norme 11.5",
+      "conseil"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (16)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (16).svg",
+    "family": "timeline",
+    "realNodes": 3,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 400,
+        "y": 150,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 400,
+        "y": 242,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_2",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 400,
+        "y": 348,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_3",
+      "original": "Sommet stratégique",
+      "adapted": "1. Documenter",
+      "length": 13,
+      "position": {
+        "x": 218,
+        "y": 133,
+        "fontSize": 16
+      },
+      "maxChars": 22
+    },
+    {
+      "zone": "zone_4",
+      "original": "Décision, gouvernance et pilotage.",
+      "adapted": "Faits & seuil dépassé.",
+      "length": 22,
+      "position": {
+        "x": 218,
+        "y": 154,
+        "fontSize": 13
+      },
+      "maxChars": 27
+    },
+    {
+      "zone": "zone_5",
+      "original": "Niveau intermédiaire",
+      "adapted": "2. Discuter DG",
+      "length": 14,
+      "position": {
+        "x": 582,
+        "y": 229,
+        "fontSize": 16
+      },
+      "maxChars": 20
+    },
+    {
+      "zone": "zone_6",
+      "original": "Supervision et maîtrise des risques.",
+      "adapted": "Chercher accord commun.",
+      "length": 23,
+      "position": {
+        "x": 582,
+        "y": 250,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_7",
+      "original": "Socle opérationnel",
+      "adapted": "3. Saisir Conseil",
+      "length": 17,
+      "position": {
+        "x": 218,
+        "y": 337,
+        "fontSize": 16
+      },
+      "maxChars": 22
+    },
+    {
+      "zone": "zone_8",
+      "original": "Exécution quotidienne des contrôles.",
+      "adapted": "Arbitrage final au Conseil.",
+      "length": 27,
+      "position": {
+        "x": 218,
+        "y": 358,
+        "fontSize": 13
+      },
+      "maxChars": 27
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a12-m1-adapted.svg",
+    "a12-m1-podia.html",
+    "a12-m1-schoolmaker.md",
+    "a12-m1-udemy.html",
+    "a12-m1-traceability.json"
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.655Z",
+  "kind": "cours",
+  "itemId": "A14-M6",
+  "section": {
+    "title": "Application au Risque de Crédit et Gouvernance",
+    "course": "CIA Part 1",
+    "chapter": "A14 - Audit Gouvernance",
+    "groupId": "A14",
+    "slideNumber": 14,
+    "itemCode": "A14.6",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Conduite d’un audit de gouvernance des Trois Lignes",
+    "elementCount": 3,
+    "structure": "sequentielle",
+    "keywords": [
+      "audit gouvernance",
+      "critères",
+      "tests",
+      "recommandations"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (11)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (11).svg",
+    "family": "timeline",
+    "realNodes": 3,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 102,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_1",
+      "original": "Phase 1",
+      "adapted": "Objectif & Critères",
+      "length": 19,
+      "position": {
+        "x": 128,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_2",
+      "original": "Prise de connaissance et",
+      "adapted": "Évaluer clarté des rôles au regard de la charte, des",
+      "length": 52,
+      "position": {
+        "x": 86,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "évaluation des risques.",
+      "adapted": "Normes 2025 et du Modèle des Trois Lignes de l’IIA.",
+      "length": 51,
+      "position": {
+        "x": 86,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_4",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 332,
+        "y": 324,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_5",
+      "original": "Phase 2",
+      "adapted": "Tests de Terrain",
+      "length": 16,
+      "position": {
+        "x": 358,
+        "y": 324,
+        "fontSize": 16
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_6",
+      "original": "Tests de terrain et collecte",
+      "adapted": "Revoir PV comités, chartes, délégations, entretiens 1re/2e",
+      "length": 58,
+      "position": {
+        "x": 316,
+        "y": 354,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "des éléments probants.",
+      "adapted": "et vérifier l’absence d’angles morts ou de doublons.",
+      "length": 52,
+      "position": {
+        "x": 316,
+        "y": 372,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 532,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_9",
+      "original": "Phase 3",
+      "adapted": "Constat & Plan d’Action",
+      "length": 23,
+      "position": {
+        "x": 558,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_10",
+      "original": "Rédaction des FRAP, rapport",
+      "adapted": "Signaler zones grises au",
+      "length": 24,
+      "position": {
+        "x": 516,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "final et suivi des recos.",
+      "adapted": "Conseil pour clarification.",
+      "length": 27,
+      "position": {
+        "x": 516,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a14-m6-adapted.svg",
+    "a14-m6-podia.html",
+    "a14-m6-schoolmaker.md",
+    "a14-m6-udemy.html",
+    "a14-m6-traceability.json"
+  ]
+}

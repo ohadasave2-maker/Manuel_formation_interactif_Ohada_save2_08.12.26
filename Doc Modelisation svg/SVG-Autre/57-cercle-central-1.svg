@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="57-cercle-central-1" data-nodes="2">
+  <title>57-cercle-central-1</title>
+  <defs><radialGradient id="g37" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#F78CA0"/><stop offset="100%" stop-color="#E0485A"/></radialGradient></defs>
+  <rect width="800" height="450" fill="#fff"/>
+  <ellipse cx="400" cy="195" rx="220" ry="58" fill="none" stroke="#FADADD" stroke-width="1.5"/>
+  <ellipse cx="400" cy="185" rx="150" ry="38" fill="#FDECEF"/>
+  <circle cx="400" cy="125" r="56" fill="url(#g37)"/><text x="400" y="130" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Gouvernance</text>
+  <rect x="145" y="275" width="175" height="44" rx="22" fill="#E0485A"/><text x="232" y="303" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Pilier 01</text>
+  <text x="232" y="346" text-anchor="middle" fill="#64748B" font-size="12">Détail du pilier gauche</text>
+  <rect x="480" y="275" width="175" height="44" rx="22" fill="#E0485A"/><text x="567" y="303" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Pilier 02</text>
+  <text x="567" y="346" text-anchor="middle" fill="#64748B" font-size="12">Détail du pilier droit</text>
+</svg>

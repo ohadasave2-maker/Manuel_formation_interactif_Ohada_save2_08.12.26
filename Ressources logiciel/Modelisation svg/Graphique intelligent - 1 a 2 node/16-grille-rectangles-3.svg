@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="16-grille-rectangles-3" data-nodes="2">
+  <title>16-grille-rectangles-3</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="65" y="90" width="315" height="295" rx="22" fill="#fff" stroke="#E0485A" stroke-width="2"/>
+  <rect x="167" y="68" width="110" height="44" rx="14" fill="#E0485A"/><text x="222" y="96" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">01</text>
+  <text x="222" y="175" text-anchor="middle" fill="#1E293B" font-size="17" font-weight="700">Titre 01</text><text x="222" y="210" text-anchor="middle" fill="#64748B" font-size="13">Texte explicatif du point 1</text>
+  <rect x="420" y="90" width="315" height="295" rx="22" fill="#fff" stroke="#E0485A" stroke-width="2"/>
+  <rect x="522" y="68" width="110" height="44" rx="14" fill="#E0485A"/><text x="577" y="96" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">02</text>
+  <text x="577" y="175" text-anchor="middle" fill="#1E293B" font-size="17" font-weight="700">Titre 02</text><text x="577" y="210" text-anchor="middle" fill="#64748B" font-size="13">Texte explicatif du point 2</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <!-- 3 cercles superposés -->
+  <circle cx="344" cy="175" r="88" fill="#E0485A" fill-opacity="0.78"/>
+  <circle cx="456" cy="175" r="88" fill="#F06A7A" fill-opacity="0.78"/>
+  <circle cx="400" cy="268" r="88" fill="#C23044" fill-opacity="0.78"/>
+
+  <!-- Badges icônes -->
+  <rect x="306" y="136" width="38" height="38" rx="10" fill="#FFFFFF"/>
+  <rect x="456" y="136" width="38" height="38" rx="10" fill="#FFFFFF"/>
+  <rect x="381" y="286" width="38" height="38" rx="10" fill="#FFFFFF"/>
+
+  <!-- Icônes dans les badges -->
+  <g transform="translate(313,143)" stroke="#E0485A" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M12 3v18M7 21h10M4 7h16"/><path d="M4 7l-2 6a2.2 2.2 0 0 0 4 0L4 7z"/><path d="M20 7l-2 6a2.2 2.2 0 0 0 4 0l-2-6z"/>
+  </g>
+  <g transform="translate(463,143)" stroke="#F06A7A" stroke-width="2" fill="none" stroke-linecap="round">
+    <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+  </g>
+  <g transform="translate(388,293)" stroke="#C23044" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M3 8l9-5 9 5H3zM5 10v8M12 10v8M19 10v8M3 18h18"/>
+  </g>
+
+  <!-- Blocs texte externes -->
+  <text x="225" y="140" text-anchor="end" font-size="16" font-weight="700" fill="#E0485A">Dimension 1</text>
+  <text x="225" y="164" text-anchor="end" font-size="13" fill="#64748B">Description du premier</text>
+  <text x="225" y="182" text-anchor="end" font-size="13" fill="#64748B">facteur d'interaction.</text>
+
+  <text x="575" y="140" text-anchor="start" font-size="16" font-weight="700" fill="#E0485A">Dimension 2</text>
+  <text x="575" y="164" text-anchor="start" font-size="13" fill="#64748B">Description du deuxième</text>
+  <text x="575" y="182" text-anchor="start" font-size="13" fill="#64748B">facteur d'interaction.</text>
+
+  <text x="400" y="388" text-anchor="middle" font-size="16" font-weight="700" fill="#E0485A">Dimension 3</text>
+  <text x="400" y="410" text-anchor="middle" font-size="13" fill="#64748B">Synthèse des trois éléments convergents au cœur du système.</text>
+</svg>

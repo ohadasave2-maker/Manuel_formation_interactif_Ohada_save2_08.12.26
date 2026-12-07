@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.583Z",
+  "kind": "cours",
+  "itemId": "A5-M1",
+  "section": {
+    "title": "Deuxième Ligne : Support et Surveillance des Risques",
+    "course": "CIA Part 1",
+    "chapter": "A5 - Rôles typiques",
+    "groupId": "A5",
+    "slideNumber": 5,
+    "itemCode": "A5.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "3 rôles de la Deuxième Ligne",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "deuxième ligne",
+      "cadres",
+      "challenge",
+      "conformité"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (8)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (8).svg",
+    "family": "grille",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille grille compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 110,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 230,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 350,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Règle n°1",
+      "adapted": "Cadres & Outils",
+      "length": 15,
+      "position": {
+        "x": 284,
+        "y": 100,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_4",
+      "original": "Règle n°2",
+      "adapted": "Analyse & Appui",
+      "length": 15,
+      "position": {
+        "x": 284,
+        "y": 122,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_5",
+      "original": "Règle n°3",
+      "adapted": "Suivi & Challenge",
+      "length": 17,
+      "position": {
+        "x": 284,
+        "y": 220,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_6",
+      "original": "Explication claire du premier point de contrôle ou principe normatif.",
+      "adapted": "Élaborer politiques de risques, méthodes et cartographies.",
+      "length": 58,
+      "position": {
+        "x": 284,
+        "y": 242,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Direction des risques (ERM), méthodologies.",
+      "length": 49,
+      "position": {
+        "x": 284,
+        "y": 340,
+        "fontSize": 13
+      },
+      "maxChars": 63
+    },
+    {
+      "zone": "zone_8",
+      "original": "Explication claire du deuxième point de contrôle ou principe normatif.",
+      "adapted": "Apporter expertise technique aux managers opérationnels.",
+      "length": 56,
+      "position": {
+        "x": 284,
+        "y": 362,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_9",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Conformité réglementaire.",
+      "length": 31,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_10",
+      "original": "Explication claire du troisième point de contrôle ou principe normatif.",
+      "adapted": "Suivre limites et challenger.",
+      "length": 29,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_11",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Suivi seuils de tolérance.",
+      "length": 32,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a5-m1-adapted.svg",
+    "a5-m1-podia.html",
+    "a5-m1-schoolmaker.md",
+    "a5-m1-udemy.html",
+    "a5-m1-traceability.json"
+  ]
+}

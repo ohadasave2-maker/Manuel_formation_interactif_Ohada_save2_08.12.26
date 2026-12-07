@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh-3n45" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="4" dy="6" stdDeviation="6" flood-color="#E0485A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <!-- Axe horizontal -->
+  <line x1="90" y1="225" x2="710" y2="225" stroke="#F06A7A" stroke-width="2"/>
+  <line x1="235" y1="168" x2="235" y2="225" stroke="#F06A7A" stroke-width="2"/>
+  <line x1="565" y1="168" x2="565" y2="225" stroke="#F06A7A" stroke-width="2"/>
+  <line x1="400" y1="225" x2="400" y2="282" stroke="#F06A7A" stroke-width="2"/>
+
+  <circle cx="235" cy="225" r="5" fill="#E0485A"/>
+  <circle cx="400" cy="225" r="5" fill="#E0485A"/>
+  <circle cx="565" cy="225" r="5" fill="#E0485A"/>
+
+  <!-- Boîte 1 (Haut gauche) -->
+  <rect x="105" y="64" width="260" height="104" rx="8" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.5" filter="url(#sh-3n45)"/>
+  <text x="235" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#E0485A">Branche 1</text>
+  <text x="235" y="132" text-anchor="middle" font-size="13" fill="#64748B">Premier élément de comparaison.</text>
+
+  <!-- Boîte 2 (Haut droite) -->
+  <rect x="435" y="64" width="260" height="104" rx="8" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.5" filter="url(#sh-3n45)"/>
+  <text x="565" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#E0485A">Branche 2</text>
+  <text x="565" y="132" text-anchor="middle" font-size="13" fill="#64748B">Deuxième élément de comparaison.</text>
+
+  <!-- Boîte 3 (Bas centre) -->
+  <rect x="270" y="282" width="260" height="104" rx="8" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.5" filter="url(#sh-3n45)"/>
+  <text x="400" y="322" text-anchor="middle" font-size="16" font-weight="700" fill="#E0485A">Synthèse / Branche 3</text>
+  <text x="400" y="350" text-anchor="middle" font-size="13" fill="#64748B">Résultat ou troisième axe d'analyse.</text>
+</svg>

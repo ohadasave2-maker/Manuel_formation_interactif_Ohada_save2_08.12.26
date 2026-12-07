@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="74-hub-multi-cercles-1" data-nodes="2">
+  <title>74-hub-multi-cercles-1</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <circle cx="400" cy="225" r="105" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="400" cy="225" r="46" fill="#E0485A"/><text x="400" y="230" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Cœur</text>
+  <circle cx="295" cy="225" r="32" fill="#fff" stroke="#E0485A" stroke-width="3"/><circle cx="295" cy="225" r="22" fill="#E0485A"/><text x="295" y="230" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">01</text>
+  <circle cx="505" cy="225" r="32" fill="#fff" stroke="#E0485A" stroke-width="3"/><circle cx="505" cy="225" r="22" fill="#E0485A"/><text x="505" y="230" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">02</text>
+  <text x="240" y="220" text-anchor="end" fill="#1E293B" font-size="15" font-weight="700">Entrée 01</text><text x="240" y="240" text-anchor="end" fill="#64748B" font-size="12">Détail à gauche</text>
+  <text x="560" y="220" text-anchor="start" fill="#1E293B" font-size="15" font-weight="700">Sortie 02</text><text x="560" y="240" text-anchor="start" fill="#64748B" font-size="12">Détail à droite</text>
+</svg>

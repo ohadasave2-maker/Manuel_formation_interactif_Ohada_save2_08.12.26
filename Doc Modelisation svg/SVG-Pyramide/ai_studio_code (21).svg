@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">CIA Partie 1 — Les 5 Étapes du Processus de Management des Risques</text>
+
+  <!-- Lignes de connexion en zig-zag -->
+  <polyline points="120,175 260,275 400,175 540,275 680,175" fill="none" stroke="#F06A7A" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+  <!-- Hexagone 1 (Haut : 120,175) -->
+  <polygon points="120,127 162,151 162,199 120,223 78,199 78,151" fill="#F8FAFC" stroke="#F06A7A" stroke-width="2.5"/>
+  <circle cx="120" cy="175" r="21" fill="#E0485A"/>
+  <g transform="translate(108,163)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/>
+  </g>
+  <text x="120" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#C23044">1. Contexte &amp; Objectifs</text>
+  <text x="120" y="94" text-anchor="middle" font-size="11" fill="#475569">Fixer les buts de l'activité</text>
+  <text x="120" y="109" text-anchor="middle" font-size="11" fill="#475569">et le seuil de tolérance.</text>
+
+  <!-- Hexagone 2 (Bas : 260,275) -->
+  <polygon points="260,227 302,251 302,299 260,323 218,299 218,251" fill="#F8FAFC" stroke="#F06A7A" stroke-width="2.5"/>
+  <circle cx="260" cy="275" r="21" fill="#E0485A"/>
+  <g transform="translate(248,263)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="5.5"/><path d="M15.5 15.5L19.5 19.5"/>
+  </g>
+  <text x="260" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#C23044">2. Identification</text>
+  <text x="260" y="366" text-anchor="middle" font-size="11" fill="#475569">Recenser les événements</text>
+  <text x="260" y="381" text-anchor="middle" font-size="11" fill="#475569">pouvant freiner l'objectif.</text>
+
+  <!-- Hexagone 3 (Haut : 400,175) -->
+  <polygon points="400,127 442,151 442,199 400,223 358,199 358,151" fill="#F8FAFC" stroke="#F06A7A" stroke-width="2.5"/>
+  <circle cx="400" cy="175" r="21" fill="#E0485A"/>
+  <g transform="translate(388,163)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4V20M4 12H20"/>
+  </g>
+  <text x="400" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#C23044">3. Analyse &amp; Évaluation</text>
+  <text x="400" y="94" text-anchor="middle" font-size="11" fill="#475569">Mesurer probabilité et impact</text>
+  <text x="400" y="109" text-anchor="middle" font-size="11" fill="#475569">pour classer les risques.</text>
+
+  <!-- Hexagone 4 (Bas : 540,275) -->
+  <polygon points="540,227 582,251 582,299 540,323 498,299 498,251" fill="#F8FAFC" stroke="#F06A7A" stroke-width="2.5"/>
+  <circle cx="540" cy="275" r="21" fill="#E0485A"/>
+  <g transform="translate(528,263)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3L5 6V11.5C5 16 8 19.5 12 21C16 19.5 19 16 19 11.5V6Z"/>
+    <path d="M9 12L11 14L15 10"/>
+  </g>
+  <text x="540" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#C23044">4. Réponse au risque</text>
+  <text x="540" y="366" text-anchor="middle" font-size="11" fill="#475569">Choisir : éviter, réduire,</text>
+  <text x="540" y="381" text-anchor="middle" font-size="11" fill="#475569">partager ou accepter.</text>
+
+  <!-- Hexagone 5 (Haut : 680,175) -->
+  <polygon points="680,127 722,151 722,199 680,223 638,199 638,151" fill="#F8FAFC" stroke="#F06A7A" stroke-width="2.5"/>
+  <circle cx="680" cy="175" r="21" fill="#E0485A"/>
+  <g transform="translate(668,163)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 11A7 7 0 0 0 7 7M7 4V7.5H10.5M5 13A7 7 0 0 0 17 17M17 20V16.5H13.5"/>
+  </g>
+  <text x="680" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#C23044">5. Suivi &amp; Révision</text>
+  <text x="680" y="94" text-anchor="middle" font-size="11" fill="#475569">Surveiller les indicateurs</text>
+  <text x="680" y="109" text-anchor="middle" font-size="11" fill="#475569">et ajuster la cartographie.</text>
+</svg>

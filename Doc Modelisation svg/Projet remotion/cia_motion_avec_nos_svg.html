@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Motion Design CIA — Avec nos SVG CIA (30s)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #050811;
+      color: #f8fafc;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 18px;
+      gap: 14px;
+    }
+    .viewport {
+      width: 100%;
+      max-width: 1080px;
+      aspect-ratio: 16 / 9;
+      background: #0b1120;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+    svg { width: 100%; height: 100%; display: block; }
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+    }
+    button {
+      background: #e0485a;
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.alt { background: #1e293b; }
+    .track { width: 300px; height: 7px; background: #1e293b; border-radius: 4px; overflow: hidden; cursor: pointer; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e0485a, #38bdf8); }
+    .time { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 94px; text-align: right; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <svg id="stage" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
+  <div class="hud">
+    <button id="playBtn">Pause</button>
+    <button id="replayBtn" class="alt">Rejouer</button>
+    <div class="track" id="scrubTrack"><div class="fill" id="scrubFill"></div></div>
+    <span class="time" id="timeLbl">00:00 / 00:30</span>
+  </div>
+
+  <script>
+    const DURATION = 30.0;
+    const svg = document.getElementById("stage");
+    const playBtn = document.getElementById("playBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const scrubTrack = document.getElementById("scrubTrack");
+    const scrubFill = document.getElementById("scrubFill");
+    const timeLbl = document.getElementById("timeLbl");
+
+    const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const prog = (t, t0, dur) => clamp((t - t0) / dur);
+    const easeOutExpo = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOutBack = (x) => {
+      const t = clamp(x), c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+    const polar = (cx, cy, r, deg) => {
+      const a = (deg * Math.PI) / 180;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    };
+
+    function arcPath(cx, cy, Ro, ri, a0, a1) {
+      if (a1 - a0 <= 0.2) return "";
+      const large = a1 - a0 > 180 ? 1 : 0;
+      const [ox1, oy1] = polar(cx, cy, Ro, a0);
+      const [ox2, oy2] = polar(cx, cy, Ro, a1);
+      const [ix2, iy2] = polar(cx, cy, ri, a1);
+      const [ix1, iy1] = polar(cx, cy, ri, a0);
+      return `M ${ox1.toFixed(1)} ${oy1.toFixed(1)} A ${Ro} ${Ro} 0 ${large} 1 ${ox2.toFixed(1)} ${oy2.toFixed(1)} L ${ix2.toFixed(1)} ${iy2.toFixed(1)} A ${ri} ${ri} 0 ${large} 0 ${ix1.toFixed(1)} ${iy1.toFixed(1)} Z`;
+    }
+
+    // Calcul exact de la position du point lumineux le long du Serpentin S (Planche 9)
+    // Segment local centré sur (1950, 1280) : L1(580) + A1(175.93) + L2(500) + A2(175.93) + L3(560) = 1991.86
+    const S_TOTAL = 1991.86;
+    function sampleSCurve(s) {
+      const d = clamp(s) * S_TOTAL;
+      if (d <= 580) return [-330 + d, -100];
+      if (d <= 755.93) {
+        const a = -Math.PI / 2 + ((d - 580) / 175.93) * Math.PI;
+        return [250 + 56 * Math.cos(a), -44 + 56 * Math.sin(a)];
+      }
+      if (d <= 1255.93) return [250 - (d - 755.93), 12];
+      if (d <= 1431.86) {
+        const a = -Math.PI / 2 - ((d - 1255.93) / 175.93) * Math.PI;
+        return [-250 + 56 * Math.cos(a), 68 + 56 * Math.sin(a)];
+      }
+      return [-250 + (d - 1431.86), 124];
+    }
+
+    // Caméra 2D voyageant sur nos 3 planches SVG CIA
+    function getCamera(t) {
+      let x = 640, y = 360, zoom = 1.0, tilt = 0;
+
+      if (t < 1.3) {
+        // Gros plan initial sur l'icône SVG Bouclier Intégrité
+        x = 640; y = 360; zoom = 2.35;
+      } else if (t < 2.6) {
+        // Dézoom révélant Planche 1 (Donut Éthique CRIPP)
+        const k = easeInOutCubic(prog(t, 1.3, 1.3));
+        x = 640; y = 360; zoom = lerp(2.35, 1.15, k);
+      } else if (t < 3.4) {
+        // Travelling léger vers les 3 piliers de droite
+        const k = easeInOutCubic(prog(t, 2.6, 0.8));
+        x = lerp(640, 745, k); y = 360; zoom = lerp(1.15, 1.35, k);
+      } else if (t < 5.6) {
+        x = 745; y = 360; zoom = 1.35;
+      } else if (t < 6.5) {
+        // Travelling vers les 3 piliers de gauche
+        const k = easeInOutCubic(prog(t, 5.6, 0.9));
+        x = lerp(745, 535, k); y = 360; zoom = 1.35; tilt = Math.sin(k * Math.PI) * -1.8;
+      } else if (t < 9.0) {
+        x = 535; y = 360; zoom = 1.35;
+      } else if (t < 10.2) {
+        // Whip-pan vers Planche 3 (Pyramide 3D des 3 Lignes)
+        const k = easeInOutCubic(prog(t, 9.0, 1.2));
+        x = lerp(535, 1950, k);
+        y = lerp(360, 485, k);
+        zoom = lerp(1.35, 1.42, k) - Math.sin(k * Math.PI) * 0.35;
+        tilt = Math.sin(k * Math.PI) * 3.4;
+      } else if (t < 14.6) {
+        // La caméra monte du socle Terrain (06) jusqu'au sommet Conseil (01)
+        const k = easeInOutCubic(prog(t, 10.2, 4.0));
+        x = 1950;
+        y = lerp(485, 290, k);
+        zoom = lerp(1.42, 1.12, k);
+      } else if (t < 15.8) {
+        // Plongée vers le début de Planche 9 (Serpentin Caisse)
+        const k = easeInOutCubic(prog(t, 14.6, 1.2));
+        x = lerp(1950, 1620, k);
+        y = lerp(290, 1180, k);
+        zoom = lerp(1.12, 1.48, k);
+        tilt = Math.sin(k * Math.PI) * -2.2;
+      } else if (t < 24.0) {
+        // LA CAMÉRA SUIT LE TRACÉ DU SERPENTIN S DE LA CAISSE
+        const s = prog(t, 15.8, 7.6);
+        const [sx, sy] = sampleSCurve(s);
+        x = 1950 + sx * 0.72;
+        y = 1280 + sy * 0.72;
+        zoom = 1.38;
+      } else if (t < 26.2) {
+        // Grand dézoom final reliant les 3 planches SVG CIA
+        const k = easeInOutCubic(prog(t, 24.0, 2.2));
+        const [sx, sy] = sampleSCurve(1);
+        x = lerp(1950 + sx * 0.72, 1300, k);
+        y = lerp(1280 + sy * 0.72, 810, k);
+        zoom = lerp(1.38, 0.49, k);
+        tilt = Math.sin(k * Math.PI) * 1.5;
+      } else {
+        x = 1300; y = 810; zoom = 0.49;
+      }
+      return { x, y, zoom, tilt };
+    }
+
+    function kineticText(id, x, y, txt, p, size = 26, fill = "#F8FAFC", anchor = "middle") {
+      const k = easeOutExpo(p);
+      const dy = (1 - k) * (size * 1.3);
+      return `
+        <clipPath id="clip-${id}"><rect x="${anchor === "middle" ? x - 400 : x - 10}" y="${y - size}" width="800" height="${size * 1.35}"/></clipPath>
+        <g clip-path="url(#clip-${id})"><text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="900" fill="${fill}" transform="translate(0,${dy.toFixed(1)})">${txt}</text></g>
+      `;
+    }
+
+    const DONUT_DATA = [
+      { id: "01", a0: -90, a1: -30, col: "#E0485A", t: 2.0, side: "right", y: -120, titre: "1. Intégrité (1.1–1.3)", desc: "Courage professionnel" },
+      { id: "02", a0: -30, a1: 30,  col: "#F06A7A", t: 3.3, side: "right", y: 0,    titre: "2. Objectivité (2.1–2.3)", desc: "Impartialité totale" },
+      { id: "03", a0: 30,  a1: 90,  col: "#C23044", t: 4.5, side: "right", y: 120,  titre: "3. Compétence (3.1–3.2)", desc: "Maîtrise & formation" },
+      { id: "04", a0: 90,  a1: 150, col: "#E0485A", t: 6.1, side: "left",  y: 120,  titre: "4. Conscience pro. (4.2)", desc: "Diligence & soin" },
+      { id: "05", a0: 150, a1: 210, col: "#F06A7A", t: 7.1, side: "left",  y: 0,    titre: "5. Scepticisme (4.3)", desc: "Vérifier sur preuves" },
+      { id: "06", a0: 210, a1: 270, col: "#C23044", t: 8.0, side: "left",  y: -120, titre: "6. Confidentialité (5.1–5.2)", desc: "Protéger les données" }
+    ];
+
+    // Tranches de la Planche 3 (Pyramide isométrique 3D) de bas (6) en haut (1)
+    const PYR_TIERS = [
+      { n: "06", t: 10.2, lbl: "06. Opérations Terrain", side: "left",  yL: 112, polyL: "-121,62 0,113 0,157 -144,96", polyR: "121,62 0,113 0,157 144,96", cL: "#E0485A", cR: "#F5B7BF", yc: 136 },
+      { n: "05", t: 10.9, lbl: "05. 1re Ligne (Niv. 1)", side: "right", yL: 68,  polyL: "-97,22 0,63 0,107 -120,56",   polyR: "97,22 0,63 0,107 120,56",   cL: "#C23044", cR: "#F06A7A", yc: 86 },
+      { n: "04", t: 11.6, lbl: "04. 2e Ligne (Risques)", side: "left",  yL: 24,  polyL: "-73,-18 0,13 0,57 -96,16",    polyR: "73,-18 0,13 0,57 96,16",    cL: "#E0485A", cR: "#F5B7BF", yc: 36 },
+      { n: "03", t: 12.3, lbl: "03. Audit Interne (3e)", side: "right", yL: -20, polyL: "-49,-58 0,-37 0,7 -72,-24",   polyR: "49,-58 0,-37 0,7 72,-24",   cL: "#C23044", cR: "#F06A7A", yc: -14 },
+      { n: "02", t: 13.0, lbl: "02. Direction Générale", side: "left",  yL: -64, polyL: "-25,-98 0,-87 0,-43 -48,-64", polyR: "25,-98 0,-87 0,-43 48,-64", cL: "#E0485A", cR: "#F5B7BF", yc: -64 },
+      { n: "01", t: 13.7, lbl: "01. Conseil / Comité",   side: "right", yL: -112,polyL: "0,-143 -24,-104 0,-93",       polyR: "0,-143 24,-104 0,-93",      cL: "#C23044", cR: "#E0485A", yc: -110 }
+    ];
+
+    const CAISSE_NODES = [
+      { n: 1, x: -190, y: -100, s: 0.08, title: "1. Séparation des tâches", sub: "Caissier ≠ Comptable", pos: "top" },
+      { n: 2, x: 110,  y: -100, s: 0.24, title: "2. Sécurité physique", sub: "Coffre & plafond d'encaisse", pos: "top" },
+      { n: 3, x: 110,  y: 12,   s: 0.46, title: "3. Justificatifs signés", sub: "Bon approuvé avant sortie", pos: "top" },
+      { n: 4, x: -190, y: 12,   s: 0.62, title: "4. Inventaire inopiné", sub: "Comptage surprise & PV", pos: "top", alert: true },
+      { n: 5, x: -140, y: 124,  s: 0.78, title: "5. Rapprochement", sub: "Physique = Brouillard = Cpte 57", pos: "bot" },
+      { n: 6, x: 160,  y: 124,  s: 0.92, title: "6. Dépôt en banque", sub: "Versement rapide & bordereau", pos: "bot" }
+    ];
+
+    function render(t) {
+      const cam = getCamera(t);
+      const bgOx = (-cam.x * 0.25) % 80, bgOy = (-cam.y * 0.25) % 80;
+
+      // 1. Icône SVG Bouclier Intégrité (tracé animé au tout début)
+      const shieldDraw = easeOutExpo(prog(t, 0.1, 0.9));
+      const shieldFill = easeOutExpo(prog(t, 0.85, 0.5));
+
+      // 2. Planche 1 — Donut Éthique CRIPP
+      const donutSlices = DONUT_DATA.map((d) => {
+        const p = easeOutExpo(prog(t, d.t, 0.75));
+        if (p <= 0) return "";
+        const curA1 = d.a0 + (d.a1 - d.a0) * p;
+        const midA = (d.a0 + d.a1) / 2;
+        const [nx, ny] = polar(0, 0, 88, midA);
+        const [ex, ey] = polar(0, 0, 114, midA);
+        const cp = easeOutBack(prog(t, d.t + 0.2, 0.55));
+        const xTxt = d.side === "right" ? 185 : -185;
+        const midX = d.side === "right" ? 155 : -155;
+        const anchor = d.side === "right" ? "start" : "end";
+        return `
+          <path d="${arcPath(0, 0, 112, 64, d.a0, curA1)}" fill="${d.col}" stroke="#0B1120" stroke-width="3" />
+          ${p > 0.6 ? `<text x="${nx.toFixed(1)}" y="${(ny + 5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">${d.id}</text>` : ""}
+          ${cp > 0 ? `
+            <g opacity="${clamp(cp).toFixed(2)}">
+              <polyline points="${ex.toFixed(1)},${ey.toFixed(1)} ${midX},${d.y} ${xTxt},${d.y}" fill="none" stroke="${d.col}" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="${xTxt}" cy="${d.y}" r="4" fill="${d.col}"/>
+              <text x="${xTxt + (d.side === "right" ? 12 : -12)}" y="${d.y - 4}" text-anchor="${anchor}" font-size="15" font-weight="800" fill="#F8FAFC">${d.titre}</text>
+              <text x="${xTxt + (d.side === "right" ? 12 : -12)}" y="${d.y + 16}" text-anchor="${anchor}" font-size="12.5" fill="#94A3B8">${d.desc}</text>
+            </g>` : ""}
+        `;
+      }).join("");
+
+      // 3. Planche 3 — Pyramide 3D Isométrique des 3 Lignes
+      const pyrHtml = PYR_TIERS.map((tier) => {
+        const p = easeOutBack(prog(t, tier.t, 0.65));
+        if (p <= 0) return "";
+        const dy = lerp(-80, 0, clamp(p, 0, 1.15));
+        const xEnd = tier.side === "right" ? 175 : -175;
+        const xStart = tier.side === "right" ? 55 : -55;
+        return `
+          <g transform="translate(0,${dy.toFixed(1)})" opacity="${clamp(p).toFixed(2)}">
+            <polygon points="${tier.polyL}" fill="${tier.cL}" />
+            <polygon points="${tier.polyR}" fill="${tier.cR}" />
+            <text x="0" y="${tier.yc}" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">${tier.n}</text>
+            <line x1="${xStart}" y1="${tier.yL}" x2="${xEnd}" y2="${tier.yL}" stroke="#F06A7A" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="${xEnd + (tier.side === "right" ? 10 : -10)}" y="${tier.yL + 5}" text-anchor="${tier.side === "right" ? "start" : "end"}" font-size="15" font-weight="800" fill="#F8FAFC">${tier.lbl}</text>
+          </g>
+        `;
+      }).join("");
+
+      // Icône SVG Gouvernance (couronne du sommet de la pyramide)
+      const govPop = easeOutBack(prog(t, 14.0, 0.5));
+
+      // 4. Planche 9 — Serpentin S-Curve Caisse (suivi caméra)
+      const sProg = prog(t, 15.8, 7.6);
+      const [dotX, dotY] = sampleSCurve(sProg);
+      const sNodesHtml = CAISSE_NODES.map((nd) => {
+        const np = easeOutBack(prog(sProg, nd.s - 0.04, 0.1));
+        if (np <= 0) return "";
+        const ty = nd.pos === "top" ? nd.y - 44 : nd.y + 38;
+        const pulse = nd.alert ? 14 + ((t * 3) % 1) * 20 : 0;
+        return `
+          <g opacity="${clamp(np).toFixed(2)}">
+            ${nd.alert ? `<circle cx="${nd.x}" cy="${nd.y}" r="${pulse.toFixed(1)}" fill="none" stroke="#EF4444" stroke-width="2.5" opacity="${(1 - ((t * 3) % 1)).toFixed(2)}"/>` : ""}
+            <circle cx="${nd.x}" cy="${nd.y}" r="16" fill="#0F172A" stroke="${nd.alert ? "#EF4444" : "#E0485A"}" stroke-width="3.5" />
+            <text x="${nd.x}" y="${nd.y + 5}" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">${nd.n}</text>
+            <text x="${nd.x}" y="${ty}" text-anchor="middle" font-size="14.5" font-weight="800" fill="${nd.alert ? "#FCA5A5" : "#F8FAFC"}">${nd.title}</text>
+            <text x="${nd.x}" y="${ty + 18}" text-anchor="middle" font-size="11.5" fill="#94A3B8">${nd.sub}</text>
+          </g>
+        `;
+      }).join("");
+
+      // 5. Connexions & Sceau Final
+      const w1 = easeOutExpo(prog(t, 24.3, 1.3));
+      const w2 = easeOutExpo(prog(t, 24.6, 1.3));
+      const w3 = easeOutExpo(prog(t, 24.9, 1.3));
+      const sealPop = easeOutBack(prog(t, 25.5, 0.8));
+      const score = Math.round(600 * easeOutExpo(prog(t, 26.0, 2.0)));
+
+      const worldTransform = `translate(640,360) rotate(${cam.tilt.toFixed(2)}) scale(${cam.zoom.toFixed(4)}) translate(${-cam.x.toFixed(1)},${-cam.y.toFixed(1)})`;
+
+      svg.innerHTML = `
+        <defs>
+          <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse" x="${bgOx.toFixed(1)}" y="${bgOy.toFixed(1)}">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="1280" height="720" fill="#0B1120"/>
+        <rect width="1280" height="720" fill="url(#grid)"/>
+
+        <g transform="${worldTransform}">
+          <!-- Liaisons entre nos 3 Planches SVG -->
+          <path d="M 640 360 Q 950 360 1300 810" fill="none" stroke="#E0485A" stroke-width="6" stroke-dasharray="900" stroke-dashoffset="${(900 * (1 - w1)).toFixed(1)}" opacity="0.8"/>
+          <path d="M 1950 360 Q 1650 560 1300 810" fill="none" stroke="#38BDF8" stroke-width="6" stroke-dasharray="900" stroke-dashoffset="${(900 * (1 - w2)).toFixed(1)}" opacity="0.8"/>
+          <path d="M 1950 1280 Q 1580 1120 1300 810" fill="none" stroke="#10B981" stroke-width="6" stroke-dasharray="900" stroke-dashoffset="${(900 * (1 - w3)).toFixed(1)}" opacity="0.8"/>
+
+          <!-- ========== PLANCHE 1 : DONUT ÉTHIQUE + ICÔNE BOUCLIER (640, 360) ========== -->
+          <g transform="translate(640,360)">
+            ${kineticText("p1t", 0, -210, "PLANCHE CIA #1 · ÉTHIQUE & PROFESSIONNALISME", prog(t, 1.4, 0.7), 18, "#E0485A")}
+            ${donutSlices}
+            <!-- Noyau avec notre icône vectorielle cia-p1-integrite animée au trait -->
+            <circle cx="0" cy="0" r="56" fill="#0F172A" stroke="#E0485A" stroke-width="3"/>
+            <g transform="translate(-30,-42) scale(2.5)">
+              <path d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.2 7.5 10.5 4.3-1.3 7.5-5.6 7.5-10.5V5.8L12 2.5z"
+                    fill="#E0485A" fill-opacity="${(shieldFill * 0.25).toFixed(2)}"
+                    stroke="#E0485A" stroke-width="1.6" stroke-dasharray="80" stroke-dashoffset="${(80 * (1 - shieldDraw)).toFixed(1)}"/>
+              <path d="M9 12.2l2.1 2.1 4.2-4.3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"
+                    stroke-dasharray="20" stroke-dashoffset="${(20 * (1 - easeOutExpo(prog(t, 0.55, 0.55)))).toFixed(1)}"/>
+            </g>
+            <text x="0" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#F8FAFC">CRIPP 1–5</text>
+          </g>
+
+          <!-- ========== PLANCHE 3 : PYRAMIDE 3D 3 LIGNES + ICÔNE GOUVERNANCE (1950, 360) ========== -->
+          <g transform="translate(1950,360)">
+            ${kineticText("p3t", 0, -215, "PLANCHE CIA #3 · HIÉRARCHIE DES 3 LIGNES", prog(t, 9.5, 0.7), 18, "#38BDF8")}
+            <ellipse cx="0" cy="186" rx="150" ry="18" fill="#E0485A" opacity="0.18"/>
+            ${pyrHtml}
+            <!-- Icône SVG Gouvernance (cia-p1-gouvernance) au sommet -->
+            <g transform="translate(-24,-195) scale(2)" opacity="${clamp(govPop).toFixed(2)}">
+              <path d="M3 8l9-5 9 5H3z" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" stroke-width="1.6"/>
+              <path d="M5 10v8M12 10v8M19 10v8M3 20h18M4 10h16" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- ========== PLANCHE 9 : SERPENTIN S CAISSE + ICÔNE PREUVES (1950, 1280) ========== -->
+          <g transform="translate(1950,1280)">
+            ${kineticText("p9t", 0, -210, "PLANCHE CIA #9 · AUDIT DE LA CAISSE EN 6 TESTS", prog(t, 15.0, 0.7), 18, "#10B981")}
+            <!-- Piste fantôme + Ruban rouge tracé en direct -->
+            <path d="M -330 -100 L 250 -100 A 56 56 0 0 1 250 12 L -250 12 A 56 56 0 0 0 -250 124 L 310 124" fill="none" stroke="#1E293B" stroke-width="12" stroke-linecap="round"/>
+            <path d="M -330 -100 L 250 -100 A 56 56 0 0 1 250 12 L -250 12 A 56 56 0 0 0 -250 124 L 310 124" fill="none" stroke="#E0485A" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="${S_TOTAL}" stroke-dashoffset="${(S_TOTAL * (1 - sProg)).toFixed(1)}"/>
+            ${sNodesHtml}
+            <!-- Point lumineux suivi par la caméra -->
+            ${sProg > 0 && sProg < 1 ? `<circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="4"/>` : ""}
+            <!-- Icône SVG Preuves (cia-p2-preuves) -->
+            <g transform="translate(265,-165) scale(1.9)" opacity="${easeOutExpo(prog(t, 18.0, 0.6)).toFixed(2)}">
+              <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8M8 8h5M8 12h3" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="15.5" cy="15.5" r="3.8" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/>
+              <path d="M18.3 18.3L21 21" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- ========== SCEAU FINAL E-CIA EXAM (1300, 810) ========== -->
+          <g transform="translate(1300,810) scale(${clamp(sealPop, 0, 1.2).toFixed(3)})" opacity="${clamp(sealPop).toFixed(2)}">
+            <circle cx="0" cy="0" r="205" fill="#0F172A" stroke="#E0485A" stroke-width="9"/>
+            <circle cx="0" cy="0" r="182" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="12 8"/>
+            <text x="0" y="-82" text-anchor="middle" font-size="22" font-weight="800" fill="#38BDF8" letter-spacing="3">E-CIA EXAM · MOTION SVG</text>
+            <text x="0" y="16" text-anchor="middle" font-size="90" font-weight="900" fill="#FFFFFF">${score}<tspan font-size="38" fill="#94A3B8"> / 750</tspan></text>
+            <rect x="-145" y="48" width="290" height="42" rx="21" fill="#E0485A"/>
+            <text x="0" y="75" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">PLANCHES 1 · 3 · 9 ANIMÉES</text>
+          </g>
+        </g>
+
+        <rect x="0" y="714" width="${((t / DURATION) * 1280).toFixed(1)}" height="6" fill="#E0485A"/>
+      `;
+
+      scrubFill.style.width = `${(t / DURATION) * 100}%`;
+      timeLbl.textContent = `00:${String(Math.floor(t)).padStart(2, "0")} / 00:30`;
+    }
+
+    let elapsed = 0, playing = true, lastTs = null;
+    function loop(ts) {
+      if (lastTs !== null && playing) {
+        elapsed += (ts - lastTs) / 1000;
+        if (elapsed >= DURATION) { elapsed = DURATION; playing = false; playBtn.textContent = "Rejouer"; }
+      }
+      lastTs = ts;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+
+    playBtn.onclick = () => { if (elapsed >= DURATION) elapsed = 0; playing = !playing; playBtn.textContent = playing ? "Pause" : "Lecture"; };
+    replayBtn.onclick = () => { elapsed = 0; playing = true; playBtn.textContent = "Pause"; };
+    scrubTrack.onclick = (e) => {
+      const r = scrubTrack.getBoundingClientRect();
+      elapsed = clamp((e.clientX - r.left) / r.width) * DURATION;
+      render(elapsed);
+    };
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="22-grille-rectangles-4" data-nodes="2">
+  <title>22-grille-rectangles-4</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="65" y="75" width="320" height="300" rx="22" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="225" y="125" text-anchor="middle" fill="#94A3B8" font-size="22" font-weight="700">01</text>
+  <rect x="95" y="150" width="260" height="44" rx="22" fill="#E0485A"/><text x="225" y="178" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Titre 01</text>
+  <text x="225" y="245" text-anchor="middle" fill="#64748B" font-size="13">Description carte claire</text>
+  <rect x="415" y="75" width="320" height="300" rx="22" fill="#E0485A"/>
+  <text x="575" y="125" text-anchor="middle" fill="#FADADD" font-size="22" font-weight="700">02</text>
+  <rect x="445" y="150" width="260" height="44" rx="22" fill="#fff"/><text x="575" y="178" text-anchor="middle" fill="#E0485A" font-size="16" font-weight="700">Titre 02</text>
+  <text x="575" y="245" text-anchor="middle" fill="#FDECEF" font-size="13">Description carte contrastée</text>
+</svg>

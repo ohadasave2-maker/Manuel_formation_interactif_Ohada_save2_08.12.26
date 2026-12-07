@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="08-comparaison-carres" data-nodes="2">
+  <title>08-comparaison-carres</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="65" y="75" width="315" height="300" rx="18" fill="#FDECEF" stroke="#F5B7BF" stroke-width="1.5"/>
+  <polygon points="85,75 360,75 345,120 100,120" fill="#E0485A"/><text x="222" y="104" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Titre 01</text>
+  <text x="222" y="210" text-anchor="middle" fill="#1E293B" font-size="14">Texte explicatif de la carte 1</text><text x="222" y="235" text-anchor="middle" fill="#64748B" font-size="12">Détails complémentaires ici</text>
+  <rect x="420" y="75" width="315" height="300" rx="18" fill="#FDECEF" stroke="#F5B7BF" stroke-width="1.5"/>
+  <polygon points="440,75 715,75 700,120 455,120" fill="#E0485A"/><text x="577" y="104" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Titre 02</text>
+  <text x="577" y="210" text-anchor="middle" fill="#1E293B" font-size="14">Texte explicatif de la carte 2</text><text x="577" y="235" text-anchor="middle" fill="#64748B" font-size="12">Détails complémentaires ici</text>
+</svg>

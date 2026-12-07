@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="54-schema-rectangles-6" data-nodes="2">
+  <title>54-schema-rectangles-6</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <polygon points="85,205 360,205 360,248 85,248 110,226" fill="#FDECEF"/>
+  <polygon points="715,205 440,205 440,248 715,248 690,226" fill="#FDECEF"/>
+  <polygon points="315,125 400,125 400,340" fill="#F48B96"/><polygon points="485,125 400,125 400,340" fill="#E0485A"/>
+  <ellipse cx="400" cy="125" rx="85" ry="20" fill="#FADADD"/>
+  <text x="400" y="100" text-anchor="middle" fill="#E0485A" font-size="17" font-weight="700">Convergence</text>
+  <text x="230" y="231" text-anchor="middle" fill="#1E293B" font-size="13">Flux d'entrée gauche</text>
+  <text x="570" y="231" text-anchor="middle" fill="#1E293B" font-size="13">Flux d'entrée droit</text>
+</svg>

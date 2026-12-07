@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>E-Audit Pro — Caméra 3D After Effects (Images Réelles)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      gap: 12px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scene-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scene-tabs button {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .scene-tabs button.active { background: #e58536; color: #fff; border-color: #e58536; }
+    .upload-btn {
+      background: #c81010;
+      color: #fff;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upload-btn input { display: none; }
+    .stage {
+      width: 100%;
+      max-width: 1080px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at 82% 18%, #f4a259 0%, #e58536 55%, #d67222 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+    canvas { width: 100% !important; height: 100% !important; display: block; }
+    .dropzone {
+      position: absolute;
+      inset: 24px;
+      border: 3px dashed rgba(255, 255, 255, 0.75);
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 24px;
+      cursor: pointer;
+    }
+    .dropzone.hidden { display: none; }
+    .dropzone h2 { font-size: 22px; font-weight: 800; }
+    .dropzone p { font-size: 14px; color: #e2e8f0; max-width: 520px; line-height: 1.5; }
+    .fade-black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1e293b;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .hud button {
+      background: #e58536;
+      color: #fff;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hud button.alt { background: #334155; }
+    .track { width: 320px; height: 7px; background: #334155; border-radius: 4px; overflow: hidden; cursor: pointer; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e58536, #facc15); }
+    .time { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 92px; text-align: right; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="scene-tabs" id="tabs">
+      <button data-t="0" class="active">1. Plongée &amp; Sway (0–7s)</button>
+      <button data-t="7.2">2. Orbite 3D (7–14s)</button>
+      <button data-t="14.2">3. Flyover Diagonal (14–20s)</button>
+      <button data-t="20.5">4. Rise + Macro Cut (20–28s)</button>
+    </div>
+    <label class="upload-btn">
+      Choisir mes images réelles
+      <input type="file" id="imgUpload" accept="image/*" multiple />
+    </label>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="c3d"></canvas>
+    <div class="fade-black" id="fadeBlack"></div>
+    <div class="dropzone" id="dropzone">
+      <h2>Glissez-déposez vos vraies captures ici</h2>
+      <p>Ou cliquez pour sélectionner vos images (1 à 5 captures PNG/JPG : Lead Balance, Programme de travail, Dossier de travail, Cartographie, Rapport final). Aucune image factice n'est utilisée.</p>
+    </div>
+  </div>
+
+  <div class="hud">
+    <button id="playBtn">Pause</button>
+    <button id="replayBtn" class="alt">Rejouer (28s)</button>
+    <div class="track" id="scrubTrack"><div class="fill" id="scrubFill"></div></div>
+    <span class="time" id="timeLbl">00:00 / 00:28</span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // Injecté automatiquement si généré via build_with_real_images.mjs :
+    window.__PRELOADED_IMAGES__ = window.__PRELOADED_IMAGES__ || [];
+
+    const DURATION = 28.0;
+    const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const prog = (t, t0, d) => clamp((t - t0) / d);
+    const eo = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+    const canvas = document.getElementById("c3d");
+    const stageEl = document.getElementById("stage");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("imgUpload");
+    const fadeEl = document.getElementById("fadeBlack");
+    const tabBtns = [...document.querySelectorAll("#tabs button")];
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 100);
+
+    // Masque coins arrondis + ombre douce
+    function makeRoundedAlphaMap() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = "#FFF"; ctx.beginPath(); ctx.roundRect(4, 4, 504, 504, 22); ctx.fill();
+      return new THREE.CanvasTexture(c);
+    }
+    function makeShadowTex() {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "rgba(15, 23, 42, 0.26)";
+      ctx.filter = "blur(14px)";
+      ctx.beginPath(); ctx.roundRect(24, 24, 208, 208, 24); ctx.fill();
+      return new THREE.CanvasTexture(c);
+    }
+
+    const alphaMap = makeRoundedAlphaMap();
+    const shadowTex = makeShadowTex();
+
+    // Carte 3D redimensionnable automatiquement au ratio exact de chaque vraie image
+    const cardGroup = new THREE.Group();
+    const screenMat = new THREE.MeshBasicMaterial({ alphaMap, transparent: true });
+    const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 5.0), screenMat);
+    screenMesh.position.z = 0.03;
+
+    const backingMat = new THREE.MeshBasicMaterial({ color: 0xffffff, alphaMap, transparent: true });
+    const backingMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.16, 5.16), backingMat);
+
+    const shadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.8, 5.8),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+    );
+    shadowMesh.position.set(0.18, -0.22, -0.35);
+
+    cardGroup.add(screenMesh, backingMesh, shadowMesh);
+    cardGroup.visible = false;
+    scene.add(cardGroup);
+
+    const realTextures = [];
+    let elapsed = 0, playing = false, lastTs = null;
+
+    function loadUrls(urls) {
+      const loader = new THREE.TextureLoader();
+      let loaded = 0;
+      urls.forEach((url, idx) => {
+        loader.load(url, (tx) => {
+          tx.encoding = THREE.sRGBEncoding;
+          tx.anisotropy = maxAniso;
+          tx.minFilter = THREE.LinearMipmapLinearFilter;
+          tx.magFilter = THREE.LinearFilter;
+          tx.needsUpdate = true;
+          realTextures[idx] = tx;
+          loaded++;
+          if (loaded === 1) {
+            dropzone.classList.add("hidden");
+            cardGroup.visible = true;
+            elapsed = 0;
+            playing = true;
+            document.getElementById("playBtn").textContent = "Pause";
+          }
+        });
+      });
+    }
+
+    function handleFiles(fileList) {
+      const files = [...fileList].filter((f) => f.type.startsWith("image/"));
+      if (!files.length) return;
+      realTextures.length = 0;
+      Promise.all(
+        files.map((f) => new Promise((res) => {
+          const r = new FileReader();
+          r.onload = (e) => res(e.target.result);
+          r.readAsDataURL(f);
+        }))
+      ).then(loadUrls);
+    }
+
+    // Chargement automatique depuis __PRELOADED_IMAGES__ ou ./captures/1.png..5.png (si serveur local)
+    if (window.__PRELOADED_IMAGES__.length > 0) {
+      loadUrls(window.__PRELOADED_IMAGES__);
+    } else if (location.protocol.startsWith("http")) {
+      const candidates = ["captures/1.png", "captures/2.png", "captures/3.png", "captures/4.png", "captures/5.png"];
+      Promise.all(candidates.map((u) => fetch(u, { method: "HEAD" }).then((r) => (r.ok ? u : null)).catch(() => null)))
+        .then((valid) => {
+          const found = valid.filter(Boolean);
+          if (found.length) loadUrls(found);
+        });
+    }
+
+    dropzone.onclick = () => fileInput.click();
+    fileInput.onchange = (e) => handleFiles(e.target.files);
+    stageEl.ondragover = (e) => e.preventDefault();
+    stageEl.ondrop = (e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); };
+
+    function applyRealTexture(idx) {
+      if (!realTextures.length) return;
+      const tx = realTextures[idx % realTextures.length] || realTextures.find(Boolean);
+      if (!tx || !tx.image) return;
+      if (screenMat.map !== tx) {
+        screenMat.map = tx;
+        screenMat.needsUpdate = true;
+      }
+      const asp = tx.image.width / tx.image.height;
+      screenMesh.scale.set(asp, 1, 1);
+      backingMesh.scale.set(asp, 1, 1);
+      shadowMesh.scale.set(asp, 1, 1);
+    }
+
+    function renderAt(t) {
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      if (w > 0) { renderer.setSize(w, h, false); cam.aspect = w / h; }
+      if (!realTextures.length) { renderer.render(scene, cam); return; }
+
+      let activeTab = 0, fade = 0;
+
+      if (t < 7.0) {
+        // Montage 1 : Plongée depuis le haut orange + sway 3D
+        activeTab = 0;
+        applyRealTexture(0);
+        const enter = eo(prog(t, 0.0, 2.2));
+        const sway = Math.sin(prog(t, 2.0, 5.0) * Math.PI * 1.3);
+        const zoomIn = eio(prog(t, 2.0, 4.5));
+
+        cardGroup.position.set(0, lerp(-3.6, 0.0, enter), 0);
+        cardGroup.rotation.set(lerp(0.18, 0.02, enter) - sway * 0.03, sway * 0.14, lerp(0.05, 0, enter));
+        cam.fov = lerp(42, 34, zoomIn);
+        cam.position.set(sway * 0.4, lerp(1.9, 0.15, enter) - zoomIn * 0.3, lerp(5.4, 4.1, zoomIn));
+        cam.lookAt(0, lerp(1.0, 0.1, enter) - zoomIn * 0.35, 0);
+        if (t > 6.5) fade = prog(t, 6.5, 0.5);
+
+      } else if (t < 14.0) {
+        // Montage 2 : Orbite 3D complète de gauche à droite
+        activeTab = 1;
+        applyRealTexture(1);
+        if (t < 7.4) fade = 1 - prog(t, 7.0, 0.4);
+        const k = eio(prog(t, 7.0, 7.0));
+        cardGroup.position.set(0, 0, 0);
+        cardGroup.rotation.set(0.04, lerp(0.28, -0.22, k), lerp(-0.05, 0.03, k));
+        cam.fov = 38;
+        cam.position.set(lerp(-0.9, 0.6, k), lerp(0.2, -0.1, k), lerp(7.2, 6.2, k));
+        cam.lookAt(0, 0, 0);
+
+      } else if (t < 20.5) {
+        // Montage 3 : Survol diagonal 3D jusqu'à sortie haute
+        activeTab = 2;
+        applyRealTexture(2);
+        const k = eio(prog(t, 14.0, 6.3));
+        cardGroup.position.set(0, 0, 0);
+        cardGroup.rotation.set(0.22, -0.20, -0.14);
+        cam.fov = 36;
+        cam.position.set(lerp(-1.6, 0.9, k), lerp(1.5, -4.8, k), lerp(3.8, 4.2, k));
+        cam.lookAt(lerp(-1.8, 0.8, k), lerp(1.1, -4.9, k), 0);
+
+      } else {
+        // Montage 4 : Entrée bas-droite + Coupe macro dans l'angle inverse
+        activeTab = 3;
+        applyRealTexture(realTextures.length > 3 ? 3 : 2);
+        if (t < 24.0) {
+          const k = eo(prog(t, 20.5, 3.2));
+          cardGroup.position.set(lerp(2.2, 0.2, k), lerp(-4.2, -0.3, k), 0);
+          cardGroup.rotation.set(0.14, -0.18, 0.04);
+          cam.fov = 38;
+          cam.position.set(lerp(-0.5, -1.1, k), lerp(0.8, 1.3, k), 4.6);
+          cam.lookAt(-1.1, 1.0, 0);
+        } else {
+          applyRealTexture(realTextures.length > 4 ? 4 : (realTextures.length > 3 ? 3 : 2));
+          const k = eio(prog(t, 24.0, 3.8));
+          cardGroup.position.set(0, 0, 0);
+          cardGroup.rotation.set(0.16, 0.22, -0.06);
+          cam.fov = 33;
+          cam.position.set(lerp(-0.8, 1.2, k), lerp(1.3, -4.6, k), 3.3);
+          cam.lookAt(lerp(-0.6, 1.0, k), lerp(1.1, -4.7, k), 0);
+        }
+      }
+
+      tabBtns.forEach((b, i) => b.classList.toggle("active", i === activeTab));
+      fadeEl.style.opacity = String(clamp(fade));
+      cam.updateProjectionMatrix();
+      renderer.render(scene, cam);
+    }
+
+    const playBtn = document.getElementById("playBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const scrubTrack = document.getElementById("scrubTrack");
+    const scrubFill = document.getElementById("scrubFill");
+    const timeLbl = document.getElementById("timeLbl");
+
+    tabBtns.forEach((b) => {
+      b.onclick = () => {
+        if (!realTextures.length) return;
+        elapsed = Number(b.dataset.t);
+        playing = true;
+        playBtn.textContent = "Pause";
+        renderAt(elapsed);
+      };
+    });
+
+    function tick(ts) {
+      if (lastTs !== null && playing) {
+        elapsed += (ts - lastTs) / 1000;
+        if (elapsed >= DURATION) elapsed = 0;
+      }
+      lastTs = ts;
+      renderAt(elapsed);
+      scrubFill.style.width = `${(elapsed / DURATION) * 100}%`;
+      timeLbl.textContent = `00:${String(Math.floor(elapsed)).padStart(2, "0")} / 00:28`;
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.onclick = () => { if (!realTextures.length) return; playing = !playing; playBtn.textContent = playing ? "Pause" : "Lecture"; };
+    replayBtn.onclick = () => { if (!realTextures.length) return; elapsed = 0; playing = true; playBtn.textContent = "Pause"; };
+    scrubTrack.onclick = (e) => {
+      if (!realTextures.length) return;
+      const r = scrubTrack.getBoundingClientRect();
+      elapsed = clamp((e.clientX - r.left) / r.width) * DURATION;
+      renderAt(elapsed);
+    };
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

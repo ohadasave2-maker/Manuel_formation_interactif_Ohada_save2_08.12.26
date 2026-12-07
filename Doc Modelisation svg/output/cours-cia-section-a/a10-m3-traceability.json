@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.644Z",
+  "kind": "cours",
+  "itemId": "A10-M3",
+  "section": {
+    "title": "Coordination avec les Autres Prestataires d’Assurance",
+    "course": "CIA Part 1",
+    "chapter": "A10 - Norme 9.5",
+    "groupId": "A10",
+    "slideNumber": 10,
+    "itemCode": "A10.1",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Principes de la Norme 9.5",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "norme 9.5",
+      "coordination",
+      "doublons",
+      "fiabilité"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (12)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (12).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 255,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 295,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_3",
+      "original": "Étape 1",
+      "adapted": "Coordonner (9.5)",
+      "length": 16,
+      "position": {
+        "x": 295,
+        "y": 150,
+        "fontSize": 17
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_4",
+      "original": "Description courte et",
+      "adapted": "Éviter doublons et zones",
+      "length": 24,
+      "position": {
+        "x": 505,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_5",
+      "original": "action clé attendue.",
+      "adapted": "non couvertes d’assurance.",
+      "length": 26,
+      "position": {
+        "x": 505,
+        "y": 150,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_6",
+      "original": "Étape 2",
+      "adapted": "Fiabilité tiers",
+      "length": 15,
+      "position": {
+        "x": 605,
+        "y": 255,
+        "fontSize": 17
+      },
+      "maxChars": 17
+    },
+    {
+      "zone": "zone_7",
+      "original": "Description courte et",
+      "adapted": "Vérifier compétence,",
+      "length": 20,
+      "position": {
+        "x": 605,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 22
+    },
+    {
+      "zone": "zone_8",
+      "original": "action clé attendue.",
+      "adapted": "objectivité et méthode.",
+      "length": 23,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_9",
+      "original": "Étape 3",
+      "adapted": "Assumer l’opinion",
+      "length": 17,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 17
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_10",
+      "original": "Description courte et",
+      "adapted": "Le RAI reste responsable",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "action clé attendue.",
+      "adapted": "des conclusions finales.",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a10-m3-adapted.svg",
+    "a10-m3-podia.html",
+    "a10-m3-schoolmaker.md",
+    "a10-m3-udemy.html",
+    "a10-m3-traceability.json"
+  ]
+}

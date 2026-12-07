@@ -1,0 +1,353 @@
+{
+  "timestamp": "2026-12-06T23:51:54.656Z",
+  "kind": "cours",
+  "itemId": "A15-M4",
+  "section": {
+    "title": "Synthèse et Astuces pour l’Examen CIA",
+    "course": "CIA Part 1",
+    "chapter": "A15 - Pièges fréquents",
+    "groupId": "A15",
+    "slideNumber": 15,
+    "itemCode": "A15.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Top 6 des pièges QCM sur le Modèle IIA",
+    "elementCount": 6,
+    "structure": "matricielle",
+    "keywords": [
+      "pièges",
+      "audit décide",
+      "2e ligne",
+      "conseil",
+      "externes"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (33)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (33).svg",
+    "family": "grille",
+    "realNodes": 6,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille grille compatible structure matricielle, 6 nœuds pour 6 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "MÉTHODE DE RÉUSSITE · 6 RÉFLEXES POUR CHOISIR LA BONNE RÉPONSE AU QCM CIA",
+      "adapted": "A15.3 — 6 PIÈGES CLASSIQUES À ÉCARTER EN QCM CIA",
+      "length": 48,
+      "position": {
+        "x": 400,
+        "y": 28,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 115,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_2",
+      "original": "Repérer le mot déclencheur",
+      "adapted": "Piège : Audit décideur",
+      "length": 22,
+      "position": {
+        "x": 88,
+        "y": 96,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_3",
+      "original": "Repérer « d'abord », « le plus efficace » ou",
+      "adapted": "Faux : l’audit évalue et conseille,",
+      "length": 35,
+      "position": {
+        "x": 88,
+        "y": 116,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_4",
+      "original": "« principal » avant de lire les 4 choix.",
+      "adapted": "il ne décide ni n’approuve jamais.",
+      "length": 34,
+      "position": {
+        "x": 88,
+        "y": 133,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_5",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 229,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_6",
+      "original": "Protéger l'indépendance",
+      "adapted": "Piège : 2e ligne indépendante",
+      "length": 29,
+      "position": {
+        "x": 88,
+        "y": 210,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_7",
+      "original": "Écarter tout choix où l'auditeur accepte un",
+      "adapted": "Faux : la 2e ligne appartient à la",
+      "length": 34,
+      "position": {
+        "x": 88,
+        "y": 230,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_8",
+      "original": "cadeau ou audite son propre travail récent.",
+      "adapted": "direction malgré un accès Conseil.",
+      "length": 34,
+      "position": {
+        "x": 88,
+        "y": 247,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_9",
+      "original": "05",
+      "adapted": "05",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_10",
+      "original": "Exiger une preuve objective",
+      "adapted": "Piège : Conseil = 1re ligne",
+      "length": 27,
+      "position": {
+        "x": 88,
+        "y": 324,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_11",
+      "original": "Toujours privilégier la vérification physique",
+      "adapted": "Faux : le Conseil est au-dessus des",
+      "length": 35,
+      "position": {
+        "x": 88,
+        "y": 344,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_12",
+      "original": "ou le document tiers face à une promesse.",
+      "adapted": "lignes et supervise l’ensemble.",
+      "length": 31,
+      "position": {
+        "x": 88,
+        "y": 361,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_13",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 115,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_14",
+      "original": "Rester dans le rôle de l'auditeur",
+      "adapted": "Piège : Audit dans la DG",
+      "length": 24,
+      "position": {
+        "x": 470,
+        "y": 96,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_15",
+      "original": "L'auditeur évalue et recommande : il ne",
+      "adapted": "Faux : la 3e ligne dépend du",
+      "length": 28,
+      "position": {
+        "x": 470,
+        "y": 116,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_16",
+      "original": "signe pas les paiements ni ne sanctionne.",
+      "adapted": "Conseil (Principe 5 & 7.1).",
+      "length": 27,
+      "position": {
+        "x": 470,
+        "y": 133,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_17",
+      "original": "04",
+      "adapted": "04",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 229,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_18",
+      "original": "Prioriser par le risque",
+      "adapted": "Piège : CAC = 4e ligne",
+      "length": 22,
+      "position": {
+        "x": 470,
+        "y": 210,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_19",
+      "original": "Entre deux tâches, choisir toujours celle qui",
+      "adapted": "Faux : les auditeurs externes sont",
+      "length": 34,
+      "position": {
+        "x": 470,
+        "y": 230,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_20",
+      "original": "traite le risque le plus critique d'abord.",
+      "adapted": "hors des trois lignes IIA.",
+      "length": 26,
+      "position": {
+        "x": 470,
+        "y": 247,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_21",
+      "original": "06",
+      "adapted": "06",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_22",
+      "original": "Respecter l'escalade graduée",
+      "adapted": "Piège : Vocabulaire 2013",
+      "length": 24,
+      "position": {
+        "x": 470,
+        "y": 324,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_23",
+      "original": "Échanger avec le responsable puis la DG,",
+      "adapted": "Privilégier création de valeur",
+      "length": 30,
+      "position": {
+        "x": 470,
+        "y": 344,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_24",
+      "original": "et saisir le Conseil si le blocage persiste.",
+      "adapted": "et alignement (Modèle 2020).",
+      "length": 28,
+      "position": {
+        "x": 470,
+        "y": 361,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a15-m4-adapted.svg",
+    "a15-m4-podia.html",
+    "a15-m4-schoolmaker.md",
+    "a15-m4-udemy.html",
+    "a15-m4-traceability.json"
+  ]
+}

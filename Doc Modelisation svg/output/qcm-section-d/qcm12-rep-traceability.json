@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.669Z",
+  "kind": "qcm",
+  "itemId": "QCM12-REP",
+  "section": {
+    "title": "CIA Partie 1 · Section D — Triangle de la fraude",
+    "course": "CIA Part 1",
+    "chapter": "QCM 12 - Composante Opportunité",
+    "groupId": "D-Q12",
+    "slideNumber": null,
+    "itemCode": "D-Q12",
+    "qcmCorrectKey": "C"
+  },
+  "analysis": {
+    "concept": "Cumul de fonctions incompatibles -> Opportunité",
+    "elementCount": 3,
+    "structure": "sequentielle",
+    "keywords": [
+      "opportunité",
+      "cumul tâches",
+      "séparation",
+      "norme 13.2"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (11)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (11).svg",
+    "family": "timeline",
+    "realNodes": 3,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 102,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_1",
+      "original": "Phase 1",
+      "adapted": "Création Fournisseur",
+      "length": 20,
+      "position": {
+        "x": 128,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_2",
+      "original": "Prise de connaissance et",
+      "adapted": "La même personne crée un fournisseur fictif sans",
+      "length": 48,
+      "position": {
+        "x": 86,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "évaluation des risques.",
+      "adapted": "validation indépendante ni revue des tiers.",
+      "length": 43,
+      "position": {
+        "x": 86,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_4",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 332,
+        "y": 324,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_5",
+      "original": "Phase 2",
+      "adapted": "Saisie & Validation Facture",
+      "length": 27,
+      "position": {
+        "x": 358,
+        "y": 324,
+        "fontSize": 16
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_6",
+      "original": "Tests de terrain et collecte",
+      "adapted": "Elle enregistre ensuite une fausse facture sur ce",
+      "length": 49,
+      "position": {
+        "x": 316,
+        "y": 354,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "des éléments probants.",
+      "adapted": "compte sans contrôle ni rapprochement.",
+      "length": 38,
+      "position": {
+        "x": 316,
+        "y": 372,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 532,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_9",
+      "original": "Phase 3",
+      "adapted": "Opportunité (Rép. C)",
+      "length": 20,
+      "position": {
+        "x": 558,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_10",
+      "original": "Rédaction des FRAP, rapport",
+      "adapted": "Valide seule le virement :",
+      "length": 26,
+      "position": {
+        "x": 516,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "final et suivi des recos.",
+      "adapted": "aucune séparation des tâches.",
+      "length": 29,
+      "position": {
+        "x": 516,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "qcm12-rep-adapted.svg",
+    "qcm12-rep-podia.html",
+    "qcm12-rep-schoolmaker.md",
+    "qcm12-rep-udemy.html",
+    "qcm12-rep-traceability.json"
+  ]
+}

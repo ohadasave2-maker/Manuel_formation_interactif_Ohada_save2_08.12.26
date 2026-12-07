@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="59-comparaison-deux-cercles-19" data-nodes="2">
+  <title>59-comparaison-deux-cercles-19</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <path d="M80,360 Q400,200 720,360" fill="#FDECEF" stroke="#F5B7BF" stroke-width="2"/>
+  <line x1="295" y1="255" x2="295" y2="165" stroke="#E0485A" stroke-width="1.5"/><circle cx="295" cy="165" r="4" fill="#E0485A"/>
+  <line x1="505" y1="255" x2="505" y2="165" stroke="#E0485A" stroke-width="1.5"/><circle cx="505" cy="165" r="4" fill="#E0485A"/>
+  <polygon points="400,225 455,260 440,320 360,320 345,260" fill="#E0485A"/>
+  <polygon points="400,225 455,260 400,275" fill="#F06A7A"/><polygon points="400,225 345,260 400,275" fill="#F78CA0"/>
+  <text x="295" y="128" text-anchor="middle" fill="#E0485A" font-size="16" font-weight="700">Concept 01</text><text x="295" y="148" text-anchor="middle" fill="#64748B" font-size="12">Point haut gauche</text>
+  <text x="505" y="128" text-anchor="middle" fill="#E0485A" font-size="16" font-weight="700">Concept 02</text><text x="505" y="148" text-anchor="middle" fill="#64748B" font-size="12">Point haut droit</text>
+</svg>

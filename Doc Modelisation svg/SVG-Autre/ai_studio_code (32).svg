@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B" letter-spacing="0.8">VUE D'ENSEMBLE EXAMEN CIA · LES 3 PARTIES DÉCOUPÉES EN 6 BLOCS CLÉS</text>
+  <!-- 6 colonnes x=36..764, w=110, gap=13.6 -->
+  <g>
+    <rect x="36" y="76" width="110" height="332" rx="10" fill="#FFFFFF" stroke="#E0485A" stroke-width="1.5"/>
+    <circle cx="91" cy="108" r="22" fill="#E0485A"/><text x="91" y="108" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#FFFFFF">P1-A</text>
+    <text x="91" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Fondements &amp;</text>
+    <text x="91" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Éthique</text>
+    <rect x="52" y="182" width="78" height="22" rx="11" fill="#FDECEF"/><text x="91" y="193" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#C23044">55 % de P1</text>
+    <text x="91" y="232" text-anchor="middle" font-size="10.5" fill="#475569">Fondements (35 %)</text>
+    <text x="91" y="250" text-anchor="middle" font-size="10.5" fill="#475569">Éthique CRIPP (20 %)</text>
+    <text x="91" y="274" text-anchor="middle" font-size="10.5" fill="#64748B">125 QCM · 2h30</text>
+
+    <rect x="160" y="76" width="110" height="332" rx="10" fill="#FFFFFF" stroke="#E0485A" stroke-width="1.5"/>
+    <circle cx="215" cy="108" r="22" fill="#C23044"/><text x="215" y="108" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#FFFFFF">P1-B</text>
+    <text x="215" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Gouvernance</text>
+    <text x="215" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">&amp; Fraude</text>
+    <rect x="176" y="182" width="78" height="22" rx="11" fill="#FDECEF"/><text x="215" y="193" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#C23044">45 % de P1</text>
+    <text x="215" y="232" text-anchor="middle" font-size="10.5" fill="#475569">Risques &amp; CI (30 %)</text>
+    <text x="215" y="250" text-anchor="middle" font-size="10.5" fill="#475569">Fraude (15 %)</text>
+    <text x="215" y="274" text-anchor="middle" font-size="10.5" fill="#64748B">COSO &amp; 3 Lignes</text>
+
+    <rect x="284" y="76" width="110" height="332" rx="10" fill="#FFFFFF" stroke="#E0485A" stroke-width="1.5"/>
+    <circle cx="339" cy="108" r="22" fill="#E0485A"/><text x="339" y="108" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#FFFFFF">P2-A</text>
+    <text x="339" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Planifier</text>
+    <text x="339" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">la mission</text>
+    <rect x="300" y="182" width="78" height="22" rx="11" fill="#FDECEF"/><text x="339" y="193" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#C23044">50 % de P2</text>
+    <text x="339" y="232" text-anchor="middle" font-size="10.5" fill="#475569">Risques mission</text>
+    <text x="339" y="250" text-anchor="middle" font-size="10.5" fill="#475569">Programme travail</text>
+    <text x="339" y="274" text-anchor="middle" font-size="10.5" fill="#64748B">100 QCM · 2h00</text>
+
+    <rect x="408" y="76" width="110" height="332" rx="10" fill="#FFFFFF" stroke="#E0485A" stroke-width="1.5"/>
+    <circle cx="463" cy="108" r="22" fill="#C23044"/><text x="463" y="108" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#FFFFFF">P2-B</text>
+    <text x="463" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Preuves &amp;</text>
+    <text x="463" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Supervision</text>
+    <rect x="424" y="182" width="78" height="22" rx="11" fill="#FDECEF"/><text x="463" y="193" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#C23044">50 % de P2</text>
+    <text x="463" y="232" text-anchor="middle" font-size="10.5" fill="#475569">Collecte &amp; tests (40 %)</text>
+    <text x="463" y="250" text-anchor="middle" font-size="10.5" fill="#475569">Supervision (10 %)</text>
+    <text x="463" y="274" text-anchor="middle" font-size="10.5" fill="#64748B">FRAP &amp; Dossiers</text>
+
+    <rect x="532" y="76" width="110" height="332" rx="10" fill="#FFFFFF" stroke="#E0485A" stroke-width="1.5"/>
+    <circle cx="587" cy="108" r="22" fill="#E0485A"/><text x="587" y="108" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#FFFFFF">P3-A</text>
+    <text x="587" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Piloter la</text>
+    <text x="587" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">fonction</text>
+    <rect x="548" y="182" width="78" height="22" rx="11" fill="#FDECEF"/><text x="587" y="193" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#C23044">55 % de P3</text>
+    <text x="587" y="232" text-anchor="middle" font-size="10.5" fill="#475569">Opérations (25 %)</text>
+    <text x="587" y="250" text-anchor="middle" font-size="10.5" fill="#475569">Plan (15 %)+Qualité (15 %)</text>
+    <text x="587" y="274" text-anchor="middle" font-size="10.5" fill="#64748B">100 QCM · 2h00</text>
+
+    <rect x="656" y="76" width="110" height="332" rx="10" fill="#FFFFFF" stroke="#E0485A" stroke-width="1.5"/>
+    <circle cx="711" cy="108" r="22" fill="#C23044"/><text x="711" y="108" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#FFFFFF">P3-B</text>
+    <text x="711" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Résultats</text>
+    <text x="711" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">&amp; Suivi</text>
+    <rect x="672" y="182" width="78" height="22" rx="11" fill="#FDECEF"/><text x="711" y="193" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#C23044">45 % de P3</text>
+    <text x="711" y="232" text-anchor="middle" font-size="10.5" fill="#475569">Rapports &amp; Conseil</text>
+    <text x="711" y="250" text-anchor="middle" font-size="10.5" fill="#475569">Suivi &amp; Risques (11.5)</text>
+    <text x="711" y="274" text-anchor="middle" font-size="10.5" fill="#64748B">Seuil : 600 / 750</text>
+  </g>
+</svg>

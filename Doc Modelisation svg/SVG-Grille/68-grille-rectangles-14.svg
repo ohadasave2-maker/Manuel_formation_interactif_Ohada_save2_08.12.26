@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="68-grille-rectangles-14" data-nodes="2">
+  <title>68-grille-rectangles-14</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="65" y="65" width="315" height="180" fill="#F1F5F9"/><text x="222" y="160" text-anchor="middle" fill="#64748B" font-size="14" font-weight="700">Visuel supérieur 01</text>
+  <rect x="65" y="245" width="315" height="140" fill="#E0485A"/><text x="222" y="295" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Titre 01</text><text x="222" y="325" text-anchor="middle" fill="#FDECEF" font-size="13">Texte blanc sur fond corail</text>
+  <rect x="420" y="65" width="315" height="180" fill="#F1F5F9"/><text x="577" y="160" text-anchor="middle" fill="#64748B" font-size="14" font-weight="700">Visuel supérieur 02</text>
+  <rect x="420" y="245" width="315" height="140" fill="#F06A7A"/><text x="577" y="295" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Titre 02</text><text x="577" y="325" text-anchor="middle" fill="#FDECEF" font-size="13">Texte blanc sur fond corail</text>
+</svg>

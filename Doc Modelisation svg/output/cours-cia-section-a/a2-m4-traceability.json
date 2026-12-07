@@ -1,0 +1,197 @@
+{
+  "timestamp": "2026-12-06T23:51:54.621Z",
+  "kind": "cours",
+  "itemId": "A2-M4",
+  "section": {
+    "title": "Les Six Principes Fondamentaux du Modèle",
+    "course": "CIA Part 1",
+    "chapter": "A2 - Principes 4 à 6",
+    "groupId": "A2",
+    "slideNumber": 2,
+    "itemCode": "A2.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Principes 4 à 6 du Modèle des Trois Lignes",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "principe 4",
+      "principe 5",
+      "principe 6",
+      "indépendance",
+      "valeur"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (8)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (8).svg",
+    "family": "grille",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille grille compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "4",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 110,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "5",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 230,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "6",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 350,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Règle n°1",
+      "adapted": "Principe 4 : Rôle Audit",
+      "length": 23,
+      "position": {
+        "x": 284,
+        "y": 100,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_4",
+      "original": "Règle n°2",
+      "adapted": "Principe 5 : Indépendance",
+      "length": 25,
+      "position": {
+        "x": 284,
+        "y": 122,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_5",
+      "original": "Règle n°3",
+      "adapted": "Principe 6 : Valeur",
+      "length": 19,
+      "position": {
+        "x": 284,
+        "y": 220,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_6",
+      "original": "Explication claire du premier point de contrôle ou principe normatif.",
+      "adapted": "Fournir assurance et conseils objectifs sur la gouvernance.",
+      "length": 59,
+      "position": {
+        "x": 284,
+        "y": 242,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Évaluer conception et efficacité des contrôles.",
+      "length": 53,
+      "position": {
+        "x": 284,
+        "y": 340,
+        "fontSize": 13
+      },
+      "maxChars": 63
+    },
+    {
+      "zone": "zone_8",
+      "original": "Explication claire du deuxième point de contrôle ou principe normatif.",
+      "adapted": "Indépendance vis-à-vis de la DG pour rester crédible.",
+      "length": 53,
+      "position": {
+        "x": 284,
+        "y": 362,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_9",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Sans gestion ni décision.",
+      "length": 31,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_10",
+      "original": "Explication claire du troisième point de contrôle ou principe normatif.",
+      "adapted": "Tous les rôles créent et",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_11",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "protègent la valeur globale.",
+      "length": 28,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a2-m4-adapted.svg",
+    "a2-m4-podia.html",
+    "a2-m4-schoolmaker.md",
+    "a2-m4-udemy.html",
+    "a2-m4-traceability.json"
+  ]
+}

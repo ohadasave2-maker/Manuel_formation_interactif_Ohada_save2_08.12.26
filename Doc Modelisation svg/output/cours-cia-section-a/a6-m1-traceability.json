@@ -1,0 +1,208 @@
+{
+  "timestamp": "2026-12-06T23:51:54.590Z",
+  "kind": "cours",
+  "itemId": "A6-M1",
+  "section": {
+    "title": "Troisième Ligne : l’Audit Interne",
+    "course": "CIA Part 1",
+    "chapter": "A6 - Singularité audit interne",
+    "groupId": "A6",
+    "slideNumber": 6,
+    "itemCode": "A6.6",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "3 singularités de l’Audit interne",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "indépendance",
+      "reddition",
+      "conseil",
+      "assurance"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (3)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (3).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Noyau",
+      "adapted": "3e Ligne",
+      "length": 8,
+      "position": {
+        "x": 400,
+        "y": 238,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Audit",
+      "length": 5,
+      "position": {
+        "x": 400,
+        "y": 259,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 400,
+        "y": 134,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 300,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 500,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_5",
+      "original": "Sommet 1 — Titre clé",
+      "adapted": "Indépendance totale",
+      "length": 19,
+      "position": {
+        "x": 400,
+        "y": 60,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_6",
+      "original": "Expliquez ici le premier pilier structurant.",
+      "adapted": "Aucune responsabilité de gestion.",
+      "length": 33,
+      "position": {
+        "x": 400,
+        "y": 82,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_7",
+      "original": "Sommet 2 — Titre clé",
+      "adapted": "Reddition au Conseil",
+      "length": 20,
+      "position": {
+        "x": 248,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_8",
+      "original": "Expliquez ici le deuxième",
+      "adapted": "Rattachement fonctionnel",
+      "length": 24,
+      "position": {
+        "x": 248,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_9",
+      "original": "pilier complémentaire.",
+      "adapted": "direct (Norme 8.1).",
+      "length": 19,
+      "position": {
+        "x": 248,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_10",
+      "original": "Sommet 3 — Titre clé",
+      "adapted": "Assurance & Conseil",
+      "length": 19,
+      "position": {
+        "x": 552,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_11",
+      "original": "Expliquez ici le troisième",
+      "adapted": "Évaluation objective de",
+      "length": 23,
+      "position": {
+        "x": 552,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_12",
+      "original": "pilier complémentaire.",
+      "adapted": "tous les processus GRC.",
+      "length": 23,
+      "position": {
+        "x": 552,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a6-m1-adapted.svg",
+    "a6-m1-podia.html",
+    "a6-m1-schoolmaker.md",
+    "a6-m1-udemy.html",
+    "a6-m1-traceability.json"
+  ]
+}

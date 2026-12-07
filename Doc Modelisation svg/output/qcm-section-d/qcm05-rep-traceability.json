@@ -1,0 +1,147 @@
+{
+  "timestamp": "2026-12-06T23:51:54.665Z",
+  "kind": "qcm",
+  "itemId": "QCM05-REP",
+  "section": {
+    "title": "CIA Partie 1 · Section D — Triangle de la fraude",
+    "course": "CIA Part 1",
+    "chapter": "QCM 05 - Profit pour l’entreprise",
+    "groupId": "D-Q05",
+    "slideNumber": null,
+    "itemCode": "D-Q05",
+    "qcmCorrectKey": "D"
+  },
+  "analysis": {
+    "concept": "Bénéficiaire de la fraude : individu vs organisation",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "avantage illégitime",
+      "entreprise",
+      "ventes fictives"
+    ]
+  },
+  "selection": {
+    "svgId": "23-comparaison-deux-cercles-7",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/23-comparaison-deux-cercles-7.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Titre",
+      "adapted": "QCM 05",
+      "length": 6,
+      "position": {
+        "x": 400,
+        "y": 221,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_1",
+      "original": "central",
+      "adapted": "Rép. D",
+      "length": 6,
+      "position": {
+        "x": 400,
+        "y": 242,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 265,
+        "y": 230,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 535,
+        "y": 230,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_4",
+      "original": "Élément 01",
+      "adapted": "Profit individuel",
+      "length": 17,
+      "position": {
+        "x": 230,
+        "y": 218,
+        "fontSize": 15
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_5",
+      "original": "Point clé à retenir",
+      "adapted": "Enrichissement personnel",
+      "length": 24,
+      "position": {
+        "x": 230,
+        "y": 240,
+        "fontSize": 12
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_6",
+      "original": "Élément 02",
+      "adapted": "Profit entité (D)",
+      "length": 17,
+      "position": {
+        "x": 570,
+        "y": 218,
+        "fontSize": 15
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_7",
+      "original": "Point clé à retenir",
+      "adapted": "Ventes fictives = Fraude",
+      "length": 24,
+      "position": {
+        "x": 570,
+        "y": 240,
+        "fontSize": 12
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "qcm05-rep-adapted.svg",
+    "qcm05-rep-podia.html",
+    "qcm05-rep-schoolmaker.md",
+    "qcm05-rep-udemy.html",
+    "qcm05-rep-traceability.json"
+  ]
+}

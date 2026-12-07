@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.640Z",
+  "kind": "cours",
+  "itemId": "A9-M3",
+  "section": {
+    "title": "Relations et Collaboration entre les Lignes",
+    "course": "CIA Part 1",
+    "chapter": "A9 - Flux information",
+    "groupId": "A9",
+    "slideNumber": 9,
+    "itemCode": "A9.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Architecture des flux d’information",
+    "elementCount": 3,
+    "structure": "sequentielle",
+    "keywords": [
+      "flux information",
+      "direction",
+      "conseil",
+      "audit"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (11)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (11).svg",
+    "family": "timeline",
+    "realNodes": 3,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 102,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_1",
+      "original": "Phase 1",
+      "adapted": "1re & 2e Lignes → DG / Conseil",
+      "length": 30,
+      "position": {
+        "x": 128,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_2",
+      "original": "Prise de connaissance et",
+      "adapted": "Résultats opérationnels, incidents majeurs et suivi",
+      "length": 51,
+      "position": {
+        "x": 86,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "évaluation des risques.",
+      "adapted": "consolidé des risques vers la direction et le Conseil.",
+      "length": 54,
+      "position": {
+        "x": 86,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_4",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 332,
+        "y": 324,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_5",
+      "original": "Phase 2",
+      "adapted": "Audit Interne → Conseil & DG",
+      "length": 28,
+      "position": {
+        "x": 358,
+        "y": 324,
+        "fontSize": 16
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_6",
+      "original": "Tests de terrain et collecte",
+      "adapted": "Rapports objectifs, évaluation des contrôles et alertes",
+      "length": 55,
+      "position": {
+        "x": 316,
+        "y": 354,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "des éléments probants.",
+      "adapted": "remontés directement à l’organe de gouvernance.",
+      "length": 47,
+      "position": {
+        "x": 316,
+        "y": 372,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 532,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_9",
+      "original": "Phase 3",
+      "adapted": "Conseil → Organisation",
+      "length": 22,
+      "position": {
+        "x": 558,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_10",
+      "original": "Rédaction des FRAP, rapport",
+      "adapted": "Orientations stratégiques,",
+      "length": 26,
+      "position": {
+        "x": 516,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "final et suivi des recos.",
+      "adapted": "tolérance et décisions clés.",
+      "length": 28,
+      "position": {
+        "x": 516,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a9-m3-adapted.svg",
+    "a9-m3-podia.html",
+    "a9-m3-schoolmaker.md",
+    "a9-m3-udemy.html",
+    "a9-m3-traceability.json"
+  ]
+}

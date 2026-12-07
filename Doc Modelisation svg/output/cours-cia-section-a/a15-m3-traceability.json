@@ -1,0 +1,192 @@
+{
+  "timestamp": "2026-12-06T23:51:54.619Z",
+  "kind": "cours",
+  "itemId": "A15-M3",
+  "section": {
+    "title": "Synthèse et Astuces pour l’Examen CIA",
+    "course": "CIA Part 1",
+    "chapter": "A15 - Méthode d’élimination",
+    "groupId": "A15",
+    "slideNumber": 15,
+    "itemCode": "A15.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Méthode d’élimination par les 4 verbes",
+    "elementCount": 4,
+    "structure": "hierarchique",
+    "keywords": [
+      "exécuter",
+      "soutenir",
+      "évaluer",
+      "superviser"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (20)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (20).svg",
+    "family": "pyramide",
+    "realNodes": 5,
+    "scalable": false,
+    "matchScore": 0.88,
+    "reason": "Famille pyramide compatible structure hierarchique, 5 nœuds pour 4 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA Partie 3 : Les 4 piliers de la Fonction d'Audit Interne",
+      "adapted": "A15.5 : Résoudre par les Verbes",
+      "length": 31,
+      "position": {
+        "x": 400,
+        "y": 34,
+        "fontSize": 19
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_1",
+      "original": "Du plan d'audit fondé sur les risques jusqu'au suivi des plans d'action (45 % de la note).",
+      "adapted": "Classez chaque option du QCM par verbe d’action.",
+      "length": 48,
+      "position": {
+        "x": 387,
+        "y": 135,
+        "fontSize": 12.5
+      },
+      "maxChars": 53
+    },
+    {
+      "zone": "zone_2",
+      "original": "CIA",
+      "adapted": "MÉTHODE",
+      "length": 7,
+      "position": {
+        "x": 374,
+        "y": 194,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "PARTIE 3",
+      "adapted": "4 VERBES",
+      "length": 8,
+      "position": {
+        "x": 364,
+        "y": 255,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_4",
+      "original": "4. Résultats &amp; suivi (45 %)",
+      "adapted": "4. Superviser -> Conseil",
+      "length": 24,
+      "position": {
+        "x": 352,
+        "y": 314,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_5",
+      "original": "• Rapport final (Norme 15.1) • Acceptation des risques (11.5) • Suivi des plans d'action (15.2)",
+      "adapted": "• Redevabilité parties prenantes | • Approuver charte & stratégie | • Nommer / superviser le RAI",
+      "position": {
+        "x": 340,
+        "y": 374,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_6",
+      "original": "1. Opérations d'audit (25 %)",
+      "adapted": "1. Exécuter -> 1re Ligne",
+      "length": 24,
+      "position": {
+        "x": 556,
+        "y": 114,
+        "fontSize": 15
+      },
+      "maxChars": 24
+    },
+    {
+      "zone": "zone_7",
+      "original": "• Stratégie &amp; méthodologies (9.2 - 9.3) • Ressources humaines, budget &amp; IT (10.1-10.3) • Coordination avec autres acteurs (9.5)",
+      "adapted": "• Conduire les activités | • Gérer risques au quotidien | • Exploiter les contrôles",
+      "position": {
+        "x": 556,
+        "y": 132,
+        "fontSize": 12
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_8",
+      "original": "2. Plan d'audit interne (15 %)",
+      "adapted": "2. Soutenir -> 2e Ligne",
+      "length": 23,
+      "position": {
+        "x": 556,
+        "y": 147,
+        "fontSize": 15
+      },
+      "maxChars": 24
+    },
+    {
+      "zone": "zone_9",
+      "original": "• Univers d'audit &amp; cartographie • Approche par les risques (9.4) • Validation par le Conseil (8.1)",
+      "adapted": "• Élaborer cadres & outils | • Apporter expertise risques | • Suivre limites & challenger",
+      "position": {
+        "x": 234,
+        "y": 176,
+        "fontSize": 12
+      },
+      "maxChars": 32
+    },
+    {
+      "zone": "zone_10",
+      "original": "3. Qualité &amp; PAAQ (15 %)",
+      "adapted": "3. Évaluer -> 3e Ligne",
+      "length": 22,
+      "position": {
+        "x": 234,
+        "y": 194,
+        "fontSize": 15
+      },
+      "maxChars": 26
+    },
+    {
+      "zone": "zone_11",
+      "original": "• Évaluation interne continue (12.1) • Évaluation externe tous les 5 ans (8.4) • Mesure de la performance (12.2)",
+      "adapted": "• Assurance objective | • Conseil indépendant | • Aucune responsabilité gestion",
+      "position": {
+        "x": 234,
+        "y": 209,
+        "fontSize": 12
+      },
+      "maxChars": 32
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a15-m3-adapted.svg",
+    "a15-m3-podia.html",
+    "a15-m3-schoolmaker.md",
+    "a15-m3-udemy.html",
+    "a15-m3-traceability.json"
+  ]
+}

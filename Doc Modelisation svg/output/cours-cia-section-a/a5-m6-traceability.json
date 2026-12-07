@@ -1,0 +1,197 @@
+{
+  "timestamp": "2026-12-06T23:51:54.630Z",
+  "kind": "cours",
+  "itemId": "A5-M6",
+  "section": {
+    "title": "Deuxième Ligne : Support et Surveillance des Risques",
+    "course": "CIA Part 1",
+    "chapter": "A5 - Exemples 2e ligne",
+    "groupId": "A5",
+    "slideNumber": 5,
+    "itemCode": "A5.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Fonctions concrètes de 2e ligne",
+    "elementCount": 3,
+    "structure": "matricielle",
+    "keywords": [
+      "conformité",
+      "erm",
+      "ssi",
+      "rssi",
+      "qualité"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (8)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (8).svg",
+    "family": "grille",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille grille compatible structure matricielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 110,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 230,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 188,
+        "y": 350,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Règle n°1",
+      "adapted": "Conformité (Compliance)",
+      "length": 23,
+      "position": {
+        "x": 284,
+        "y": 100,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_4",
+      "original": "Règle n°2",
+      "adapted": "Gestion des Risques (ERM)",
+      "length": 25,
+      "position": {
+        "x": 284,
+        "y": 122,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_5",
+      "original": "Règle n°3",
+      "adapted": "Sécurité SI & Qualité",
+      "length": 21,
+      "position": {
+        "x": 284,
+        "y": 220,
+        "fontSize": 15
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_6",
+      "original": "Explication claire du premier point de contrôle ou principe normatif.",
+      "adapted": "Surveille LCB-FT, RGPD, éthique ; forme les équipes.",
+      "length": 52,
+      "position": {
+        "x": 284,
+        "y": 242,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Veille réglementaire et contrôles thématiques.",
+      "length": 52,
+      "position": {
+        "x": 284,
+        "y": 340,
+        "fontSize": 13
+      },
+      "maxChars": 63
+    },
+    {
+      "zone": "zone_8",
+      "original": "Explication claire du deuxième point de contrôle ou principe normatif.",
+      "adapted": "Mesure expositions et consolide la cartographie globale.",
+      "length": 56,
+      "position": {
+        "x": 284,
+        "y": 362,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_9",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "Ex. : Alertes seuils tolérance.",
+      "length": 31,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_10",
+      "original": "Explication claire du troisième point de contrôle ou principe normatif.",
+      "adapted": "RSSI : édicte règles cyber,",
+      "length": 27,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_11",
+      "original": "Exemple concret tiré de la pratique en entreprise.",
+      "adapted": "surveille vulnérabilités.",
+      "length": 25,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a5-m6-adapted.svg",
+    "a5-m6-podia.html",
+    "a5-m6-schoolmaker.md",
+    "a5-m6-udemy.html",
+    "a5-m6-traceability.json"
+  ]
+}

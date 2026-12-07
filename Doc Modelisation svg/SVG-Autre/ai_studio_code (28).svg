@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B" letter-spacing="0.8">CIA PARTIE 3 · ÉLABORER LE PLAN ANNUEL D'AUDIT PAR LES RISQUES (NORME 9.4)</text>
+  <!-- Courbe ascendante pointillée passant par les 6 nœuds exacts -->
+  <path d="M 85 345 C 135 310, 160 285, 205 285 C 250 285, 275 315, 325 315 C 375 315, 395 225, 445 225 C 495 225, 515 245, 565 245 C 615 245, 640 175, 675 145 L 722 98" fill="none" stroke="#F06A7A" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <!-- Fusée stylisée à l'arrivée (734,86) orientée à 45° -->
+  <g transform="translate(734,86) rotate(45)">
+    <path d="M 0 -22 C 8 -10 8 6 5 14 L -5 14 C -8 6 -8 -10 0 -22 Z" fill="#E0485A"/>
+    <path d="M -5 8 L -11 16 L -5 14 Z M 5 8 L 11 16 L 5 14 Z" fill="#C23044"/>
+    <circle cx="0" cy="-5" r="3" fill="#FFFFFF"/>
+  </g>
+  <!-- 6 pastilles sur la trajectoire -->
+  <g fill="#E0485A" stroke="#FFFFFF" stroke-width="2.5">
+    <circle cx="85" cy="345" r="14"/><circle cx="205" cy="285" r="14"/><circle cx="325" cy="315" r="14"/>
+    <circle cx="445" cy="225" r="14"/><circle cx="565" cy="245" r="14"/><circle cx="675" cy="145" r="14"/>
+  </g>
+  <g fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle" dominant-baseline="central">
+    <text x="85" y="345">1</text><text x="205" y="285">2</text><text x="325" y="315">3</text>
+    <text x="445" y="225">4</text><text x="565" y="245">5</text><text x="675" y="145">6</text>
+  </g>
+  <!-- Textes alternés -->
+  <g text-anchor="middle">
+    <text x="95" y="378" font-size="12.5" font-weight="700" fill="#1E293B">1. Univers d'audit</text>
+    <text x="95" y="395" font-size="11" fill="#475569">Lister tous les processus</text>
+    <text x="95" y="410" font-size="11" fill="#475569">et projets de l'entité.</text>
+
+    <text x="205" y="218" font-size="12.5" font-weight="700" fill="#1E293B">2. Cartographie des risques</text>
+    <text x="205" y="235" font-size="11" fill="#475569">Coter probabilité et impact</text>
+    <text x="205" y="250" font-size="11" fill="#475569">avec les responsables.</text>
+
+    <text x="325" y="348" font-size="12.5" font-weight="700" fill="#1E293B">3. Priorisation critique</text>
+    <text x="325" y="365" font-size="11" fill="#475569">Mettre les risques majeurs</text>
+    <text x="325" y="380" font-size="11" fill="#475569">en tête du calendrier.</text>
+
+    <text x="445" y="158" font-size="12.5" font-weight="700" fill="#1E293B">4. Capacité en jours</text>
+    <text x="445" y="175" font-size="11" fill="#475569">Calculer le temps réel</text>
+    <text x="445" y="190" font-size="11" fill="#475569">disponible de l'équipe.</text>
+
+    <text x="565" y="278" font-size="12.5" font-weight="700" fill="#1E293B">5. Marge pour imprévus</text>
+    <text x="565" y="295" font-size="11" fill="#475569">Garder 10 à 15 % pour</text>
+    <text x="565" y="310" font-size="11" fill="#475569">les demandes urgentes.</text>
+  </g>
+  <g text-anchor="end">
+    <text x="645" y="88" font-size="12.5" font-weight="700" fill="#C23044">6. Approbation Conseil</text>
+    <text x="645" y="105" font-size="11" fill="#475569">Validation officielle par</text>
+    <text x="645" y="120" font-size="11" fill="#475569">le Comité d'Audit.</text>
+  </g>
+</svg>

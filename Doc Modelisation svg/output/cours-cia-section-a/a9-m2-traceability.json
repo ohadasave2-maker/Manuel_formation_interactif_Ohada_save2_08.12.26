@@ -1,0 +1,354 @@
+{
+  "timestamp": "2026-12-06T23:51:54.599Z",
+  "kind": "cours",
+  "itemId": "A9-M2",
+  "section": {
+    "title": "Relations et Collaboration entre les Lignes",
+    "course": "CIA Part 1",
+    "chapter": "A9 - Qualité communication",
+    "groupId": "A9",
+    "slideNumber": 9,
+    "itemCode": "A9.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "6 critères de la Norme 11.2",
+    "elementCount": 6,
+    "structure": "matricielle",
+    "keywords": [
+      "norme 11.2",
+      "exacte",
+      "objective",
+      "claire",
+      "concise",
+      "constructive"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (33)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (33).svg",
+    "family": "grille",
+    "realNodes": 6,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille grille compatible structure matricielle, 6 nœuds pour 6 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "MÉTHODE DE RÉUSSITE · 6 RÉFLEXES POUR CHOISIR LA BONNE RÉPONSE AU QCM CIA",
+      "adapted": "NORME 11.2 · 6 CRITÈRES DE COMMUNICATION EFFICACE",
+      "length": 49,
+      "position": {
+        "x": 400,
+        "y": 28,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 115,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_2",
+      "original": "Repérer le mot déclencheur",
+      "adapted": "Exacte",
+      "length": 6,
+      "position": {
+        "x": 88,
+        "y": 96,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_3",
+      "original": "Repérer « d'abord », « le plus efficace » ou",
+      "adapted": "Sans erreur factuelle ni déformation,",
+      "length": 37,
+      "position": {
+        "x": 88,
+        "y": 116,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_4",
+      "original": "« principal » avant de lire les 4 choix.",
+      "adapted": "fondée sur des preuves vérifiables.",
+      "length": 35,
+      "position": {
+        "x": 88,
+        "y": 133,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_5",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 229,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_6",
+      "original": "Protéger l'indépendance",
+      "adapted": "Claire",
+      "length": 6,
+      "position": {
+        "x": 88,
+        "y": 210,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_7",
+      "original": "Écarter tout choix où l'auditeur accepte un",
+      "adapted": "Logique, structurée, compréhensible",
+      "length": 35,
+      "position": {
+        "x": 88,
+        "y": 230,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_8",
+      "original": "cadeau ou audite son propre travail récent.",
+      "adapted": "sans jargon inutile pour le lecteur.",
+      "length": 36,
+      "position": {
+        "x": 88,
+        "y": 247,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_9",
+      "original": "05",
+      "adapted": "05",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_10",
+      "original": "Exiger une preuve objective",
+      "adapted": "Constructive",
+      "length": 12,
+      "position": {
+        "x": 88,
+        "y": 324,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_11",
+      "original": "Toujours privilégier la vérification physique",
+      "adapted": "Orientée amélioration durable, sans",
+      "length": 35,
+      "position": {
+        "x": 88,
+        "y": 344,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_12",
+      "original": "ou le document tiers face à une promesse.",
+      "adapted": "ton accusateur envers les équipes.",
+      "length": 34,
+      "position": {
+        "x": 88,
+        "y": 361,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_13",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 115,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_14",
+      "original": "Rester dans le rôle de l'auditeur",
+      "adapted": "Objective",
+      "length": 9,
+      "position": {
+        "x": 470,
+        "y": 96,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_15",
+      "original": "L'auditeur évalue et recommande : il ne",
+      "adapted": "Impartiale, équilibrée et exempte de",
+      "length": 36,
+      "position": {
+        "x": 470,
+        "y": 116,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_16",
+      "original": "signe pas les paiements ni ne sanctionne.",
+      "adapted": "biais ou jugement personnel.",
+      "length": 28,
+      "position": {
+        "x": 470,
+        "y": 133,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_17",
+      "original": "04",
+      "adapted": "04",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 229,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_18",
+      "original": "Prioriser par le risque",
+      "adapted": "Concise",
+      "length": 7,
+      "position": {
+        "x": 470,
+        "y": 210,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_19",
+      "original": "Entre deux tâches, choisir toujours celle qui",
+      "adapted": "Aller à l’essentiel en évitant les",
+      "length": 34,
+      "position": {
+        "x": 470,
+        "y": 230,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_20",
+      "original": "traite le risque le plus critique d'abord.",
+      "adapted": "détails superflus et redondances.",
+      "length": 33,
+      "position": {
+        "x": 470,
+        "y": 247,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_21",
+      "original": "06",
+      "adapted": "06",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_22",
+      "original": "Respecter l'escalade graduée",
+      "adapted": "Complète & À temps",
+      "length": 18,
+      "position": {
+        "x": 470,
+        "y": 324,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_23",
+      "original": "Échanger avec le responsable puis la DG,",
+      "adapted": "Inclut contexte et portée au moment",
+      "length": 35,
+      "position": {
+        "x": 470,
+        "y": 344,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_24",
+      "original": "et saisir le Conseil si le blocage persiste.",
+      "adapted": "opportun pour permettre l’action.",
+      "length": 33,
+      "position": {
+        "x": 470,
+        "y": 361,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a9-m2-adapted.svg",
+    "a9-m2-podia.html",
+    "a9-m2-schoolmaker.md",
+    "a9-m2-udemy.html",
+    "a9-m2-traceability.json"
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <rect x="64" y="65" width="672" height="90" rx="16" fill="#FFF5F6" stroke="#FADADD" stroke-width="1.5"/>
+  <rect x="64" y="180" width="672" height="90" rx="16" fill="#FFF5F6" stroke="#FADADD" stroke-width="1.5"/>
+  <rect x="64" y="295" width="672" height="90" rx="16" fill="#FFF5F6" stroke="#FADADD" stroke-width="1.5"/>
+
+  <circle cx="114" cy="110" r="28" fill="#E0485A"/>
+  <circle cx="114" cy="225" r="28" fill="#E0485A"/>
+  <circle cx="114" cy="340" r="28" fill="#E0485A"/>
+
+  <text x="114" y="117" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">01</text>
+  <text x="114" y="232" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">02</text>
+  <text x="114" y="347" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">03</text>
+
+  <text x="164" y="102" font-size="17" font-weight="700" fill="#1E293B">Première règle clé</text>
+  <text x="164" y="126" font-size="14" fill="#64748B">Texte détaillé décrivant la procédure, l'objectif ou l'exigence normative.</text>
+
+  <text x="164" y="217" font-size="17" font-weight="700" fill="#1E293B">Deuxième règle clé</text>
+  <text x="164" y="241" font-size="14" fill="#64748B">Texte détaillé décrivant la procédure, l'objectif ou l'exigence normative.</text>
+
+  <text x="164" y="332" font-size="17" font-weight="700" fill="#1E293B">Troisième règle clé</text>
+  <text x="164" y="356" font-size="14" fill="#64748B">Texte détaillé décrivant la procédure, l'objectif ou l'exigence normative.</text>
+</svg>

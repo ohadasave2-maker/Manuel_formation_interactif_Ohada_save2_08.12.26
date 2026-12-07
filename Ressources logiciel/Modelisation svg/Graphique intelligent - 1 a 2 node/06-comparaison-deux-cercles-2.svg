@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="06-comparaison-deux-cercles-2" data-nodes="2">
+  <title>06-comparaison-deux-cercles-2</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <polygon points="400,115 510,225 400,335 290,225" fill="#fff" stroke="#FADADD" stroke-width="4"/>
+  <text x="400" y="220" text-anchor="middle" fill="#E0485A" font-size="17" font-weight="700">Titre</text><text x="400" y="242" text-anchor="middle" fill="#64748B" font-size="12">central</text>
+  <circle cx="290" cy="225" r="22" fill="#E0485A"/><text x="290" y="230" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">01</text>
+  <circle cx="510" cy="225" r="22" fill="#E0485A"/><text x="510" y="230" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">02</text>
+  <text x="245" y="218" text-anchor="end" fill="#1E293B" font-size="15" font-weight="700">Axe gauche</text><text x="245" y="240" text-anchor="end" fill="#64748B" font-size="12">Description synthétique 01</text>
+  <text x="555" y="218" text-anchor="start" fill="#1E293B" font-size="15" font-weight="700">Axe droit</text><text x="555" y="240" text-anchor="start" fill="#64748B" font-size="12">Description synthétique 02</text>
+</svg>

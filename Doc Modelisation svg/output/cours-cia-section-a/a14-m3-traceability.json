@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-06T23:51:54.614Z",
+  "kind": "cours",
+  "itemId": "A14-M3",
+  "section": {
+    "title": "Illustration pour l’Auditeur Senior : le Risque de Crédit",
+    "course": "CIA Part 1",
+    "chapter": "A14 - Cas de conflit",
+    "groupId": "A14",
+    "slideNumber": 14,
+    "itemCode": "A14.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Piège validation vs Avis consultatif",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "validation",
+      "conflit",
+      "juge et partie",
+      "avis consultatif"
+    ]
+  },
+  "selection": {
+    "svgId": "41-comparaison-deux-cercles-11",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/41-comparaison-deux-cercles-11.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 145,
+        "y": 153,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_1",
+      "original": "Point d'attention 01",
+      "adapted": "Piège : « Valider » le processus",
+      "length": 32,
+      "position": {
+        "x": 195,
+        "y": 140,
+        "fontSize": 16
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_2",
+      "original": "Texte explicatif clair en trois lignes maximum.",
+      "adapted": "Interdit : rend l’auditeur juge et partie lors d’un futur audit.",
+      "length": 64,
+      "position": {
+        "x": 195,
+        "y": 164,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 145,
+        "y": 308,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_4",
+      "original": "Point d'attention 02",
+      "adapted": "Posture juste : Avis consultatif",
+      "length": 32,
+      "position": {
+        "x": 195,
+        "y": 295,
+        "fontSize": 16
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_5",
+      "original": "Texte explicatif clair en trois lignes maximum.",
+      "adapted": "Commenter les risques a priori ; le DAF reste propriétaire.",
+      "length": 59,
+      "position": {
+        "x": 195,
+        "y": 319,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a14-m3-adapted.svg",
+    "a14-m3-podia.html",
+    "a14-m3-schoolmaker.md",
+    "a14-m3-udemy.html",
+    "a14-m3-traceability.json"
+  ]
+}

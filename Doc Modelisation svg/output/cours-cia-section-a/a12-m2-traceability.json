@@ -1,0 +1,305 @@
+{
+  "timestamp": "2026-12-06T23:51:54.608Z",
+  "kind": "cours",
+  "itemId": "A12-M2",
+  "section": {
+    "title": "Acceptation des Risques et Redevabilité",
+    "course": "CIA Part 1",
+    "chapter": "A12 - Suivi et redevabilité",
+    "groupId": "A12",
+    "slideNumber": 12,
+    "itemCode": "A12.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Suivi plans d’action et acceptation des risques",
+    "elementCount": 5,
+    "structure": "sequentielle",
+    "keywords": [
+      "tolérance",
+      "acceptation",
+      "suivi",
+      "norme 15.2",
+      "norme 11.5"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (31)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (31).svg",
+    "family": "timeline",
+    "realNodes": 4,
+    "scalable": true,
+    "matchScore": 0.93,
+    "reason": "Famille timeline compatible structure sequentielle, 4 nœuds pour 5 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA PARTIE 3 · SUIVI DES RECOMMANDATIONS &amp; RISQUE ACCEPTÉ (NORMES 11.5 &amp; 15.2)",
+      "adapted": "A12 · ACCEPTATION DES RISQUES & SUIVI (11.5 & 15.2)",
+      "length": 51,
+      "position": {
+        "x": 400,
+        "y": 28,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "SUIVI &amp;",
+      "adapted": "SUIVI &",
+      "length": 7,
+      "position": {
+        "x": 400,
+        "y": 226,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "IMPACT",
+      "adapted": "NORME 11.5",
+      "length": 10,
+      "position": {
+        "x": 400,
+        "y": 244,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "1. Plan d'action daté",
+      "adapted": "1. Seuil de tolérance",
+      "length": 21,
+      "position": {
+        "x": 558,
+        "y": 102,
+        "fontSize": 13
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_4",
+      "original": "Chaque reco reçoit un pilote précis",
+      "adapted": "Limite définie par le Conseil",
+      "length": 29,
+      "position": {
+        "x": 558,
+        "y": 119,
+        "fontSize": 11
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_5",
+      "original": "et une échéance réaliste.",
+      "adapted": "avec la direction générale.",
+      "length": 27,
+      "position": {
+        "x": 558,
+        "y": 134,
+        "fontSize": 11
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_6",
+      "original": "2. Relance périodique",
+      "adapted": "2. Décision direction",
+      "length": 21,
+      "position": {
+        "x": 558,
+        "y": 226,
+        "fontSize": 13
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_7",
+      "original": "Suivi trimestriel des retards et",
+      "adapted": "Accepte le risque dans les",
+      "length": 26,
+      "position": {
+        "x": 558,
+        "y": 243,
+        "fontSize": 11
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_8",
+      "original": "tableau de bord partagé à la DG.",
+      "adapted": "limites fixées par le Conseil.",
+      "length": 30,
+      "position": {
+        "x": 558,
+        "y": 258,
+        "fontSize": 11
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_9",
+      "original": "3. Preuves de clôture",
+      "adapted": "3. Suivi structuré (15.2)",
+      "length": 25,
+      "position": {
+        "x": 558,
+        "y": 350,
+        "fontSize": 13
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_10",
+      "original": "Une reco n'est soldée qu'après",
+      "adapted": "Chaque constat reçoit un plan",
+      "length": 29,
+      "position": {
+        "x": 558,
+        "y": 367,
+        "fontSize": 11
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "test et preuve réelle d'application.",
+      "adapted": "daté avec preuves de clôture.",
+      "length": 29,
+      "position": {
+        "x": 558,
+        "y": 382,
+        "fontSize": 11
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_12",
+      "original": "6. Mesure de la valeur",
+      "adapted": "6. Communication (11.3)",
+      "length": 23,
+      "position": {
+        "x": 242,
+        "y": 102,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_13",
+      "original": "Montrer les risques réduits et",
+      "adapted": "Rendre compte au Conseil de",
+      "length": 27,
+      "position": {
+        "x": 242,
+        "y": 119,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_14",
+      "original": "les pertes évitées grâce à l'audit.",
+      "adapted": "l’efficacité globale et retards.",
+      "length": 32,
+      "position": {
+        "x": 242,
+        "y": 134,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_15",
+      "original": "5. Escalade au Conseil (11.5)",
+      "adapted": "5. Informer Conseil (11.5)",
+      "length": 26,
+      "position": {
+        "x": 242,
+        "y": 226,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_16",
+      "original": "Si le risque résiduel dépasse la",
+      "adapted": "Si le désaccord persiste sur",
+      "length": 28,
+      "position": {
+        "x": 242,
+        "y": 243,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_17",
+      "original": "tolérance, informer le Conseil.",
+      "adapted": "un risque excessif, escalader.",
+      "length": 30,
+      "position": {
+        "x": 242,
+        "y": 258,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_18",
+      "original": "4. Si la DG refuse d'agir",
+      "adapted": "4. Risque > Tolérance",
+      "length": 21,
+      "position": {
+        "x": 242,
+        "y": 350,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_19",
+      "original": "Discuter l'acceptation du risque",
+      "adapted": "Le RAI discute sans imposer",
+      "length": 27,
+      "position": {
+        "x": 242,
+        "y": 367,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    },
+    {
+      "zone": "zone_20",
+      "original": "sans jamais imposer une décision.",
+      "adapted": "ni décider à la place de la DG.",
+      "length": 31,
+      "position": {
+        "x": 242,
+        "y": 382,
+        "fontSize": 11
+      },
+      "maxChars": 75
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a12-m2-adapted.svg",
+    "a12-m2-podia.html",
+    "a12-m2-schoolmaker.md",
+    "a12-m2-udemy.html",
+    "a12-m2-traceability.json"
+  ]
+}

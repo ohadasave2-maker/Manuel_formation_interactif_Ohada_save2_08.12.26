@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="14-grille-rectangles-2" data-nodes="2">
+  <title>14-grille-rectangles-2</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <polygon points="75,135 90,150 90,135" fill="#A61E31"/><polygon points="370,135 355,150 355,135" fill="#A61E31"/>
+  <rect x="90" y="95" width="265" height="285" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="75" y="85" width="295" height="50" rx="6" fill="#E0485A"/><text x="222" y="116" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Titre 01</text>
+  <text x="222" y="230" text-anchor="middle" fill="#64748B" font-size="13">Ajouter votre texte ici</text>
+  <polygon points="430,135 445,150 445,135" fill="#A61E31"/><polygon points="725,135 710,150 710,135" fill="#A61E31"/>
+  <rect x="445" y="95" width="265" height="285" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="430" y="85" width="295" height="50" rx="6" fill="#E0485A"/><text x="577" y="116" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Titre 02</text>
+  <text x="577" y="230" text-anchor="middle" fill="#64748B" font-size="13">Ajouter votre texte ici</text>
+</svg>

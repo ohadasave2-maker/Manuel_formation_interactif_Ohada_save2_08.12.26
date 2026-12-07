@@ -1,0 +1,208 @@
+{
+  "timestamp": "2026-12-06T23:51:54.677Z",
+  "kind": "qcm",
+  "itemId": "QCM21-REP",
+  "section": {
+    "title": "CIA Partie 1 · Section D — Triangle de la fraude",
+    "course": "CIA Part 1",
+    "chapter": "QCM 21 - Diagnostic trésorerie",
+    "groupId": "D-Q21",
+    "slideNumber": null,
+    "itemCode": "D-Q21",
+    "qcmCorrectKey": "A"
+  },
+  "analysis": {
+    "concept": "Association exacte des 3 faits au Triangle de la fraude",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "pression",
+      "opportunité",
+      "rationalisation",
+      "trésorerie"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (3)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (3).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Noyau",
+      "adapted": "QCM 21",
+      "length": 6,
+      "position": {
+        "x": 400,
+        "y": 238,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Rép. A",
+      "length": 6,
+      "position": {
+        "x": 400,
+        "y": 259,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 400,
+        "y": 134,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 300,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 500,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_5",
+      "original": "Sommet 1 — Titre clé",
+      "adapted": "Pression = Surendettement",
+      "length": 25,
+      "position": {
+        "x": 400,
+        "y": 60,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_6",
+      "original": "Expliquez ici le premier pilier structurant.",
+      "adapted": "Besoin personnel urgent du salarié en trésorerie.",
+      "length": 49,
+      "position": {
+        "x": 400,
+        "y": 82,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_7",
+      "original": "Sommet 2 — Titre clé",
+      "adapted": "Opportunité = Accès",
+      "length": 19,
+      "position": {
+        "x": 248,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_8",
+      "original": "Expliquez ici le deuxième",
+      "adapted": "Validation des virements",
+      "length": 24,
+      "position": {
+        "x": 248,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_9",
+      "original": "pilier complémentaire.",
+      "adapted": "sans contrôle croisé.",
+      "length": 21,
+      "position": {
+        "x": 248,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_10",
+      "original": "Sommet 3 — Titre clé",
+      "adapted": "Rational. = « Avance »",
+      "length": 22,
+      "position": {
+        "x": 552,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_11",
+      "original": "Expliquez ici le troisième",
+      "adapted": "Minimisation morale de",
+      "length": 22,
+      "position": {
+        "x": 552,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_12",
+      "original": "pilier complémentaire.",
+      "adapted": "l’acte en simple avance.",
+      "length": 24,
+      "position": {
+        "x": 552,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "qcm21-rep-adapted.svg",
+    "qcm21-rep-podia.html",
+    "qcm21-rep-schoolmaker.md",
+    "qcm21-rep-udemy.html",
+    "qcm21-rep-traceability.json"
+  ]
+}

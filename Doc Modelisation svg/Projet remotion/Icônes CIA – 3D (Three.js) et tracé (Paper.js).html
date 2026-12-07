@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Icônes CIA – Three.js et Paper.js</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap">
+<style>
+:root{--bg:#f6f7f9;--fg:#1E293B;--mut:#64748B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--fg:#e2e8f0;--mut:#94a3b8}}
+:root[data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--mut:#94a3b8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Quicksand,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px}
+.tabs,.note{width:100%;max-width:960px;display:flex;gap:10px;margin:0 0 12px;flex-wrap:wrap;align-items:center}
+.note{margin:12px 0 0;color:var(--mut);font-size:14px;line-height:1.5}
+.stage{width:100%;max-width:960px;aspect-ratio:16/9;position:relative;border-radius:14px;overflow:hidden;background:#12060a;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.stage canvas{width:100%!important;height:100%!important;display:block}
+.ttl{position:absolute;left:4%;top:5%;color:#fff;font-weight:700;font-size:clamp(14px,3vw,32px);pointer-events:none}
+.ttl small{display:block;color:#F78CA0;font-size:.5em;font-weight:500;letter-spacing:.15em;margin-top:4px}
+.cap{position:absolute;left:0;right:0;bottom:6%;text-align:center;color:#fff;pointer-events:none;transition:opacity .3s}
+.cap b{display:block;font-size:clamp(18px,4vw,44px)}.cap span{color:#F78CA0;font-size:clamp(11px,2vw,22px)}
+button{background:#8B0000;color:#fff;border:0;border-radius:20px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button.t{background:transparent;color:var(--fg);border:2px solid #8B0000}.tabs button.on{background:#8B0000;color:#fff}
+</style>
+</head>
+<body>
+<div class="tabs"><button class="t on" id="b3">Three.js · 3D</button><button class="t" id="bp">Paper.js · tracé</button><button id="pp">Pause</button></div>
+<div class="stage" id="s3"><canvas id="c3"></canvas><div class="ttl">LES 6 PILIERS DE L’AUDIT INTERNE<small>THREE.JS · ICÔNES SVG EN VOLUME</small></div><div class="cap" id="cap"><b></b><span></span></div></div>
+<div class="stage" id="sp" style="display:none"><canvas id="cp" width="1280" height="720"></canvas></div>
+<div class="note" id="nt"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paper.js/0.12.17/paper-core.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),C=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-x,3),eb=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const A='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#E0485A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">',Z='</svg>';
+const IC=[
+['Gouvernance','Supervision et redevabilité',A+'<path d="M3 8l9-5 9 5H3z" fill="#FDECEF"/><path d="M5 10v8M12 10v8M19 10v8M3 20h18M4 10h16"/>'+Z],
+['Stratégie','Objectifs et orientation',A+'<circle cx="12" cy="12" r="9" fill="#FDECEF"/><polygon points="15.8 8.2 13.8 13.8 8.2 15.8 10.2 10.2 15.8 8.2" fill="#E0485A"/>'+Z],
+['Risque','Identifier et évaluer',A+'<path d="M12 3.5L2.8 19.5a1 1 0 0 0 .87 1.5h16.66a1 1 0 0 0 .87-1.5L12 3.5z" fill="#FDECEF"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r="0.9" fill="#E0485A" stroke="none"/>'+Z],
+['Contrôle interne','Réduire le risque',A+'<path d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.2 7.5 10.5 4.3-1.3 7.5-5.6 7.5-10.5V5.8L12 2.5z" fill="#FDECEF"/><path d="M9 12.2l2.1 2.1 4.2-4.3"/>'+Z],
+['Programme de travail','Planifier les tests',A+'<rect x="4" y="4" width="16" height="17" rx="2.5" fill="#FDECEF"/><path d="M8 2.5h8M7.5 9.5l1.5 1.5 2.5-2.5M13 10h4M7.5 14.5l1.5 1.5 2.5-2.5M13 15h4"/>'+Z],
+['Preuves d’audit','Collecter et analyser',A+'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M8 8h5M8 12h3"/><circle cx="15.5" cy="15.5" r="3.8" fill="#FDECEF"/><path d="M18.3 18.3L21 21"/>'+Z]];
+let tab=3,play=true,t=0,last=performance.now();
+const NOTES={3:'Three.js : vos 6 SVG sont rastérisés en textures puis empilés en 14 couches pour créer un volume, sur un carrousel 3D éclairé. Bougez la souris pour incliner la caméra.',p:'Paper.js : vos 6 SVG sont importés tels quels (importSVG), leurs tracés sont dessinés au trait, puis reliés par un chemin lumineux.'};
+/* ---------- THREE.JS ---------- */
+let R,scene,cam,items=[],ok3=false,mx=0,my=0,shown=-1;
+try{
+ R=new THREE.WebGLRenderer({canvas:$('#c3'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x12060a);scene.fog=new THREE.Fog(0x12060a,10,26);
+ cam=new THREE.PerspectiveCamera(45,16/9,.1,100);
+ scene.add(new THREE.AmbientLight(0xffffff,.6));const l1=new THREE.PointLight(0xEC4899,2,40);l1.position.set(0,5,10);scene.add(l1);
+ const gt=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(247,140,160,.9)');g.addColorStop(.4,'rgba(224,72,90,.3)');g.addColorStop(1,'rgba(224,72,90,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+ const RR=4.6,pg=new THREE.PlaneGeometry(2.4,2.4),c0=new THREE.Color(0x5a1220),c1=new THREE.Color(0xffffff);
+ IC.forEach((ic,i)=>{const g=new THREE.Group(),img=new Image(),tex=new THREE.Texture(img);
+  img.onload=()=>{tex.needsUpdate=true};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ic[2].replace('width="48" height="48"','width="512" height="512"'));
+  const disk=new THREE.Mesh(new THREE.CircleGeometry(1.75,64),new THREE.MeshBasicMaterial({color:0x2a0a14,transparent:true,opacity:.7,depthWrite:false}));disk.position.z=-.3;
+  const rim=new THREE.Mesh(new THREE.RingGeometry(1.72,1.79,64),new THREE.MeshBasicMaterial({color:0xEC4899,transparent:true,opacity:.5,depthWrite:false}));rim.position.z=-.29;
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));gl.scale.set(6,6,1);gl.position.z=-.5;g.add(gl,disk,rim);
+  for(let k=0;k<14;k++){const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,color:new THREE.Color().lerpColors(c0,c1,k/13)}));m.position.z=k*.014;g.add(m)}
+  scene.add(g);items.push({g,gl,rim})});
+ const P=new Float32Array(900);for(let i=0;i<300;i++){const r=10+Math.random()*10,u=Math.random()*6.283,v=Math.acos(2*Math.random()-1);P[i*3]=r*Math.sin(v)*Math.cos(u);P[i*3+1]=r*Math.cos(v)*.6;P[i*3+2]=r*Math.sin(v)*Math.sin(u)-4}
+ const pgm=new THREE.BufferGeometry();pgm.setAttribute('position',new THREE.BufferAttribute(P,3));scene.add(new THREE.Points(pgm,new THREE.PointsMaterial({color:0xF78CA0,size:.07,transparent:true,opacity:.6})));
+ window.RR=RR;ok3=true;
+}catch(e){$('#s3').insertAdjacentHTML('beforeend','<p style="color:#fff;padding:20px">WebGL indisponible sur cet appareil.</p>')}
+$('#s3').addEventListener('pointermove',e=>{const b=$('#s3').getBoundingClientRect();mx=((e.clientX-b.left)/b.width-.5)*2;my=((e.clientY-b.top)/b.height-.5)*2});
+const wrap=a=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI};
+function r3(t){if(!ok3)return;const w=$('#s3').clientWidth,h=$('#s3').clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const st=Math.PI/3,k=Math.floor(t/3),rot=st*(k+eo(C((t%3-2.1)/.9)));
+ items.forEach((it,i)=>{const th=i*st-rot,f=C(1-Math.abs(wrap(th))/st);
+  it.g.position.set(RR*Math.sin(th),.25*Math.sin(t*1.2+i),RR*Math.cos(th));it.g.rotation.y=th+.3*Math.sin(t*.9+i);it.g.scale.setScalar(.8+.5*f);
+  it.gl.material.opacity=.1+.7*f;it.rim.material.opacity=.3+.6*f});
+ cam.position.x+=(mx*2-cam.position.x)*.05;cam.position.y+=(1.2+my*1-cam.position.y)*.05;cam.position.z=RR+8.5;cam.lookAt(0,0,0);
+ const idx=(k+(t%3>2.55?1:0))%6;if(idx!==shown){shown=idx;$('#cap b').textContent=IC[idx][0];$('#cap span').textContent=IC[idx][1]}
+ $('#cap').style.opacity=t%3>2.1&&t%3<2.6?.0:1;R.render(scene,cam)}
+/* ---------- PAPER.JS ---------- */
+paper.setup($('#cp'));const W=1280,H=720;
+new paper.Path.Rectangle({rectangle:[0,0,W,H],fillColor:{gradient:{stops:['#3b0a17','#12060a'],radial:true},origin:[W*.35,H*.4],destination:[W,H]}});
+const P0=IC.map((_,i)=>[150+i*196,i%2?330:450]);
+const conn=new paper.Path({strokeColor:'#F78CA0',strokeWidth:3,strokeCap:'round',opacity:.8});P0.forEach(p=>conn.add(p));conn.smooth({type:'catmull-rom'});const CL=conn.length;
+const nodes=IC.map((ic,i)=>{const [x,y]=P0[i];
+ const halo=new paper.Path.Circle({center:[x,y],radius:96,fillColor:new paper.Color(.88,.28,.35,0)});
+ const g=paper.project.importSVG(ic[2].replace(/^<svg[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg">'),{expandShapes:true,insert:false});
+ paper.project.activeLayer.addChild(g);const ps=g.getItems({class:paper.Path});
+ ps.forEach(p=>{p.data.dot=p.length<8});g.scale(5,[12,12]);g.translate([x-12,y-12]);
+ ps.forEach(p=>{if(!p.data.dot){p.strokeColor='#E0485A';p.strokeWidth=8.5;p.strokeCap='round';p.strokeJoin='round';p.data.L=p.length}p.data.fill=p.fillColor?p.fillColor.clone():null});
+ const mk=(s,sz,c,y,wt)=>new paper.PointText({point:[x,y],content:s,justification:'center',fillColor:c,fontFamily:'Quicksand, Segoe UI, sans-serif',fontWeight:wt,fontSize:sz});
+ return{halo,ps,x,y,n:mk(ic[0],25,'#fff',y+116,'bold'),d:mk(ic[1],19,'#F78CA0',y+143,'normal')}});
+const T1=new paper.PointText({point:[70,100],content:'Les 6 piliers de l’audit interne',fillColor:'#fff',fontFamily:'Quicksand, Segoe UI, sans-serif',fontWeight:'bold',fontSize:50});
+const T2=new paper.PointText({point:[72,142],content:'PAPER.JS · IMPORT DIRECT DES SVG',fillColor:'#F78CA0',fontFamily:'Quicksand, Segoe UI, sans-serif',fontSize:22});
+const dotG=new paper.Path.Circle({center:[0,0],radius:30,fillColor:new paper.Color(1,.7,.78,.35)}),dot=new paper.Path.Circle({center:[0,0],radius:10,fillColor:'#fff'});
+function rp(t){const T=t%20;
+ const pr=C((T-1.2)/12);conn.dashArray=[CL,CL];conn.dashOffset=CL*(1-eo(pr));
+ let hot=-1;const run=T>14,u=((T-14)*.1)%1,pt=conn.getPointAt(u*CL)||[0,0];
+ dot.position=pt;dotG.position=pt;dot.opacity=dotG.opacity=run?1:0;
+ nodes.forEach((n,i)=>{const a=1.2+i*2,u1=eo(C((T-a)/1.5)),u2=C((T-a-1.2)/.7);
+  n.ps.forEach(p=>{if(p.data.dot){p.fillColor=new paper.Color(.88,.28,.35,u2)}else{p.dashArray=u1<1?[p.data.L,p.data.L]:[];p.dashOffset=p.data.L*(1-u1);if(p.data.fill){const c=p.data.fill.clone();c.alpha=u2;p.fillColor=c}}});
+  n.n.opacity=n.d.opacity=u2;n.n.point.y=n.y+116+18*(1-eb(u2));n.d.point.y=n.y+143+18*(1-eb(u2));
+  const near=run&&Math.hypot(pt.x-n.x,pt.y-n.y)<130?1:0;n.halo.fillColor.alpha+=((near?.28:0)-n.halo.fillColor.alpha)*.15});
+ paper.view.update()}
+/* ---------- boucle et onglets ---------- */
+function show(x){tab=x;$('#s3').style.display=x===3?'':'none';$('#sp').style.display=x==='p'?'':'none';$('#b3').classList.toggle('on',x===3);$('#bp').classList.toggle('on',x==='p');$('#nt').textContent=NOTES[x];t=0;shown=-1}
+$('#b3').onclick=()=>show(3);$('#bp').onclick=()=>show('p');
+$('#pp').onclick=()=>{play=!play;$('#pp').textContent=play?'Pause':'Lecture'};
+function loop(n){if(play)t+=(n-last)/1000;last=n;tab===3?r3(t):rp(t);requestAnimationFrame(loop)}
+show(3);requestAnimationFrame(n=>{last=n;loop(n)});
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="37-grille-rectangles-8" data-nodes="2">
+  <title>37-grille-rectangles-8</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="75" y="75" width="650" height="135" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="75" y="75" width="230" height="135" rx="10" fill="#FADADD"/><text x="190" y="148" text-anchor="middle" fill="#E0485A" font-size="14" font-weight="700">Visuel / Icône 01</text>
+  <text x="335" y="128" fill="#E0485A" font-size="18" font-weight="700">01  Titre du concept</text><text x="335" y="162" fill="#64748B" font-size="13">Description détaillée alignée à droite.</text>
+  <rect x="75" y="240" width="650" height="135" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="75" y="240" width="230" height="135" rx="10" fill="#F5B7BF"/><text x="190" y="313" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Visuel / Icône 02</text>
+  <text x="335" y="293" fill="#E0485A" font-size="18" font-weight="700">02  Titre du concept</text><text x="335" y="327" fill="#64748B" font-size="13">Description détaillée alignée à droite.</text>
+</svg>

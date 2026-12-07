@@ -1,0 +1,192 @@
+{
+  "timestamp": "2026-12-06T23:51:54.579Z",
+  "kind": "cours",
+  "itemId": "A4-M1",
+  "section": {
+    "title": "Première Ligne : la Direction Opérationnelle",
+    "course": "CIA Part 1",
+    "chapter": "A4 - Responsabilités concrètes",
+    "groupId": "A4",
+    "slideNumber": 4,
+    "itemCode": "A4.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "4 responsabilités de la Première Ligne",
+    "elementCount": 5,
+    "structure": "hierarchique",
+    "keywords": [
+      "première ligne",
+      "opérations",
+      "risques",
+      "contrôles intégrés"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (20)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (20).svg",
+    "family": "pyramide",
+    "realNodes": 5,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 5 nœuds pour 5 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA Partie 3 : Les 4 piliers de la Fonction d'Audit Interne",
+      "adapted": "1re Ligne (A4) : 4 Responsabilités",
+      "length": 34,
+      "position": {
+        "x": 400,
+        "y": 34,
+        "fontSize": 19
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_1",
+      "original": "Du plan d'audit fondé sur les risques jusqu'au suivi des plans d'action (45 % de la note).",
+      "adapted": "Les managers gèrent les risques et contrôles.",
+      "length": 45,
+      "position": {
+        "x": 387,
+        "y": 135,
+        "fontSize": 12.5
+      },
+      "maxChars": 53
+    },
+    {
+      "zone": "zone_2",
+      "original": "CIA",
+      "adapted": "1re LIGNE",
+      "length": 9,
+      "position": {
+        "x": 374,
+        "y": 194,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "PARTIE 3",
+      "adapted": "OPÉRATIONS",
+      "length": 10,
+      "position": {
+        "x": 364,
+        "y": 255,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_4",
+      "original": "4. Résultats &amp; suivi (45 %)",
+      "adapted": "4. Conformité & Éthique",
+      "length": 23,
+      "position": {
+        "x": 352,
+        "y": 314,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_5",
+      "original": "• Rapport final (Norme 15.1) • Acceptation des risques (11.5) • Suivi des plans d'action (15.2)",
+      "adapted": "• Respecter lois et normes | • Appliquer le code éthique | • Culture contrôle terrain",
+      "position": {
+        "x": 340,
+        "y": 374,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_6",
+      "original": "1. Opérations d'audit (25 %)",
+      "adapted": "1. Dialogue Gouvernance",
+      "length": 23,
+      "position": {
+        "x": 556,
+        "y": 114,
+        "fontSize": 15
+      },
+      "maxChars": 24
+    },
+    {
+      "zone": "zone_7",
+      "original": "• Stratégie &amp; méthodologies (9.2 - 9.3) • Ressources humaines, budget &amp; IT (10.1-10.3) • Coordination avec autres acteurs (9.5)",
+      "adapted": "• Informer sur résultats | • Alerter sur risques clés | • Rendre compte au Conseil",
+      "position": {
+        "x": 556,
+        "y": 132,
+        "fontSize": 12
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_8",
+      "original": "2. Plan d'audit interne (15 %)",
+      "adapted": "2. Gestion des risques",
+      "length": 22,
+      "position": {
+        "x": 556,
+        "y": 147,
+        "fontSize": 15
+      },
+      "maxChars": 24
+    },
+    {
+      "zone": "zone_9",
+      "original": "• Univers d'audit &amp; cartographie • Approche par les risques (9.4) • Validation par le Conseil (8.1)",
+      "adapted": "• Propriétaire des risques | • Décider des traitements | • Produire biens & services",
+      "position": {
+        "x": 234,
+        "y": 176,
+        "fontSize": 12
+      },
+      "maxChars": 32
+    },
+    {
+      "zone": "zone_10",
+      "original": "3. Qualité &amp; PAAQ (15 %)",
+      "adapted": "3. Contrôles intégrés",
+      "length": 21,
+      "position": {
+        "x": 234,
+        "y": 194,
+        "fontSize": 15
+      },
+      "maxChars": 26
+    },
+    {
+      "zone": "zone_11",
+      "original": "• Évaluation interne continue (12.1) • Évaluation externe tous les 5 ans (8.4) • Mesure de la performance (12.2)",
+      "adapted": "• Préventifs & détectifs | • Manuels & automatisés | • Remédiation des écarts",
+      "position": {
+        "x": 234,
+        "y": 209,
+        "fontSize": 12
+      },
+      "maxChars": 32
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a4-m1-adapted.svg",
+    "a4-m1-podia.html",
+    "a4-m1-schoolmaker.md",
+    "a4-m1-udemy.html",
+    "a4-m1-traceability.json"
+  ]
+}

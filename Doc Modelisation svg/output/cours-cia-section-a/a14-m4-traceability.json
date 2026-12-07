@@ -1,0 +1,364 @@
+{
+  "timestamp": "2026-12-06T23:51:54.653Z",
+  "kind": "cours",
+  "itemId": "A14-M4",
+  "section": {
+    "title": "Application au Risque de Crédit et Gouvernance",
+    "course": "CIA Part 1",
+    "chapter": "A14 - Réaction Audit",
+    "groupId": "A14",
+    "slideNumber": 14,
+    "itemCode": "A14.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Séquence de réaction de l’Audit sur un constat majeur",
+    "elementCount": 5,
+    "structure": "sequentielle",
+    "keywords": [
+      "dépassement",
+      "cause racine",
+      "recommandation",
+      "suivi"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (22)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (22).svg",
+    "family": "timeline",
+    "realNodes": 5,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 5 nœuds pour 5 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA Partie 2 — Les 5 Étapes Clés d'une Mission d'Audit (Normes 13 à 15)",
+      "adapted": "A14.2 — Réaction Audit (5 Temps)",
+      "length": 32,
+      "position": {
+        "x": 400,
+        "y": 34,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "ÉTAPE 01",
+      "adapted": "ÉTAPE 01",
+      "length": 8,
+      "position": {
+        "x": 122,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "ÉTAPE 02",
+      "adapted": "ÉTAPE 02",
+      "length": 8,
+      "position": {
+        "x": 262,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "ÉTAPE 03",
+      "adapted": "ÉTAPE 03",
+      "length": 8,
+      "position": {
+        "x": 402,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_4",
+      "original": "ÉTAPE 04",
+      "adapted": "ÉTAPE 04",
+      "length": 8,
+      "position": {
+        "x": 542,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_5",
+      "original": "ÉTAPE 05",
+      "adapted": "ÉTAPE 05",
+      "length": 8,
+      "position": {
+        "x": 684,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_6",
+      "original": "Prise de connaissance",
+      "adapted": "Documenter faits",
+      "length": 16,
+      "position": {
+        "x": 120,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_7",
+      "original": "Normes 13.1 &amp; 13.3",
+      "adapted": "Écarts mesurés",
+      "length": 14,
+      "position": {
+        "x": 120,
+        "y": 342,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_8",
+      "original": "Collecter les documents,",
+      "adapted": "Quantifier dossiers en",
+      "length": 22,
+      "position": {
+        "x": 120,
+        "y": 360,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_9",
+      "original": "cadrer périmètre et objectifs.",
+      "adapted": "dépassement de limites.",
+      "length": 23,
+      "position": {
+        "x": 120,
+        "y": 375,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_10",
+      "original": "Risques &amp; Programme",
+      "adapted": "Analyser causes",
+      "length": 15,
+      "position": {
+        "x": 260,
+        "y": 96,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_11",
+      "original": "Normes 13.2 à 13.6",
+      "adapted": "Défaillance 1re & 2e",
+      "length": 20,
+      "position": {
+        "x": 260,
+        "y": 114,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_12",
+      "original": "Évaluer les risques clés et",
+      "adapted": "Identifier blocage contrôle",
+      "length": 27,
+      "position": {
+        "x": 260,
+        "y": 132,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_13",
+      "original": "bâtir les tests à réaliser.",
+      "adapted": "et absence d’escalade.",
+      "length": 22,
+      "position": {
+        "x": 260,
+        "y": 147,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_14",
+      "original": "Tests &amp; Preuves terrain",
+      "adapted": "Recommander",
+      "length": 11,
+      "position": {
+        "x": 400,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_15",
+      "original": "Normes 14.1 &amp; 14.6",
+      "adapted": "Mesures correctives",
+      "length": 19,
+      "position": {
+        "x": 400,
+        "y": 342,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_16",
+      "original": "Exécuter les feuilles de test",
+      "adapted": "Restaurer contrôles sans",
+      "length": 24,
+      "position": {
+        "x": 400,
+        "y": 360,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_17",
+      "original": "et documenter les constats.",
+      "adapted": "se substituer au métier.",
+      "length": 24,
+      "position": {
+        "x": 400,
+        "y": 375,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_18",
+      "original": "FRAP &amp; Recommandations",
+      "adapted": "Rapporter Conseil",
+      "length": 17,
+      "position": {
+        "x": 540,
+        "y": 96,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_19",
+      "original": "Normes 14.2 à 14.5",
+      "adapted": "Visibilité Gouvernance",
+      "length": 22,
+      "position": {
+        "x": 540,
+        "y": 114,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_20",
+      "original": "Valider les écarts, causes,",
+      "adapted": "Informer DG et Comité",
+      "length": 21,
+      "position": {
+        "x": 540,
+        "y": 132,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_21",
+      "original": "impacts et actions d'amélioration.",
+      "adapted": "d’audit (Norme 11.3).",
+      "length": 21,
+      "position": {
+        "x": 540,
+        "y": 147,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_22",
+      "original": "Rapport &amp; Suivi",
+      "adapted": "Suivre clôture",
+      "length": 14,
+      "position": {
+        "x": 682,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_23",
+      "original": "Normes 15.1 &amp; 15.2",
+      "adapted": "Vérification 15.2",
+      "length": 17,
+      "position": {
+        "x": 682,
+        "y": 342,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_24",
+      "original": "Clôturer le rapport final et",
+      "adapted": "Tester l’efficacité réelle",
+      "length": 26,
+      "position": {
+        "x": 682,
+        "y": 360,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_25",
+      "original": "vérifier la mise en œuvre.",
+      "adapted": "des correctifs déployés.",
+      "length": 24,
+      "position": {
+        "x": 682,
+        "y": 375,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a14-m4-adapted.svg",
+    "a14-m4-podia.html",
+    "a14-m4-schoolmaker.md",
+    "a14-m4-udemy.html",
+    "a14-m4-traceability.json"
+  ]
+}

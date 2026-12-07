@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.650Z",
+  "kind": "cours",
+  "itemId": "A12-M3",
+  "section": {
+    "title": "Gestion de l’Acceptation des Risques par la Direction",
+    "course": "CIA Part 1",
+    "chapter": "A12 - Seuil tolérance",
+    "groupId": "A12",
+    "slideNumber": 12,
+    "itemCode": "A12.1",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Mécanisme du seuil de tolérance et Norme 11.5",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "tolérance",
+      "appétence",
+      "norme 11.5",
+      "acceptation"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (12)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (12).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 255,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_1",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 195,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_2",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 295,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_3",
+      "original": "Étape 1",
+      "adapted": "Seuil fixé (Conseil)",
+      "length": 20,
+      "position": {
+        "x": 295,
+        "y": 150,
+        "fontSize": 17
+      },
+      "maxChars": 28
+    },
+    {
+      "zone": "zone_4",
+      "original": "Description courte et",
+      "adapted": "Limite acceptable liée",
+      "length": 22,
+      "position": {
+        "x": 505,
+        "y": 130,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_5",
+      "original": "action clé attendue.",
+      "adapted": "à l’appétence au risque.",
+      "length": 24,
+      "position": {
+        "x": 505,
+        "y": 150,
+        "fontSize": 13
+      },
+      "maxChars": 35
+    },
+    {
+      "zone": "zone_6",
+      "original": "Étape 2",
+      "adapted": "Risque dépassé",
+      "length": 14,
+      "position": {
+        "x": 605,
+        "y": 255,
+        "fontSize": 17
+      },
+      "maxChars": 17
+    },
+    {
+      "zone": "zone_7",
+      "original": "Description courte et",
+      "adapted": "Direction accepte un",
+      "length": 20,
+      "position": {
+        "x": 605,
+        "y": 275,
+        "fontSize": 13
+      },
+      "maxChars": 22
+    },
+    {
+      "zone": "zone_8",
+      "original": "action clé attendue.",
+      "adapted": "risque > tolérance fixée.",
+      "length": 25,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_9",
+      "original": "Étape 3",
+      "adapted": "Alerte Conseil (11.5)",
+      "length": 21,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 17
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_10",
+      "original": "Description courte et",
+      "adapted": "Audit vérifie et informe",
+      "length": 24,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "action clé attendue.",
+      "adapted": "si le désaccord persiste.",
+      "length": 25,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a12-m3-adapted.svg",
+    "a12-m3-podia.html",
+    "a12-m3-schoolmaker.md",
+    "a12-m3-udemy.html",
+    "a12-m3-traceability.json"
+  ]
+}

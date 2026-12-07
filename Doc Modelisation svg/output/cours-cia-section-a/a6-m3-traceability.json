@@ -1,0 +1,195 @@
+{
+  "timestamp": "2026-12-06T23:51:54.592Z",
+  "kind": "cours",
+  "itemId": "A6-M3",
+  "section": {
+    "title": "Troisième Ligne : l’Audit Interne",
+    "course": "CIA Part 1",
+    "chapter": "A6 - Approche par les risques et accès",
+    "groupId": "A6",
+    "slideNumber": 6,
+    "itemCode": "A6.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Chaîne opérationnelle 3e ligne",
+    "elementCount": 3,
+    "structure": "sequentielle",
+    "keywords": [
+      "accès illimité",
+      "approche risques",
+      "reddition"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (11)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (11).svg",
+    "family": "timeline",
+    "realNodes": 3,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 102,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_1",
+      "original": "Phase 1",
+      "adapted": "Accès illimité",
+      "length": 14,
+      "position": {
+        "x": 128,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_2",
+      "original": "Prise de connaissance et",
+      "adapted": "Droit d’accès total garanti",
+      "length": 27,
+      "position": {
+        "x": 86,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "évaluation des risques.",
+      "adapted": "par la charte approuvée.",
+      "length": 24,
+      "position": {
+        "x": 86,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_4",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 332,
+        "y": 324,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_5",
+      "original": "Phase 2",
+      "adapted": "Plan par les risques",
+      "length": 20,
+      "position": {
+        "x": 358,
+        "y": 324,
+        "fontSize": 16
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_6",
+      "original": "Tests de terrain et collecte",
+      "adapted": "Prioriser les missions sur",
+      "length": 26,
+      "position": {
+        "x": 316,
+        "y": 354,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "des éléments probants.",
+      "adapted": "les enjeux critiques.",
+      "length": 21,
+      "position": {
+        "x": 316,
+        "y": 372,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 532,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_9",
+      "original": "Phase 3",
+      "adapted": "Reddition au Conseil",
+      "length": 20,
+      "position": {
+        "x": 558,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_10",
+      "original": "Rédaction des FRAP, rapport",
+      "adapted": "Comité d’audit informé des",
+      "length": 26,
+      "position": {
+        "x": 516,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "final et suivi des recos.",
+      "adapted": "constats et de l’efficacité.",
+      "length": 28,
+      "position": {
+        "x": 516,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a6-m3-adapted.svg",
+    "a6-m3-podia.html",
+    "a6-m3-schoolmaker.md",
+    "a6-m3-udemy.html",
+    "a6-m3-traceability.json"
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="21-comparaison-deux-cercles-6" data-nodes="2">
+  <title>21-comparaison-deux-cercles-6</title>
+  <defs><linearGradient id="g61a" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E0485A"/><stop offset="100%" stop-color="#F7A1AC"/></linearGradient>
+  <linearGradient id="g61b" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#E0485A"/><stop offset="100%" stop-color="#F7A1AC"/></linearGradient></defs>
+  <rect width="800" height="450" fill="#fff"/>
+  <polygon points="75,155 375,155 345,295 75,295" fill="url(#g61a)"/>
+  <polygon points="725,155 425,155 455,295 725,295" fill="url(#g61b)"/>
+  <circle cx="400" cy="225" r="42" fill="#fff" stroke="#FADADD" stroke-width="3"/><circle cx="400" cy="225" r="32" fill="#E0485A"/>
+  <text x="400" y="233" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">VS</text>
+  <text x="215" y="218" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Notion A</text><text x="215" y="244" text-anchor="middle" fill="#FDECEF" font-size="12">Caractéristiques à gauche</text>
+  <text x="585" y="218" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Notion B</text><text x="585" y="244" text-anchor="middle" fill="#FDECEF" font-size="12">Caractéristiques à droite</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B" letter-spacing="0.8">CIA PARTIE 3 · SUIVI DES RECOMMANDATIONS &amp; RISQUE ACCEPTÉ (NORMES 11.5 &amp; 15.2)</text>
+  <!-- Tourbillon à 6 pales courbes autour de (400,235) -->
+  <g stroke="#FFFFFF" stroke-width="2">
+    <path d="M 400 185 C 448 150 495 162 505 198 C 470 198 442 204 428 214 Z" fill="#C23044" transform="rotate(0 400 235)"/>
+    <path d="M 400 185 C 448 150 495 162 505 198 C 470 198 442 204 428 214 Z" fill="#E0485A" transform="rotate(60 400 235)"/>
+    <path d="M 400 185 C 448 150 495 162 505 198 C 470 198 442 204 428 214 Z" fill="#F06A7A" transform="rotate(120 400 235)"/>
+    <path d="M 400 185 C 448 150 495 162 505 198 C 470 198 442 204 428 214 Z" fill="#C23044" transform="rotate(180 400 235)"/>
+    <path d="M 400 185 C 448 150 495 162 505 198 C 470 198 442 204 428 214 Z" fill="#E0485A" transform="rotate(240 400 235)"/>
+    <path d="M 400 185 C 448 150 495 162 505 198 C 470 198 442 204 428 214 Z" fill="#F06A7A" transform="rotate(300 400 235)"/>
+  </g>
+  <circle cx="400" cy="235" r="46" fill="#FFFFFF" stroke="#E0485A" stroke-width="3"/>
+  <text x="400" y="226" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">SUIVI &amp;</text>
+  <text x="400" y="244" text-anchor="middle" font-size="13" font-weight="800" fill="#E0485A">IMPACT</text>
+  <!-- Connecteurs -->
+  <g stroke="#F5B7BF" stroke-width="1.5">
+    <line x1="455" y1="168" x2="548" y2="112"/><line x1="498" y1="235" x2="548" y2="235"/><line x1="455" y1="302" x2="548" y2="358"/>
+    <line x1="345" y1="302" x2="252" y2="358"/><line x1="302" y1="235" x2="252" y2="235"/><line x1="345" y1="168" x2="252" y2="112"/>
+  </g>
+  <!-- Droite -->
+  <g text-anchor="start">
+    <text x="558" y="102" font-size="13" font-weight="700" fill="#C23044">1. Plan d'action daté</text>
+    <text x="558" y="119" font-size="11" fill="#475569">Chaque reco reçoit un pilote précis</text>
+    <text x="558" y="134" font-size="11" fill="#475569">et une échéance réaliste.</text>
+    <text x="558" y="226" font-size="13" font-weight="700" fill="#E0485A">2. Relance périodique</text>
+    <text x="558" y="243" font-size="11" fill="#475569">Suivi trimestriel des retards et</text>
+    <text x="558" y="258" font-size="11" fill="#475569">tableau de bord partagé à la DG.</text>
+    <text x="558" y="350" font-size="13" font-weight="700" fill="#E0485A">3. Preuves de clôture</text>
+    <text x="558" y="367" font-size="11" fill="#475569">Une reco n'est soldée qu'après</text>
+    <text x="558" y="382" font-size="11" fill="#475569">test et preuve réelle d'application.</text>
+  </g>
+  <!-- Gauche -->
+  <g text-anchor="end">
+    <text x="242" y="102" font-size="13" font-weight="700" fill="#C23044">6. Mesure de la valeur</text>
+    <text x="242" y="119" font-size="11" fill="#475569">Montrer les risques réduits et</text>
+    <text x="242" y="134" font-size="11" fill="#475569">les pertes évitées grâce à l'audit.</text>
+    <text x="242" y="226" font-size="13" font-weight="700" fill="#E0485A">5. Escalade au Conseil (11.5)</text>
+    <text x="242" y="243" font-size="11" fill="#475569">Si le risque résiduel dépasse la</text>
+    <text x="242" y="258" font-size="11" fill="#475569">tolérance, informer le Conseil.</text>
+    <text x="242" y="350" font-size="13" font-weight="700" fill="#E0485A">4. Si la DG refuse d'agir</text>
+    <text x="242" y="367" font-size="11" fill="#475569">Discuter l'acceptation du risque</text>
+    <text x="242" y="382" font-size="11" fill="#475569">sans jamais imposer une décision.</text>
+  </g>
+</svg>

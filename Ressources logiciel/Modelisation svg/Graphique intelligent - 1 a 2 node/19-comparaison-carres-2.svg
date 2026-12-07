@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="19-comparaison-carres-2" data-nodes="2">
+  <title>19-comparaison-carres-2</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <line x1="400" y1="75" x2="400" y2="375" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="200" y="95" width="44" height="44" rx="4" fill="#E0485A"/><text x="222" y="123" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">01</text>
+  <text x="222" y="185" text-anchor="middle" fill="#E0485A" font-size="18" font-weight="700">Titre 01</text><text x="222" y="225" text-anchor="middle" fill="#64748B" font-size="13">Texte explicatif centré à gauche</text>
+  <rect x="556" y="95" width="44" height="44" rx="4" fill="#E0485A"/><text x="578" y="123" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">02</text>
+  <text x="578" y="185" text-anchor="middle" fill="#E0485A" font-size="18" font-weight="700">Titre 02</text><text x="578" y="225" text-anchor="middle" fill="#64748B" font-size="13">Texte explicatif centré à droite</text>
+</svg>

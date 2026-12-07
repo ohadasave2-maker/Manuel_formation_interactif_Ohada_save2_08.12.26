@@ -1,0 +1,149 @@
+{
+  "timestamp": "2026-12-06T23:51:54.557Z",
+  "kind": "cours",
+  "itemId": "A1-M1",
+  "section": {
+    "title": "Des Trois Lignes de Défense au Modèle des Trois Lignes",
+    "course": "CIA Part 1",
+    "chapter": "A1 - Évolution historique",
+    "groupId": "A1",
+    "slideNumber": 1,
+    "itemCode": "A1.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Évolution 2013 vs 2020 du Modèle IIA",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "2013",
+      "2020",
+      "défense",
+      "création de valeur",
+      "alignement"
+    ]
+  },
+  "selection": {
+    "svgId": "01-comparaison-deux-cercles",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/01-comparaison-deux-cercles.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Titre",
+      "adapted": "Modèle IIA",
+      "length": 10,
+      "position": {
+        "x": 170,
+        "y": 220,
+        "fontSize": 20
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_1",
+      "original": "Sujet principal",
+      "adapted": "2013 vs 2020",
+      "length": 12,
+      "position": {
+        "x": 170,
+        "y": 244,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_2",
+      "original": "Axe 01",
+      "adapted": "2013 : Défense",
+      "length": 14,
+      "position": {
+        "x": 420,
+        "y": 160,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "Premier volet",
+      "adapted": "Approche défensive",
+      "length": 18,
+      "position": {
+        "x": 520,
+        "y": 150,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_4",
+      "original": "Détail clé de l'axe 1",
+      "adapted": "Cloisonnée, centrée sur menaces",
+      "length": 31,
+      "position": {
+        "x": 520,
+        "y": 170,
+        "fontSize": 12
+      },
+      "maxChars": 36
+    },
+    {
+      "zone": "zone_5",
+      "original": "Axe 02",
+      "adapted": "2020 : 3 Lignes",
+      "length": 15,
+      "position": {
+        "x": 420,
+        "y": 300,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_6",
+      "original": "Second volet",
+      "adapted": "Création de valeur",
+      "length": 18,
+      "position": {
+        "x": 520,
+        "y": 290,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_7",
+      "original": "Détail clé de l'axe 2",
+      "adapted": "Alignement, gouvernance & agilité",
+      "length": 33,
+      "position": {
+        "x": 520,
+        "y": 310,
+        "fontSize": 12
+      },
+      "maxChars": 36
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a1-m1-adapted.svg",
+    "a1-m1-podia.html",
+    "a1-m1-schoolmaker.md",
+    "a1-m1-udemy.html",
+    "a1-m1-traceability.json"
+  ]
+}

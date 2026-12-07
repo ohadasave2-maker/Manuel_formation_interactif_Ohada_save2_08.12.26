@@ -1,0 +1,136 @@
+{
+  "timestamp": "2026-12-06T23:51:54.592Z",
+  "kind": "cours",
+  "itemId": "A7-M1",
+  "section": {
+    "title": "Rôles Respectifs de la Direction et de l’Audit",
+    "course": "CIA Part 1",
+    "chapter": "A7 - Tableau comparatif",
+    "groupId": "A7",
+    "slideNumber": 7,
+    "itemCode": "A7.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Direction vs Audit interne",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "direction",
+      "audit",
+      "juge et partie",
+      "responsabilité"
+    ]
+  },
+  "selection": {
+    "svgId": "53-comparaison-deux-cercles-16",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/53-comparaison-deux-cercles-16.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Socle central",
+      "adapted": "Complémentarité GRC",
+      "length": 19,
+      "position": {
+        "x": 400,
+        "y": 180,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_1",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 255,
+        "y": 301,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 545,
+        "y": 301,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "Dimension 1",
+      "adapted": "Direction (1re & 2e)",
+      "length": 20,
+      "position": {
+        "x": 255,
+        "y": 340,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_4",
+      "original": "Description orbite gauche",
+      "adapted": "Gère risques, conçoit & décide",
+      "length": 30,
+      "position": {
+        "x": 255,
+        "y": 360,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_5",
+      "original": "Dimension 2",
+      "adapted": "Audit interne (3e)",
+      "length": 18,
+      "position": {
+        "x": 545,
+        "y": 340,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_6",
+      "original": "Description orbite droite",
+      "adapted": "Évalue, conseille & alerte",
+      "length": 26,
+      "position": {
+        "x": 545,
+        "y": 360,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a7-m1-adapted.svg",
+    "a7-m1-podia.html",
+    "a7-m1-schoolmaker.md",
+    "a7-m1-udemy.html",
+    "a7-m1-traceability.json"
+  ]
+}

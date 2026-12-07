@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">CIA Partie 3 — Principe 9 : Planifier Stratégiquement (Normes 9.1 à 9.5)</text>
+
+  <!-- 5 Chevrons alternés au centre (y=212..256) -->
+  <polygon points="46,212 178,212 196,234 178,256 46,256 64,234" fill="#E0485A"/>
+  <polygon points="186,212 318,212 336,234 318,256 186,256 204,234" fill="#FADADD"/>
+  <polygon points="326,212 458,212 476,234 458,256 326,256 344,234" fill="#E0485A"/>
+  <polygon points="466,212 598,212 616,234 598,256 466,256 484,234" fill="#FADADD"/>
+  <polygon points="606,212 738,212 756,234 738,256 606,256 624,234" fill="#E0485A"/>
+
+  <text x="122" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Norme 9.1</text>
+  <text x="262" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C23044">Norme 9.2</text>
+  <text x="402" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Norme 9.3</text>
+  <text x="542" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C23044">Norme 9.4</text>
+  <text x="682" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Norme 9.5</text>
+
+  <!-- 9.1 (Haut x=122) -->
+  <line x1="122" y1="212" x2="122" y2="178" stroke="#E0485A" stroke-width="1.8"/>
+  <circle cx="122" cy="156" r="22" fill="#FDECEF" stroke="#E0485A" stroke-width="2"/>
+  <g transform="translate(110,144)" fill="none" stroke="#E0485A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9L12 4L20 9ZM5 18H19M7 9V18M12 9V18M17 9V18"/>
+  </g>
+  <text x="122" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Comprendre l'entité</text>
+  <text x="122" y="110" text-anchor="middle" font-size="11" fill="#475569">Gouvernance, risques majeurs</text>
+  <text x="122" y="125" text-anchor="middle" font-size="11" fill="#475569">et dispositifs de contrôle.</text>
+
+  <!-- 9.2 (Bas x=262) -->
+  <line x1="262" y1="256" x2="262" y2="290" stroke="#F06A7A" stroke-width="1.8"/>
+  <circle cx="262" cy="312" r="22" fill="#FDECEF" stroke="#F06A7A" stroke-width="2"/>
+  <g transform="translate(250,300)" fill="none" stroke="#E0485A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M18 6L12 12"/>
+  </g>
+  <text x="262" y="356" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Stratégie d'audit interne</text>
+  <text x="262" y="374" text-anchor="middle" font-size="11" fill="#475569">Définir la vision, les priorités</text>
+  <text x="262" y="389" text-anchor="middle" font-size="11" fill="#475569">et les objectifs pluriannuels.</text>
+
+  <!-- 9.3 (Haut x=402) -->
+  <line x1="402" y1="212" x2="402" y2="178" stroke="#E0485A" stroke-width="1.8"/>
+  <circle cx="402" cy="156" r="22" fill="#FDECEF" stroke="#E0485A" stroke-width="2"/>
+  <g transform="translate(390,144)" fill="none" stroke="#E0485A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9H15M9 13H15M9 17H13"/>
+  </g>
+  <text x="402" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Méthodologies</text>
+  <text x="402" y="110" text-anchor="middle" font-size="11" fill="#475569">Formaliser le manuel d'audit,</text>
+  <text x="402" y="125" text-anchor="middle" font-size="11" fill="#475569">les guides et papiers de travail.</text>
+
+  <!-- 9.4 (Bas x=542) -->
+  <line x1="542" y1="256" x2="542" y2="290" stroke="#F06A7A" stroke-width="1.8"/>
+  <circle cx="542" cy="312" r="22" fill="#FDECEF" stroke="#F06A7A" stroke-width="2"/>
+  <g transform="translate(530,300)" fill="none" stroke="#E0485A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10H20M9 3V6M15 3V6"/>
+  </g>
+  <text x="542" y="356" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Plan d'audit interne</text>
+  <text x="542" y="374" text-anchor="middle" font-size="11" fill="#475569">Prioriser les missions selon</text>
+  <text x="542" y="389" text-anchor="middle" font-size="11" fill="#475569">la cartographie des risques.</text>
+
+  <!-- 9.5 (Haut x=682) -->
+  <line x1="682" y1="212" x2="682" y2="178" stroke="#E0485A" stroke-width="1.8"/>
+  <circle cx="682" cy="156" r="22" fill="#FDECEF" stroke="#E0485A" stroke-width="2"/>
+  <g transform="translate(670,144)" fill="none" stroke="#E0485A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 11A7 7 0 0 0 7 7M7 4V7.5H10.5M5 13A7 7 0 0 0 17 17M17 20V16.5H13.5"/>
+  </g>
+  <text x="682" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Coordination</text>
+  <text x="682" y="110" text-anchor="middle" font-size="11" fill="#475569">S'appuyer sur la conformité,</text>
+  <text x="682" y="125" text-anchor="middle" font-size="11" fill="#475569">les risques et les auditeurs externes.</text>
+</svg>

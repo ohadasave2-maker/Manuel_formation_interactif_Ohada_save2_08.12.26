@@ -1,0 +1,184 @@
+{
+  "timestamp": "2026-12-06T23:51:54.609Z",
+  "kind": "cours",
+  "itemId": "A13-M1",
+  "section": {
+    "title": "Pièges et Zones Grises du Modèle",
+    "course": "CIA Part 1",
+    "chapter": "A13 - Zones grises",
+    "groupId": "A13",
+    "slideNumber": 13,
+    "itemCode": "A13.1",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Zones grises du Modèle",
+    "elementCount": 4,
+    "structure": "centralisee",
+    "keywords": [
+      "conseil",
+      "petite structure",
+      "externalisation",
+      "groupe"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (1)",
+    "templatePath": "Doc Modelisation svg/SVG-Hub/ai_studio_code (1).svg",
+    "family": "hub",
+    "realNodes": 4,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille hub compatible structure centralisee, 4 nœuds pour 4 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Concept",
+      "adapted": "Zones",
+      "length": 5,
+      "position": {
+        "x": 175,
+        "y": 220,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Grises",
+      "length": 6,
+      "position": {
+        "x": 175,
+        "y": 244,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 83,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_3",
+      "original": "Premier pilier du thème",
+      "adapted": "Missions de conseil (A13.2)",
+      "length": 27,
+      "position": {
+        "x": 370,
+        "y": 83,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_4",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Conseiller sans jamais approuver ni diriger.",
+      "length": 44,
+      "position": {
+        "x": 370,
+        "y": 116,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_5",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 213,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_6",
+      "original": "Deuxième pilier du thème",
+      "adapted": "Petites structures (A13.3)",
+      "length": 26,
+      "position": {
+        "x": 370,
+        "y": 213,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_7",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "Cumul 1re/2e possible ; sauvegarde si cumul audit.",
+      "length": 50,
+      "position": {
+        "x": 370,
+        "y": 246,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 730,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 86
+    },
+    {
+      "zone": "zone_9",
+      "original": "Troisième pilier du thème",
+      "adapted": "Externalisation & Groupe",
+      "length": 24,
+      "position": {
+        "x": 370,
+        "y": 343,
+        "fontSize": 15
+      },
+      "maxChars": 45
+    },
+    {
+      "zone": "zone_10",
+      "original": "Ajoutez ici une explication synthétique et concrète pour l'apprenant.",
+      "adapted": "RAI responsable ; cohérence entités et groupe.",
+      "length": 46,
+      "position": {
+        "x": 370,
+        "y": 376,
+        "fontSize": 13
+      },
+      "maxChars": 52
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a13-m1-adapted.svg",
+    "a13-m1-podia.html",
+    "a13-m1-schoolmaker.md",
+    "a13-m1-udemy.html",
+    "a13-m1-traceability.json"
+  ]
+}

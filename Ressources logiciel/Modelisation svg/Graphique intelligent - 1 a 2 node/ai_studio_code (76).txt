@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="70" y="75" width="310" height="205" fill="#E2E8F0"/><text x="225" y="180" text-anchor="middle" fill="#64748B" font-size="14" font-weight="700">Visuel 01</text>
+  <rect x="70" y="280" width="310" height="95" fill="#F1F5F9"/><text x="95" y="320" fill="#1E293B" font-size="16" font-weight="700">Titre 01</text><text x="95" y="346" fill="#64748B" font-size="12">Pied clair</text>
+  <rect x="420" y="75" width="310" height="205" fill="#CBD5E1"/><text x="575" y="180" text-anchor="middle" fill="#475569" font-size="14" font-weight="700">Visuel 02</text>
+  <rect x="420" y="280" width="310" height="95" fill="#E0485A"/><text x="445" y="320" fill="#fff" font-size="16" font-weight="700">Titre 02</text><text x="445" y="346" fill="#FDECEF" font-size="12">Pied corail</text

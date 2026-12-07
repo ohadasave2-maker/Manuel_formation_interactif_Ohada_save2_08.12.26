@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="28-schema-rectangles-4" data-nodes="2">
+  <title>28-schema-rectangles-4</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <polygon points="100,75 405,75 370,375 65,375" fill="#E0485A"/>
+  <text x="125" y="140" fill="#fff" font-size="28" font-weight="800">01</text>
+  <text x="115" y="205" fill="#fff" font-size="17" font-weight="700">Volet 01</text><text x="110" y="235" fill="#FDECEF" font-size="13">Description inclinée gauche</text>
+  <polygon points="430,75 735,75 700,375 395,375" fill="#F1F5F9"/>
+  <text x="695" y="140" text-anchor="end" fill="#1E293B" font-size="28" font-weight="800">02</text>
+  <text x="445" y="205" fill="#1E293B" font-size="17" font-weight="700">Volet 02</text><text x="440" y="235" fill="#64748B" font-size="13">Description inclinée droite</text>
+</svg>

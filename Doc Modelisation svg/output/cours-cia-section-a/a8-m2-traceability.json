@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-06T23:51:54.597Z",
+  "kind": "cours",
+  "itemId": "A8-M2",
+  "section": {
+    "title": "Indépendance de l’Audit vis-à-vis de la Direction",
+    "course": "CIA Part 1",
+    "chapter": "A8 - Double rattachement",
+    "groupId": "A8",
+    "slideNumber": 8,
+    "itemCode": "A8.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Double rattachement du RAI",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "fonctionnel",
+      "administratif",
+      "rai",
+      "conseil"
+    ]
+  },
+  "selection": {
+    "svgId": "11-comparaison-deux-cercles-3",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/11-comparaison-deux-cercles-3.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 115,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "Titre 01",
+      "adapted": "Rattachement fonctionnel (Conseil)",
+      "length": 34,
+      "position": {
+        "x": 150,
+        "y": 141,
+        "fontSize": 18
+      },
+      "maxChars": 46
+    },
+    {
+      "zone": "zone_2",
+      "original": "Description synthétique de l'article 1.",
+      "adapted": "Charte, plan d’audit, budget et nomination du RAI.",
+      "length": 50,
+      "position": {
+        "x": 95,
+        "y": 195,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 470,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_4",
+      "original": "Titre 02",
+      "adapted": "Rattachement admin. (DG)",
+      "length": 24,
+      "position": {
+        "x": 505,
+        "y": 141,
+        "fontSize": 18
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_5",
+      "original": "Description synthétique de l'article 2.",
+      "adapted": "Logistique, paie, RH sans interférence.",
+      "length": 39,
+      "position": {
+        "x": 450,
+        "y": 195,
+        "fontSize": 13
+      },
+      "maxChars": 42
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a8-m2-adapted.svg",
+    "a8-m2-podia.html",
+    "a8-m2-schoolmaker.md",
+    "a8-m2-udemy.html",
+    "a8-m2-traceability.json"
+  ]
+}

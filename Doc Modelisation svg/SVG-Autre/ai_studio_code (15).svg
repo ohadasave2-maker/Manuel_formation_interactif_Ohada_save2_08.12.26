@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="g-3n02" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F06A7A"/><stop offset="100%" stop-color="#C23044"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <!-- Cercles concentriques de socle -->
+  <ellipse cx="400" cy="355" rx="220" ry="44" fill="#FDECEF" fill-opacity="0.55" stroke="#FADADD" stroke-width="1.5"/>
+  <ellipse cx="400" cy="355" rx="165" ry="30" fill="none" stroke="#F5B7BF" stroke-width="1.5"/>
+
+  <!-- 3 panneaux ascendants en perspective -->
+  <polygon points="274,230 336,202 336,348 274,348" fill="url(#g-3n02)"/>
+  <polygon points="366,178 432,146 432,348 366,348" fill="url(#g-3n02)"/>
+  <polygon points="462,120 532,84 532,348 462,348" fill="url(#g-3n02)"/>
+
+  <text x="305" y="294" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">01</text>
+  <text x="399" y="264" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">02</text>
+  <text x="497" y="234" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">03</text>
+
+  <!-- Lignes de rappel -->
+  <polyline points="274,244 218,244" stroke="#E0485A" stroke-width="1.5" fill="none"/>
+  <polyline points="366,178 218,178" stroke="#E0485A" stroke-width="1.5" fill="none"/>
+  <polyline points="532,135 588,135" stroke="#E0485A" stroke-width="1.5" fill="none"/>
+
+  <text x="206" y="172" text-anchor="end" font-size="15" font-weight="700" fill="#E0485A">Niveau 2</text>
+  <text x="206" y="192" text-anchor="end" font-size="12.5" fill="#64748B">Progression intermédiaire.</text>
+
+  <text x="206" y="242" text-anchor="end" font-size="15" font-weight="700" fill="#E0485A">Niveau 1</text>
+  <text x="206" y="262" text-anchor="end" font-size="12.5" fill="#64748B">Socle de base.</text>
+
+  <text x="600" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#E0485A">Niveau 3</text>
+  <text x="600" y="152" text-anchor="start" font-size="12.5" fill="#64748B">Maturité maximale.</text>
+</svg>

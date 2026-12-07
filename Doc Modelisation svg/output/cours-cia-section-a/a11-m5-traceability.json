@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-06T23:51:54.648Z",
+  "kind": "cours",
+  "itemId": "A11-M5",
+  "section": {
+    "title": "Formalisation par la Charte et le Mandat d’Audit",
+    "course": "CIA Part 1",
+    "chapter": "A11 - Rôle DG",
+    "groupId": "A11",
+    "slideNumber": 11,
+    "itemCode": "A11.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Conseil (source d’autorité) vs DG (facilitateur)",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "direction générale",
+      "facilitateur",
+      "conseil",
+      "autorité"
+    ]
+  },
+  "selection": {
+    "svgId": "35-comparaison-deux-cercles-9",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/35-comparaison-deux-cercles-9.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 1,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 150,
+        "y": 156,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "Premier principe",
+      "adapted": "Conseil : Source de l’autorité",
+      "length": 30,
+      "position": {
+        "x": 215,
+        "y": 142,
+        "fontSize": 17
+      },
+      "maxChars": 49
+    },
+    {
+      "zone": "zone_2",
+      "original": "Description complète dans la barre claire supérieure.",
+      "adapted": "Approuve charte (6.2), nomme le RAI et protège l’audit.",
+      "length": 55,
+      "position": {
+        "x": 215,
+        "y": 168,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 150,
+        "y": 306,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_4",
+      "original": "Second principe",
+      "adapted": "DG : Facilitateur opérationnel",
+      "length": 30,
+      "position": {
+        "x": 215,
+        "y": 292,
+        "fontSize": 17
+      },
+      "maxChars": 49
+    },
+    {
+      "zone": "zone_5",
+      "original": "Description complète dans la barre pleine inférieure.",
+      "adapted": "Diffuse charte, alloue budget/RH et rappelle la coopération.",
+      "length": 60,
+      "position": {
+        "x": 215,
+        "y": 318,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a11-m5-adapted.svg",
+    "a11-m5-podia.html",
+    "a11-m5-schoolmaker.md",
+    "a11-m5-udemy.html",
+    "a11-m5-traceability.json"
+  ]
+}

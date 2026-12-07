@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="30-comparaison-carres-4" data-nodes="2">
+  <title>30-comparaison-carres-4</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="115" y="55" width="250" height="340" rx="125" fill="#FDECEF"/>
+  <text x="240" y="160" text-anchor="middle" fill="#E0485A" font-size="18" font-weight="700">Titre 01</text><text x="240" y="200" text-anchor="middle" fill="#64748B" font-size="13">Contenu capsule pastel</text>
+  <rect x="435" y="55" width="250" height="340" rx="125" fill="#E0485A"/>
+  <text x="560" y="160" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Titre 02</text><text x="560" y="200" text-anchor="middle" fill="#FDECEF" font-size="13">Contenu capsule corail</text>
+</svg>

@@ -1,0 +1,208 @@
+{
+  "timestamp": "2026-12-06T23:51:54.669Z",
+  "kind": "qcm",
+  "itemId": "QCM10-REP",
+  "section": {
+    "title": "CIA Partie 1 · Section D — Triangle de la fraude",
+    "course": "CIA Part 1",
+    "chapter": "QCM 10 - Triangle de la fraude",
+    "groupId": "D-Q10",
+    "slideNumber": null,
+    "itemCode": "D-Q10",
+    "qcmCorrectKey": "B"
+  },
+  "analysis": {
+    "concept": "Les 3 composantes du Triangle de la fraude (Cressey)",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "pression",
+      "opportunité",
+      "rationalisation",
+      "cressey"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (3)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (3).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Noyau",
+      "adapted": "Triangle",
+      "length": 8,
+      "position": {
+        "x": 400,
+        "y": 238,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Fraude (B)",
+      "length": 10,
+      "position": {
+        "x": 400,
+        "y": 259,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 400,
+        "y": 134,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 300,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 500,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_5",
+      "original": "Sommet 1 — Titre clé",
+      "adapted": "Pression (Besoin) — Rép. B",
+      "length": 26,
+      "position": {
+        "x": 400,
+        "y": 60,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_6",
+      "original": "Expliquez ici le premier pilier structurant.",
+      "adapted": "Motivation financière ou cible intenable.",
+      "length": 41,
+      "position": {
+        "x": 400,
+        "y": 82,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_7",
+      "original": "Sommet 2 — Titre clé",
+      "adapted": "Opportunité",
+      "length": 11,
+      "position": {
+        "x": 248,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_8",
+      "original": "Expliquez ici le deuxième",
+      "adapted": "Faille de contrôle interne",
+      "length": 26,
+      "position": {
+        "x": 248,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_9",
+      "original": "pilier complémentaire.",
+      "adapted": "permettant de passer à l’acte.",
+      "length": 30,
+      "position": {
+        "x": 248,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_10",
+      "original": "Sommet 3 — Titre clé",
+      "adapted": "Rationalisation",
+      "length": 15,
+      "position": {
+        "x": 552,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_11",
+      "original": "Expliquez ici le troisième",
+      "adapted": "Justification morale de",
+      "length": 23,
+      "position": {
+        "x": 552,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_12",
+      "original": "pilier complémentaire.",
+      "adapted": "l’acte par l’auteur.",
+      "length": 20,
+      "position": {
+        "x": 552,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "qcm10-rep-adapted.svg",
+    "qcm10-rep-podia.html",
+    "qcm10-rep-schoolmaker.md",
+    "qcm10-rep-udemy.html",
+    "qcm10-rep-traceability.json"
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-12-06T23:51:54.662Z",
+  "kind": "qcm",
+  "itemId": "QCM02-REP",
+  "section": {
+    "title": "CIA Partie 1 · Section D — Triangle de la fraude",
+    "course": "CIA Part 1",
+    "chapter": "QCM 02 - Erreur vs Fraude",
+    "groupId": "D-Q02",
+    "slideNumber": null,
+    "itemCode": "D-Q02",
+    "qcmCorrectKey": "D"
+  },
+  "analysis": {
+    "concept": "Erreur involontaire vs Fraude (Norme 4.3)",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "erreur",
+      "inattention",
+      "intention",
+      "norme 4.3"
+    ]
+  },
+  "selection": {
+    "svgId": "01-comparaison-deux-cercles",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/01-comparaison-deux-cercles.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Titre",
+      "adapted": "QCM 02",
+      "length": 6,
+      "position": {
+        "x": 170,
+        "y": 220,
+        "fontSize": 20
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_1",
+      "original": "Sujet principal",
+      "adapted": "Norme 4.3",
+      "length": 9,
+      "position": {
+        "x": 170,
+        "y": 244,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_2",
+      "original": "Axe 01",
+      "adapted": "Rép. D : Erreur",
+      "length": 15,
+      "position": {
+        "x": 420,
+        "y": 160,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "Premier volet",
+      "adapted": "Double saisie fortuite",
+      "length": 22,
+      "position": {
+        "x": 520,
+        "y": 150,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_4",
+      "original": "Détail clé de l'axe 1",
+      "adapted": "Aucune intention ni gain recherché",
+      "length": 34,
+      "position": {
+        "x": 520,
+        "y": 170,
+        "fontSize": 12
+      },
+      "maxChars": 36
+    },
+    {
+      "zone": "zone_5",
+      "original": "Axe 02",
+      "adapted": "Pas une fraude",
+      "length": 14,
+      "position": {
+        "x": 420,
+        "y": 300,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_6",
+      "original": "Second volet",
+      "adapted": "Fraude = Intention",
+      "length": 18,
+      "position": {
+        "x": 520,
+        "y": 290,
+        "fontSize": 14
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_7",
+      "original": "Détail clé de l'axe 2",
+      "adapted": "Exige tromperie volontaire prouvée",
+      "length": 34,
+      "position": {
+        "x": 520,
+        "y": 310,
+        "fontSize": 12
+      },
+      "maxChars": 36
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "qcm02-rep-adapted.svg",
+    "qcm02-rep-podia.html",
+    "qcm02-rep-schoolmaker.md",
+    "qcm02-rep-udemy.html",
+    "qcm02-rep-traceability.json"
+  ]
+}

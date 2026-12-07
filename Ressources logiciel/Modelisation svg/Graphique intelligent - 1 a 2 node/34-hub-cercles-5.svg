@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="34-hub-cercles-5" data-nodes="2">
+  <title>34-hub-cercles-5</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <ellipse cx="400" cy="225" rx="310" ry="155" fill="none" stroke="#F5B7BF" stroke-width="2"/>
+  <circle cx="400" cy="225" r="76" fill="#E0485A" stroke="#FDECEF" stroke-width="10"/>
+  <text x="400" y="220" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Titre</text><text x="400" y="242" text-anchor="middle" fill="#FDECEF" font-size="12">Pivot</text>
+  <circle cx="90" cy="225" r="22" fill="#E0485A"/><text x="90" y="230" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">01</text>
+  <circle cx="710" cy="225" r="22" fill="#E0485A"/><text x="710" y="230" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">02</text>
+  <text x="130" y="218" fill="#E0485A" font-size="15" font-weight="700">Pôle gauche</text><text x="130" y="240" fill="#64748B" font-size="12">Texte explicatif 01</text>
+  <text x="670" y="218" text-anchor="end" fill="#E0485A" font-size="15" font-weight="700">Pôle droit</text><text x="670" y="240" text-anchor="end" fill="#64748B" font-size="12">Texte explicatif 02</text>
+</svg>

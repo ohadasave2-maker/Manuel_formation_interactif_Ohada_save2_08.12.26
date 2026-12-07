@@ -1,0 +1,280 @@
+{
+  "timestamp": "2026-12-06T23:51:54.667Z",
+  "kind": "qcm",
+  "itemId": "QCM08-REP",
+  "section": {
+    "title": "CIA Partie 1 · Section D — Triangle de la fraude",
+    "course": "CIA Part 1",
+    "chapter": "QCM 08 - Planification et Norme 13.2",
+    "groupId": "D-Q08",
+    "slideNumber": null,
+    "itemCode": "D-Q08",
+    "qcmCorrectKey": "A"
+  },
+  "analysis": {
+    "concept": "Évaluation du risque de fraude en planification (Norme 13.2)",
+    "elementCount": 4,
+    "structure": "hierarchique",
+    "keywords": [
+      "norme 13.2",
+      "planification",
+      "achats",
+      "risque fraude"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (18)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (18).svg",
+    "family": "pyramide",
+    "realNodes": 4,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 4 nœuds pour 4 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA PARTIE 2",
+      "adapted": "QCM 08 · N.13.2",
+      "length": 15,
+      "position": {
+        "x": 40,
+        "y": 38,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_1",
+      "original": "Conduite d'une mission d'audit interne (Normes 13, 14 &amp; 15)",
+      "adapted": "Réponse A : Risque de fraude en planification",
+      "length": 45,
+      "position": {
+        "x": 40,
+        "y": 58,
+        "fontSize": 18
+      },
+      "maxChars": 46
+    },
+    {
+      "zone": "zone_2",
+      "original": "1",
+      "adapted": "1",
+      "length": 1,
+      "position": {
+        "x": 332,
+        "y": 147,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "2",
+      "adapted": "2",
+      "length": 1,
+      "position": {
+        "x": 245,
+        "y": 118,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_4",
+      "original": "3",
+      "adapted": "3",
+      "length": 1,
+      "position": {
+        "x": 245,
+        "y": 147,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_5",
+      "original": "Préparation",
+      "adapted": "Contexte Achats",
+      "length": 15,
+      "position": {
+        "x": 468,
+        "y": 147,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_6",
+      "original": "Normes 13.1 à 13.6",
+      "adapted": "Comprendre l’activité",
+      "length": 21,
+      "position": {
+        "x": 555,
+        "y": 118,
+        "fontSize": 12
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_7",
+      "original": "Prise de connaissance, risques,",
+      "adapted": "Identifier fournisseurs,",
+      "length": 24,
+      "position": {
+        "x": 555,
+        "y": 147,
+        "fontSize": 12.5
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_8",
+      "original": "périmètre &amp; programme de travail.",
+      "adapted": "appels d’offres et seuils.",
+      "length": 26,
+      "position": {
+        "x": 332,
+        "y": 283,
+        "fontSize": 12.5
+      },
+      "maxChars": 53
+    },
+    {
+      "zone": "zone_9",
+      "original": "Réalisation",
+      "adapted": "Risques de fraude",
+      "length": 17,
+      "position": {
+        "x": 245,
+        "y": 262,
+        "fontSize": 16
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_10",
+      "original": "Normes 14.1, 14.2 &amp; 14.6",
+      "adapted": "Évaluation (Rép. A)",
+      "length": 19,
+      "position": {
+        "x": 245,
+        "y": 291,
+        "fontSize": 12
+      },
+      "maxChars": 34
+    },
+    {
+      "zone": "zone_11",
+      "original": "Tests de contrôle, feuilles de",
+      "adapted": "Cibler collusion, fausses",
+      "length": 25,
+      "position": {
+        "x": 468,
+        "y": 283,
+        "fontSize": 12.5
+      },
+      "maxChars": 53
+    },
+    {
+      "zone": "zone_12",
+      "original": "couverture &amp; preuves documentées.",
+      "adapted": "factures et conflits cachés.",
+      "length": 28,
+      "position": {
+        "x": 555,
+        "y": 262,
+        "fontSize": 12.5
+      },
+      "maxChars": 30
+    },
+    {
+      "zone": "zone_13",
+      "original": "Conclusion",
+      "adapted": "Programme de tests",
+      "length": 18,
+      "position": {
+        "x": 555,
+        "y": 291,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_14",
+      "original": "Normes 14.3 à 15.2",
+      "adapted": "Tests proportionnés",
+      "length": 19,
+      "position": {
+        "x": 60,
+        "y": 387,
+        "fontSize": 12
+      },
+      "maxChars": 69
+    },
+    {
+      "zone": "zone_15",
+      "original": "FRAP, réunion de clôture, rapport",
+      "adapted": "Définir contrôles ciblés",
+      "length": 24,
+      "position": {
+        "x": 60,
+        "y": 408,
+        "fontSize": 12.5
+      },
+      "maxChars": 66
+    },
+    {
+      "zone": "zone_16",
+      "original": "final &amp; suivi des recommandations.",
+      "adapted": "sans enquête systématique.",
+      "length": 26,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 12.5
+      },
+      "maxChars": 34
+    },
+    {
+      "zone": "zone_17",
+      "original": "Exemple caisse :",
+      "adapted": "Réflexe N.13.2 :",
+      "length": 16,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 12.5
+      },
+      "maxChars": 34
+    },
+    {
+      "zone": "zone_18",
+      "original": "1. Cibler les écarts d'inventaire → 2. Recompter et rapprocher les PV → 3. Rédiger la FRAP et suivre l'action.",
+      "adapted": "Intégrer le risque fraude achats.",
+      "length": 33,
+      "position": {
+        "x": null,
+        "y": null,
+        "fontSize": 12.5
+      },
+      "maxChars": 34
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "qcm08-rep-adapted.svg",
+    "qcm08-rep-podia.html",
+    "qcm08-rep-schoolmaker.md",
+    "qcm08-rep-udemy.html",
+    "qcm08-rep-traceability.json"
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "timestamp": "2026-12-06T23:51:54.600Z",
+  "kind": "cours",
+  "itemId": "A10-M1",
+  "section": {
+    "title": "Coordination avec les Autres Prestataires d’Assurance",
+    "course": "CIA Part 1",
+    "chapter": "A10 - Carte d’assurance",
+    "groupId": "A10",
+    "slideNumber": 10,
+    "itemCode": "A10.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Procédure de carte d’assurance",
+    "elementCount": 5,
+    "structure": "sequentielle",
+    "keywords": [
+      "carte assurance",
+      "norme 9.5",
+      "doublons",
+      "lacunes"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (22)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (22).svg",
+    "family": "timeline",
+    "realNodes": 5,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 5 nœuds pour 5 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "CIA Partie 2 — Les 5 Étapes Clés d'une Mission d'Audit (Normes 13 à 15)",
+      "adapted": "Norme 9.5 — Carte d’Assurance (5)",
+      "length": 33,
+      "position": {
+        "x": 400,
+        "y": 34,
+        "fontSize": 18
+      },
+      "maxChars": 37
+    },
+    {
+      "zone": "zone_1",
+      "original": "ÉTAPE 01",
+      "adapted": "ÉTAPE 01",
+      "length": 8,
+      "position": {
+        "x": 122,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_2",
+      "original": "ÉTAPE 02",
+      "adapted": "ÉTAPE 02",
+      "length": 8,
+      "position": {
+        "x": 262,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_3",
+      "original": "ÉTAPE 03",
+      "adapted": "ÉTAPE 03",
+      "length": 8,
+      "position": {
+        "x": 402,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_4",
+      "original": "ÉTAPE 04",
+      "adapted": "ÉTAPE 04",
+      "length": 8,
+      "position": {
+        "x": 542,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_5",
+      "original": "ÉTAPE 05",
+      "adapted": "ÉTAPE 05",
+      "length": 8,
+      "position": {
+        "x": 684,
+        "y": 235,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_6",
+      "original": "Prise de connaissance",
+      "adapted": "Risques majeurs",
+      "length": 15,
+      "position": {
+        "x": 120,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_7",
+      "original": "Normes 13.1 &amp; 13.3",
+      "adapted": "Base univers d’audit",
+      "length": 20,
+      "position": {
+        "x": 120,
+        "y": 342,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_8",
+      "original": "Collecter les documents,",
+      "adapted": "Recenser les risques clés",
+      "length": 25,
+      "position": {
+        "x": 120,
+        "y": 360,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_9",
+      "original": "cadrer périmètre et objectifs.",
+      "adapted": "et processus critiques.",
+      "length": 23,
+      "position": {
+        "x": 120,
+        "y": 375,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_10",
+      "original": "Risques &amp; Programme",
+      "adapted": "Prestataires",
+      "length": 12,
+      "position": {
+        "x": 260,
+        "y": 96,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_11",
+      "original": "Normes 13.2 à 13.6",
+      "adapted": "Internes & externes",
+      "length": 19,
+      "position": {
+        "x": 260,
+        "y": 114,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_12",
+      "original": "Évaluer les risques clés et",
+      "adapted": "Lister 1re/2e lignes, CAC,",
+      "length": 26,
+      "position": {
+        "x": 260,
+        "y": 132,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_13",
+      "original": "bâtir les tests à réaliser.",
+      "adapted": "régulateurs, certificateurs.",
+      "length": 28,
+      "position": {
+        "x": 260,
+        "y": 147,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_14",
+      "original": "Tests &amp; Preuves terrain",
+      "adapted": "Couverture réelle",
+      "length": 17,
+      "position": {
+        "x": 400,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_15",
+      "original": "Normes 14.1 &amp; 14.6",
+      "adapted": "Qualité & périmètre",
+      "length": 19,
+      "position": {
+        "x": 400,
+        "y": 342,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_16",
+      "original": "Exécuter les feuilles de test",
+      "adapted": "Évaluer fréquence, portée",
+      "length": 25,
+      "position": {
+        "x": 400,
+        "y": 360,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_17",
+      "original": "et documenter les constats.",
+      "adapted": "et fiabilité des travaux.",
+      "length": 25,
+      "position": {
+        "x": 400,
+        "y": 375,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_18",
+      "original": "FRAP &amp; Recommandations",
+      "adapted": "Doublons & lacunes",
+      "length": 18,
+      "position": {
+        "x": 540,
+        "y": 96,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_19",
+      "original": "Normes 14.2 à 14.5",
+      "adapted": "Analyse des écarts",
+      "length": 18,
+      "position": {
+        "x": 540,
+        "y": 114,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_20",
+      "original": "Valider les écarts, causes,",
+      "adapted": "Repérer sur-sollicitations",
+      "length": 26,
+      "position": {
+        "x": 540,
+        "y": 132,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_21",
+      "original": "impacts et actions d'amélioration.",
+      "adapted": "et zones non couvertes.",
+      "length": 23,
+      "position": {
+        "x": 540,
+        "y": 147,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_22",
+      "original": "Rapport &amp; Suivi",
+      "adapted": "Ajuster le plan",
+      "length": 15,
+      "position": {
+        "x": 682,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_23",
+      "original": "Normes 15.1 &amp; 15.2",
+      "adapted": "Assurance combinée",
+      "length": 18,
+      "position": {
+        "x": 682,
+        "y": 342,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_24",
+      "original": "Clôturer le rapport final et",
+      "adapted": "Cibler les missions d’audit",
+      "length": 27,
+      "position": {
+        "x": 682,
+        "y": 360,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    },
+    {
+      "zone": "zone_25",
+      "original": "vérifier la mise en œuvre.",
+      "adapted": "et informer le Conseil.",
+      "length": 23,
+      "position": {
+        "x": 682,
+        "y": 375,
+        "fontSize": 11
+      },
+      "maxChars": 60
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a10-m1-adapted.svg",
+    "a10-m1-podia.html",
+    "a10-m1-schoolmaker.md",
+    "a10-m1-udemy.html",
+    "a10-m1-traceability.json"
+  ]
+}

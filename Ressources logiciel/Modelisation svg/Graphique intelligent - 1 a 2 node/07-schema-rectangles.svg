@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="07-schema-rectangles" data-nodes="2">
+  <title>07-schema-rectangles</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <line x1="70" y1="130" x2="375" y2="130" stroke="#E0485A" stroke-width="4"/><line x1="425" y1="130" x2="730" y2="130" stroke="#E0485A" stroke-width="4"/>
+  <text x="70" y="175" fill="#E0485A" font-size="20" font-weight="700">Titre 01</text><text x="70" y="210" fill="#64748B" font-size="14">Explication claire du premier concept.</text><text x="70" y="234" fill="#64748B" font-size="14">Idéal pour opposer deux notions clés.</text>
+  <text x="425" y="175" fill="#E0485A" font-size="20" font-weight="700">Titre 02</text><text x="425" y="210" fill="#64748B" font-size="14">Explication claire du second concept.</text><text x="425" y="234" fill="#64748B" font-size="14">Mise en page épurée à fort contraste.</text>
+</svg>

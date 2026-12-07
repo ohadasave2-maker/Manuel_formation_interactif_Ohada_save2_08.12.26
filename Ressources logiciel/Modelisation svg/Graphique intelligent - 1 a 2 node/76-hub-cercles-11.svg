@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="76-hub-cercles-11" data-nodes="2">
+  <title>76-hub-cercles-11</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <line x1="250" y1="225" x2="550" y2="225" stroke="#FADADD" stroke-width="2"/>
+  <circle cx="400" cy="225" r="78" fill="#E0485A"/><text x="400" y="220" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Titre</text><text x="400" y="242" text-anchor="middle" fill="#FDECEF" font-size="13">central</text>
+  <circle cx="275" cy="225" r="22" fill="#E0485A" stroke="#fff" stroke-width="4"/><text x="275" y="230" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">01</text>
+  <circle cx="525" cy="225" r="22" fill="#E0485A" stroke="#fff" stroke-width="4"/><text x="525" y="230" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">02</text>
+  <text x="230" y="218" text-anchor="end" fill="#1E293B" font-size="16" font-weight="700">Concept 01</text><text x="230" y="240" text-anchor="end" fill="#64748B" font-size="12">Explication courte à gauche</text>
+  <text x="570" y="218" text-anchor="start" fill="#1E293B" font-size="16" font-weight="700">Concept 02</text><text x="570" y="240" text-anchor="start" fill="#64748B" font-size="12">Explication courte à droite</text>
+</svg>

@@ -1,0 +1,208 @@
+{
+  "timestamp": "2026-12-06T23:51:54.647Z",
+  "kind": "cours",
+  "itemId": "A11-M3",
+  "section": {
+    "title": "Formalisation par la Charte et le Mandat d’Audit",
+    "course": "CIA Part 1",
+    "chapter": "A11 - Traduction Modèle",
+    "groupId": "A11",
+    "slideNumber": 11,
+    "itemCode": "A11.2",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Rôle de la charte dans l’ancrage du Modèle",
+    "elementCount": 3,
+    "structure": "hierarchique",
+    "keywords": [
+      "charte",
+      "positionnement",
+      "accès",
+      "coopération"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (3)",
+    "templatePath": "Doc Modelisation svg/SVG-Pyramide/ai_studio_code (3).svg",
+    "family": "pyramide",
+    "realNodes": 3,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille pyramide compatible structure hierarchique, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Noyau",
+      "adapted": "Charte",
+      "length": 6,
+      "position": {
+        "x": 400,
+        "y": 238,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_1",
+      "original": "Central",
+      "adapted": "Ancrage IIA",
+      "length": 11,
+      "position": {
+        "x": 400,
+        "y": 259,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 400,
+        "y": 134,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 300,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 500,
+        "y": 312,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_5",
+      "original": "Sommet 1 — Titre clé",
+      "adapted": "Positionnement & Conseil",
+      "length": 24,
+      "position": {
+        "x": 400,
+        "y": 60,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_6",
+      "original": "Expliquez ici le premier pilier structurant.",
+      "adapted": "3e ligne indépendante rattachée au Conseil.",
+      "length": 43,
+      "position": {
+        "x": 400,
+        "y": 82,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_7",
+      "original": "Sommet 2 — Titre clé",
+      "adapted": "Limites & Accès",
+      "length": 15,
+      "position": {
+        "x": 248,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_8",
+      "original": "Expliquez ici le deuxième",
+      "adapted": "Hors gestion directionnelle",
+      "length": 27,
+      "position": {
+        "x": 248,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_9",
+      "original": "pilier complémentaire.",
+      "adapted": "et accès illimité garanti.",
+      "length": 26,
+      "position": {
+        "x": 248,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_10",
+      "original": "Sommet 3 — Titre clé",
+      "adapted": "Coopération & Suivi",
+      "length": 19,
+      "position": {
+        "x": 552,
+        "y": 302,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_11",
+      "original": "Expliquez ici le troisième",
+      "adapted": "Règles d’alignement avec",
+      "length": 24,
+      "position": {
+        "x": 552,
+        "y": 324,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_12",
+      "original": "pilier complémentaire.",
+      "adapted": "direction et 2e ligne.",
+      "length": 22,
+      "position": {
+        "x": 552,
+        "y": 342,
+        "fontSize": 13
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a11-m3-adapted.svg",
+    "a11-m3-podia.html",
+    "a11-m3-schoolmaker.md",
+    "a11-m3-udemy.html",
+    "a11-m3-traceability.json"
+  ]
+}

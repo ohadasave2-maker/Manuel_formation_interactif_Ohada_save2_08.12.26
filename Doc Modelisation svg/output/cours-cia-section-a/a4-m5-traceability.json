@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-06T23:51:54.627Z",
+  "kind": "cours",
+  "itemId": "A4-M5",
+  "section": {
+    "title": "Première Ligne : Opérations et Maîtrise des Risques",
+    "course": "CIA Part 1",
+    "chapter": "A4 - Contrôles intégrés",
+    "groupId": "A4",
+    "slideNumber": 4,
+    "itemCode": "A4.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Typologie des contrôles de 1re ligne",
+    "elementCount": 3,
+    "structure": "sequentielle",
+    "keywords": [
+      "préventifs",
+      "détectifs",
+      "correctifs",
+      "contrôles"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (11)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (11).svg",
+    "family": "timeline",
+    "realNodes": 3,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 102,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_1",
+      "original": "Phase 1",
+      "adapted": "Contrôles Préventifs",
+      "length": 20,
+      "position": {
+        "x": 128,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 52
+    },
+    {
+      "zone": "zone_2",
+      "original": "Prise de connaissance et",
+      "adapted": "Empêchent erreur ou fraude avant survenance :",
+      "length": 45,
+      "position": {
+        "x": 86,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "évaluation des risques.",
+      "adapted": "habilitations, autorisation préalable, séparation tâches.",
+      "length": 57,
+      "position": {
+        "x": 86,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_4",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 332,
+        "y": 324,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_5",
+      "original": "Phase 2",
+      "adapted": "Contrôles Détectifs",
+      "length": 19,
+      "position": {
+        "x": 358,
+        "y": 324,
+        "fontSize": 16
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_6",
+      "original": "Tests de terrain et collecte",
+      "adapted": "Repèrent anomalies après exécution :",
+      "length": 36,
+      "position": {
+        "x": 316,
+        "y": 354,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_7",
+      "original": "des éléments probants.",
+      "adapted": "rapprochements bancaires, inventaires, revue écarts.",
+      "length": 52,
+      "position": {
+        "x": 316,
+        "y": 372,
+        "fontSize": 13
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_8",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 532,
+        "y": 92,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_9",
+      "original": "Phase 3",
+      "adapted": "Contrôles Correctifs",
+      "length": 20,
+      "position": {
+        "x": 558,
+        "y": 92,
+        "fontSize": 16
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_10",
+      "original": "Rédaction des FRAP, rapport",
+      "adapted": "Régularisent l’anomalie :",
+      "length": 25,
+      "position": {
+        "x": 516,
+        "y": 122,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    },
+    {
+      "zone": "zone_11",
+      "original": "final et suivi des recos.",
+      "adapted": "blocage compte, correction.",
+      "length": 27,
+      "position": {
+        "x": 516,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 33
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a4-m5-adapted.svg",
+    "a4-m5-podia.html",
+    "a4-m5-schoolmaker.md",
+    "a4-m5-udemy.html",
+    "a4-m5-traceability.json"
+  ]
+}

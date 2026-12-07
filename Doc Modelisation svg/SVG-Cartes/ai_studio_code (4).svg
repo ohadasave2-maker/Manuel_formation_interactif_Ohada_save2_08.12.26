@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh-3n06" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <!-- Carte 1 : Focus actif (corail) -->
+  <rect x="52" y="60" width="216" height="330" rx="14" fill="#E0485A" filter="url(#sh-3n06)"/>
+  <text x="244" y="102" text-anchor="end" font-size="22" font-weight="800" fill="#FFFFFF" fill-opacity="0.85">01</text>
+  <text x="76" y="185" font-size="18" font-weight="700" fill="#FFFFFF">Point prioritaire</text>
+  <text x="76" y="216" font-size="13" fill="#FDECEF">Utilisez cette carte rouge</text>
+  <text x="76" y="236" font-size="13" fill="#FDECEF">pour mettre en valeur la</text>
+  <text x="76" y="256" font-size="13" fill="#FDECEF">règle centrale du chapitre.</text>
+
+  <!-- Carte 2 : Neutre -->
+  <rect x="292" y="60" width="216" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#sh-3n06)"/>
+  <text x="484" y="102" text-anchor="end" font-size="22" font-weight="800" fill="#CBD5E1">02</text>
+  <text x="316" y="185" font-size="18" font-weight="700" fill="#E0485A">Deuxième notion</text>
+  <text x="316" y="216" font-size="13" fill="#64748B">Présentez ici le second</text>
+  <text x="316" y="236" font-size="13" fill="#64748B">volet comparatif avec un</text>
+  <text x="316" y="256" font-size="13" fill="#64748B">exemple court de terrain.</text>
+
+  <!-- Carte 3 : Neutre -->
+  <rect x="532" y="60" width="216" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#sh-3n06)"/>
+  <text x="724" y="102" text-anchor="end" font-size="22" font-weight="800" fill="#CBD5E1">03</text>
+  <text x="556" y="185" font-size="18" font-weight="700" fill="#E0485A">Troisième notion</text>
+  <text x="556" y="216" font-size="13" fill="#64748B">Présentez ici le dernier</text>
+  <text x="556" y="236" font-size="13" fill="#64748B">volet avec les critères de</text>
+  <text x="556" y="256" font-size="13" fill="#64748B">contrôle attendus à l'examen.</text>
+</svg>

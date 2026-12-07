@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="66-grille-rectangles-13" data-nodes="2">
+  <title>66-grille-rectangles-13</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="65" y="65" width="315" height="320" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="65" y="65" width="315" height="175" rx="10" fill="#FDECEF"/><text x="222" y="158" text-anchor="middle" fill="#E0485A" font-size="14" font-weight="700">Visuel 01</text>
+  <text x="90" y="278" fill="#E0485A" font-size="17" font-weight="700">Titre 01</text><text x="90" y="310" fill="#64748B" font-size="13">Description dans la zone claire.</text>
+  <rect x="420" y="65" width="315" height="320" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="420" y="65" width="315" height="175" rx="10" fill="#FADADD"/><text x="577" y="158" text-anchor="middle" fill="#C23044" font-size="14" font-weight="700">Visuel 02</text>
+  <text x="445" y="278" fill="#E0485A" font-size="17" font-weight="700">Titre 02</text><text x="445" y="310" fill="#64748B" font-size="13">Description dans la zone claire.</text>
+</svg>

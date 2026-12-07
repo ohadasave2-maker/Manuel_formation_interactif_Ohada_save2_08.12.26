@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-12-06T23:51:54.621Z",
+  "kind": "cours",
+  "itemId": "A2-M5",
+  "section": {
+    "title": "Les Six Principes Fondamentaux du Modèle",
+    "course": "CIA Part 1",
+    "chapter": "A2 - Principe 6 Valeur",
+    "groupId": "A2",
+    "slideNumber": 2,
+    "itemCode": "A2.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Principe 6 : Création vs Protection de valeur",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "création de valeur",
+      "protection de valeur",
+      "alignement"
+    ]
+  },
+  "selection": {
+    "svgId": "33-comparaison-deux-cercles-8",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/33-comparaison-deux-cercles-8.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 170,
+        "y": 151,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_1",
+      "original": "Première étape",
+      "adapted": "Créer de la valeur",
+      "length": 18,
+      "position": {
+        "x": 220,
+        "y": 140,
+        "fontSize": 19
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_2",
+      "original": "Explication séquentielle du premier niveau.",
+      "adapted": "Atteindre objectifs, innover et servir parties prenantes.",
+      "length": 57,
+      "position": {
+        "x": 220,
+        "y": 168,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 170,
+        "y": 301,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "Deuxième étape",
+      "adapted": "Protéger la valeur",
+      "length": 18,
+      "position": {
+        "x": 220,
+        "y": 290,
+        "fontSize": 19
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_5",
+      "original": "Explication séquentielle du second niveau.",
+      "adapted": "Prévenir fraudes et pertes par maîtrise des risques.",
+      "length": 52,
+      "position": {
+        "x": 220,
+        "y": 318,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a2-m5-adapted.svg",
+    "a2-m5-podia.html",
+    "a2-m5-schoolmaker.md",
+    "a2-m5-udemy.html",
+    "a2-m5-traceability.json"
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "timestamp": "2026-12-06T23:51:54.648Z",
+  "kind": "cours",
+  "itemId": "A11-M4",
+  "section": {
+    "title": "Formalisation par la Charte et le Mandat d’Audit",
+    "course": "CIA Part 1",
+    "chapter": "A11 - Contenu Charte",
+    "groupId": "A11",
+    "slideNumber": 11,
+    "itemCode": "A11.3",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Structure à 6 volets de la Charte d’Audit",
+    "elementCount": 6,
+    "structure": "matricielle",
+    "keywords": [
+      "mission",
+      "normes 2025",
+      "mandat",
+      "rattachement",
+      "périmètre",
+      "qualité"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (33)",
+    "templatePath": "Doc Modelisation svg/SVG-Grille/ai_studio_code (33).svg",
+    "family": "grille",
+    "realNodes": 6,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille grille compatible structure matricielle, 6 nœuds pour 6 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "MÉTHODE DE RÉUSSITE · 6 RÉFLEXES POUR CHOISIR LA BONNE RÉPONSE AU QCM CIA",
+      "adapted": "CHARTE D’AUDIT INTERNE — 6 RUBRIQUES CLÉS (A11.3)",
+      "length": 49,
+      "position": {
+        "x": 400,
+        "y": 28,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 115,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_2",
+      "original": "Repérer le mot déclencheur",
+      "adapted": "Mission et Objet",
+      "length": 16,
+      "position": {
+        "x": 88,
+        "y": 96,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_3",
+      "original": "Repérer « d'abord », « le plus efficace » ou",
+      "adapted": "Créer, protéger et pérenniser la valeur",
+      "length": 39,
+      "position": {
+        "x": 88,
+        "y": 116,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_4",
+      "original": "« principal » avant de lire les 4 choix.",
+      "adapted": "de l’organisation par assurance/conseil.",
+      "length": 40,
+      "position": {
+        "x": 88,
+        "y": 133,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_5",
+      "original": "03",
+      "adapted": "03",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 229,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_6",
+      "original": "Protéger l'indépendance",
+      "adapted": "Mandat & Autorité",
+      "length": 17,
+      "position": {
+        "x": 88,
+        "y": 210,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_7",
+      "original": "Écarter tout choix où l'auditeur accepte un",
+      "adapted": "Accès libre aux documents, personnes",
+      "length": 36,
+      "position": {
+        "x": 88,
+        "y": 230,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_8",
+      "original": "cadeau ou audite son propre travail récent.",
+      "adapted": "et sites sans restriction managériale.",
+      "length": 38,
+      "position": {
+        "x": 88,
+        "y": 247,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_9",
+      "original": "05",
+      "adapted": "05",
+      "length": 2,
+      "position": {
+        "x": 52,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_10",
+      "original": "Exiger une preuve objective",
+      "adapted": "Champ d’intervention",
+      "length": 20,
+      "position": {
+        "x": 88,
+        "y": 324,
+        "fontSize": 13.5
+      },
+      "maxChars": 61
+    },
+    {
+      "zone": "zone_11",
+      "original": "Toujours privilégier la vérification physique",
+      "adapted": "Couvre processus, filiales, projets",
+      "length": 35,
+      "position": {
+        "x": 88,
+        "y": 344,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_12",
+      "original": "ou le document tiers face à une promesse.",
+      "adapted": "et dispositifs de 1re et 2e lignes.",
+      "length": 35,
+      "position": {
+        "x": 88,
+        "y": 361,
+        "fontSize": 11.5
+      },
+      "maxChars": 72
+    },
+    {
+      "zone": "zone_13",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 115,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_14",
+      "original": "Rester dans le rôle de l'auditeur",
+      "adapted": "Adhésion Normes 2025",
+      "length": 20,
+      "position": {
+        "x": 470,
+        "y": 96,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_15",
+      "original": "L'auditeur évalue et recommande : il ne",
+      "adapted": "Respect exprès Normes mondiales",
+      "length": 31,
+      "position": {
+        "x": 470,
+        "y": 116,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_16",
+      "original": "signe pas les paiements ni ne sanctionne.",
+      "adapted": "et principes d’éthique IIA.",
+      "length": 27,
+      "position": {
+        "x": 470,
+        "y": 133,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_17",
+      "original": "04",
+      "adapted": "04",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 229,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_18",
+      "original": "Prioriser par le risque",
+      "adapted": "Double Rattachement",
+      "length": 19,
+      "position": {
+        "x": 470,
+        "y": 210,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_19",
+      "original": "Entre deux tâches, choisir toujours celle qui",
+      "adapted": "Fonctionnel au Conseil (6.2) et",
+      "length": 31,
+      "position": {
+        "x": 470,
+        "y": 230,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_20",
+      "original": "traite le risque le plus critique d'abord.",
+      "adapted": "administratif à la DG.",
+      "length": 22,
+      "position": {
+        "x": 470,
+        "y": 247,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_21",
+      "original": "06",
+      "adapted": "06",
+      "length": 2,
+      "position": {
+        "x": 434,
+        "y": 343,
+        "fontSize": 14
+      },
+      "maxChars": 47
+    },
+    {
+      "zone": "zone_22",
+      "original": "Respecter l'escalade graduée",
+      "adapted": "Qualité & Mise à jour",
+      "length": 21,
+      "position": {
+        "x": 470,
+        "y": 324,
+        "fontSize": 13.5
+      },
+      "maxChars": 38
+    },
+    {
+      "zone": "zone_23",
+      "original": "Échanger avec le responsable puis la DG,",
+      "adapted": "Programme QAIP et révision",
+      "length": 26,
+      "position": {
+        "x": 470,
+        "y": 344,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_24",
+      "original": "et saisir le Conseil si le blocage persiste.",
+      "adapted": "périodique validée Conseil.",
+      "length": 27,
+      "position": {
+        "x": 470,
+        "y": 361,
+        "fontSize": 11.5
+      },
+      "maxChars": 44
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a11-m4-adapted.svg",
+    "a11-m4-podia.html",
+    "a11-m4-schoolmaker.md",
+    "a11-m4-udemy.html",
+    "a11-m4-traceability.json"
+  ]
+}

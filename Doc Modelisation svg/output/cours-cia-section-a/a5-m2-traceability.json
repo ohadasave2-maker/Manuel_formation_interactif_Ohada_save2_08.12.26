@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-12-06T23:51:54.589Z",
+  "kind": "cours",
+  "itemId": "A5-M2",
+  "section": {
+    "title": "Deuxième Ligne : Support et Surveillance des Risques",
+    "course": "CIA Part 1",
+    "chapter": "A5 - Réflexe examen",
+    "groupId": "A5",
+    "slideNumber": 5,
+    "itemCode": "A5.6",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Animer (2e ligne) vs Évaluer (3e ligne)",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "animer",
+      "évaluer",
+      "objectivité relative",
+      "indépendance"
+    ]
+  },
+  "selection": {
+    "svgId": "23-comparaison-deux-cercles-7",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/23-comparaison-deux-cercles-7.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "Titre",
+      "adapted": "2e vs 3e",
+      "length": 8,
+      "position": {
+        "x": 400,
+        "y": 221,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_1",
+      "original": "central",
+      "adapted": "Ligne",
+      "length": 5,
+      "position": {
+        "x": 400,
+        "y": 242,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_2",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 265,
+        "y": 230,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 535,
+        "y": 230,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_4",
+      "original": "Élément 01",
+      "adapted": "2e Ligne : Animer",
+      "length": 17,
+      "position": {
+        "x": 230,
+        "y": 218,
+        "fontSize": 15
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_5",
+      "original": "Point clé à retenir",
+      "adapted": "Membre direction · Appui",
+      "length": 24,
+      "position": {
+        "x": 230,
+        "y": 240,
+        "fontSize": 12
+      },
+      "maxChars": 31
+    },
+    {
+      "zone": "zone_6",
+      "original": "Élément 02",
+      "adapted": "3e Ligne : Évaluer",
+      "length": 18,
+      "position": {
+        "x": 570,
+        "y": 218,
+        "fontSize": 15
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_7",
+      "original": "Point clé à retenir",
+      "adapted": "Indépendante · Assurance",
+      "length": 24,
+      "position": {
+        "x": 570,
+        "y": 240,
+        "fontSize": 12
+      },
+      "maxChars": 29
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a5-m2-adapted.svg",
+    "a5-m2-podia.html",
+    "a5-m2-schoolmaker.md",
+    "a5-m2-udemy.html",
+    "a5-m2-traceability.json"
+  ]
+}

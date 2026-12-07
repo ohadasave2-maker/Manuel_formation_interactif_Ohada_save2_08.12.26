@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-06T23:51:54.603Z",
+  "kind": "cours",
+  "itemId": "A11-M2",
+  "section": {
+    "title": "Charte, Mandat et Soutien : Ancrer le Rôle de l’Audit",
+    "course": "CIA Part 1",
+    "chapter": "A11 - Mandat et Charte",
+    "groupId": "A11",
+    "slideNumber": 11,
+    "itemCode": "A11.5",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Mandat vs Charte et rôle DG",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "mandat",
+      "charte",
+      "dg",
+      "conseil"
+    ]
+  },
+  "selection": {
+    "svgId": "33-comparaison-deux-cercles-8",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/33-comparaison-deux-cercles-8.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 170,
+        "y": 151,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_1",
+      "original": "Première étape",
+      "adapted": "Mandat (Norme 6.1) — Le Pourquoi & Pouvoir",
+      "length": 42,
+      "position": {
+        "x": 220,
+        "y": 140,
+        "fontSize": 19
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_2",
+      "original": "Explication séquentielle du premier niveau.",
+      "adapted": "Autorité conférée par la loi ou le Conseil (pas la DG).",
+      "length": 55,
+      "position": {
+        "x": 220,
+        "y": 168,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 170,
+        "y": 301,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_4",
+      "original": "Deuxième étape",
+      "adapted": "Charte (Norme 6.2) — La Traduction Écrite",
+      "length": 41,
+      "position": {
+        "x": 220,
+        "y": 290,
+        "fontSize": 19
+      },
+      "maxChars": 43
+    },
+    {
+      "zone": "zone_5",
+      "original": "Explication séquentielle du second niveau.",
+      "adapted": "Approuvée par le Conseil ; la DG facilite accès et moyens.",
+      "length": 58,
+      "position": {
+        "x": 220,
+        "y": 318,
+        "fontSize": 14
+      },
+      "maxChars": 59
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a11-m2-adapted.svg",
+    "a11-m2-podia.html",
+    "a11-m2-schoolmaker.md",
+    "a11-m2-udemy.html",
+    "a11-m2-traceability.json"
+  ]
+}

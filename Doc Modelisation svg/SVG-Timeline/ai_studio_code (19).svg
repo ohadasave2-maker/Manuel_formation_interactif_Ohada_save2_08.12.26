@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <!-- En-tête -->
+  <rect x="40" y="22" width="128" height="24" rx="12" fill="#FDECEF"/>
+  <text x="104" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E0485A">GOUVERNANCE IIA</text>
+  <text x="182" y="39" font-size="18" font-weight="800" fill="#1E293B">Maîtrise des risques : le Modèle des 3 Lignes</text>
+
+  <!-- Pyramide à 3 niveaux -->
+  <polygon points="400,82 446,180 354,180" fill="#F06A7A"/>
+  <polygon points="348,190 452,190 496,288 304,288" fill="#E0485A"/>
+  <polygon points="298,298 502,298 546,396 254,396" fill="#C23044"/>
+
+  <text x="400" y="156" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">3e LIGNE</text>
+  <text x="400" y="246" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2e LIGNE</text>
+  <text x="400" y="354" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">1re LIGNE</text>
+
+  <!-- 3e Ligne (Gauche haut) -->
+  <line x1="252" y1="142" x2="370" y2="142" stroke="#E0485A" stroke-width="1.5"/>
+  <circle cx="370" cy="142" r="4" fill="#FFFFFF" stroke="#E0485A" stroke-width="2"/>
+  <text x="240" y="128" text-anchor="end" font-size="15.5" font-weight="700" fill="#E0485A">Audit interne indépendant</text>
+  <text x="240" y="148" text-anchor="end" font-size="12.5" fill="#334155">Assurance objective et conseil au</text>
+  <text x="240" y="165" text-anchor="end" font-size="12.5" fill="#64748B">Conseil sur l'efficacité du GRC.</text>
+
+  <!-- 2e Ligne (Droite milieu) -->
+  <line x1="476" y1="240" x2="548" y2="240" stroke="#E0485A" stroke-width="1.5"/>
+  <circle cx="476" cy="240" r="4" fill="#FFFFFF" stroke="#E0485A" stroke-width="2"/>
+  <text x="560" y="226" text-anchor="start" font-size="15.5" font-weight="700" fill="#E0485A">Risques &amp; Conformité (N2)</text>
+  <text x="560" y="246" text-anchor="start" font-size="12.5" fill="#334155">Surveillance permanente, normes,</text>
+  <text x="560" y="263" text-anchor="start" font-size="12.5" fill="#64748B">contrôle de second niveau et appui.</text>
+
+  <!-- 1re Ligne (Gauche bas) -->
+  <line x1="252" y1="348" x2="276" y2="348" stroke="#E0485A" stroke-width="1.5"/>
+  <circle cx="276" cy="348" r="4" fill="#FFFFFF" stroke="#E0485A" stroke-width="2"/>
+  <text x="240" y="334" text-anchor="end" font-size="15.5" font-weight="700" fill="#E0485A">Opérationnels (N1)</text>
+  <text x="240" y="354" text-anchor="end" font-size="12.5" fill="#334155">Propriétaires directs des risques</text>
+  <text x="240" y="371" text-anchor="end" font-size="12.5" fill="#64748B">et contrôles quotidiens (ex. caisse).</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="71-hub-cercles-9" data-nodes="2">
+  <title>71-hub-cercles-9</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="75" y="140" width="305" height="235" rx="24" fill="#F1F5F9"/>
+  <circle cx="227" cy="140" r="65" fill="#E2E8F0" stroke="#fff" stroke-width="5"/>
+  <circle cx="227" cy="205" r="14" fill="#E0485A"/><path d="M221,205 L225,209 L234,200" fill="none" stroke="#fff" stroke-width="2"/>
+  <text x="227" y="255" text-anchor="middle" fill="#E0485A" font-size="18" font-weight="700">Titre 01</text><text x="227" y="288" text-anchor="middle" fill="#64748B" font-size="13">Description validée</text>
+  <rect x="420" y="140" width="305" height="235" rx="24" fill="#F1F5F9"/>
+  <circle cx="572" cy="140" r="65" fill="#E2E8F0" stroke="#fff" stroke-width="5"/>
+  <circle cx="572" cy="205" r="14" fill="#E0485A"/><path d="M566,205 L570,209 L579,200" fill="none" stroke="#fff" stroke-width="2"/>
+  <text x="572" y="255" text-anchor="middle" fill="#E0485A" font-size="18" font-weight="700">Titre 02</text><text x="572" y="288" text-anchor="middle" fill="#64748B" font-size="13">Description validée</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="17-comparaison-carres-1" data-nodes="2">
+  <title>17-comparaison-carres-1</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="65" y="95" width="315" height="260" rx="8" fill="#fff" stroke="#F1F5F9" stroke-width="2"/>
+  <path d="M65,103 A8,8 0 0,1 73,95 H372 A8,8 0 0,1 380,103 V165 H65 Z" fill="#E0485A"/>
+  <text x="90" y="138" fill="#fff" font-size="18" font-weight="700">Option</text><text x="355" y="152" text-anchor="end" fill="#FADADD" font-size="48" font-weight="800">A</text>
+  <text x="90" y="220" fill="#1E293B" font-size="14">Points clés de l'option A</text>
+  <rect x="420" y="95" width="315" height="260" rx="8" fill="#fff" stroke="#F1F5F9" stroke-width="2"/>
+  <path d="M420,103 A8,8 0 0,1 428,95 H727 A8,8 0 0,1 735,103 V165 H420 Z" fill="#F06A7A"/>
+  <text x="445" y="138" fill="#fff" font-size="18" font-weight="700">Option</text><text x="710" y="152" text-anchor="end" fill="#FDECEF" font-size="48" font-weight="800">B</text>
+  <text x="445" y="220" fill="#1E293B" font-size="14">Points clés de l'option B</text>
+</svg>

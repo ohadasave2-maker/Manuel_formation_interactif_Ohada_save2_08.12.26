@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B" letter-spacing="0.8">CIA PARTIE 2 · QUALITÉ DES PREUVES &amp; DE LA COMMUNICATION (NORMES 11.2 &amp; 14.1)</text>
+  <!-- Rangée 1 -->
+  <g>
+    <rect x="40" y="80" width="222" height="148" rx="10" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.6"/>
+    <rect x="76" y="65" width="150" height="30" rx="15" fill="#E0485A"/>
+    <text x="151" y="80" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#FFFFFF">1. Pertinente</text>
+    <text x="151" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Lien direct avec le test</text>
+    <text x="151" y="144" text-anchor="middle" font-size="11" fill="#475569">La preuve doit confirmer ou</text>
+    <text x="151" y="160" text-anchor="middle" font-size="11" fill="#475569">infirmer précisément l'objectif</text>
+    <text x="151" y="176" text-anchor="middle" font-size="11" fill="#475569">d'audit fixé au programme.</text>
+
+    <rect x="289" y="80" width="222" height="148" rx="10" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.6"/>
+    <rect x="325" y="65" width="150" height="30" rx="15" fill="#C23044"/>
+    <text x="400" y="80" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#FFFFFF">2. Fiable</text>
+    <text x="400" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Source indépendante</text>
+    <text x="400" y="144" text-anchor="middle" font-size="11" fill="#475569">Une pièce obtenue d'un tiers</text>
+    <text x="400" y="160" text-anchor="middle" font-size="11" fill="#475569">(banque, fournisseur) vaut plus</text>
+    <text x="400" y="176" text-anchor="middle" font-size="11" fill="#475569">qu'une simple réponse orale.</text>
+
+    <rect x="538" y="80" width="222" height="148" rx="10" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.6"/>
+    <rect x="574" y="65" width="150" height="30" rx="15" fill="#F06A7A"/>
+    <text x="649" y="80" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#FFFFFF">3. Suffisante</text>
+    <text x="649" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Poids des preuves</text>
+    <text x="649" y="144" text-anchor="middle" font-size="11" fill="#475569">L'échantillon doit être assez</text>
+    <text x="649" y="160" text-anchor="middle" font-size="11" fill="#475569">solide pour convaincre un</text>
+    <text x="649" y="176" text-anchor="middle" font-size="11" fill="#475569">autre auditeur expérimenté.</text>
+  </g>
+  <!-- Rangée 2 -->
+  <g>
+    <rect x="40" y="262" width="222" height="148" rx="10" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.6"/>
+    <rect x="76" y="247" width="150" height="30" rx="15" fill="#F06A7A"/>
+    <text x="151" y="262" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#FFFFFF">4. Objective</text>
+    <text x="151" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Neutre et factuelle</text>
+    <text x="151" y="326" text-anchor="middle" font-size="11" fill="#475569">Présenter des faits vérifiés,</text>
+    <text x="151" y="342" text-anchor="middle" font-size="11" fill="#475569">sans jugement personnel ni</text>
+    <text x="151" y="358" text-anchor="middle" font-size="11" fill="#475569">formule accusatrice.</text>
+
+    <rect x="289" y="262" width="222" height="148" rx="10" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.6"/>
+    <rect x="325" y="247" width="150" height="30" rx="15" fill="#E0485A"/>
+    <text x="400" y="262" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#FFFFFF">5. Claire &amp; Concise</text>
+    <text x="400" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Aller à l'essentiel</text>
+    <text x="400" y="326" text-anchor="middle" font-size="11" fill="#475569">Éviter le jargon inutile pour</text>
+    <text x="400" y="342" text-anchor="middle" font-size="11" fill="#475569">que le dirigeant comprenne</text>
+    <text x="400" y="358" text-anchor="middle" font-size="11" fill="#475569">le risque dès la lecture.</text>
+
+    <rect x="538" y="262" width="222" height="148" rx="10" fill="#FFFFFF" stroke="#F5B7BF" stroke-width="1.6"/>
+    <rect x="574" y="247" width="150" height="30" rx="15" fill="#C23044"/>
+    <text x="649" y="262" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#FFFFFF">6. Opportune</text>
+    <text x="649" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Agir au bon moment</text>
+    <text x="649" y="326" text-anchor="middle" font-size="11" fill="#475569">Signaler les écarts critiques</text>
+    <text x="649" y="342" text-anchor="middle" font-size="11" fill="#475569">sans attendre la fin si le</text>
+    <text x="649" y="358" text-anchor="middle" font-size="11" fill="#475569">danger est immédiat.</text>
+  </g>
+</svg>

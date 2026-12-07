@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="40-comparaison-carres-6" data-nodes="2">
+  <title>40-comparaison-carres-6</title>
+  <defs><linearGradient id="g39" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FDECEF"/><stop offset="100%" stop-color="#fff"/></linearGradient></defs>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="75" y="75" width="650" height="130" rx="14" fill="url(#g39)"/>
+  <text x="115" y="122" fill="#E0485A" font-size="22" font-weight="800">01</text><text x="115" y="152" fill="#E0485A" font-size="17" font-weight="700">Premier bloc</text><text x="115" y="176" fill="#64748B" font-size="13">Description continue de gauche à droite.</text>
+  <rect x="75" y="245" width="650" height="130" rx="14" fill="url(#g39)"/>
+  <text x="115" y="292" fill="#E0485A" font-size="22" font-weight="800">02</text><text x="115" y="322" fill="#E0485A" font-size="17" font-weight="700">Second bloc</text><text x="115" y="346" fill="#64748B" font-size="13">Description continue de gauche à droite.</text>
+</svg>

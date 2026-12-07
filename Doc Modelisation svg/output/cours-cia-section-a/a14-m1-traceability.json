@@ -1,0 +1,221 @@
+{
+  "timestamp": "2026-12-06T23:51:54.611Z",
+  "kind": "cours",
+  "itemId": "A14-M1",
+  "section": {
+    "title": "Illustration pour l’Auditeur Senior : le Risque de Crédit",
+    "course": "CIA Part 1",
+    "chapter": "A14 - Cas risque de crédit",
+    "groupId": "A14",
+    "slideNumber": 14,
+    "itemCode": "A14.1",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Cas Crédit sur les 3 Lignes",
+    "elementCount": 3,
+    "structure": "sequentielle",
+    "keywords": [
+      "crédit",
+      "banque",
+      "1re ligne",
+      "2e ligne",
+      "3e ligne"
+    ]
+  },
+  "selection": {
+    "svgId": "ai_studio_code (19)",
+    "templatePath": "Doc Modelisation svg/SVG-Timeline/ai_studio_code (19).svg",
+    "family": "timeline",
+    "realNodes": 3,
+    "scalable": true,
+    "matchScore": 1,
+    "reason": "Famille timeline compatible structure sequentielle, 3 nœuds pour 3 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "GOUVERNANCE IIA",
+      "adapted": "CAS PRATIQUE A14",
+      "length": 16,
+      "position": {
+        "x": 104,
+        "y": 38,
+        "fontSize": 11.5
+      },
+      "maxChars": 57
+    },
+    {
+      "zone": "zone_1",
+      "original": "Maîtrise des risques : le Modèle des 3 Lignes",
+      "adapted": "Risque de crédit sur les 3 Lignes (A14.1)",
+      "length": 41,
+      "position": {
+        "x": 182,
+        "y": 39,
+        "fontSize": 18
+      },
+      "maxChars": 46
+    },
+    {
+      "zone": "zone_2",
+      "original": "3e LIGNE",
+      "adapted": "3e LIGNE",
+      "length": 8,
+      "position": {
+        "x": 400,
+        "y": 156,
+        "fontSize": 15
+      },
+      "maxChars": 44
+    },
+    {
+      "zone": "zone_3",
+      "original": "2e LIGNE",
+      "adapted": "2e LIGNE",
+      "length": 8,
+      "position": {
+        "x": 400,
+        "y": 246,
+        "fontSize": 16
+      },
+      "maxChars": 41
+    },
+    {
+      "zone": "zone_4",
+      "original": "1re LIGNE",
+      "adapted": "1re LIGNE",
+      "length": 9,
+      "position": {
+        "x": 400,
+        "y": 354,
+        "fontSize": 17
+      },
+      "maxChars": 39
+    },
+    {
+      "zone": "zone_5",
+      "original": "Audit interne indépendant",
+      "adapted": "Audit interne (N3)",
+      "length": 18,
+      "position": {
+        "x": 240,
+        "y": 128,
+        "fontSize": 15.5
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_6",
+      "original": "Assurance objective et conseil au",
+      "adapted": "Teste les dossiers de crédit,",
+      "length": 29,
+      "position": {
+        "x": 240,
+        "y": 148,
+        "fontSize": 12.5
+      },
+      "maxChars": 32
+    },
+    {
+      "zone": "zone_7",
+      "original": "Conseil sur l'efficacité du GRC.",
+      "adapted": "alerte le Conseil sur écarts.",
+      "length": 29,
+      "position": {
+        "x": 240,
+        "y": 165,
+        "fontSize": 12.5
+      },
+      "maxChars": 32
+    },
+    {
+      "zone": "zone_8",
+      "original": "Risques &amp; Conformité (N2)",
+      "adapted": "Risques & Conformité",
+      "length": 20,
+      "position": {
+        "x": 560,
+        "y": 226,
+        "fontSize": 15.5
+      },
+      "maxChars": 23
+    },
+    {
+      "zone": "zone_9",
+      "original": "Surveillance permanente, normes,",
+      "adapted": "Fixe limites d’exposition et",
+      "length": 28,
+      "position": {
+        "x": 560,
+        "y": 246,
+        "fontSize": 12.5
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_10",
+      "original": "contrôle de second niveau et appui.",
+      "adapted": "suit la concentration crédit.",
+      "length": 29,
+      "position": {
+        "x": 560,
+        "y": 263,
+        "fontSize": 12.5
+      },
+      "maxChars": 29
+    },
+    {
+      "zone": "zone_11",
+      "original": "Opérationnels (N1)",
+      "adapted": "Réseau commercial (N1)",
+      "length": 22,
+      "position": {
+        "x": 240,
+        "y": 334,
+        "fontSize": 15.5
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_12",
+      "original": "Propriétaires directs des risques",
+      "adapted": "Analyse dossiers, octroie",
+      "length": 25,
+      "position": {
+        "x": 240,
+        "y": 354,
+        "fontSize": 12.5
+      },
+      "maxChars": 32
+    },
+    {
+      "zone": "zone_13",
+      "original": "et contrôles quotidiens (ex. caisse).",
+      "adapted": "et applique les limites.",
+      "length": 24,
+      "position": {
+        "x": 240,
+        "y": 371,
+        "fontSize": 12.5
+      },
+      "maxChars": 32
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a14-m1-adapted.svg",
+    "a14-m1-podia.html",
+    "a14-m1-schoolmaker.md",
+    "a14-m1-udemy.html",
+    "a14-m1-traceability.json"
+  ]
+}

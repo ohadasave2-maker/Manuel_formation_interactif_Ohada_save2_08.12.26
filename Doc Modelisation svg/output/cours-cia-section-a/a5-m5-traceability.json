@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-12-06T23:51:54.629Z",
+  "kind": "cours",
+  "itemId": "A5-M5",
+  "section": {
+    "title": "Deuxième Ligne : Support et Surveillance des Risques",
+    "course": "CIA Part 1",
+    "chapter": "A5 - Objectivité relative",
+    "groupId": "A5",
+    "slideNumber": 5,
+    "itemCode": "A5.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Distinction Objectivité relative (2e) vs Indépendance (3e)",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "objectivité relative",
+      "indépendance",
+      "comité"
+    ]
+  },
+  "selection": {
+    "svgId": "63-comparaison-deux-cercles-20",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/63-comparaison-deux-cercles-20.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 165,
+        "y": 111,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "Titre 01",
+      "adapted": "Objectivité relative (2e ligne)",
+      "length": 31,
+      "position": {
+        "x": 225,
+        "y": 330,
+        "fontSize": 17
+      },
+      "maxChars": 39
+    },
+    {
+      "zone": "zone_2",
+      "original": "Texte court sous l'ovale",
+      "adapted": "Distance avec métiers mais reste sous autorité DG.",
+      "length": 50,
+      "position": {
+        "x": 225,
+        "y": 355,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 515,
+        "y": 111,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_4",
+      "original": "Titre 02",
+      "adapted": "Indépendance pleine (3e ligne)",
+      "length": 30,
+      "position": {
+        "x": 575,
+        "y": 330,
+        "fontSize": 17
+      },
+      "maxChars": 39
+    },
+    {
+      "zone": "zone_5",
+      "original": "Texte court sous l'ovale",
+      "adapted": "Rattachée au Conseil ; audite même la 2e ligne.",
+      "length": 47,
+      "position": {
+        "x": 575,
+        "y": 355,
+        "fontSize": 12
+      },
+      "maxChars": 55
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a5-m5-adapted.svg",
+    "a5-m5-podia.html",
+    "a5-m5-schoolmaker.md",
+    "a5-m5-udemy.html",
+    "a5-m5-traceability.json"
+  ]
+}

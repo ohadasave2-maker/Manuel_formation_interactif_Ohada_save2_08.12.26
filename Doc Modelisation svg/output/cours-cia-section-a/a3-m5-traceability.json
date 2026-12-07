@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-12-06T23:51:54.622Z",
+  "kind": "cours",
+  "itemId": "A3-M5",
+  "section": {
+    "title": "L’Organe de Gouvernance (Conseil / Comité d’Audit)",
+    "course": "CIA Part 1",
+    "chapter": "A3 - Relation avec audit",
+    "groupId": "A3",
+    "slideNumber": 3,
+    "itemCode": "A3.4",
+    "qcmCorrectKey": null
+  },
+  "analysis": {
+    "concept": "Interaction directe Conseil - Audit interne (Norme 8.1)",
+    "elementCount": 2,
+    "structure": "comparative",
+    "keywords": [
+      "norme 8.1",
+      "conseil",
+      "rai",
+      "charte",
+      "indépendance"
+    ]
+  },
+  "selection": {
+    "svgId": "11-comparaison-deux-cercles-3",
+    "templatePath": "Doc Modelisation svg/SVG-Comparaison/11-comparaison-deux-cercles-3.svg",
+    "family": "comparaison",
+    "realNodes": 2,
+    "scalable": false,
+    "matchScore": 0.98,
+    "reason": "Famille comparaison compatible structure comparative, 2 nœuds pour 2 éléments"
+  },
+  "adaptations": [
+    {
+      "zone": "title_or_header",
+      "original": "01",
+      "adapted": "01",
+      "length": 2,
+      "position": {
+        "x": 115,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_1",
+      "original": "Titre 01",
+      "adapted": "Le RAI vers le Conseil (Norme 8.1)",
+      "length": 34,
+      "position": {
+        "x": 150,
+        "y": 141,
+        "fontSize": 18
+      },
+      "maxChars": 46
+    },
+    {
+      "zone": "zone_2",
+      "original": "Description synthétique de l'article 1.",
+      "adapted": "Résultats d’audit, risques clés et limitations de périmètre.",
+      "length": 60,
+      "position": {
+        "x": 95,
+        "y": 195,
+        "fontSize": 13
+      },
+      "maxChars": 64
+    },
+    {
+      "zone": "zone_3",
+      "original": "02",
+      "adapted": "02",
+      "length": 2,
+      "position": {
+        "x": 470,
+        "y": 140,
+        "fontSize": 13
+      },
+      "maxChars": 51
+    },
+    {
+      "zone": "zone_4",
+      "original": "Titre 02",
+      "adapted": "Le Conseil vers l’Audit",
+      "length": 23,
+      "position": {
+        "x": 505,
+        "y": 141,
+        "fontSize": 18
+      },
+      "maxChars": 25
+    },
+    {
+      "zone": "zone_5",
+      "original": "Description synthétique de l'article 2.",
+      "adapted": "Charte, plan et protection.",
+      "length": 27,
+      "position": {
+        "x": 450,
+        "y": 195,
+        "fontSize": 13
+      },
+      "maxChars": 42
+    }
+  ],
+  "validation": {
+    "crippCompliant": true,
+    "altTextProvided": true,
+    "colorContrast": "AAA",
+    "textEditable": true,
+    "hasRoleImg": true,
+    "hasTitleTag": true,
+    "hasAriaLabelledBy": true
+  },
+  "exportedFiles": [
+    "a3-m5-adapted.svg",
+    "a3-m5-podia.html",
+    "a3-m5-schoolmaker.md",
+    "a3-m5-udemy.html",
+    "a3-m5-traceability.json"
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="25-schema-rectangles-1" data-nodes="2">
+  <title>25-schema-rectangles-1</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <path d="M75,85 H415 A14,14 0 0,1 429,99 V265 A14,14 0 0,1 415,279 H155 L125,310 V279 H75 A14,14 0 0,1 61,265 V99 A14,14 0 0,1 75,85 Z" fill="#E0485A"/>
+  <text x="95" y="145" fill="#fff" font-size="18" font-weight="700">Question / Constat</text><text x="95" y="180" fill="#FDECEF" font-size="13">Point de vue ou règle d'audit 1</text>
+  <path d="M385,175 H725 A14,14 0 0,1 739,189 V335 A14,14 0 0,1 725,349 H645 L615,380 V349 H385 A14,14 0 0,1 371,335 V189 A14,14 0 0,1 385,175 Z" fill="#fff" stroke="#E0485A" stroke-width="2"/>
+  <text x="405" y="235" fill="#1E293B" font-size="18" font-weight="700">Réponse / Action</text><text x="405" y="270" fill="#64748B" font-size="13">Point de vue ou recommandation 2</text>
+</svg>

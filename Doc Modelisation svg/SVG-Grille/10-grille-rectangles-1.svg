@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Inter,Segoe UI,Arial,sans-serif" data-model-name="10-grille-rectangles-1" data-nodes="2">
+  <title>10-grille-rectangles-1</title>
+  <rect width="800" height="450" fill="#fff"/>
+  <rect x="65" y="75" width="315" height="300" rx="22" fill="#fff" stroke="#F06A7A" stroke-width="2"/>
+  <rect x="132" y="98" width="180" height="38" rx="19" fill="#E0485A"/><text x="222" y="122" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Titre 01</text>
+  <text x="222" y="215" text-anchor="middle" fill="#1E293B" font-size="14">Contenu clé du premier cadre</text><text x="222" y="240" text-anchor="middle" fill="#64748B" font-size="12">Explication détaillée</text>
+  <rect x="420" y="75" width="315" height="300" rx="22" fill="#fff" stroke="#F06A7A" stroke-width="2"/>
+  <rect x="487" y="98" width="180" height="38" rx="19" fill="#E0485A"/><text x="577" y="122" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Titre 02</text>
+  <text x="577" y="215" text-anchor="middle" fill="#1E293B" font-size="14">Contenu clé du second cadre</text><text x="577" y="240" text-anchor="middle" fill="#64748B" font-size="12">Explication détaillée</text>
+</svg>
