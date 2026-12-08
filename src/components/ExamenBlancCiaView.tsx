@@ -46,6 +46,7 @@ interface ExamenBlancCiaViewProps {
   onOpenSlide: () => void;
   onCloseSlide: () => void;
   theme?: 'light' | 'dark';
+  embeddedInStaticMode?: boolean;
 }
 
 function formatChrono(totalSeconds: number): string {
@@ -61,6 +62,7 @@ export function ExamenBlancCiaView({
   onOpenSlide,
   onCloseSlide,
   theme = 'light',
+  embeddedInStaticMode = false,
 }: ExamenBlancCiaViewProps) {
   const nav = useAppNavigation();
   const { settings, toggleSetting, recordExamenBlancSession } = useCiaToolbox();
@@ -111,7 +113,7 @@ export function ExamenBlancCiaView({
         answeredCount: answeredItems.length,
         correctCount: correctItems.length,
         wrongCount,
-        sessionTimeSec: finalElapsedSec,
+        sessionTimeSec: settings.recordChronometre ? finalElapsedSec : 0,
         questionResults: answeredItems.map((q) => ({
           qcmId: q.id,
           qcmCode: q.code,
@@ -124,8 +126,11 @@ export function ExamenBlancCiaView({
       });
 
       if (saved) {
+        const chronoSummary = settings.recordChronometre
+          ? ` · ${formatChrono(saved.sessionTimeSec)}`
+          : ' · Chrono désactivé';
         setSavedNotice(
-          `Session enregistrée dans Toolbox CIA (${saved.correctCount}/${saved.answeredCount} · ${saved.correctRate} % · ${formatChrono(saved.sessionTimeSec)}).`
+          `Session enregistrée dans Toolbox CIA (${saved.correctCount}/${saved.answeredCount} · ${saved.correctRate} %${chronoSummary}).`
         );
       } else {
         setSavedNotice(
@@ -133,12 +138,12 @@ export function ExamenBlancCiaView({
         );
       }
     },
-    [questions, selectedAnswers, runMode, recordExamenBlancSession]
+    [questions, selectedAnswers, runMode, recordExamenBlancSession, settings.recordChronometre]
   );
 
   // Live chronometer tick
   useEffect(() => {
-    if (!timerRunning || examSubmitted) return;
+    if (!timerRunning || examSubmitted || !settings.recordChronometre) return;
     const id = window.setInterval(() => {
       setElapsedSec((prev) => {
         const next = prev + 1;
@@ -153,10 +158,10 @@ export function ExamenBlancCiaView({
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [timerRunning, examSubmitted, durationSec, commitSessionToToolbox]);
+  }, [timerRunning, examSubmitted, durationSec, commitSessionToToolbox, settings.recordChronometre]);
 
   const handleSelectOption = (questionId: string, key: CiaMockChoiceKey) => {
-    if (!timerRunning && !examSubmitted && elapsedSec === 0) {
+    if (settings.recordChronometre && !timerRunning && !examSubmitted && elapsedSec === 0) {
       setTimerRunning(true);
     }
     setSelectedAnswers((prev) => ({ ...prev, [questionId]: key }));
@@ -469,19 +474,30 @@ export function ExamenBlancCiaView({
               <span>{showOfficialSpecs ? 'Masquer barème CIA' : 'Barème Parties 1–3'}</span>
             </button>
 
-            <PageNavigationTabs
-              variant="default"
-              compact
-              alignMenu="right"
-              tabs={[
-                {
-                  id: 'examen-blanc-cia',
-                  label: 'Examen Blanc CIA',
-                  icon: <Timer className="h-3 w-3" />,
-                  active: true,
-                },
-              ]}
-            />
+            {embeddedInStaticMode && nav ? (
+              <button
+                type="button"
+                onClick={() => nav.goToExamenBlancCia(false)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#8B0000]/30 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-[#8B0000] transition-colors hover:bg-rose-100 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Timer className="h-3.5 w-3.5" />
+                <span>Interface dédiée</span>
+              </button>
+            ) : (
+              <PageNavigationTabs
+                variant="default"
+                compact
+                alignMenu="right"
+                tabs={[
+                  {
+                    id: 'examen-blanc-cia',
+                    label: 'Examen Blanc CIA',
+                    icon: <Timer className="h-3 w-3" />,
+                    active: true,
+                  },
+                ]}
+              />
+            )}
           </div>
         </div>
 
@@ -594,34 +610,55 @@ export function ExamenBlancCiaView({
           </div>
 
           <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">
-              <span>Toolbox CIA (Enreg.)</span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={settings.recordExamenBlanc}
-                onClick={() => toggleSetting('recordExamenBlanc')}
-                className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
-                  settings.recordExamenBlanc ? 'bg-[#8B0000]' : 'bg-slate-300'
-                }`}
-                title="Activer ou désactiver l'enregistrement automatique des sessions d'examen blanc"
-              >
-                <span
-                  className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                    settings.recordExamenBlanc ? 'translate-x-3.5' : 'translate-x-0.5'
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">
+                <span>Toolbox · Enreg. Examen</span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.recordExamenBlanc}
+                  onClick={() => toggleSetting('recordExamenBlanc')}
+                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                    settings.recordExamenBlanc ? 'bg-[#8B0000]' : 'bg-slate-300'
                   }`}
-                />
-              </button>
+                  title="Activer ou désactiver l'enregistrement automatique des sessions d'examen blanc"
+                >
+                  <span
+                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                      settings.recordExamenBlanc ? 'translate-x-3.5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </button>
+              </div>
+              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">
+                <span>Toolbox · Chronomètre</span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.recordChronometre}
+                  onClick={() => toggleSetting('recordChronometre')}
+                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                    settings.recordChronometre ? 'bg-[#8B0000]' : 'bg-slate-300'
+                  }`}
+                  title="Activer ou désactiver le chronomètre et la collecte de la durée de session"
+                >
+                  <span
+                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                      settings.recordChronometre ? 'translate-x-3.5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
 
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                disabled={examSubmitted || isTimeUp}
+                disabled={examSubmitted || isTimeUp || !settings.recordChronometre}
                 onClick={handleToggleTimer}
                 className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] disabled:opacity-40 cursor-pointer"
               >
-                {timerRunning ? (
+                {timerRunning && settings.recordChronometre ? (
                   <>
                     <Pause className="h-3.5 w-3.5 text-[#8B0000]" />
                     <span>Pause</span>

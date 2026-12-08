@@ -15,6 +15,7 @@ import {
   Pause,
   Play,
   Radio,
+  RotateCcw,
   Save,
   Settings,
   SlidersHorizontal,
@@ -88,7 +89,15 @@ export function ToolsMenuButton({
   const { themeId, themeDef, themes, setThemeId } = useTheme();
   const { openDemo, isOpen: demoOpen } = useProductDemo();
   const nav = useAppNavigation();
-  const { settings: ciaSettings, toggleSetting: toggleCiaSetting } = useCiaToolbox();
+  const {
+    settings: ciaSettings,
+    toggleSetting: toggleCiaSetting,
+    chronoRunning,
+    chronoElapsedSec,
+    toggleChrono,
+    resetChrono,
+    commitChronoSession,
+  } = useCiaToolbox();
 
   const [open, setOpen] = useState(false);
   const [themesExpanded, setThemesExpanded] = useState(false);
@@ -631,7 +640,7 @@ export function ToolsMenuButton({
               </label>
             )}
 
-            {/* Toolbox CIA (Enregistrement Cours, QCM, Examen Blanc & Dashboard) */}
+            {/* Toolbox CIA (Enregistrement Cours, QCM, Examen Blanc, Chronomètre & Dashboard) */}
             <div>
               <button
                 type="button"
@@ -648,7 +657,8 @@ export function ToolsMenuButton({
                     className={`text-[10px] font-semibold tabular-nums ${
                       ciaSettings.recordCours ||
                       ciaSettings.recordQcm ||
-                      ciaSettings.recordExamenBlanc
+                      ciaSettings.recordExamenBlanc ||
+                      ciaSettings.recordChronometre
                         ? accentIconColor
                         : isOverlay
                           ? 'text-[#a8a8a8]'
@@ -659,8 +669,9 @@ export function ToolsMenuButton({
                       ciaSettings.recordCours,
                       ciaSettings.recordQcm,
                       ciaSettings.recordExamenBlanc,
+                      ciaSettings.recordChronometre,
                     ].filter(Boolean).length}
-                    /3
+                    /4
                   </span>
                   {toolboxExpanded ? (
                     <ChevronDown className="h-3.5 w-3.5 opacity-60" />
@@ -677,6 +688,7 @@ export function ToolsMenuButton({
                       { key: 'recordCours', label: 'Session Cours' },
                       { key: 'recordQcm', label: 'Session QCM' },
                       { key: 'recordExamenBlanc', label: 'Examen Blanc' },
+                      { key: 'recordChronometre', label: 'Chronomètre (collecte temps)' },
                     ] as const
                   ).map((item) => {
                     const active = ciaSettings[item.key];
@@ -704,6 +716,80 @@ export function ToolsMenuButton({
                       </button>
                     );
                   })}
+
+                  {ciaSettings.recordChronometre && (
+                    <div
+                      className={`mt-1 rounded-lg border px-2.5 py-2 ${
+                        isOverlay
+                          ? 'border-[#2c2c2c] bg-[#1e1e1e]'
+                          : 'border-slate-200 bg-white'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide opacity-80">
+                          <Timer className={`h-3 w-3 ${accentIconColor}`} />
+                          <span>Chrono révision</span>
+                        </span>
+                        <span className="font-mono text-xs font-bold tabular-nums">
+                          {formatSeconds(chronoElapsedSec)}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={toggleChrono}
+                          className={`inline-flex flex-1 items-center justify-center gap-1 rounded px-2 py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                            chronoRunning
+                              ? 'bg-[#8B0000] text-white'
+                              : isOverlay
+                                ? 'bg-[#2c2c2c] text-[#f5f5f5] hover:bg-[#3f3f46]'
+                                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {chronoRunning ? (
+                            <>
+                              <Pause className="h-2.5 w-2.5" />
+                              <span>Pause</span>
+                            </>
+                          ) : (
+                            <>
+                              <Play className="h-2.5 w-2.5" />
+                              <span>{chronoElapsedSec > 0 ? 'Reprendre' : 'Démarrer'}</span>
+                            </>
+                          )}
+                        </button>
+                        {chronoElapsedSec > 0 && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => commitChronoSession()}
+                              title="Enregistrer le temps dans Dashboard CIA"
+                              className={`inline-flex items-center justify-center gap-1 rounded px-2 py-1 text-[10px] font-semibold cursor-pointer ${
+                                isOverlay
+                                  ? 'bg-[#ec4899] text-white'
+                                  : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                              }`}
+                            >
+                              <Save className="h-2.5 w-2.5" />
+                              <span>Log</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={resetChrono}
+                              title="Réinitialiser le chronomètre"
+                              className={`inline-flex items-center justify-center rounded p-1 text-[10px] cursor-pointer ${
+                                isOverlay
+                                  ? 'text-[#a8a8a8] hover:bg-[#2c2c2c] hover:text-white'
+                                  : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                              }`}
+                            >
+                              <RotateCcw className="h-2.5 w-2.5" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  )}
 
                   {nav && (
                     <div className={`space-y-0.5 pt-1 ${dividerCls}`}>

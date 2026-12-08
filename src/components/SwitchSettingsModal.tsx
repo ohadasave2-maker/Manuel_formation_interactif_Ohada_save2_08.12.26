@@ -260,6 +260,11 @@ export function SwitchSettingsModal() {
                     label: 'Enregistrement session Examen Blanc',
                     desc: 'Partie, section, chapitre, titre, QCM, taux bonne & mauvaise réponse, temps de session.',
                   },
+                  {
+                    key: 'recordChronometre' as ToolboxCiaSwitchKey,
+                    label: 'Chronomètre & collecte de temps',
+                    desc: 'Active le chronomètre de révision et collecte la durée sur les fiches Cours, QCM et Examens Blancs.',
+                  },
                 ]
               ).map((item) => {
                 const enabled = ciaSettings[item.key];

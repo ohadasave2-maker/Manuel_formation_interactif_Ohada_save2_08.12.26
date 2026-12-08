@@ -13,9 +13,11 @@ import {
   EyeOff,
   RotateCcw,
   Search,
+  Timer,
   X,
   XCircle,
 } from 'lucide-react';
+import { useAppNavigation } from '../contexts/AppNavigationContext';
 import { useCiaToolbox } from '../contexts/CiaToolboxContext';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
 import {
@@ -78,8 +80,15 @@ export function ExamenCiaHeroOverlay({
     registerFullscreenHost,
     updateRecordingContext,
   } = useScreenRecorder();
-  const { recordCoursView, recordQcmAttempt } = useCiaToolbox();
+  const nav = useAppNavigation();
+  const {
+    settings: toolboxSettings,
+    recordCoursView,
+    addCoursTimeSec,
+    recordQcmAttempt,
+  } = useCiaToolbox();
   const lastLoggedCoursRef = useRef<string | null>(null);
+  const entryOpenedAtRef = useRef<Record<string, number>>({});
   const groups = groupsOverride && groupsOverride.length > 0 ? groupsOverride : EXAMEN_CIA_DATA.groups;
   const totalGroups = groups.length;
   const totalCours = useMemo(
@@ -190,6 +199,8 @@ export function ExamenCiaHeroOverlay({
   useEffect(() => {
     if (!isOpen) return;
     if (explorerOpen && currentEntry) {
+      entryOpenedAtRef.current[currentEntry.entry.id] =
+        entryOpenedAtRef.current[currentEntry.entry.id] ?? Date.now();
       updateRecordingContext(
         `E-CIA EXAM · ${modeLabel}`,
         `${currentEntry.entry.code} — ${currentEntry.group.shortTitle}`
@@ -205,6 +216,7 @@ export function ExamenCiaHeroOverlay({
           section: groupsOverride ? 'Mode dynamique' : currentEntry.group.sectionLabel,
           chapitre: `${currentEntry.group.code} — ${currentEntry.group.title}`,
           titre: currentEntry.entry.title,
+          sessionTimeSec: toolboxSettings.recordChronometre ? 1 : 0,
         });
       }
     } else if (activeGroup) {
@@ -223,6 +235,39 @@ export function ExamenCiaHeroOverlay({
     groupsOverride,
     updateRecordingContext,
     recordCoursView,
+    toolboxSettings.recordChronometre,
+  ]);
+
+  // Periodic 5s chronometer collection for active Cours entry in explorer
+  useEffect(() => {
+    if (
+      !isOpen ||
+      !explorerOpen ||
+      !currentEntry ||
+      currentEntry.entry.kind !== 'cours' ||
+      !toolboxSettings.recordChronometre ||
+      !toolboxSettings.recordCours
+    ) {
+      return;
+    }
+    const active = currentEntry;
+    const id = window.setInterval(() => {
+      addCoursTimeSec(active.entry.id, 5, {
+        partie: 'Partie 1',
+        section: groupsOverride ? 'Mode dynamique' : active.group.sectionLabel,
+        chapitre: `${active.group.code} — ${active.group.title}`,
+        titre: active.entry.title,
+      });
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [
+    isOpen,
+    explorerOpen,
+    currentEntry,
+    groupsOverride,
+    toolboxSettings.recordChronometre,
+    toolboxSettings.recordCours,
+    addCoursTimeSec,
   ]);
 
   const goToGroupSlide = (target: number) => {
@@ -381,6 +426,20 @@ export function ExamenCiaHeroOverlay({
           </div>
 
           <div className="flex items-center justify-end gap-2 shrink-0">
+            {!groupsOverride && nav && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  nav.goToExamenBlancCia(true);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Timer className="h-3.5 w-3.5 text-[#ec4899]" />
+                <span className="hidden sm:inline">Examen Blanc (125 Q)</span>
+                <span className="sm:hidden">125 Q</span>
+              </button>
+            )}
             <ToolsMenuButton variant="overlay" />
             <button
               type="button"
@@ -740,6 +799,19 @@ export function ExamenCiaHeroOverlay({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  {!groupsOverride && nav && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        nav.goToExamenBlancCia(true);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <Timer className="h-3.5 w-3.5 text-[#ec4899]" />
+                      <span>Examen Blanc (125 Q)</span>
+                    </button>
+                  )}
                   {qcmGroupIndex >= 0 && currentEntry?.group.kind !== 'qcm' && (
                     <button
                       type="button"
@@ -1091,6 +1163,12 @@ export function ExamenCiaHeroOverlay({
                                           ...prev,
                                           [entry.id]: key,
                                         }));
+                                        const openedAt = entryOpenedAtRef.current[entry.id];
+                                        const elapsedQcmSec =
+                                          toolboxSettings.recordChronometre && openedAt
+                                            ? Math.max(1, Math.round((Date.now() - openedAt) / 1000))
+                                            : 0;
+                                        entryOpenedAtRef.current[entry.id] = Date.now();
                                         recordQcmAttempt({
                                           qcmId: entry.id,
                                           qcmCode: entry.code,
@@ -1103,6 +1181,7 @@ export function ExamenCiaHeroOverlay({
                                           isCorrect: Boolean(
                                             entry.correctKey && key === entry.correctKey
                                           ),
+                                          sessionTimeSec: elapsedQcmSec,
                                         });
                                       }}
                                       className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${cardClass}`}

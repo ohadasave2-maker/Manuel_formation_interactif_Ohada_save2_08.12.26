@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Award,
@@ -38,14 +38,18 @@ import {
   getQcmModelisationForEntry,
 } from '../data/examenCiaModelisations';
 import { CiaMotionPanel, CiaVizMode } from './cia-motion/CiaMotionPanel';
+import { ExamenBlancCiaView } from './ExamenBlancCiaView';
 import { ExamenCiaHeroOverlay } from './ExamenCiaHeroOverlay';
 import { PageNavigationTabs } from './PageNavigationTabs';
 
 export type CiaSubMode = 'statique' | 'dynamique';
+export type CiaStaticSection = 'cours-qcm' | 'examen-blanc';
 
 interface ExamenCiaViewProps {
   ciaSubMode: CiaSubMode;
   onSelectCiaSubMode: (mode: CiaSubMode) => void;
+  staticSection?: CiaStaticSection;
+  onSelectStaticSection?: (section: CiaStaticSection) => void;
   selectedGroupId: string | null;
   onSelectGroupId: (groupId: string | null) => void;
   slideOpen: boolean;
@@ -73,6 +77,8 @@ function toSvgDataUri(svgMarkup: string): string {
 export function ExamenCiaView({
   ciaSubMode,
   onSelectCiaSubMode,
+  staticSection: controlledStaticSection,
+  onSelectStaticSection,
   selectedGroupId,
   onSelectGroupId,
   slideOpen,
@@ -82,7 +88,23 @@ export function ExamenCiaView({
   onToggleTheme,
 }: ExamenCiaViewProps) {
   const nav = useAppNavigation();
-  const { recordCoursView, recordQcmAttempt } = useCiaToolbox();
+  const { settings: toolboxSettings, recordCoursView, addCoursTimeSec, recordQcmAttempt } =
+    useCiaToolbox();
+  const qcmOpenedAtRef = useRef<Record<string, number>>({});
+  const lastActiveCoursRef = useRef<{
+    id: string;
+    partie: string;
+    section: string;
+    chapitre: string;
+    titre: string;
+  } | null>(null);
+  const [internalStaticSection, setInternalStaticSection] =
+    useState<CiaStaticSection>('cours-qcm');
+  const activeStaticSection = controlledStaticSection ?? internalStaticSection;
+  const handleChangeStaticSection = (sec: CiaStaticSection) => {
+    setInternalStaticSection(sec);
+    onSelectStaticSection?.(sec);
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const [kindFilter, setKindFilter] = useState<'all' | 'cours' | 'qcm'>('all');
   const [openEntries, setOpenEntries] = useState<Record<string, boolean>>({ 'A1.1': true });
@@ -172,20 +194,54 @@ export function ExamenCiaView({
     );
   }, [filteredGroups, openEntries, visibleEntryCount]);
 
+  // Periodic 5s flush for active Cours reading time when Chronomètre is active
+  useEffect(() => {
+    if (!toolboxSettings.recordChronometre || !toolboxSettings.recordCours) return;
+    if (isDynamicMode || activeStaticSection === 'examen-blanc') return;
+    const id = window.setInterval(() => {
+      const activeCours = lastActiveCoursRef.current;
+      if (activeCours && openEntries[activeCours.id]) {
+        addCoursTimeSec(activeCours.id, 5, {
+          partie: activeCours.partie,
+          section: activeCours.section,
+          chapitre: activeCours.chapitre,
+          titre: activeCours.titre,
+        });
+      }
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [
+    toolboxSettings.recordChronometre,
+    toolboxSettings.recordCours,
+    isDynamicMode,
+    activeStaticSection,
+    openEntries,
+    addCoursTimeSec,
+  ]);
+
   const toggleEntry = (id: string) => {
     const willOpen = !openEntries[id];
     setOpenEntries((prev) => ({ ...prev, [id]: !prev[id] }));
     if (willOpen) {
       for (const grp of sourceGroups) {
         const found = grp.entries.find((e) => e.id === id);
-        if (found && found.kind === 'cours') {
-          recordCoursView({
-            entryId: found.id,
-            partie: 'Partie 1',
-            section: isDynamicMode ? 'Mode dynamique' : grp.sectionLabel,
-            chapitre: `${grp.code} — ${grp.title}`,
-            titre: found.title,
-          });
+        if (found) {
+          if (found.kind === 'cours') {
+            const meta = {
+              partie: 'Partie 1',
+              section: isDynamicMode ? 'Mode dynamique' : grp.sectionLabel,
+              chapitre: `${grp.code} — ${grp.title}`,
+              titre: found.title,
+            };
+            lastActiveCoursRef.current = { id: found.id, ...meta };
+            recordCoursView({
+              entryId: found.id,
+              ...meta,
+              sessionTimeSec: toolboxSettings.recordChronometre ? 1 : 0,
+            });
+          } else {
+            qcmOpenedAtRef.current[found.id] = Date.now();
+          }
           break;
         }
       }
@@ -376,6 +432,12 @@ export function ExamenCiaView({
                         type="button"
                         onClick={() => {
                           setSelectedAnswers((prev) => ({ ...prev, [entry.id]: key }));
+                          const openedAt = qcmOpenedAtRef.current[entry.id];
+                          const elapsedQcmSec =
+                            toolboxSettings.recordChronometre && openedAt
+                              ? Math.max(1, Math.round((Date.now() - openedAt) / 1000))
+                              : 0;
+                          qcmOpenedAtRef.current[entry.id] = Date.now();
                           recordQcmAttempt({
                             qcmId: entry.id,
                             qcmCode: entry.code,
@@ -384,6 +446,7 @@ export function ExamenCiaView({
                             chapitre: `${grp.code} — ${grp.title}`,
                             titre: entry.title,
                             isCorrect: Boolean(entry.correctKey && key === entry.correctKey),
+                            sessionTimeSec: elapsedQcmSec,
                           });
                         }}
                         className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-[13px] transition-colors ${optionStyle}`}
@@ -522,20 +585,21 @@ export function ExamenCiaView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {(!isDynamicMode || sourceGroups.length > 0) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setOverlayLaunchOpts({ openExplorer: false, vizMode: 'svg' });
-                  onOpenSlide();
-                }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0"
-              >
-                <Maximize2 className="h-3.5 w-3.5" />
-                <span>Mode plein écran</span>
-              </button>
-            )}
-            {!isDynamicMode && (
+            {(!isDynamicMode || sourceGroups.length > 0) &&
+              !(ciaSubMode === 'statique' && activeStaticSection === 'examen-blanc') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOverlayLaunchOpts({ openExplorer: false, vizMode: 'svg' });
+                    onOpenSlide();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  <span>Mode plein écran</span>
+                </button>
+              )}
+            {!isDynamicMode && activeStaticSection === 'cours-qcm' && (
               <button
                 type="button"
                 onClick={() => {
@@ -561,7 +625,7 @@ export function ExamenCiaView({
               <Award className="h-3.5 w-3.5 text-[#8B0000]" />
               <span>{showMetaDetails ? 'Masquer programme' : 'Public & objectifs'}</span>
             </button>
-            {!isDynamicMode && (
+            {!isDynamicMode && activeStaticSection === 'cours-qcm' && (
               <button
                 type="button"
                 onClick={handleJumpToQcmSection}
@@ -579,7 +643,7 @@ export function ExamenCiaView({
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Timer className="h-3.5 w-3.5 text-[#8B0000]" />
-                  <span>Examen Blanc (125 Q)</span>
+                  <span>Examen Blanc (Interface dédiée)</span>
                 </button>
                 <button
                   type="button"
@@ -594,14 +658,14 @@ export function ExamenCiaView({
           </div>
         </div>
 
-        {/* 2 Sections E-CIA EXAM : Mode statique vs Mode dynamique + Navigation */}
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+        {/* 2 Sections E-CIA EXAM : Mode statique vs Mode dynamique + Sous-sections Mode statique */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
           <PageNavigationTabs
             variant="default"
             tabs={[
               {
                 id: 'statique',
-                label: `Mode statique (${EXAMEN_CIA_DATA.total_entries})`,
+                label: `Mode statique (${EXAMEN_CIA_DATA.total_entries + 125})`,
                 icon: <Database className="h-3.5 w-3.5" />,
                 active: ciaSubMode === 'statique',
                 onClick: () => onSelectCiaSubMode('statique'),
@@ -615,6 +679,43 @@ export function ExamenCiaView({
               },
             ]}
           />
+
+          {!isDynamicMode && (
+            <div
+              role="tablist"
+              aria-label="Sections du Mode statique E-CIA EXAM"
+              className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeStaticSection === 'cours-qcm'}
+                onClick={() => handleChangeStaticSection('cours-qcm')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeStaticSection === 'cours-qcm'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Award className="h-3.5 w-3.5 text-[#8B0000]" />
+                <span>Cours &amp; QCM ({EXAMEN_CIA_DATA.total_entries})</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeStaticSection === 'examen-blanc'}
+                onClick={() => handleChangeStaticSection('examen-blanc')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeStaticSection === 'examen-blanc'
+                    ? 'bg-[#8B0000] text-white shadow-xs'
+                    : 'text-slate-700 hover:text-[#8B0000]'
+                }`}
+              >
+                <Timer className="h-3.5 w-3.5" />
+                <span>Examen Blanc · Partie 1 (125 Q · 2 h 30)</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {showMetaDetails && (
@@ -733,8 +834,20 @@ export function ExamenCiaView({
         </section>
       )}
 
-      {/* Search & Filter Controls (shown in Mode statique OR when dynamic n8n groups are loaded) */}
-      {sourceGroups.length > 0 && (
+      {/* Embedded Examen Blanc section inside Mode statique */}
+      {!isDynamicMode && activeStaticSection === 'examen-blanc' && (
+        <ExamenBlancCiaView
+          slideOpen={slideOpen}
+          onOpenSlide={onOpenSlide}
+          onCloseSlide={onCloseSlide}
+          theme={theme}
+          embeddedInStaticMode
+        />
+      )}
+
+      {/* Search & Filter Controls (shown in Mode statique Cours & QCM OR when dynamic n8n groups are loaded) */}
+      {sourceGroups.length > 0 &&
+        (isDynamicMode || activeStaticSection === 'cours-qcm') && (
         <>
           <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -987,7 +1100,9 @@ export function ExamenCiaView({
         </>
       )}
 
-      {slideOpen && sourceGroups.length > 0 && (
+      {slideOpen &&
+        sourceGroups.length > 0 &&
+        (isDynamicMode || activeStaticSection === 'cours-qcm') && (
         <ExamenCiaHeroOverlay
           isOpen={slideOpen}
           selectedGroupId={activeSelectedGroupId}

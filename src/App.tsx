@@ -32,7 +32,7 @@ import { DashboardCiaView } from './components/DashboardCiaView';
 import { DemarrerView } from './components/DemarrerView';
 import { EtudeCasView } from './components/EtudeCasView';
 import { ExamenBlancCiaView } from './components/ExamenBlancCiaView';
-import { CiaSubMode, ExamenCiaView } from './components/ExamenCiaView';
+import { CiaStaticSection, CiaSubMode, ExamenCiaView } from './components/ExamenCiaView';
 import { FaqView } from './components/FaqView';
 import { GeminiLiveDock } from './components/GeminiLiveDock';
 import { InterfaceView } from './components/InterfaceView';
@@ -88,6 +88,7 @@ export default function App() {
   const [qcmMode, setQcmMode] = useState(false);
   const [activeQcmModuleIndex, setActiveQcmModuleIndex] = useState(0);
   const [ciaSubMode, setCiaSubMode] = useState<CiaSubMode>('statique');
+  const [ciaStaticSection, setCiaStaticSection] = useState<CiaStaticSection>('cours-qcm');
   const [selectedExamenCiaGroupId, setSelectedExamenCiaGroupId] = useState<string | null>(null);
   const [selectedEtudeCasSoftwareId, setSelectedEtudeCasSoftwareId] = useState<string | null>(null);
   const [selectedFaqDomain, setSelectedFaqDomain] = useState<number | null>(null);
@@ -159,6 +160,8 @@ export default function App() {
     } else if (examenCiaMode) {
       if (ciaSubMode === 'dynamique') {
         updateRecordingContext('E-CIA EXAM · Mode dynamique', 'Cours dynamiques API n8n');
+      } else if (ciaStaticSection === 'examen-blanc') {
+        updateRecordingContext('E-CIA EXAM · Mode statique', 'Examen Blanc Partie 1 (125 Q · 2 h 30)');
       } else {
         const grp = EXAMEN_CIA_DATA.groups.find((g) => g.id === selectedExamenCiaGroupId);
         updateRecordingContext(
@@ -193,6 +196,7 @@ export default function App() {
     dashboardCiaMode,
     examenCiaMode,
     ciaSubMode,
+    ciaStaticSection,
     selectedExamenCiaGroupId,
     etudeCasMode,
     selectedEtudeCasSoftwareId,
@@ -226,10 +230,12 @@ export default function App() {
   const handleSelectExamenCia = (
     groupId: string | null = null,
     openSlides = true,
-    subMode: CiaSubMode = 'statique'
+    subMode: CiaSubMode = 'statique',
+    staticSection: CiaStaticSection = 'cours-qcm'
   ) => {
     setExamenCiaMode(true);
     setCiaSubMode(subMode);
+    setCiaStaticSection(staticSection);
     setExamenBlancCiaMode(false);
     setDashboardCiaMode(false);
     setInterfaceMode(false);
@@ -239,7 +245,7 @@ export default function App() {
     setSelectedExamenCiaGroupId(groupId);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, examenCia: true }));
-    setSlideOpen(subMode === 'statique' ? openSlides : false);
+    setSlideOpen(subMode === 'statique' && staticSection === 'cours-qcm' ? openSlides : false);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -570,74 +576,80 @@ export default function App() {
           theme === 'dark' ? 'theme-dark' : ''
         }`}
       >
-        {/* Sticky Top Header */}
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
-          <div
-            className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 ${
-              isFullscreen ? 'max-w-none' : 'max-w-[1440px]'
-            }`}
-          >
-            <div className="flex flex-wrap items-center gap-3 min-w-0">
-              <button
-                type="button"
-                onClick={() => handleSelectChapter('sommaire')}
-                className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0000]"
-              >
-                <img
-                  src="/assets/aistudio/logo_e4805bde.png"
-                  alt="Logo E-audit learning"
-                  referrerPolicy="no-referrer"
-                  className="h-9 w-9 rounded-lg object-cover shadow-xs"
-                />
-                <span className="text-base font-bold tracking-tight text-slate-900 hidden sm:inline">
-                  E-audit learning
-                </span>
-              </button>
-
-              <PageNavigationTabs
-                variant="default"
-                tabs={[
-                  {
-                    id: currentPageId,
-                    label: currentPageLabel,
-                    icon: currentPageIcon,
-                    active: true,
-                  },
-                ]}
-              />
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => openDemo()}
-                title="Lancer la visite guidée interactive (Product Demo Tour)"
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  demoOpen
-                    ? 'border-[#8B0000] bg-rose-50 text-[#8B0000]'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000]'
+        {dashboardCiaMode && !interfaceMode && !examenBlancCiaMode ? (
+          <main data-demo-id="page-dashboard-cia" className="min-h-screen w-full">
+            <DashboardCiaView />
+          </main>
+        ) : (
+          <>
+            {/* Sticky Top Header */}
+            <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
+              <div
+                className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 ${
+                  isFullscreen ? 'max-w-none' : 'max-w-[1440px]'
                 }`}
               >
-                <Compass className="h-3.5 w-3.5 text-[#8B0000]" />
-                <span className="hidden sm:inline">Product Demo</span>
-              </button>
+                <div className="flex flex-wrap items-center gap-3 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectChapter('sommaire')}
+                    className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0000]"
+                  >
+                    <img
+                      src="/assets/aistudio/logo_e4805bde.png"
+                      alt="Logo E-audit learning"
+                      referrerPolicy="no-referrer"
+                      className="h-9 w-9 rounded-lg object-cover shadow-xs"
+                    />
+                    <span className="text-base font-bold tracking-tight text-slate-900 hidden sm:inline">
+                      E-audit learning
+                    </span>
+                  </button>
 
-              <ToolsMenuButton variant="default" />
+                  <PageNavigationTabs
+                    variant="default"
+                    tabs={[
+                      {
+                        id: currentPageId,
+                        label: currentPageLabel,
+                        icon: currentPageIcon,
+                        active: true,
+                      },
+                    ]}
+                  />
+                </div>
 
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-label="Ouvrir le sommaire des chapitres"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden"
-              >
-                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
-        </header>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => openDemo()}
+                    title="Lancer la visite guidée interactive (Product Demo Tour)"
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      demoOpen
+                        ? 'border-[#8B0000] bg-rose-50 text-[#8B0000]'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000]'
+                    }`}
+                  >
+                    <Compass className="h-3.5 w-3.5 text-[#8B0000]" />
+                    <span className="hidden sm:inline">Product Demo</span>
+                  </button>
 
-      {/* Mobile Sommaire Drawer */}
-      {mobileMenuOpen && (
+                  <ToolsMenuButton variant="default" />
+
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen((prev) => !prev)}
+                    aria-label="Ouvrir le sommaire des chapitres"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden"
+                  >
+                    {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            {/* Mobile Sommaire Drawer */}
+            {mobileMenuOpen && (
         <div className="border-b border-slate-200 bg-white px-4 py-4 lg:hidden">
           <div className="mb-3 border-b border-slate-100 pb-3">
             <p className="mb-1.5 px-3 text-[11px] font-semibold text-slate-500">
@@ -778,9 +790,12 @@ export default function App() {
               </p>
               <button
                 type="button"
-                onClick={() => handleSelectExamenCia(null, true, 'statique')}
+                onClick={() => handleSelectExamenCia(null, true, 'statique', 'cours-qcm')}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
-                  examenCiaMode && ciaSubMode === 'statique' && selectedExamenCiaGroupId === null
+                  examenCiaMode &&
+                  ciaSubMode === 'statique' &&
+                  ciaStaticSection === 'cours-qcm' &&
+                  selectedExamenCiaGroupId === null
                     ? 'bg-[#8B0000] text-white'
                     : 'text-slate-700 hover:bg-slate-100'
                 }`}
@@ -798,10 +813,11 @@ export default function App() {
                   <button
                     key={grp.id}
                     type="button"
-                    onClick={() => handleSelectExamenCia(grp.id, true, 'statique')}
+                    onClick={() => handleSelectExamenCia(grp.id, true, 'statique', 'cours-qcm')}
                     className={`truncate rounded-md px-2.5 py-1.5 text-left text-[11px] font-medium transition-colors ${
                       examenCiaMode &&
                       ciaSubMode === 'statique' &&
+                      ciaStaticSection === 'cours-qcm' &&
                       selectedExamenCiaGroupId === grp.id
                         ? 'bg-rose-50 font-semibold text-[#8B0000]'
                         : 'text-slate-600 hover:bg-slate-100'
@@ -811,6 +827,23 @@ export default function App() {
                   </button>
                 ))}
               </div>
+              <button
+                type="button"
+                onClick={() => handleSelectExamenCia(null, false, 'statique', 'examen-blanc')}
+                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                  examenCiaMode &&
+                  ciaSubMode === 'statique' &&
+                  ciaStaticSection === 'examen-blanc'
+                    ? 'bg-[#8B0000] text-white'
+                    : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Timer className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Examen Blanc · Partie 1</span>
+                </span>
+                <span className="font-mono text-[10px] tabular-nums opacity-80">125</span>
+              </button>
 
               <p className="px-3 pt-1.5 text-[10px] font-bold tracking-wide text-slate-400 uppercase">
                 Mode dynamique
@@ -1281,10 +1314,11 @@ export default function App() {
                       </p>
                       <button
                         type="button"
-                        onClick={() => handleSelectExamenCia(null, true, 'statique')}
+                        onClick={() => handleSelectExamenCia(null, true, 'statique', 'cours-qcm')}
                         className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
                           examenCiaMode &&
                           ciaSubMode === 'statique' &&
+                          ciaStaticSection === 'cours-qcm' &&
                           selectedExamenCiaGroupId === null
                             ? 'bg-rose-50 font-semibold text-[#8B0000]'
                             : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
@@ -1293,7 +1327,9 @@ export default function App() {
                         <span className="flex min-w-0 items-center gap-2">
                           <Award
                             className={`h-3.5 w-3.5 shrink-0 ${
-                              examenCiaMode && ciaSubMode === 'statique'
+                              examenCiaMode &&
+                              ciaSubMode === 'statique' &&
+                              ciaStaticSection === 'cours-qcm'
                                 ? 'text-[#8B0000]'
                                 : 'text-slate-400'
                             }`}
@@ -1310,12 +1346,15 @@ export default function App() {
                           const isGrpActive =
                             examenCiaMode &&
                             ciaSubMode === 'statique' &&
+                            ciaStaticSection === 'cours-qcm' &&
                             selectedExamenCiaGroupId === grp.id;
                           return (
                             <button
                               key={grp.id}
                               type="button"
-                              onClick={() => handleSelectExamenCia(grp.id, true, 'statique')}
+                              onClick={() =>
+                                handleSelectExamenCia(grp.id, true, 'statique', 'cours-qcm')
+                              }
                               className={`flex w-full items-center justify-between gap-1.5 rounded px-2 py-1 text-left text-[11px] transition-colors ${
                                 isGrpActive
                                   ? 'bg-rose-50/80 font-semibold text-[#8B0000]'
@@ -1336,6 +1375,36 @@ export default function App() {
                           );
                         })}
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleSelectExamenCia(null, false, 'statique', 'examen-blanc')
+                        }
+                        className={`mt-1 flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                          examenCiaMode &&
+                          ciaSubMode === 'statique' &&
+                          ciaStaticSection === 'examen-blanc'
+                            ? 'bg-rose-50 font-semibold text-[#8B0000]'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Timer
+                            className={`h-3.5 w-3.5 shrink-0 ${
+                              examenCiaMode &&
+                              ciaSubMode === 'statique' &&
+                              ciaStaticSection === 'examen-blanc'
+                                ? 'text-[#8B0000]'
+                                : 'text-slate-400'
+                            }`}
+                          />
+                          <span className="truncate text-xs">Examen Blanc · Partie 1</span>
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums">
+                          125
+                        </span>
+                      </button>
                     </div>
 
                     {/* Section 2 : Mode dynamique (Endpoint API n8n) */}
@@ -1690,6 +1759,11 @@ export default function App() {
                   setSlideOpen(false);
                 }
               }}
+              staticSection={ciaStaticSection}
+              onSelectStaticSection={(sec) => {
+                setCiaStaticSection(sec);
+                setSlideOpen(false);
+              }}
               selectedGroupId={selectedExamenCiaGroupId}
               onSelectGroupId={setSelectedExamenCiaGroupId}
               slideOpen={slideOpen}
@@ -1948,6 +2022,8 @@ export default function App() {
           <KeyInfoSidebar />
         </div>
       </div>
+          </>
+        )}
 
       {/* Screenshot Lightbox Modal */}
       <ScreenshotViewerModal

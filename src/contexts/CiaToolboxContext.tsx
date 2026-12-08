@@ -8,7 +8,11 @@ import {
   useState,
 } from 'react';
 
-export type ToolboxCiaSwitchKey = 'recordCours' | 'recordQcm' | 'recordExamenBlanc';
+export type ToolboxCiaSwitchKey =
+  | 'recordCours'
+  | 'recordQcm'
+  | 'recordExamenBlanc'
+  | 'recordChronometre';
 
 export type ToolboxCiaSettings = Record<ToolboxCiaSwitchKey, boolean>;
 
@@ -16,7 +20,10 @@ export const DEFAULT_TOOLBOX_CIA_SETTINGS: ToolboxCiaSettings = {
   recordCours: true,
   recordQcm: true,
   recordExamenBlanc: true,
+  recordChronometre: true,
 };
+
+export type CiaChronoActivity = 'cours' | 'qcm' | 'examen-blanc' | 'libre';
 
 export interface CiaCoursSessionLog {
   id: string;
@@ -26,6 +33,7 @@ export interface CiaCoursSessionLog {
   chapitre: string;
   titre: string;
   viewCount: number;
+  sessionTimeSec?: number;
   recordedAt: string;
 }
 
@@ -42,6 +50,7 @@ export interface CiaQcmSessionLog {
   wrongCount: number;
   correctRate: number;
   wrongRate: number;
+  sessionTimeSec?: number;
   recordedAt: string;
 }
 
@@ -73,16 +82,29 @@ export interface CiaExamenBlancSessionLog {
   questionResults: CiaExamenBlancQuestionResult[];
 }
 
+export interface CiaChronoSessionLog {
+  id: string;
+  activity: CiaChronoActivity;
+  partie: string;
+  section: string;
+  chapitre: string;
+  titre: string;
+  durationSec: number;
+  recordedAt: string;
+}
+
 export interface CiaToolboxTelemetryState {
   coursLogs: CiaCoursSessionLog[];
   qcmLogs: CiaQcmSessionLog[];
   examenBlancLogs: CiaExamenBlancSessionLog[];
+  chronoLogs: CiaChronoSessionLog[];
 }
 
 const EMPTY_TELEMETRY: CiaToolboxTelemetryState = {
   coursLogs: [],
   qcmLogs: [],
   examenBlancLogs: [],
+  chronoLogs: [],
 };
 
 const SETTINGS_STORAGE_KEY = 'eaudit_toolbox_cia_settings_v1';
@@ -106,6 +128,10 @@ function loadSettings(): ToolboxCiaSettings {
         typeof parsed.recordExamenBlanc === 'boolean'
           ? parsed.recordExamenBlanc
           : DEFAULT_TOOLBOX_CIA_SETTINGS.recordExamenBlanc,
+      recordChronometre:
+        typeof parsed.recordChronometre === 'boolean'
+          ? parsed.recordChronometre
+          : DEFAULT_TOOLBOX_CIA_SETTINGS.recordChronometre,
     };
   } catch {
     return DEFAULT_TOOLBOX_CIA_SETTINGS;
@@ -121,6 +147,7 @@ function loadTelemetry(): CiaToolboxTelemetryState {
       coursLogs: Array.isArray(parsed.coursLogs) ? parsed.coursLogs : [],
       qcmLogs: Array.isArray(parsed.qcmLogs) ? parsed.qcmLogs : [],
       examenBlancLogs: Array.isArray(parsed.examenBlancLogs) ? parsed.examenBlancLogs : [],
+      chronoLogs: Array.isArray(parsed.chronoLogs) ? parsed.chronoLogs : [],
     };
   } catch {
     return EMPTY_TELEMETRY;
@@ -130,11 +157,13 @@ function loadTelemetry(): CiaToolboxTelemetryState {
 export interface CiaAggregatedMetrics {
   coursViewsCount: number;
   uniqueCoursCount: number;
+  coursTotalTimeSec: number;
   qcmAnsweredCount: number;
   qcmCorrectCount: number;
   qcmWrongCount: number;
   qcmCorrectRate: number;
   qcmWrongRate: number;
+  qcmTotalTimeSec: number;
   examSessionsCount: number;
   examQuestionsAnswered: number;
   examCorrectCount: number;
@@ -143,21 +172,28 @@ export interface CiaAggregatedMetrics {
   examWrongRate: number;
   examTotalTimeSec: number;
   examAvgTimeSec: number;
+  chronoSessionsCount: number;
+  chronoLibreTimeSec: number;
+  totalStudyTimeSec: number;
+  avgQuestionPaceSec: number;
 }
 
 export interface CiaPartieMetricRow {
   partie: string;
   coursCount: number;
+  coursTimeSec: number;
   qcmAnswered: number;
   qcmCorrect: number;
   qcmWrong: number;
   qcmCorrectRate: number;
+  qcmTimeSec: number;
   examSessions: number;
   examAnswered: number;
   examCorrect: number;
   examWrong: number;
   examCorrectRate: number;
   examTimeSec: number;
+  totalTimeSec: number;
 }
 
 export interface CiaChapterMetricRow {
@@ -166,14 +202,18 @@ export interface CiaChapterMetricRow {
   section: string;
   chapitre: string;
   coursCount: number;
+  coursTimeSec: number;
   qcmAnswered: number;
   qcmCorrect: number;
   qcmWrong: number;
   qcmCorrectRate: number;
+  qcmTimeSec: number;
   examAnswered: number;
   examCorrect: number;
   examWrong: number;
   examCorrectRate: number;
+  examTimeSec: number;
+  totalTimeSec: number;
   combinedAnswered: number;
   combinedCorrect: number;
   combinedWrong: number;
@@ -182,12 +222,20 @@ export interface CiaChapterMetricRow {
   lastActivityAt: string;
 }
 
+interface ChronoContextMeta {
+  partie: string;
+  section: string;
+  chapitre: string;
+  titre: string;
+}
+
 interface RecordCoursInput {
   entryId: string;
   partie: string;
   section: string;
   chapitre: string;
   titre: string;
+  sessionTimeSec?: number;
 }
 
 interface RecordQcmInput {
@@ -198,6 +246,7 @@ interface RecordQcmInput {
   chapitre: string;
   titre: string;
   isCorrect: boolean;
+  sessionTimeSec?: number;
 }
 
 interface RecordExamenBlancInput {
@@ -223,13 +272,36 @@ interface CiaToolboxContextValue {
   aggregated: CiaAggregatedMetrics;
   partieRows: CiaPartieMetricRow[];
   chapterRows: CiaChapterMetricRow[];
+  // Live Chronometer inside Toolbox CIA
+  chronoRunning: boolean;
+  chronoElapsedSec: number;
+  chronoActivity: CiaChronoActivity;
+  chronoContext: ChronoContextMeta;
+  startChrono: (activity?: CiaChronoActivity, context?: Partial<ChronoContextMeta>) => void;
+  pauseChrono: () => void;
+  toggleChrono: () => void;
+  resetChrono: () => void;
+  setChronoActivity: (activity: CiaChronoActivity) => void;
+  commitChronoSession: (
+    customActivity?: CiaChronoActivity,
+    customContext?: Partial<ChronoContextMeta>
+  ) => CiaChronoSessionLog | null;
+  // Metric recorders
   recordCoursView: (input: RecordCoursInput) => void;
+  addCoursTimeSec: (entryId: string, deltaSec: number, meta?: Omit<RecordCoursInput, 'entryId' | 'sessionTimeSec'>) => void;
   recordQcmAttempt: (input: RecordQcmInput) => void;
   recordExamenBlancSession: (input: RecordExamenBlancInput) => CiaExamenBlancSessionLog | null;
   clearTelemetry: () => void;
   exportTelemetryJson: () => void;
   exportTelemetryCsv: () => void;
 }
+
+const DEFAULT_CHRONO_CONTEXT: ChronoContextMeta = {
+  partie: 'Partie 1',
+  section: 'Toutes sections',
+  chapitre: 'Révision libre',
+  titre: 'Session chronométrée Toolbox CIA',
+};
 
 const CiaToolboxContext = createContext<CiaToolboxContextValue | null>(null);
 
@@ -262,6 +334,11 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<ToolboxCiaSettings>(() => loadSettings());
   const [telemetry, setTelemetry] = useState<CiaToolboxTelemetryState>(() => loadTelemetry());
 
+  const [chronoRunning, setChronoRunning] = useState(false);
+  const [chronoElapsedSec, setChronoElapsedSec] = useState(0);
+  const [chronoActivity, setChronoActivity] = useState<CiaChronoActivity>('libre');
+  const [chronoContext, setChronoContext] = useState<ChronoContextMeta>(DEFAULT_CHRONO_CONTEXT);
+
   useEffect(() => {
     try {
       window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
@@ -278,6 +355,22 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
     }
   }, [telemetry]);
 
+  // If recordChronometre switch is disabled, stop live ticking immediately
+  useEffect(() => {
+    if (!settings.recordChronometre && chronoRunning) {
+      setChronoRunning(false);
+    }
+  }, [settings.recordChronometre, chronoRunning]);
+
+  // Live 1-second tick when chronometer is running and Toolbox switch is active
+  useEffect(() => {
+    if (!settings.recordChronometre || !chronoRunning) return;
+    const id = window.setInterval(() => {
+      setChronoElapsedSec((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [settings.recordChronometre, chronoRunning]);
+
   const toggleSetting = useCallback((key: ToolboxCiaSwitchKey) => {
     setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
   }, []);
@@ -291,13 +384,76 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       recordCours: enabled,
       recordQcm: enabled,
       recordExamenBlanc: enabled,
+      recordChronometre: enabled,
     });
   }, []);
+
+  const startChrono = useCallback(
+    (activity?: CiaChronoActivity, context?: Partial<ChronoContextMeta>) => {
+      if (!settings.recordChronometre) return;
+      if (activity) setChronoActivity(activity);
+      if (context) {
+        setChronoContext((prev) => ({ ...prev, ...context }));
+      }
+      setChronoRunning(true);
+    },
+    [settings.recordChronometre]
+  );
+
+  const pauseChrono = useCallback(() => {
+    setChronoRunning(false);
+  }, []);
+
+  const toggleChrono = useCallback(() => {
+    if (!settings.recordChronometre) return;
+    setChronoRunning((prev) => !prev);
+  }, [settings.recordChronometre]);
+
+  const resetChrono = useCallback(() => {
+    setChronoRunning(false);
+    setChronoElapsedSec(0);
+  }, []);
+
+  const commitChronoSession = useCallback(
+    (
+      customActivity?: CiaChronoActivity,
+      customContext?: Partial<ChronoContextMeta>
+    ): CiaChronoSessionLog | null => {
+      if (!settings.recordChronometre) return null;
+      const duration = Math.max(0, Math.round(chronoElapsedSec));
+      if (duration <= 0) return null;
+      const act = customActivity ?? chronoActivity;
+      const ctx = { ...chronoContext, ...customContext };
+      const entry: CiaChronoSessionLog = {
+        id: `chrono-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        activity: act,
+        partie: ctx.partie,
+        section: ctx.section,
+        chapitre: ctx.chapitre,
+        titre: ctx.titre,
+        durationSec: duration,
+        recordedAt: new Date().toISOString(),
+      };
+      setTelemetry((prev) => ({
+        ...prev,
+        chronoLogs: [entry, ...prev.chronoLogs],
+      }));
+      setChronoRunning(false);
+      setChronoElapsedSec(0);
+      return entry;
+    },
+    [settings.recordChronometre, chronoElapsedSec, chronoActivity, chronoContext]
+  );
 
   const recordCoursView = useCallback(
     (input: RecordCoursInput) => {
       if (!settings.recordCours) return;
       const now = new Date().toISOString();
+      const timeIncrement =
+        settings.recordChronometre && input.sessionTimeSec && input.sessionTimeSec > 0
+          ? Math.round(input.sessionTimeSec)
+          : 0;
+
       setTelemetry((prev) => {
         const idx = prev.coursLogs.findIndex((c) => c.entryId === input.entryId);
         if (idx >= 0) {
@@ -309,6 +465,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
             chapitre: input.chapitre,
             titre: input.titre,
             viewCount: existing.viewCount + 1,
+            sessionTimeSec: (existing.sessionTimeSec ?? 0) + timeIncrement,
             recordedAt: now,
           };
           const next = [updated, ...prev.coursLogs.filter((_, i) => i !== idx)];
@@ -322,21 +479,72 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
           chapitre: input.chapitre,
           titre: input.titre,
           viewCount: 1,
+          sessionTimeSec: timeIncrement,
           recordedAt: now,
         };
         return { ...prev, coursLogs: [created, ...prev.coursLogs] };
       });
     },
-    [settings.recordCours]
+    [settings.recordCours, settings.recordChronometre]
+  );
+
+  const addCoursTimeSec = useCallback(
+    (
+      entryId: string,
+      deltaSec: number,
+      meta?: Omit<RecordCoursInput, 'entryId' | 'sessionTimeSec'>
+    ) => {
+      if (!settings.recordCours || !settings.recordChronometre) return;
+      const safeDelta = Math.max(0, Math.round(deltaSec));
+      if (safeDelta <= 0) return;
+      const now = new Date().toISOString();
+      setTelemetry((prev) => {
+        const idx = prev.coursLogs.findIndex((c) => c.entryId === entryId);
+        if (idx >= 0) {
+          const existing = prev.coursLogs[idx];
+          const updated: CiaCoursSessionLog = {
+            ...existing,
+            sessionTimeSec: (existing.sessionTimeSec ?? 0) + safeDelta,
+            recordedAt: now,
+          };
+          const next = [...prev.coursLogs];
+          next[idx] = updated;
+          return { ...prev, coursLogs: next };
+        }
+        if (!meta) return prev;
+        const created: CiaCoursSessionLog = {
+          id: `cours-${entryId}-${Date.now()}`,
+          entryId,
+          partie: meta.partie,
+          section: meta.section,
+          chapitre: meta.chapitre,
+          titre: meta.titre,
+          viewCount: 1,
+          sessionTimeSec: safeDelta,
+          recordedAt: now,
+        };
+        return { ...prev, coursLogs: [created, ...prev.coursLogs] };
+      });
+    },
+    [settings.recordCours, settings.recordChronometre]
   );
 
   const recordQcmAttempt = useCallback(
     (input: RecordQcmInput) => {
       if (!settings.recordQcm) return;
       const now = new Date().toISOString();
+      const timeSec =
+        settings.recordChronometre && input.sessionTimeSec && input.sessionTimeSec > 0
+          ? Math.round(input.sessionTimeSec)
+          : 0;
       setTelemetry((prev) => {
         const correctCount = input.isCorrect ? 1 : 0;
         const wrongCount = input.isCorrect ? 0 : 1;
+        const existing = prev.qcmLogs.find((q) => q.qcmId === input.qcmId);
+        const accumulatedTime = settings.recordChronometre
+          ? (existing?.sessionTimeSec ?? 0) + timeSec
+          : existing?.sessionTimeSec ?? 0;
+
         const entry: CiaQcmSessionLog = {
           id: `qcm-${input.qcmId}`,
           qcmId: input.qcmId,
@@ -350,13 +558,14 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
           wrongCount,
           correctRate: input.isCorrect ? 100 : 0,
           wrongRate: input.isCorrect ? 0 : 100,
+          sessionTimeSec: accumulatedTime,
           recordedAt: now,
         };
         const remaining = prev.qcmLogs.filter((q) => q.qcmId !== input.qcmId);
         return { ...prev, qcmLogs: [entry, ...remaining] };
       });
     },
-    [settings.recordQcm]
+    [settings.recordQcm, settings.recordChronometre]
   );
 
   const recordExamenBlancSession = useCallback(
@@ -364,6 +573,9 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       if (!settings.recordExamenBlanc) return null;
       const now = new Date().toISOString();
       const base = Math.max(input.answeredCount, 0);
+      const collectedTimeSec = settings.recordChronometre
+        ? Math.max(0, Math.round(input.sessionTimeSec))
+        : 0;
       const sessionLog: CiaExamenBlancSessionLog = {
         id: `eb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         partie: input.partie,
@@ -377,7 +589,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         wrongCount: input.wrongCount,
         correctRate: calcRate(input.correctCount, base),
         wrongRate: calcRate(input.wrongCount, base),
-        sessionTimeSec: Math.max(0, Math.round(input.sessionTimeSec)),
+        sessionTimeSec: collectedTimeSec,
         recordedAt: now,
         questionResults: input.questionResults,
       };
@@ -387,7 +599,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       }));
       return sessionLog;
     },
-    [settings.recordExamenBlanc]
+    [settings.recordExamenBlanc, settings.recordChronometre]
   );
 
   const clearTelemetry = useCallback(() => {
@@ -397,10 +609,15 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
   const aggregated = useMemo<CiaAggregatedMetrics>(() => {
     const coursViewsCount = telemetry.coursLogs.reduce((s, c) => s + c.viewCount, 0);
     const uniqueCoursCount = telemetry.coursLogs.length;
+    const coursTotalTimeSec = telemetry.coursLogs.reduce(
+      (s, c) => s + (c.sessionTimeSec ?? 0),
+      0
+    );
 
     const qcmAnsweredCount = telemetry.qcmLogs.length;
     const qcmCorrectCount = telemetry.qcmLogs.filter((q) => q.isCorrect).length;
     const qcmWrongCount = qcmAnsweredCount - qcmCorrectCount;
+    const qcmTotalTimeSec = telemetry.qcmLogs.reduce((s, q) => s + (q.sessionTimeSec ?? 0), 0);
 
     const examSessionsCount = telemetry.examenBlancLogs.length;
     const examQuestionsAnswered = telemetry.examenBlancLogs.reduce(
@@ -417,14 +634,27 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       0
     );
 
+    const chronoSessionsCount = telemetry.chronoLogs.length;
+    const chronoLibreTimeSec = telemetry.chronoLogs.reduce((s, c) => s + c.durationSec, 0);
+    const totalStudyTimeSec =
+      coursTotalTimeSec + qcmTotalTimeSec + examTotalTimeSec + chronoLibreTimeSec;
+
+    const totalTimedQuestions = qcmAnsweredCount + examQuestionsAnswered;
+    const avgQuestionPaceSec =
+      totalTimedQuestions > 0
+        ? Math.round((qcmTotalTimeSec + examTotalTimeSec) / totalTimedQuestions)
+        : 0;
+
     return {
       coursViewsCount,
       uniqueCoursCount,
+      coursTotalTimeSec,
       qcmAnsweredCount,
       qcmCorrectCount,
       qcmWrongCount,
       qcmCorrectRate: calcRate(qcmCorrectCount, qcmAnsweredCount),
       qcmWrongRate: calcRate(qcmWrongCount, qcmAnsweredCount),
+      qcmTotalTimeSec,
       examSessionsCount,
       examQuestionsAnswered,
       examCorrectCount,
@@ -434,6 +664,10 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       examTotalTimeSec,
       examAvgTimeSec:
         examSessionsCount > 0 ? Math.round(examTotalTimeSec / examSessionsCount) : 0,
+      chronoSessionsCount,
+      chronoLibreTimeSec,
+      totalStudyTimeSec,
+      avgQuestionPaceSec,
     };
   }, [telemetry]);
 
@@ -443,27 +677,35 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       const cours = telemetry.coursLogs.filter((c) => c.partie === partie);
       const qcms = telemetry.qcmLogs.filter((q) => q.partie === partie);
       const exams = telemetry.examenBlancLogs.filter((e) => e.partie === partie);
+      const chronos = telemetry.chronoLogs.filter((c) => c.partie === partie);
 
+      const coursTimeSec = cours.reduce((s, c) => s + (c.sessionTimeSec ?? 0), 0);
       const qcmCorrect = qcms.filter((q) => q.isCorrect).length;
       const qcmWrong = qcms.length - qcmCorrect;
+      const qcmTimeSec = qcms.reduce((s, q) => s + (q.sessionTimeSec ?? 0), 0);
+
       const examAnswered = exams.reduce((s, e) => s + e.answeredCount, 0);
       const examCorrect = exams.reduce((s, e) => s + e.correctCount, 0);
       const examWrong = exams.reduce((s, e) => s + e.wrongCount, 0);
       const examTimeSec = exams.reduce((s, e) => s + e.sessionTimeSec, 0);
+      const chronoTimeSec = chronos.reduce((s, c) => s + c.durationSec, 0);
 
       return {
         partie,
         coursCount: cours.length,
+        coursTimeSec,
         qcmAnswered: qcms.length,
         qcmCorrect,
         qcmWrong,
         qcmCorrectRate: calcRate(qcmCorrect, qcms.length),
+        qcmTimeSec,
         examSessions: exams.length,
         examAnswered,
         examCorrect,
         examWrong,
         examCorrectRate: calcRate(examCorrect, examAnswered),
         examTimeSec,
+        totalTimeSec: coursTimeSec + qcmTimeSec + examTimeSec + chronoTimeSec,
       };
     });
   }, [telemetry]);
@@ -491,14 +733,18 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         section,
         chapitre,
         coursCount: 0,
+        coursTimeSec: 0,
         qcmAnswered: 0,
         qcmCorrect: 0,
         qcmWrong: 0,
         qcmCorrectRate: 0,
+        qcmTimeSec: 0,
         examAnswered: 0,
         examCorrect: 0,
         examWrong: 0,
         examCorrectRate: 0,
+        examTimeSec: 0,
+        totalTimeSec: 0,
         combinedAnswered: 0,
         combinedCorrect: 0,
         combinedWrong: 0,
@@ -513,19 +759,24 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
     telemetry.coursLogs.forEach((c) => {
       const row = ensureRow(c.partie, c.section, c.chapitre, c.recordedAt);
       row.coursCount += 1;
+      row.coursTimeSec += c.sessionTimeSec ?? 0;
     });
 
     telemetry.qcmLogs.forEach((q) => {
       const row = ensureRow(q.partie, q.section, q.chapitre, q.recordedAt);
       row.qcmAnswered += 1;
+      row.qcmTimeSec += q.sessionTimeSec ?? 0;
       if (q.isCorrect) row.qcmCorrect += 1;
       else row.qcmWrong += 1;
     });
 
     telemetry.examenBlancLogs.forEach((ex) => {
+      const perQuestionAvgSec =
+        ex.answeredCount > 0 ? Math.round(ex.sessionTimeSec / ex.answeredCount) : 0;
       ex.questionResults.forEach((qr) => {
         const row = ensureRow(qr.partie, qr.section, qr.chapitre, ex.recordedAt);
         row.examAnswered += 1;
+        row.examTimeSec += perQuestionAvgSec;
         if (qr.isCorrect) row.examCorrect += 1;
         else row.examWrong += 1;
       });
@@ -539,6 +790,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         ...row,
         qcmCorrectRate: calcRate(row.qcmCorrect, row.qcmAnswered),
         examCorrectRate: calcRate(row.examCorrect, row.examAnswered),
+        totalTimeSec: row.coursTimeSec + row.qcmTimeSec + row.examTimeSec,
         combinedAnswered,
         combinedCorrect,
         combinedWrong,
@@ -547,7 +799,9 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       };
     });
 
-    return list.sort((a, b) => a.section.localeCompare(b.section) || a.chapitre.localeCompare(b.chapitre));
+    return list.sort(
+      (a, b) => a.section.localeCompare(b.section) || a.chapitre.localeCompare(b.chapitre)
+    );
   }, [telemetry]);
 
   const exportTelemetryJson = useCallback(() => {
@@ -595,7 +849,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
           '',
           '',
           '',
-          '',
+          c.sessionTimeSec ?? 0,
           c.recordedAt,
         ]
           .map(escapeCsvCell)
@@ -616,7 +870,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
           q.correctRate,
           q.wrongCount,
           q.wrongRate,
-          '',
+          q.sessionTimeSec ?? 0,
           q.recordedAt,
         ]
           .map(escapeCsvCell)
@@ -645,6 +899,27 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       );
     });
 
+    telemetry.chronoLogs.forEach((ch) => {
+      lines.push(
+        [
+          `Chronometre (${ch.activity})`,
+          ch.partie,
+          ch.section,
+          ch.chapitre,
+          ch.titre,
+          '',
+          '',
+          '',
+          '',
+          '',
+          ch.durationSec,
+          ch.recordedAt,
+        ]
+          .map(escapeCsvCell)
+          .join(';')
+      );
+    });
+
     triggerDownload(
       `toolbox_cia_sessions_${new Date().toISOString().slice(0, 10)}.csv`,
       '\uFEFF' + lines.join('\n'),
@@ -663,7 +938,18 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         aggregated,
         partieRows,
         chapterRows,
+        chronoRunning,
+        chronoElapsedSec,
+        chronoActivity,
+        chronoContext,
+        startChrono,
+        pauseChrono,
+        toggleChrono,
+        resetChrono,
+        setChronoActivity,
+        commitChronoSession,
         recordCoursView,
+        addCoursTimeSec,
         recordQcmAttempt,
         recordExamenBlancSession,
         clearTelemetry,
