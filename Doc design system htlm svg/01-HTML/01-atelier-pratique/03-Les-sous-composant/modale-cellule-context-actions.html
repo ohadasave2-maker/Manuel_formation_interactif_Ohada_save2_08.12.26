@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sous-composant — Actions Cellule &amp; CRUD Contextuel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .card { max-width: 620px; margin: auto; background: #1e1e1e; border: 1px solid #2c2c2c; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .banner { padding: 8px 12px; border-radius: 8px; background: rgba(236,72,153,0.14); border: 1px solid rgba(236,72,153,0.4); font-size: 12px; color: #fbcfe8; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .act { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 8px; border: 1px solid #2c2c2c; background: #141414; font-size: 12px; font-weight: 600; }
+    .act.hi { border-color: #10b981; background: rgba(16,185,129,0.14); color: #6ee7b7; }
+    .tag { font-family: monospace; font-size: 10px; opacity: 0.75; }
+  </style>
+</head>
+<body data-figma-layer="subcomponent">
+  <div class="card" id="sub-modale-cellule-context-actions">
+    <div class="banner">Table active : Feuille de couverture · Cellule [L2, Solde PV]</div>
+    <div class="grid">
+      <div class="act hi"><span>+ Insérer ligne</span><span class="tag">POST</span></div>
+      <div class="act"><span>+ Insérer colonne CTR</span><span class="tag">POST</span></div>
+      <div class="act"><span>∑ Mouvement D=A+B-C</span><span class="tag">CALC</span></div>
+      <div class="act"><span>⚠ Loi de Benford</span><span class="tag">AUDIT</span></div>
+      <div class="act"><span>🎨 Couleurs risques</span><span class="tag">STYLE</span></div>
+      <div class="act"><span>↓ Exporter Word (.doc)</span><span class="tag">DOC</span></div>
+    </div>
+  </div>
+</body>
+</html>

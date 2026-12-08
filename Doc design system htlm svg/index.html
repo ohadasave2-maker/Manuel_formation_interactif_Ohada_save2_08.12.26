@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Audit Design System Explorer — HTML + SVG Architecture Complète</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #141414;
+      --panel: #181818;
+      --surface: #1e1e1e;
+      --border: #2c2c2c;
+      --pink: #ec4899;
+      --pink-soft: rgba(236, 72, 153, 0.14);
+      --text: #f5f5f5;
+      --muted: #a8a8a8;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+    }
+    header {
+      background: #161616;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--pink);
+    }
+    .project-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #111111;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .proj-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .proj-btn.active {
+      background: var(--pink);
+      color: #ffffff;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      overflow: hidden;
+    }
+    aside {
+      background: #161616;
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tier-label {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--pink);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .item-btn {
+      text-align: left;
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #d4d4d4;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      word-break: break-word;
+    }
+    .item-btn:hover { border-color: #52525b; }
+    .item-btn.active {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: #ffffff;
+    }
+    main {
+      display: grid;
+      grid-template-rows: 52px 1fr;
+      overflow: hidden;
+    }
+    .toolbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .path-info {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .view-modes {
+      display: flex;
+      gap: 6px;
+      shrink: 0;
+    }
+    .mode-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mode-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+    }
+    .stage {
+      padding: 18px;
+      overflow: auto;
+      display: grid;
+      gap: 16px;
+    }
+    .stage.split { grid-template-columns: 1fr 1fr; }
+    .stage.single { grid-template-columns: 1fr; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 520px;
+    }
+    .card-head {
+      padding: 10px 14px;
+      background: #161616;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge {
+      font-family: monospace;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--pink-soft);
+      color: #f472b6;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 72%;
+    }
+    iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #141414;
+      min-height: 460px;
+    }
+    .svg-box {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #221620 0%, #121212 75%);
+      overflow: auto;
+    }
+    .svg-box img {
+      max-width: 100%;
+      max-height: 640px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>E-Audit Design System Explorer · HTML + SVG (86 modèles)</span>
+    </div>
+    <nav class="project-tabs" id="projectTabs"></nav>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="toolbar">
+        <span class="path-info" id="pathInfo"></span>
+        <div class="view-modes">
+          <button class="mode-btn active" data-mode="split">HTML + SVG</button>
+          <button class="mode-btn" data-mode="html">HTML seul</button>
+          <button class="mode-btn" data-mode="svg">SVG seul</button>
+        </div>
+      </div>
+      <section class="stage split" id="stage"></section>
+    </main>
+  </div>
+
+  <script>
+    const MANIFEST = {
+      projects: [
+        {
+          id: "atelier-pratique",
+          folder: "01-atelier-pratique",
+          label: "01 · Atelier Pratique",
+          tiers: {
+            "01-Les-pages": ["page-atelier-pratique"],
+            "02-Les-composant-principaux": [
+              "constructeur-commandes",
+              "espace-execution-chat",
+              "menu-demarrer-cascade",
+              "menu-contextuel-table"
+            ],
+            "03-Les-sous-composant": [
+              "tableau-audit-interactif",
+              "barre-saisie-chat",
+              "selecteur-ecran-screen-selector",
+              "modale-cellule-context-actions"
+            ],
+            "04-Les-boutons": ["boutons-atelier-pratique"]
+          }
+        },
+        {
+          id: "page-hero",
+          folder: "02-page-hero",
+          label: "02 · Page Hero (3 onglets)",
+          tiers: {
+            "01-Les-pages": ["page-hero-overlay", "modale-explorateur-etapes"],
+            "02-Les-composant-principaux": [
+              "entete-navigation-hero",
+              "carte-carrousel-slide",
+              "barre-elearning-studio",
+              "explorateur-etapes-mission"
+            ],
+            "03-Les-sous-composant": [
+              "carte-statistique-kpi",
+              "bloc-commande-terminal",
+              "barre-progression-audio"
+            ],
+            "04-Les-boutons": ["boutons-page-hero"]
+          }
+        },
+        {
+          id: "examen-cia",
+          folder: "03-examen-cia",
+          label: "03 · Examen CIA",
+          tiers: {
+            "01-Les-pages": ["page-examen-cia-themes", "page-explorateur-cia-integrale"],
+            "02-Les-composant-principaux": [
+              "carrousel-theme-cia",
+              "barre-laterale-recherche-cia",
+              "visionneuse-motion-cia",
+              "carte-qcm-interactif"
+            ],
+            "03-Les-sous-composant": [
+              "item-fiche-cours-cia",
+              "selecteur-onglets-motion",
+              "choix-reponse-qcm"
+            ],
+            "04-Les-boutons": ["boutons-examen-cia"]
+          }
+        },
+        {
+          id: "composants-speciaux",
+          folder: "05-Les-composant-speciaux",
+          label: "05 · Composants Spéciaux",
+          tiers: {
+            "01-Dossier-menu-contextuel": [
+              "menu-contextuel-unifie",
+              "menu-contextuel-sous-menu-edition-selection",
+              "menu-contextuel-sous-menu-lignes-crud",
+              "menu-contextuel-sous-menu-colonnes",
+              "menu-contextuel-sous-menu-arithmetique",
+              "menu-contextuel-sous-menu-risques-fraude",
+              "menu-contextuel-sous-menu-echantillon-papier-travail",
+              "menu-contextuel-sous-menu-templates-doc"
+            ],
+            "02-Dossier-zone-de-saisie": ["zone-de-saisie"],
+            "03-Dossier-menu-demarrer": ["menu-demarrer"],
+            "04-Dossier-login": ["composant-login"]
+          }
+        },
+        {
+          id: "etapes-mission-logiciel",
+          folder: "06-Les-composant-etape-de-mission-par-logiciel",
+          label: "06 · Étapes par Logiciel",
+          tiers: {
+            "01-E-audit-pro": [
+              "etape-01-collecte-documentaire",
+              "etape-02-questionnaire-prise-connaissance",
+              "etape-03-cartographie-processus",
+              "etape-04-cartographie-risques",
+              "etape-05-referentiel-controle-interne",
+              "etape-06-rapport-orientation",
+              "etape-07-programme-travail",
+              "etape-08-feuille-couverture",
+              "etape-09-frap",
+              "etape-10-synthese-frap",
+              "etape-11-rapport-provisoire",
+              "etape-12-reunion-cloture",
+              "etape-13-rapport-final",
+              "etape-14-suivi-recos"
+            ],
+            "02-E-cartographie": [
+              "etape-01-cartographie-processus",
+              "etape-02-question-identification-risques",
+              "etape-03-identification-risques",
+              "etape-04-evaluation-risques",
+              "etape-05-plan-action-couverture-risques",
+              "etape-06-maj-cartographie-n1"
+            ],
+            "03-E-controle": [
+              "etape-01-grille-controle-permanent",
+              "etape-02-feuille-test-controle-permanent",
+              "etape-03-synthese-anomalies-permanentes"
+            ],
+            "04-E-CIA-EXAM": [
+              "zone-de-cours",
+              "zones-de-qcm"
+            ],
+            "05-E-REVISION": [
+              "etape-01-design-controle-interne",
+              "etape-02-matrice-controle-comptes",
+              "etape-03-regles-methodes-comptables",
+              "etape-04-lead-balance",
+              "etape-05-leadsheet",
+              "etape-06-revue-analytique-generale",
+              "etape-07-analyse-variations",
+              "etape-08-feuille-couverture-aa040",
+              "etape-09-feuille-couverture-dd040"
+            ],
+            "06-E-audit-plan": [
+              "etape-01-cartographie-processus-univers",
+              "etape-02-question-identification-risques",
+              "etape-03-identification-risques",
+              "etape-04-evaluation-risques",
+              "etape-05-plan-action-couverture",
+              "etape-06-hierarchisation-risques",
+              "etape-07-priorisation-plan-annuel"
+            ]
+          }
+        },
+        {
+          id: "composants-integralite",
+          folder: "07-Les-composant-en-integralite",
+          label: "07 · En Intégralité",
+          tiers: {
+            "Vues intégrales": [
+              "integrale-01-toutes-les-pages",
+              "integrale-02-composants-speciaux-et-sous-composants",
+              "integrale-03-etapes-de-mission-par-logiciel",
+              "integrale-04-architecture-totale-boutons-et-outils"
+            ]
+          },
+          flat: true
+        }
+      ]
+    };
+
+    let activeProject = MANIFEST.projects[0];
+    let activeTier = Object.keys(activeProject.tiers)[0];
+    let activeSlug = activeProject.tiers[activeTier][0];
+    let viewMode = "split";
+
+    const projectTabsEl = document.getElementById("projectTabs");
+    const sidebarEl = document.getElementById("sidebar");
+    const stageEl = document.getElementById("stage");
+    const pathInfoEl = document.getElementById("pathInfo");
+
+    function renderProjectTabs() {
+      projectTabsEl.innerHTML = "";
+      MANIFEST.projects.forEach((proj) => {
+        const btn = document.createElement("button");
+        btn.className = "proj-btn" + (proj.id === activeProject.id ? " active" : "");
+        btn.textContent = proj.label;
+        btn.onclick = () => {
+          activeProject = proj;
+          activeTier = Object.keys(proj.tiers)[0];
+          activeSlug = proj.tiers[activeTier][0];
+          renderAll();
+        };
+        projectTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderSidebar() {
+      sidebarEl.innerHTML = "";
+      Object.keys(activeProject.tiers).forEach((tier) => {
+        const items = activeProject.tiers[tier] || [];
+        const group = document.createElement("div");
+        const label = document.createElement("div");
+        label.className = "tier-label";
+        label.innerHTML = `<span>${tier}</span><span>${items.length}</span>`;
+        group.appendChild(label);
+
+        const list = document.createElement("div");
+        list.className = "item-list";
+        items.forEach((slug) => {
+          const btn = document.createElement("button");
+          btn.className = "item-btn" + (tier === activeTier && slug === activeSlug ? " active" : "");
+          btn.textContent = slug;
+          btn.onclick = () => {
+            activeTier = tier;
+            activeSlug = slug;
+            renderSidebar();
+            renderStage();
+          };
+          list.appendChild(btn);
+        });
+        group.appendChild(list);
+        sidebarEl.appendChild(group);
+      });
+    }
+
+    function renderStage() {
+      const base = activeProject.flat
+        ? `${activeProject.folder}/${activeSlug}`
+        : `${activeProject.folder}/${activeTier}/${activeSlug}`;
+      const htmlPath = `01-HTML/${base}.html`;
+      const svgPath = `02-SVG/${base}.svg`;
+      pathInfoEl.textContent = `${htmlPath}  |  ${svgPath}`;
+      stageEl.className = "stage " + (viewMode === "split" ? "split" : "single");
+      stageEl.innerHTML = "";
+
+      if (viewMode === "split" || viewMode === "html") {
+        const htmlCard = document.createElement("div");
+        htmlCard.className = "card";
+        htmlCard.innerHTML = `
+          <div class="card-head"><span>Modèle HTML sémantique</span><span class="badge">${htmlPath}</span></div>
+          <iframe src="${htmlPath}" title="${activeSlug} HTML"></iframe>
+        `;
+        stageEl.appendChild(htmlCard);
+      }
+
+      if (viewMode === "split" || viewMode === "svg") {
+        const svgCard = document.createElement("div");
+        svgCard.className = "card";
+        svgCard.innerHTML = `
+          <div class="card-head"><span>Calque SVG Figma / Remotion / Three.js</span><span class="badge">${svgPath}</span></div>
+          <div class="svg-box"><img src="${svgPath}" alt="${activeSlug} SVG" /></div>
+        `;
+        stageEl.appendChild(svgCard);
+      }
+    }
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.onclick = () => {
+        viewMode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderStage();
+      };
+    });
+
+    function renderAll() {
+      renderProjectTabs();
+      renderSidebar();
+      renderStage();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

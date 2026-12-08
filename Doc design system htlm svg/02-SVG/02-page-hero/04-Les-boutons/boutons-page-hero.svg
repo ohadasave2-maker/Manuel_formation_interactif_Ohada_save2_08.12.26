@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" width="980" height="280">
+  <g id="sheet-boutons-page-hero" data-layer-level="button">
+    <rect width="980" height="280" rx="16" fill="#1e1e1e" stroke="#2c2c2c"/>
+    <text x="28" y="38" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">04 · Les Boutons — Page Hero</text>
+
+    <!-- Row 1 : Tabs + Outils + Fermer -->
+    <g id="tab-hero-presentation" data-layer-level="button">
+      <rect x="28" y="56" width="118" height="36" rx="8" fill="#ec4899"/>
+      <text x="87" y="79" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Présentation</text>
+    </g>
+    <g id="tab-hero-atelier-live" data-layer-level="button">
+      <rect x="158" y="56" width="122" height="36" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="219" y="79" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">⊞ Atelier Live</text>
+    </g>
+    <g id="tab-hero-atelier-pratique" data-layer-level="button">
+      <rect x="292" y="56" width="136" height="36" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="360" y="79" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">&gt;_ Atelier pratique</text>
+    </g>
+    <g id="tab-hero-navigation" data-layer-level="button">
+      <rect x="440" y="56" width="128" height="36" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="504" y="79" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">🧭 Navigation ▾</text>
+    </g>
+    <g id="btn-hero-outils" data-layer-level="button">
+      <rect x="580" y="56" width="110" height="36" rx="8" fill="#141414" stroke="#ec4899" stroke-opacity="0.55"/>
+      <circle cx="656" cy="74" r="3" fill="#ec4899"/>
+      <text x="620" y="79" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">⚙ Outils</text>
+      <text x="674" y="79" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">▾</text>
+    </g>
+    <g id="btn-hero-fermer" data-layer-level="button">
+      <rect x="702" y="56" width="102" height="36" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="753" y="79" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">✕ Fermer</text>
+    </g>
+
+    <!-- Row 2 : Slide CTAs -->
+    <g id="btn-hero-commencer" data-layer-level="button">
+      <rect x="28" y="114" width="204" height="38" rx="8" fill="#ec4899"/>
+      <text x="130" y="137" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Commencer avec E-audit</text>
+    </g>
+    <g id="btn-hero-parcourir" data-layer-level="button">
+      <rect x="246" y="114" width="180" height="38" rx="8" fill="#1e1e1e" stroke="#ec4899"/>
+      <text x="336" y="137" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Parcourir les étapes →</text>
+    </g>
+    <g id="btn-hero-atelier-live" data-layer-level="button">
+      <rect x="440" y="114" width="176" height="38" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="528" y="137" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">⊞ Atelier Pratique Live</text>
+    </g>
+    <g id="btn-hero-suivant" data-layer-level="button">
+      <rect x="630" y="114" width="102" height="38" rx="8" fill="#ec4899"/>
+      <text x="681" y="137" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Suivant</text>
+    </g>
+
+    <!-- Row 3 : Controls -->
+    <g id="btn-hero-prev" data-layer-level="button">
+      <circle cx="48" cy="196" r="20" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="48" y="201" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="16" text-anchor="middle">←</text>
+    </g>
+    <g id="btn-hero-next" data-layer-level="button">
+      <circle cx="100" cy="196" r="20" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="100" y="201" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="16" text-anchor="middle">→</text>
+    </g>
+    <g id="btn-hero-plein-ecran" data-layer-level="button">
+      <rect x="138" y="176" width="188" height="38" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="232" y="199" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">⛶ Plein écran / Normal</text>
+    </g>
+    <g id="btn-hero-themes" data-layer-level="button">
+      <rect x="340" y="176" width="176" height="38" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="428" y="199" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">🎨 Thèmes (11 palettes)</text>
+    </g>
+    <g id="btn-hero-rec" data-layer-level="button">
+      <rect x="530" y="176" width="146" height="38" rx="8" fill="#ec4899"/>
+      <text x="603" y="199" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">● Démarrer REC</text>
+    </g>
+    <g id="btn-hero-copier" data-layer-level="button">
+      <rect x="690" y="176" width="166" height="38" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="773" y="199" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Copier la commande</text>
+    </g>
+  </g>
+</svg>

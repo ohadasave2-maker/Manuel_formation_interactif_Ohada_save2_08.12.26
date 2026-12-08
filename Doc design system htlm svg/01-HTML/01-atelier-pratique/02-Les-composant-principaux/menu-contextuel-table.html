@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Composant Principal — Menu Contextuel Tables (Menu 1 & Menu 2)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .menus { display: grid; grid-template-columns: repeat(2, 310px); gap: 24px; justify-content: center; }
+    .menu { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+    .menu-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid #1e293b; margin-bottom: 6px; }
+    .badge-switch { border: 1px solid #475569; background: #1e293b; color: #fcd34d; border-radius: 6px; padding: 3px 8px; font-size: 10px; font-weight: 700; }
+    .group-title { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #94a3b8; padding: 6px 10px 4px; }
+    .row-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 8px; font-size: 12px; color: #e2e8f0; cursor: pointer; }
+    .row-item.active { background: #ec4899; color: #fff; font-weight: 700; }
+    .row-item.danger { color: #fda4af; }
+    .hint { font-size: 10px; color: #94a3b8; font-family: monospace; }
+  </style>
+</head>
+<body data-figma-layer="component">
+  <div class="menus">
+    <div class="menu" id="comp-menu-contextuel-1">
+      <div class="menu-head">
+        <div><strong style="font-size:12px;">Actions Base Table</strong><div style="font-size:10px;color:#94a3b8;">Menu 1 · Cellule [1, 2]</div></div>
+        <span class="badge-switch">⇄ Menu 2</span>
+      </div>
+      <div class="group-title">Lignes (CRUD)</div>
+      <div class="row-item active"><span>+ Insérer ligne</span><span class="hint" style="color:#fff;">POST</span></div>
+      <div class="row-item"><span>⎘ Dupliquer ligne</span><span class="hint">POST</span></div>
+      <div class="row-item danger"><span>🗑 Supprimer ligne</span><span class="hint">DEL</span></div>
+      <div class="group-title">Arithmétique &amp; Risques</div>
+      <div class="row-item"><span>∑ Rapprochement (C=A-B)</span></div>
+      <div class="row-item"><span>⚠ Calculer criticité</span></div>
+      <div class="row-item"><span>🎨 Couleurs risques</span></div>
+    </div>
+
+    <div class="menu" id="comp-menu-contextuel-2">
+      <div class="menu-head">
+        <div><strong style="font-size:12px;">Templates Doc &amp; Onglets</strong><div style="font-size:10px;color:#94a3b8;">Menu 2 · Mission</div></div>
+        <span class="badge-switch">⇄ Menu 1</span>
+      </div>
+      <div class="group-title">Importer / Exporter</div>
+      <div class="row-item"><span>↑ Importer template</span><span>›</span></div>
+      <div class="row-item active"><span>↓ Exporter Word (.doc)</span><span class="hint" style="color:#fff;">Design</span></div>
+      <div class="row-item"><span>📊 Feuille Excel / CSV</span><span class="hint">.csv</span></div>
+      <div class="row-item"><span>📚 Classeur Multi-onglets</span></div>
+      <div class="row-item danger"><span>🗑 Supprimer étape</span></div>
+    </div>
+  </div>
+</body>
+</html>

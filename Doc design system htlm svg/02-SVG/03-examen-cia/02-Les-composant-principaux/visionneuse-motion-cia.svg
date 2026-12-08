@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <g id="comp-visionneuse-motion-cia" data-layer-level="component">
+    <rect x="10" y="10" width="940" height="520" rx="16" fill="#181818" stroke="#2c2c2c"/>
+    <g id="motion-panel-topbar" data-layer-level="subcomponent">
+      <path d="M26 10 H934 Q950 10 950 26 V66 H10 V26 Q10 10 26 10 Z" fill="#161616"/>
+      <line x1="10" y1="66" x2="950" y2="66" stroke="#2c2c2c"/>
+      <rect x="28" y="20" width="330" height="36" rx="10" fill="#111111" stroke="#2c2c2c"/>
+      <rect x="33" y="24" width="96" height="28" rx="7" fill="transparent"/>
+      <text x="81" y="42" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Schéma SVG</text>
+      <rect x="133" y="24" width="106" height="28" rx="7" fill="#ec4899"/>
+      <text x="186" y="42" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Three.js · 3D</text>
+      <rect x="243" y="24" width="110" height="28" rx="7" fill="transparent"/>
+      <text x="298" y="42" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Paper.js · Tracé</text>
+      <rect x="610" y="24" width="160" height="28" rx="7" fill="#1e1e1e" stroke="#ec4899"/>
+      <text x="690" y="42" fill="#f472b6" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">A1.1 · Pyramide 3 Lignes</text>
+      <rect x="778" y="24" width="154" height="28" rx="7" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="855" y="42" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">A1.1 · Flux Reddition</text>
+    </g>
+    <g id="motion-panel-stage" data-layer-level="subcomponent">
+      <rect x="10" y="66" width="940" height="404" fill="#121216"/>
+      <circle cx="480" cy="268" r="190" fill="#ec4899" fill-opacity="0.08"/>
+      <rect x="28" y="82" width="268" height="26" rx="6" fill="#141414" stroke="#3f3f46"/>
+      <text x="40" y="99" fill="#f472b6" font-family="monospace" font-size="10.5">Three.js SVGLoader · Extrusion 3D</text>
+      <rect x="200" y="138" width="560" height="254" rx="14" fill="#141414" fill-opacity="0.85" stroke="#ec4899" stroke-opacity="0.45"/>
+      <rect x="226" y="196" width="156" height="136" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="304" y="248" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" text-anchor="middle">1ère Ligne</text>
+      <text x="304" y="274" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Opérations &amp; Contrôle</text>
+      <rect x="402" y="196" width="156" height="136" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="480" y="248" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" text-anchor="middle">2ème Ligne</text>
+      <text x="480" y="274" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Risques &amp; Conformité</text>
+      <rect x="578" y="196" width="156" height="136" rx="10" fill="#1e1e1e" stroke="#ec4899"/>
+      <text x="656" y="248" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" text-anchor="middle">3ème Ligne</text>
+      <text x="656" y="274" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Audit Interne Indépendant</text>
+    </g>
+    <g id="motion-panel-dock" data-layer-level="subcomponent">
+      <path d="M10 470 H950 V514 Q950 530 934 530 H26 Q10 530 10 514 Z" fill="#161616"/>
+      <line x1="10" y1="470" x2="950" y2="470" stroke="#2c2c2c"/>
+      <rect x="28" y="484" width="84" height="30" rx="8" fill="#ec4899"/>
+      <text x="70" y="503" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">⏸ Pause</text>
+      <rect x="120" y="484" width="88" height="30" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="164" y="503" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">↻ Rejouer</text>
+      <text x="228" y="503" fill="#a8a8a8" font-family="monospace" font-size="11">07.2 / 16.0 s</text>
+      <rect x="322" y="496" width="430" height="6" rx="3" fill="#2c2c2c"/>
+      <rect x="322" y="496" width="194" height="6" rx="3" fill="#ec4899"/>
+      <rect x="772" y="484" width="160" height="30" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="852" y="503" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Zoom plaque SVG</text>
+    </g>
+  </g>
+</svg>

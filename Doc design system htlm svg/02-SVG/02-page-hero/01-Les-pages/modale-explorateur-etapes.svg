@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <g id="page-modale-explorateur-etapes" data-layer-level="page">
+    <rect width="1280" height="720" rx="18" fill="#1e1e1e" stroke="#2c2c2c"/>
+    <rect x="0" y="0" width="1280" height="74" rx="18" fill="#1e1e1e"/>
+    <line x1="0" y1="74" x2="1280" y2="74" stroke="#2c2c2c"/>
+    <text x="28" y="30" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">E-AUDIT PRO · EXPLORATEUR</text>
+    <text x="28" y="54" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700">Étapes détaillées de la mission d'audit</text>
+    <rect x="890" y="20" width="196" height="36" rx="8" fill="#141414" stroke="#2c2c2c"/>
+    <text x="988" y="42" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">← Retour présentation</text>
+    <rect x="1098" y="20" width="156" height="36" rx="8" fill="#ec4899"/>
+    <text x="1176" y="42" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Accéder aux cours →</text>
+
+    <!-- Left Phase Sidebar -->
+    <g id="comp-explorateur-sidebar" data-layer-level="component">
+      <rect x="0" y="74" width="276" height="646" fill="#161616"/>
+      <line x1="276" y1="74" x2="276" y2="720" stroke="#2c2c2c"/>
+      <text x="22" y="106" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">PHASE DE PRÉPARATION</text>
+      <text x="22" y="136" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Collecte documentaire</text>
+      <rect x="14" y="152" width="248" height="36" rx="8" fill="#ec4899"/>
+      <text x="24" y="175" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Cartographie des risques</text>
+      <text x="22" y="218" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">PHASE DE RÉALISATION</text>
+      <text x="22" y="248" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Programme de travail</text>
+      <text x="22" y="278" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Feuille de couverture</text>
+      <text x="22" y="308" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">FRAP (Norme 14.3)</text>
+    </g>
+
+    <!-- Right Step Detail -->
+    <g id="comp-explorateur-detail" data-layer-level="component">
+      <text x="316" y="118" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Norme 13.2 · Évaluation des risques</text>
+      <text x="316" y="150" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800">Cartographie des risques</text>
+      <rect x="316" y="180" width="920" height="52" rx="12" fill="#141414" stroke="#2c2c2c"/>
+      <text x="336" y="211" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Votre gain : Table structurée à 30 lignes générée en moins de 15 secondes.</text>
+      <rect x="316" y="254" width="920" height="170" rx="12" fill="#0d0d0d" stroke="#2c2c2c"/>
+      <text x="336" y="286" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">COMMANDE UTILISÉE POUR CETTE ÉTAPE</text>
+      <text x="336" y="320" fill="#f5f5f5" font-family="monospace" font-size="13">[Command] = /Cartographie des risques</text>
+      <text x="336" y="346" fill="#d4d4d4" font-family="monospace" font-size="13">[Processus] = Sécurité de la trésorerie caisse</text>
+      <text x="336" y="372" fill="#93c5fd" font-family="monospace" font-size="13">[Modele] : Domaine, risque, probabilité, impact, criticité</text>
+    </g>
+  </g>
+</svg>

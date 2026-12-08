@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <g id="comp-carte-qcm-interactif" data-layer-level="component">
+    <rect x="10" y="10" width="780" height="500" rx="16" fill="#181818" stroke="#2c2c2c"/>
+    <text x="34" y="42" fill="#ec4899" font-family="monospace" font-size="11" font-weight="700">SECTION D · QCM 01 · TRIANGLE DE LA FRAUDE &amp; NORMES 2025</text>
+    <text x="34" y="72" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="700">Quel élément distingue fondamentalement la fraude d'une simple erreur ?</text>
+
+    <g id="qcm-choices-stack" data-layer-level="subcomponent">
+      <rect x="34" y="96" width="732" height="44" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <rect x="46" y="105" width="26" height="26" rx="7" fill="#262626"/>
+      <text x="59" y="122" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" text-anchor="middle">A</text>
+      <text x="84" y="122" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">Le seuil de matérialité financière de l'anomalie</text>
+
+      <rect x="34" y="150" width="732" height="44" rx="10" fill="#0f2922" stroke="#10b981"/>
+      <rect x="46" y="159" width="26" height="26" rx="7" fill="#10b981"/>
+      <text x="59" y="176" fill="#052e16" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" text-anchor="middle">B</text>
+      <text x="84" y="176" fill="#6ee7b7" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Le caractère intentionnel de l'acte de tromperie ou de dissimulation</text>
+
+      <rect x="34" y="204" width="732" height="44" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <rect x="46" y="213" width="26" height="26" rx="7" fill="#262626"/>
+      <text x="59" y="230" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" text-anchor="middle">C</text>
+      <text x="84" y="230" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">La qualification pénale préalable par un tribunal</text>
+
+      <rect x="34" y="258" width="732" height="44" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <rect x="46" y="267" width="26" height="26" rx="7" fill="#262626"/>
+      <text x="59" y="284" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" text-anchor="middle">D</text>
+      <text x="84" y="284" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">L'implication systématique de plusieurs personnes en collusion</text>
+    </g>
+
+    <g id="qcm-actions-bar" data-layer-level="button">
+      <rect x="34" y="320" width="154" height="34" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="111" y="341" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Masquer le corrigé</text>
+      <rect x="198" y="320" width="96" height="34" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="246" y="341" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">↻ Rejouer</text>
+    </g>
+
+    <g id="qcm-corrige-banner" data-layer-level="subcomponent">
+      <rect x="34" y="370" width="732" height="114" rx="12" fill="#0d221c" stroke="#10b981"/>
+      <text x="52" y="398" fill="#10b981" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Bonne réponse (B) : Le caractère intentionnel de l'acte</text>
+      <text x="52" y="426" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">L'intention distingue la fraude de l'erreur. La tromperie, la dissimulation ou la</text>
+      <text x="52" y="446" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">falsification en sont les manifestations directes, indépendamment du montant.</text>
+    </g>
+  </g>
+</svg>

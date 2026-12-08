@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sous-composant — ScreenSelector (Wide / Middle / Normal)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 32px; }
+    .popover { width: 270px; background: #1e1e1e; border: 1px solid #333; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+    .pop-head { padding: 10px 14px; border-bottom: 1px solid #2c2c2c; font-size: 12px; font-weight: 700; }
+    .opt { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; cursor: pointer; }
+    .opt.active { background: #262626; }
+    .opt-title { font-size: 12px; font-weight: 700; }
+    .opt-desc { font-size: 11px; color: #a8a8a8; }
+  </style>
+</head>
+<body data-figma-layer="subcomponent">
+  <div class="popover" id="sub-selecteur-ecran">
+    <div class="pop-head">Mode d'affichage des tables</div>
+    <div class="opt">
+      <div><div class="opt-title" style="color:#60a5fa;">🖥 Wide screen</div><div class="opt-desc">Élargit les tables modélisées</div></div>
+    </div>
+    <div class="opt">
+      <div><div class="opt-title" style="color:#fbbf24;">🖥 Middle screen</div><div class="opt-desc">Largeur intermédiaire (-10%)</div></div>
+    </div>
+    <div class="opt active">
+      <div><div class="opt-title">🖥 Normal screen</div><div class="opt-desc">Largeur standard des tables</div></div>
+      <span style="color:#10b981;font-weight:700;">✓</span>
+    </div>
+  </div>
+</body>
+</html>

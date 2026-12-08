@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Boutons — Planche Atomique Page Hero (Onglets &amp; Outils)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .sheet { max-width: 980px; margin: auto; background: #1e1e1e; border: 1px solid #2c2c2c; border-radius: 16px; padding: 24px; }
+    h1 { font-size: 16px; margin-bottom: 16px; color: #ec4899; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: center; }
+    button { font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 9px 15px; }
+    .btn-pink { background: #ec4899; color: #fff; border: none; }
+    .btn-out { background: transparent; color: #f5f5f5; border: 1px solid #ec4899; }
+    .btn-dark { background: #141414; color: #f5f5f5; border: 1px solid #2c2c2c; }
+    .btn-tools { background: #141414; color: #f5f5f5; border: 1px solid rgba(236,72,153,0.55); }
+    .btn-circle { width: 42px; height: 42px; padding: 0; justify-content: center; border-radius: 999px; background: #1e1e1e; color: #f5f5f5; border: 1px solid #2c2c2c; }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: #ec4899; display: inline-block; }
+  </style>
+</head>
+<body data-figma-layer="button">
+  <div class="sheet">
+    <h1>04 · Les Boutons — Page Hero</h1>
+    <div class="row">
+      <button class="btn-pink" id="tab-hero-presentation">Présentation</button>
+      <button class="btn-dark" id="tab-hero-atelier-live">⊞ Atelier Live</button>
+      <button class="btn-dark" id="tab-hero-atelier-pratique">&gt;_ Atelier pratique</button>
+      <button class="btn-dark" id="tab-hero-navigation">🧭 Navigation ▾</button>
+      <button class="btn-tools" id="btn-hero-outils">⚙ Outils <span class="dot"></span> ▾</button>
+      <button class="btn-dark" id="btn-hero-fermer">✕ Fermer</button>
+    </div>
+    <div class="row">
+      <button class="btn-pink" id="btn-hero-commencer">Commencer avec E-audit</button>
+      <button class="btn-out" id="btn-hero-parcourir">Parcourir les étapes →</button>
+      <button class="btn-dark" id="btn-hero-atelier-live">⊞ Atelier Pratique Live</button>
+      <button class="btn-pink" id="btn-hero-suivant">Suivant</button>
+      <button class="btn-dark" id="btn-hero-retour">Retour</button>
+    </div>
+    <div class="row">
+      <button class="btn-circle" id="btn-hero-prev">←</button>
+      <button class="btn-circle" id="btn-hero-next">→</button>
+      <button class="btn-dark" id="btn-hero-plein-ecran">⛶ Plein écran / Mode normal</button>
+      <button class="btn-dark" id="btn-hero-themes">🎨 Thèmes (11 palettes) &gt;</button>
+      <button class="btn-pink" id="btn-hero-rec">● Démarrer REC</button>
+      <button class="btn-dark" id="btn-hero-videos">🎬 Vidéos</button>
+      <button class="btn-dark" id="btn-hero-copier">📋 Copier la commande</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page — Atelier Pratique E-Audit (HTML Design System)</title>
+  <style>
+    :root {
+      --bg-page: #141414;
+      --bg-surface: #1e1e1e;
+      --bg-deep: #0f172a;
+      --border: #2c2c2c;
+      --pink: #ec4899;
+      --pink-hover: #db2777;
+      --bordeaux: #7B1E3A;
+      --text: #f5f5f5;
+      --muted: #a8a8a8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; background: var(--bg-page); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: #181818; }
+    .topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tab-pill { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-surface); color: #d4d4d4; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .tab-pill.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+    .workspace { display: grid; grid-template-columns: 330px 1fr; flex: 1; min-height: 0; }
+    .sidebar { border-right: 1px solid var(--border); background: #161616; display: flex; flex-direction: column; min-height: 0; }
+    .sidebar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px; border-bottom: 1px solid var(--border); }
+    .sidebar-tab { padding: 7px 6px; border-radius: 6px; border: none; background: transparent; color: #d4d4d4; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .sidebar-tab.active { background: var(--pink); color: #fff; }
+    .sidebar-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; font-size: 12px; }
+    .field-label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.04em; }
+    .select-box { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text); font-size: 12px; }
+    .main-stage { display: flex; flex-direction: column; min-height: 0; background: var(--bg-page); }
+    .chat-feed { flex: 1; overflow-y: auto; padding: 20px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .msg-user { align-self: flex-end; max-width: 72%; background: #262626; border: 1px solid #363636; border-radius: 14px; padding: 12px 16px; font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.5; }
+    .msg-assistant { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; }
+    .brand-mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+    .brand-badge { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #8B0000, #ec4899); display: grid; place-items: center; font-size: 11px; color: #fff; font-weight: 800; }
+    .audit-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; font-size: 12px; }
+    .audit-table th { background: var(--bordeaux); color: #fff; text-align: left; padding: 9px 12px; font-weight: 700; border-right: 1px solid rgba(255,255,255,0.14); }
+    .audit-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); background: #181818; color: #e5e5e5; }
+    .audit-table tr.selected td { background: rgba(236,72,153,0.12); outline: 1px solid rgba(236,72,153,0.45); }
+    .badge-crit { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(244,63,94,0.18); color: #fda4af; font-weight: 700; font-size: 11px; }
+    .composer-dock { border-top: 1px solid var(--border); background: #181818; padding: 12px 24px; display: flex; align-items: center; gap: 10px; }
+    .btn-demarrer { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--pink); background: rgba(236,72,153,0.14); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .composer-input { flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: #121212; color: var(--text); font-size: 12px; font-family: inherit; }
+    .btn-send { padding: 9px 16px; border-radius: 10px; border: none; background: var(--pink); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body data-figma-layer="page" data-project="atelier-pratique">
+  <!-- PAGE HEADER -->
+  <header class="topbar" data-figma-layer="component" id="atelier-topbar">
+    <div class="topbar-left">
+      <button class="tab-pill" id="btn-back-presentation">← Présentation Hero</button>
+      <button class="tab-pill active" id="btn-screen-programme">Programme de travail</button>
+      <button class="tab-pill" id="btn-screen-couverture">Feuille de couverture</button>
+      <button class="tab-pill" id="btn-screen-frap">FRAP</button>
+      <button class="tab-pill" id="btn-screen-free">Commande libre</button>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="tab-pill" id="btn-screen-selector">Normal screen ▾</button>
+      <button class="tab-pill" id="btn-fullscreen-toggle">Plein écran</button>
+    </div>
+  </header>
+
+  <!-- SPLIT WORKSPACE -->
+  <main class="workspace">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" data-figma-layer="component" id="atelier-sidebar">
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" id="tab-demarrer">Menu Démarrer</button>
+        <button class="sidebar-tab" id="tab-context">Menu Contextuel</button>
+        <button class="sidebar-tab" id="tab-rag">RAG &amp; Aide</button>
+      </div>
+      <div class="sidebar-body">
+        <div>
+          <span class="field-label">1. Logiciel de la suite</span>
+          <select class="select-box"><option>E-audit pro</option><option>E-cartographie</option><option>E-révision</option></select>
+        </div>
+        <div>
+          <span class="field-label">2. Phase ou cycle</span>
+          <select class="select-box"><option>Phase de réalisation · Norme 13.6</option></select>
+        </div>
+        <div>
+          <span class="field-label">3. Étape de mission / Test</span>
+          <select class="select-box"><option>Programme de travail — Caisse</option></select>
+        </div>
+        <button class="btn-send" style="width:100%;" id="btn-insert-demarrer">▶ Générer et insérer la commande</button>
+      </div>
+    </aside>
+
+    <!-- CHAT & TABLE STAGE -->
+    <section class="main-stage" data-figma-layer="component" id="atelier-chat-stage">
+      <div class="chat-feed">
+        <div class="msg-user" data-figma-layer="subcomponent">
+          [Command] = Programme de travail<br />
+          [Processus] = Sécurité de la trésorerie caisse<br />
+          [Modele] : Point de contrôle, Risque, Criticité, Contrôle audit<br />
+          [Nb de lignes] = 15
+        </div>
+
+        <article class="msg-assistant" data-figma-layer="subcomponent" id="assistant-table-card">
+          <div class="brand-row">
+            <div class="brand-mark">
+              <span class="brand-badge">EA</span>
+              <span>E-Audit Pro · Réponse structurée Norme 13.6</span>
+            </div>
+            <span style="font-size:11px;color:#a8a8a8;">Clic droit sur cellule → Menu contextuel</span>
+          </div>
+
+          <table class="audit-table" data-figma-layer="subcomponent" id="table-programme-travail">
+            <thead>
+              <tr>
+                <th>Réf</th>
+                <th>Point de contrôle</th>
+                <th>Risque identifié</th>
+                <th>Criticité</th>
+                <th>Contrôle audit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selected">
+                <td>PT-01</td>
+                <td>Inventaire physique inopiné</td>
+                <td>Détournement d'espèces</td>
+                <td><span class="badge-crit">Élevée (16)</span></td>
+                <td>Vérifier + Double signature PV</td>
+              </tr>
+              <tr>
+                <td>PT-02</td>
+                <td>Plafond d'encaisse autorisé</td>
+                <td>Conservation excessive sur site</td>
+                <td><span class="badge-crit">Moyenne (9)</span></td>
+                <td>Vérifier + Rapprochement brouillard</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <footer class="composer-dock" data-figma-layer="subcomponent" id="atelier-composer-dock">
+        <button class="btn-demarrer" id="btn-open-demarrer">▶ Démarrer</button>
+        <input class="composer-input" value="[Command] = /Frap [Processus] = Rapprochement bancaire..." readonly />
+        <button class="btn-send" id="btn-send-chat">Envoyer ↵</button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

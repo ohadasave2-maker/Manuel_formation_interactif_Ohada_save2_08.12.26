@@ -11,6 +11,8 @@ import {
   MissionStepType2Data,
   MissionStepType3Data,
 } from '../data/missionStepData';
+import { PageNavigationTabs } from './PageNavigationTabs';
+import { ToolsMenuButton } from './ToolsMenuButton';
 
 interface MissionStepDataViewProps {
   dataId: MissionStepDataId;
@@ -540,7 +542,7 @@ function ExpandedDeliverableModal({
   onClose: () => void;
   children: React.ReactNode;
 }) {
-  const { isFullscreen, toggleFullscreenManual, switchSettings } = useScreenRecorder();
+  const { isFullscreen } = useScreenRecorder();
 
   return (
     <div
@@ -553,34 +555,28 @@ function ExpandedDeliverableModal({
       aria-modal="true"
       aria-label={`${rootTitle} — Vue tableau complète`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5">
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5">
         <div>
           <span className="text-[11px] font-bold tracking-wider text-[#ec4899] uppercase">
             E-AUDIT PRO · LIVRABLE JSON STRUCTURÉ
           </span>
           <h4 className="text-sm font-bold text-[#f5f5f5] sm:text-base">{rootTitle}</h4>
         </div>
-        <div className="flex items-center gap-2">
-          {switchSettings.fullscreenManual.visible && (
-            <button
-              type="button"
-              role="switch"
-              aria-checked={isFullscreen}
-              onClick={toggleFullscreenManual}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                isFullscreen
-                  ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                  : 'border-[#2c2c2c] bg-[#141414] text-[#f5f5f5] hover:border-[#ec4899]'
-              }`}
-            >
-              {isFullscreen ? (
-                <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-              ) : (
-                <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-              )}
-              <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-            </button>
-          )}
+        <div className="flex flex-wrap items-center gap-2">
+          <PageNavigationTabs
+            variant="overlay"
+            compact
+            alignMenu="right"
+            tabs={[
+              {
+                id: 'mission-step-table',
+                label: 'Table livrable',
+                icon: <Table2 className="h-3 w-3" />,
+                active: true,
+              },
+            ]}
+          />
+          <ToolsMenuButton variant="overlay" compact />
           <button
             type="button"
             onClick={onClose}

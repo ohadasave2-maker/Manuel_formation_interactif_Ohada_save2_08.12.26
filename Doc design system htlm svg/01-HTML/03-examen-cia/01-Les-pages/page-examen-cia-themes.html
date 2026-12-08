@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Page — Examen CIA Thèmes &amp; Motion Design</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; min-height: 100vh; padding: 22px 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .container { width: 100%; max-width: 1260px; display: flex; flex-direction: column; gap: 14px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; }
+    .cia-badge { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#8B0000,#ec4899); display: grid; place-items: center; font-size: 11px; color: #fff; }
+    .pill { border: 1px solid #2c2c2c; background: #1e1e1e; color: #f5f5f5; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; }
+    .bars { display: flex; gap: 5px; max-width: 740px; width: 100%; margin: 0 auto; }
+    .bar { flex: 1; height: 6px; border-radius: 3px; background: #3a3a3a; }
+    .bar.active { background: #f5f5f5; }
+    .stage { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 18px; overflow: hidden; min-height: 520px; }
+    .left { border-right: 1px solid #2c2c2c; background: #161616; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .entry-btn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #2c2c2c; background: #1e1e1e; color: #e5e5e5; font-size: 12px; }
+    .code { padding: 3px 8px; border-radius: 6px; background: #2c2c2c; font-family: monospace; font-size: 11px; font-weight: 700; }
+    .right { padding: 28px 34px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .motion-box { border: 1px solid #2c2c2c; background: #141414; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .tabs { display: inline-flex; gap: 4px; background: #1e1e1e; border: 1px solid #2c2c2c; border-radius: 8px; padding: 4px; }
+    .tab { padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #d4d4d4; }
+    .tab.active { background: #ec4899; color: #fff; }
+    .canvas-preview { height: 220px; border-radius: 10px; border: 1px solid #2c2c2c; background: radial-gradient(circle at 40% 35%, #2a0c16, #070709); display: grid; place-items: center; color: #F78CA0; font-size: 13px; font-weight: 700; }
+    .btn-pink { background: #ec4899; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 700; }
+  </style>
+</head>
+<body data-figma-layer="page" data-project="examen-cia">
+  <div class="container">
+    <header class="topbar" data-figma-layer="component">
+      <span style="font-size:12px;color:#a8a8a8;">80 fiches · 25 QCM</span>
+      <div class="brand"><span class="cia-badge">CIA</span><span>E-CIA EXAM · Mode dynamique</span></div>
+      <div style="display:flex;gap:8px;"><button class="pill">Mode normal</button><button class="pill">✕ Fermer</button></div>
+    </header>
+
+    <div class="bars" data-figma-layer="subcomponent">
+      <div class="bar active"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+
+    <main class="stage" data-figma-layer="component" id="comp-carrousel-theme-cia">
+      <div class="left">
+        <div>
+          <div style="font-family:monospace;font-size:11px;font-weight:700;color:#ec4899;margin-bottom:10px;">THÈME A1 · A1.1 – A1.5</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="entry-btn"><span class="code">A1.1</span><span>Les Trois Lignes de maîtrise — Architecture</span><span style="margin-left:auto;color:#ec4899;">Cours →</span></div>
+            <div class="entry-btn"><span class="code">A1.2</span><span>Évolution 2013 → 2020</span><span style="margin-left:auto;color:#ec4899;">Norme →</span></div>
+            <div class="entry-btn"><span class="code">A1.3</span><span>Objectif création &amp; protection de valeur</span><span style="margin-left:auto;color:#ec4899;">Astuce →</span></div>
+          </div>
+        </div>
+        <div style="border:1px solid #2c2c2c;background:#1e1e1e;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;font-size:12px;">
+          <span style="color:#a8a8a8;">Plage couverte : <strong style="color:#fff;">A1.1 – A1.5</strong></span>
+          <span style="color:#ec4899;font-weight:700;">5 schémas SVG · 2 repères</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <span style="font-size:11px;font-weight:800;color:#ec4899;">PARTIE 1 · SECTION A · THÈME A1</span>
+        <h2>Fondements du modèle des Trois Lignes (IIA 2020 / 2025)</h2>
+        <div class="motion-box" data-figma-layer="component" id="comp-visionneuse-motion-cia">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:12px;">Architecture des 3 Lignes</strong>
+            <div class="tabs"><span class="tab">Schéma SVG</span><span class="tab active">Three.js · 3D</span><span class="tab">Paper.js · Tracé</span></div>
+          </div>
+          <div class="canvas-preview">Scène Three.js 3D + Extrusion SVG-Pyramide · A1.1</div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-pink">Consulter ce thème →</button>
+          <button class="pill" style="border-color:#ec4899;">🔍 Rechercher (Cours &amp; QCM)</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

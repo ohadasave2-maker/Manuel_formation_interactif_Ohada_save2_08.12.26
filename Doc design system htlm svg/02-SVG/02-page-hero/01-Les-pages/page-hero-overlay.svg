@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B0000"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <g id="page-hero-overlay" data-layer-level="page">
+    <rect width="1440" height="900" fill="#141414"/>
+
+    <!-- Topbar -->
+    <g id="comp-entete-navigation-hero" data-layer-level="component">
+      <g id="hero-tab-switcher" data-layer-level="subcomponent">
+        <rect x="88" y="18" width="468" height="36" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <g id="tab-hero-presentation" data-layer-level="button">
+          <rect x="92" y="22" width="102" height="28" rx="6" fill="#ec4899"/>
+          <text x="143" y="40" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Présentation</text>
+        </g>
+        <g id="tab-hero-atelier-live" data-layer-level="button">
+          <rect x="198" y="22" width="106" height="28" rx="6" fill="transparent"/>
+          <text x="251" y="40" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">⊞ Atelier Live</text>
+        </g>
+        <g id="tab-hero-atelier-pratique" data-layer-level="button">
+          <rect x="308" y="22" width="122" height="28" rx="6" fill="transparent"/>
+          <text x="369" y="40" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">&gt;_ Atelier pratique</text>
+        </g>
+        <g id="tab-hero-navigation" data-layer-level="button">
+          <rect x="434" y="22" width="116" height="28" rx="6" fill="transparent"/>
+          <text x="492" y="40" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">🧭 Navigation ▾</text>
+        </g>
+      </g>
+
+      <rect x="615" y="20" width="32" height="32" rx="8" fill="url(#heroGrad)"/>
+      <text x="631" y="41" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" text-anchor="middle">E</text>
+      <text x="658" y="43" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800">E-audit Suite</text>
+
+      <g id="btn-hero-outils" data-layer-level="button">
+        <rect x="1104" y="20" width="104" height="34" rx="8" fill="#1e1e1e" stroke="#ec4899" stroke-opacity="0.5"/>
+        <circle cx="1174" cy="37" r="3" fill="#ec4899"/>
+        <text x="1142" y="41" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">⚙ Outils</text>
+        <text x="1191" y="41" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">▾</text>
+      </g>
+      <g id="btn-hero-fermer" data-layer-level="button">
+        <rect x="1220" y="20" width="90" height="34" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <text x="1265" y="41" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">✕ Fermer</text>
+      </g>
+      <!-- Progress 5 bars -->
+      <rect x="460" y="72" width="98" height="6" rx="3" fill="#f5f5f5"/>
+      <rect x="566" y="72" width="98" height="6" rx="3" fill="#3a3a3a"/>
+      <rect x="672" y="72" width="98" height="6" rx="3" fill="#3a3a3a"/>
+      <rect x="778" y="72" width="98" height="6" rx="3" fill="#3a3a3a"/>
+      <rect x="884" y="72" width="98" height="6" rx="3" fill="#3a3a3a"/>
+    </g>
+
+    <!-- E-learning Bar -->
+    <g id="comp-barre-elearning-studio" data-layer-level="component">
+      <rect x="140" y="98" width="1160" height="58" rx="12" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <rect x="156" y="112" width="142" height="30" rx="8" fill="#141414" stroke="#ec4899"/>
+      <text x="227" y="131" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">E-learning Activé</text>
+      <rect x="308" y="112" width="114" height="30" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="365" y="131" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">Auto · Manuel</text>
+      <rect x="432" y="112" width="108" height="30" rx="8" fill="#141414" stroke="#2c2c2c"/>
+      <text x="486" y="131" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">⛶ Plein écran</text>
+      <rect x="1064" y="112" width="102" height="30" rx="8" fill="#ec4899"/>
+      <text x="1115" y="131" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">▶ Écouter</text>
+      <text x="1228" y="131" fill="#a8a8a8" font-family="monospace" font-size="11">00:00 / 00:45</text>
+    </g>
+
+    <!-- Main Carousel Card -->
+    <g id="comp-carte-carrousel-slide" data-layer-level="component">
+      <rect x="140" y="176" width="1160" height="610" rx="18" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <!-- Left Media -->
+      <rect x="140" y="176" width="580" height="610" rx="18" fill="#111827"/>
+      <rect x="172" y="212" width="516" height="538" rx="12" fill="#0f172a" stroke="#ec4899" stroke-opacity="0.4"/>
+      <text x="198" y="254" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">APERÇU LOGICIEL E-AUDIT PRO</text>
+      <text x="198" y="468" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">Cartographie &amp; Programme de travail</text>
+      <!-- Right Pitch -->
+      <text x="760" y="256" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">01 · E-AUDIT PRO · SUITE MÉTIER</text>
+      <text x="760" y="302" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="800">Pilotez chaque mission</text>
+      <text x="760" y="338" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="800">selon les Normes IIA 2025</text>
+      <text x="760" y="382" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Générez vos cartographies, programmes et FRAP en un clic.</text>
+      <text x="760" y="432" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="14">✓ Tableaux d'audit normalisés</text>
+      <text x="760" y="462" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="14">✓ Export Word (.doc) &amp; Excel Multi-onglets</text>
+      <text x="760" y="492" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="14">✓ Conformité Normes 13.2, 13.6 et 14.3</text>
+
+      <!-- Stat KPI subcomponent -->
+      <g id="sub-carte-statistique-kpi" data-layer-level="subcomponent">
+        <rect x="760" y="532" width="380" height="50" rx="12" fill="#141414" stroke="#2c2c2c"/>
+        <text x="780" y="564" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">×4</text>
+        <text x="822" y="562" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Gain de productivité sur la préparation</text>
+      </g>
+
+      <!-- CTA Buttons -->
+      <g id="btn-hero-start" data-layer-level="button">
+        <rect x="760" y="618" width="212" height="44" rx="10" fill="#ec4899"/>
+        <text x="866" y="645" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Commencer avec E-audit</text>
+      </g>
+      <g id="btn-hero-browse" data-layer-level="button">
+        <rect x="984" y="618" width="188" height="44" rx="10" fill="#1e1e1e" stroke="#ec4899"/>
+        <text x="1078" y="645" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Parcourir les étapes →</text>
+      </g>
+      <g id="btn-hero-atelier" data-layer-level="button">
+        <rect x="760" y="676" width="194" height="40" rx="10" fill="#141414" stroke="#2c2c2c"/>
+        <text x="857" y="701" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">⊞ Atelier Pratique Live</text>
+      </g>
+    </g>
+
+    <!-- Bottom Footer -->
+    <g id="sub-hero-footer" data-layer-level="subcomponent">
+      <rect x="140" y="814" width="110" height="40" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="195" y="839" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="13" text-anchor="middle">Retour</text>
+      <rect x="1008" y="814" width="174" height="40" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="1095" y="839" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="13" text-anchor="middle">Accéder à la formation</text>
+      <rect x="1194" y="814" width="106" height="40" rx="8" fill="#ec4899"/>
+      <text x="1247" y="839" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Suivant</text>
+    </g>
+  </g>
+</svg>

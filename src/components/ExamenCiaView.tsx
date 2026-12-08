@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   AlertCircle,
   Award,
+  BarChart3,
   Box,
   CheckCircle2,
   ChevronDown,
@@ -17,10 +18,13 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
+  Timer,
   Webhook,
   X,
   XCircle,
 } from 'lucide-react';
+import { useAppNavigation } from '../contexts/AppNavigationContext';
+import { useCiaToolbox } from '../contexts/CiaToolboxContext';
 import {
   CiaChoiceKey,
   EXAMEN_CIA_DATA,
@@ -35,6 +39,7 @@ import {
 } from '../data/examenCiaModelisations';
 import { CiaMotionPanel, CiaVizMode } from './cia-motion/CiaMotionPanel';
 import { ExamenCiaHeroOverlay } from './ExamenCiaHeroOverlay';
+import { PageNavigationTabs } from './PageNavigationTabs';
 
 export type CiaSubMode = 'statique' | 'dynamique';
 
@@ -76,6 +81,8 @@ export function ExamenCiaView({
   theme = 'light',
   onToggleTheme,
 }: ExamenCiaViewProps) {
+  const nav = useAppNavigation();
+  const { recordCoursView, recordQcmAttempt } = useCiaToolbox();
   const [searchQuery, setSearchQuery] = useState('');
   const [kindFilter, setKindFilter] = useState<'all' | 'cours' | 'qcm'>('all');
   const [openEntries, setOpenEntries] = useState<Record<string, boolean>>({ 'A1.1': true });
@@ -166,7 +173,23 @@ export function ExamenCiaView({
   }, [filteredGroups, openEntries, visibleEntryCount]);
 
   const toggleEntry = (id: string) => {
+    const willOpen = !openEntries[id];
     setOpenEntries((prev) => ({ ...prev, [id]: !prev[id] }));
+    if (willOpen) {
+      for (const grp of sourceGroups) {
+        const found = grp.entries.find((e) => e.id === id);
+        if (found && found.kind === 'cours') {
+          recordCoursView({
+            entryId: found.id,
+            partie: 'Partie 1',
+            section: isDynamicMode ? 'Mode dynamique' : grp.sectionLabel,
+            chapitre: `${grp.code} — ${grp.title}`,
+            titre: found.title,
+          });
+          break;
+        }
+      }
+    }
   };
 
   const handleToggleExpandAll = () => {
@@ -351,9 +374,18 @@ export function ExamenCiaView({
                       <button
                         key={key}
                         type="button"
-                        onClick={() =>
-                          setSelectedAnswers((prev) => ({ ...prev, [entry.id]: key }))
-                        }
+                        onClick={() => {
+                          setSelectedAnswers((prev) => ({ ...prev, [entry.id]: key }));
+                          recordQcmAttempt({
+                            qcmId: entry.id,
+                            qcmCode: entry.code,
+                            partie: 'Partie 1',
+                            section: isDynamicMode ? 'Mode dynamique' : grp.sectionLabel,
+                            chapitre: `${grp.code} — ${grp.title}`,
+                            titre: entry.title,
+                            isCorrect: Boolean(entry.correctKey && key === entry.correctKey),
+                          });
+                        }}
                         className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-[13px] transition-colors ${optionStyle}`}
                       >
                         <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-current/25 font-mono text-[11px] font-bold">
@@ -539,50 +571,50 @@ export function ExamenCiaView({
                 <span>QCM Section D ({EXAMEN_CIA_DATA.total_qcm})</span>
               </button>
             )}
+            {nav && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => nav.goToExamenBlancCia(false)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Timer className="h-3.5 w-3.5 text-[#8B0000]" />
+                  <span>Examen Blanc (125 Q)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => nav.goToDashboardCia()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <BarChart3 className="h-3.5 w-3.5 text-[#8B0000]" />
+                  <span>Dashboard CIA</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
 
-        {/* 2 Sections E-CIA EXAM : Mode statique vs Mode dynamique */}
+        {/* 2 Sections E-CIA EXAM : Mode statique vs Mode dynamique + Navigation */}
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-          <div
-            role="tablist"
-            aria-label="Sections de E-CIA EXAM"
-            className="inline-flex flex-wrap gap-1.5 rounded-lg bg-slate-100 p-1.5"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={ciaSubMode === 'statique'}
-              onClick={() => onSelectCiaSubMode('statique')}
-              className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                ciaSubMode === 'statique'
-                  ? 'bg-white text-[#8B0000] shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Database className="h-3.5 w-3.5" />
-              <span>Mode statique</span>
-              <span className="font-mono text-[11px] opacity-80 tabular-nums">
-                ({EXAMEN_CIA_DATA.total_entries})
-              </span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={ciaSubMode === 'dynamique'}
-              onClick={() => onSelectCiaSubMode('dynamique')}
-              className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                ciaSubMode === 'dynamique'
-                  ? 'bg-white text-[#8B0000] shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Webhook className="h-3.5 w-3.5" />
-              <span>Mode dynamique</span>
-              <span className="font-mono text-[11px] opacity-80">API n8n</span>
-            </button>
-          </div>
+          <PageNavigationTabs
+            variant="default"
+            tabs={[
+              {
+                id: 'statique',
+                label: `Mode statique (${EXAMEN_CIA_DATA.total_entries})`,
+                icon: <Database className="h-3.5 w-3.5" />,
+                active: ciaSubMode === 'statique',
+                onClick: () => onSelectCiaSubMode('statique'),
+              },
+              {
+                id: 'dynamique',
+                label: 'Mode dynamique · API n8n',
+                icon: <Webhook className="h-3.5 w-3.5" />,
+                active: ciaSubMode === 'dynamique',
+                onClick: () => onSelectCiaSubMode('dynamique'),
+              },
+            ]}
+          />
         </div>
 
         {showMetaDetails && (

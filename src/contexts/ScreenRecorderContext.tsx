@@ -49,13 +49,13 @@ export type SwitchSettingsMap = Record<SwitchKey, SwitchConfig>;
 export const DEFAULT_SWITCH_SETTINGS: SwitchSettingsMap = {
   elearning: { defaultEnabled: true, visible: true },
   autoSlide: { defaultEnabled: true, visible: true },
-  fullscreenAuto: { defaultEnabled: true, visible: true },
-  fullscreenManual: { defaultEnabled: true, visible: true },
+  fullscreenAuto: { defaultEnabled: false, visible: true },
+  fullscreenManual: { defaultEnabled: false, visible: true },
   screenRecorder: { defaultEnabled: true, visible: true },
   geminiLive: { defaultEnabled: false, visible: true },
 };
 
-const SWITCH_SETTINGS_STORAGE_KEY = 'eaudit_switch_settings_v1';
+const SWITCH_SETTINGS_STORAGE_KEY = 'eaudit_switch_settings_v2';
 
 function loadSwitchSettings(): SwitchSettingsMap {
   try {
@@ -203,11 +203,13 @@ export function ScreenRecorderProvider({ children }: { children: ReactNode }) {
   const nativeFsActiveRef = useRef(false);
   const autoStartAttemptedRef = useRef(false);
   const isStoppingRef = useRef(false);
+  const isFullscreenRef = useRef(isFullscreen);
 
   statusRef.current = status;
   captureModeRef.current = captureMode;
   currentMetaRef.current = currentMeta;
   recorderEnabledRef.current = recorderEnabled;
+  isFullscreenRef.current = isFullscreen;
 
   // Charger les vidéos déjà enregistrées depuis IndexedDB
   useEffect(() => {
@@ -249,18 +251,30 @@ export function ScreenRecorderProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  // Synchroniser l'état natif fullscreenchange (Escape)
+  // Synchroniser l'état natif fullscreenchange (Escape ou F11/bouton natif)
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const onFsChange = () => {
-      const hasNative = Boolean(document.fullscreenElement);
-      if (nativeFsActiveRef.current && !hasNative) {
+      const hasNative = Boolean(
+        document.fullscreenElement ||
+          (document as unknown as { webkitFullscreenElement?: Element | null }).webkitFullscreenElement
+      );
+      if (hasNative) {
+        nativeFsActiveRef.current = true;
+        isFullscreenRef.current = true;
+        setIsFullscreenState(true);
+      } else if (nativeFsActiveRef.current) {
         nativeFsActiveRef.current = false;
+        isFullscreenRef.current = false;
         setIsFullscreenState(false);
       }
     };
     document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      document.removeEventListener('webkitfullscreenchange', onFsChange);
+    };
   }, []);
 
   const ensureAudioDestinationStream = useCallback((extraDisplayStream?: MediaStream) => {
@@ -716,9 +730,73 @@ export function ScreenRecorderProvider({ children }: { children: ReactNode }) {
     [startStudioRecording, stopAndSaveRecording]
   );
 
+  const enterNativeFullscreenSync = useCallback(() => {
+    if (typeof document === 'undefined') return;
+    const docEl = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+    const host = (fullscreenHostRef.current ?? docEl) as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+
+    const tryRequest = (target: HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void }) => {
+      if (typeof target.requestFullscreen === 'function') {
+        target
+          .requestFullscreen()
+          .then(() => {
+            nativeFsActiveRef.current = true;
+          })
+          .catch(() => {
+            if (target !== docEl && typeof docEl.requestFullscreen === 'function') {
+              docEl
+                .requestFullscreen()
+                .then(() => {
+                  nativeFsActiveRef.current = true;
+                })
+                .catch(() => {
+                  nativeFsActiveRef.current = false;
+                });
+            } else {
+              nativeFsActiveRef.current = false;
+            }
+          });
+      } else if (typeof target.webkitRequestFullscreen === 'function') {
+        try {
+          target.webkitRequestFullscreen();
+          nativeFsActiveRef.current = true;
+        } catch {
+          nativeFsActiveRef.current = false;
+        }
+      }
+    };
+
+    if (!document.fullscreenElement) {
+      tryRequest(host || docEl);
+    }
+  }, []);
+
+  const exitNativeFullscreenSync = useCallback(() => {
+    if (typeof document === 'undefined') return;
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    if (doc.fullscreenElement && typeof doc.exitFullscreen === 'function') {
+      doc.exitFullscreen().catch(() => {});
+    } else if (doc.webkitFullscreenElement && typeof doc.webkitExitFullscreen === 'function') {
+      try {
+        doc.webkitExitFullscreen();
+      } catch {
+        // Ignore
+      }
+    }
+    nativeFsActiveRef.current = false;
+  }, []);
+
   const setFullscreenAuto = useCallback((auto: boolean) => {
     setFullscreenAutoState(auto);
     if (auto) {
+      isFullscreenRef.current = true;
       setIsFullscreenState(true);
     }
   }, []);
@@ -727,42 +805,45 @@ export function ScreenRecorderProvider({ children }: { children: ReactNode }) {
     setFullscreenAutoState((prev) => {
       const next = !prev;
       if (next) {
+        isFullscreenRef.current = true;
         setIsFullscreenState(true);
       }
       return next;
     });
   }, []);
 
-  const setIsFullscreen = useCallback((fs: boolean) => {
-    setIsFullscreenState(fs);
-    if (!fs && typeof document !== 'undefined' && document.fullscreenElement) {
-      document.exitFullscreen?.().catch(() => {});
-      nativeFsActiveRef.current = false;
-    }
-  }, []);
+  const setIsFullscreen = useCallback(
+    (fs: boolean) => {
+      isFullscreenRef.current = fs;
+      setIsFullscreenState(fs);
+      if (fs) {
+        enterNativeFullscreenSync();
+      } else {
+        exitNativeFullscreenSync();
+      }
+    },
+    [enterNativeFullscreenSync, exitNativeFullscreenSync]
+  );
 
   const toggleFullscreenManual = useCallback(() => {
-    setIsFullscreenState((prev) => {
-      const next = !prev;
-      if (typeof document !== 'undefined') {
-        const host = fullscreenHostRef.current ?? document.documentElement;
-        if (next && host && typeof host.requestFullscreen === 'function') {
-          host
-            .requestFullscreen()
-            .then(() => {
-              nativeFsActiveRef.current = true;
-            })
-            .catch(() => {
-              nativeFsActiveRef.current = false;
-            });
-        } else if (!next && document.fullscreenElement && typeof document.exitFullscreen === 'function') {
-          document.exitFullscreen().catch(() => {});
-          nativeFsActiveRef.current = false;
-        }
-      }
-      return next;
-    });
-  }, []);
+    const hasNativeFs =
+      typeof document !== 'undefined' &&
+      Boolean(
+        document.fullscreenElement ||
+          (document as unknown as { webkitFullscreenElement?: Element | null }).webkitFullscreenElement
+      );
+    const currentlyFullscreen = hasNativeFs || isFullscreenRef.current;
+    const next = !currentlyFullscreen;
+
+    isFullscreenRef.current = next;
+    setIsFullscreenState(next);
+
+    if (next) {
+      enterNativeFullscreenSync();
+    } else {
+      exitNativeFullscreenSync();
+    }
+  }, [enterNativeFullscreenSync, exitNativeFullscreenSync]);
 
   const applyAutoFullscreenForView = useCallback(() => {
     if (switchSettings.fullscreenAuto.defaultEnabled || fullscreenAuto) {

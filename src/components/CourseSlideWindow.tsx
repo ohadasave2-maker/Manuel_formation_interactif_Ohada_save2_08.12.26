@@ -1,24 +1,18 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Film,
-  Maximize2,
-  Minimize2,
   PanelLeftClose,
   PanelLeftOpen,
-  Radio,
-  Save,
-  Settings,
-  SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { useGeminiLive } from '../contexts/GeminiLiveContext';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
 import { ChapterId } from '../data/suiteData';
+import { PageNavigationTabs } from './PageNavigationTabs';
+import { ToolsElearningConfig, ToolsMenuButton } from './ToolsMenuButton';
 
 export interface CourseSlideItem {
   id: string;
@@ -53,6 +47,7 @@ interface CourseSlideWindowProps {
   isCompleted: boolean;
   onMarkCompleted: (id: ChapterId) => void;
   badgeText?: string;
+  toolsElearning?: ToolsElearningConfig;
 }
 
 const SOMMAIRE_COLLAPSED_STORAGE_KEY = 'eaudit_slide_sommaire_collapsed_v1';
@@ -72,27 +67,14 @@ export function CourseSlideWindow({
   isCompleted,
   onMarkCompleted,
   badgeText,
+  toolsElearning,
 }: CourseSlideWindowProps) {
   const {
-    fullscreenAuto,
-    toggleFullscreenAuto,
     isFullscreen,
-    toggleFullscreenManual,
     applyAutoFullscreenForView,
     registerFullscreenHost,
-    recorderEnabled,
-    status,
-    elapsedSec,
-    stopAndSaveRecording,
-    videos,
-    setLibraryOpen,
-    switchSettings,
-    setSettingsModalOpen,
   } = useScreenRecorder();
-  const { liveEnabled, toggleLiveEnabled } = useGeminiLive();
   const modalHostRef = useRef<HTMLDivElement | null>(null);
-  const toolsMenuRef = useRef<HTMLDivElement | null>(null);
-  const [toolsMenuOpen, setToolsMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem(SOMMAIRE_COLLAPSED_STORAGE_KEY) === '1';
@@ -121,21 +103,6 @@ export function CourseSlideWindow({
   const hasNext = safeIndex < slides.length - 1;
 
   useEffect(() => {
-    setToolsMenuOpen(false);
-  }, [safeIndex, isOpen]);
-
-  useEffect(() => {
-    if (!toolsMenuOpen) return;
-    const handleOutside = (e: MouseEvent) => {
-      if (toolsMenuRef.current && !toolsMenuRef.current.contains(e.target as Node)) {
-        setToolsMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
-  }, [toolsMenuOpen]);
-
-  useEffect(() => {
     if (isOpen) {
       applyAutoFullscreenForView();
       registerFullscreenHost(modalHostRef.current);
@@ -156,11 +123,7 @@ export function CourseSlideWindow({
         target?.tagName === 'TEXTAREA' ||
         target?.tagName === 'SELECT';
       if (e.key === 'Escape') {
-        if (toolsMenuOpen) {
-          setToolsMenuOpen(false);
-        } else {
-          onClose();
-        }
+        onClose();
       } else if (!isTyping && e.key === 'ArrowLeft' && hasPrev) {
         e.preventDefault();
         onChangeSlide(safeIndex - 1);
@@ -171,7 +134,7 @@ export function CourseSlideWindow({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, hasPrev, hasNext, safeIndex, onChangeSlide, onClose, toolsMenuOpen]);
+  }, [isOpen, hasPrev, hasNext, safeIndex, onChangeSlide, onClose]);
 
   if (!isOpen || !currentSlide) return null;
 
@@ -208,6 +171,7 @@ export function CourseSlideWindow({
 
       {/* Large Elevated Presentation Window with Strong Drop Shadow */}
       <div
+        data-demo-id="comp-course-slide-window"
         className={`flex flex-col overflow-hidden bg-white transition-all ${
           isFullscreen
             ? 'h-dvh w-screen max-w-none rounded-none border-0'
@@ -219,7 +183,7 @@ export function CourseSlideWindow({
       >
         {/* Top Header of Elevated Window */}
         <div
-          className={`flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white ${
+          className={`relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white ${
             isCompactChrome ? 'px-3 py-1.5 sm:px-4' : 'px-6 py-4 sm:px-8'
           }`}
         >
@@ -288,318 +252,39 @@ export function CourseSlideWindow({
             </div>
           </div>
 
-          {isCompactChrome ? (
-            <div className="flex items-center gap-1.5">
-              {switchSettings.screenRecorder.visible &&
-                recorderEnabled &&
-                (status === 'recording' || status === 'paused') && (
-                  <button
-                    type="button"
-                    onClick={() => void stopAndSaveRecording()}
-                    title="Arrêter et sauvegarder l'enregistrement vidéo"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <Save className="h-3 w-3" />
-                    <span className="tabular-nums">
-                      REC {String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:
-                      {String(elapsedSec % 60).padStart(2, '0')}
-                    </span>
-                  </button>
-                )}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <PageNavigationTabs
+              variant="default"
+              compact={isCompactChrome}
+              alignMenu="right"
+              tabs={[
+                {
+                  id: `slide-${chapterId}`,
+                  label: badgeText ?? `Chapitre ${chapterNumber}`,
+                  icon: <BookOpen className={isCompactChrome ? 'h-3 w-3' : 'h-3.5 w-3.5'} />,
+                  active: true,
+                },
+              ]}
+            />
 
-              <div ref={toolsMenuRef} className="relative">
-                <button
-                  type="button"
-                  aria-haspopup="menu"
-                  aria-expanded={toolsMenuOpen}
-                  onClick={() => setToolsMenuOpen((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    toolsMenuOpen || liveEnabled
-                      ? 'border-[#8B0000] bg-rose-50 text-[#8B0000]'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#8B0000] hover:text-[#8B0000]'
-                  }`}
-                >
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#8B0000]" />
-                  <span>Outils</span>
-                  {(liveEnabled || isFullscreen) && (
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#8B0000]" />
-                  )}
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform ${
-                      toolsMenuOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
+            <ToolsMenuButton
+              variant="default"
+              compact={isCompactChrome}
+              elearning={toolsElearning}
+            />
 
-                {toolsMenuOpen && (
-                  <div
-                    role="menu"
-                    className="absolute right-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/10"
-                  >
-                    {switchSettings.geminiLive.visible && (
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={liveEnabled}
-                        onClick={toggleLiveEnabled}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#8B0000] cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <Radio className="h-3.5 w-3.5 text-[#8B0000]" />
-                          <span>Live Gemini</span>
-                        </span>
-                        <span
-                          className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                            liveEnabled ? 'bg-[#8B0000]' : 'bg-slate-300'
-                          }`}
-                        >
-                          <span
-                            className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                              liveEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
-                            }`}
-                          />
-                        </span>
-                      </button>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setToolsMenuOpen(false);
-                        setSettingsModalOpen(true);
-                      }}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#8B0000] cursor-pointer"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <Settings className="h-3.5 w-3.5 text-[#8B0000]" />
-                        <span>Paramètres</span>
-                      </span>
-                    </button>
-
-                    {switchSettings.screenRecorder.visible && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setToolsMenuOpen(false);
-                          setLibraryOpen(true);
-                        }}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#8B0000] cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <Film className="h-3.5 w-3.5 text-[#8B0000]" />
-                          <span>Vidéos</span>
-                        </span>
-                        <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 tabular-nums">
-                          {videos.length}
-                        </span>
-                      </button>
-                    )}
-
-                    {switchSettings.screenRecorder.visible &&
-                      recorderEnabled &&
-                      (status === 'recording' || status === 'paused') && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setToolsMenuOpen(false);
-                            void stopAndSaveRecording();
-                          }}
-                          className="flex w-full items-center justify-between gap-2 rounded-lg bg-[#8B0000] px-2.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#700000] cursor-pointer"
-                        >
-                          <span className="inline-flex items-center gap-2">
-                            <Save className="h-3.5 w-3.5" />
-                            <span>Sauvegarder REC</span>
-                          </span>
-                          <span className="font-mono text-[11px] tabular-nums">
-                            {String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:
-                            {String(elapsedSec % 60).padStart(2, '0')}
-                          </span>
-                        </button>
-                      )}
-
-                    {switchSettings.fullscreenAuto.visible && (
-                      <label className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50">
-                        <input
-                          type="checkbox"
-                          checked={fullscreenAuto}
-                          onChange={toggleFullscreenAuto}
-                          className="sr-only"
-                        />
-                        <span>Plein écran Auto</span>
-                        <span
-                          className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                            fullscreenAuto ? 'bg-[#8B0000]' : 'bg-slate-300'
-                          }`}
-                        >
-                          <span
-                            className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                              fullscreenAuto ? 'translate-x-3.5' : 'translate-x-0.5'
-                            }`}
-                          />
-                        </span>
-                      </label>
-                    )}
-
-                    {switchSettings.fullscreenManual.visible && (
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={isFullscreen}
-                        onClick={() => {
-                          toggleFullscreenManual();
-                          setToolsMenuOpen(false);
-                        }}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#8B0000] cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          {isFullscreen ? (
-                            <Minimize2 className="h-3.5 w-3.5 text-[#8B0000]" />
-                          ) : (
-                            <Maximize2 className="h-3.5 w-3.5 text-[#8B0000]" />
-                          )}
-                          <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-                        </span>
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-                <span>Fermer</span>
-              </button>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-2">
-              {switchSettings.geminiLive.visible && (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={liveEnabled}
-                  onClick={toggleLiveEnabled}
-                  title="Activer ou désactiver la discussion vocale en direct avec Gemini (désactivée par défaut)"
-                  className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    liveEnabled
-                      ? 'border-[#8B0000] bg-rose-50 text-[#8B0000]'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#8B0000] hover:text-[#8B0000]'
-                  }`}
-                >
-                  <span
-                    className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                      liveEnabled ? 'bg-[#8B0000]' : 'bg-slate-300'
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                        liveEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
-                      }`}
-                    />
-                  </span>
-                  <Radio className="h-3.5 w-3.5 text-[#8B0000]" />
-                  <span>Live Gemini</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setSettingsModalOpen(true)}
-                title="Paramètres des switchs"
-                aria-label="Paramètres des switchs"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0"
-              >
-                <Settings className="h-3.5 w-3.5 text-[#8B0000]" />
-                <span>Paramètres</span>
-              </button>
-
-              {switchSettings.screenRecorder.visible &&
-                recorderEnabled &&
-                (status === 'recording' || status === 'paused') && (
-                  <button
-                    type="button"
-                    onClick={() => void stopAndSaveRecording()}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0"
-                  >
-                    <Save className="h-3.5 w-3.5" />
-                    <span>
-                      REC {String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:
-                      {String(elapsedSec % 60).padStart(2, '0')} · Sauvegarder
-                    </span>
-                  </button>
-                )}
-
-              {switchSettings.screenRecorder.visible && (
-                <button
-                  type="button"
-                  onClick={() => setLibraryOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0"
-                >
-                  <Film className="h-3.5 w-3.5 text-[#8B0000]" />
-                  <span>Vidéos ({videos.length})</span>
-                </button>
-              )}
-
-              {switchSettings.fullscreenAuto.visible && (
-                <label
-                  title="Activer ou désactiver le passage automatique en plein écran"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#8B0000] whitespace-nowrap shrink-0"
-                >
-                  <input
-                    type="checkbox"
-                    checked={fullscreenAuto}
-                    onChange={toggleFullscreenAuto}
-                    className="sr-only"
-                  />
-                  <span
-                    className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                      fullscreenAuto ? 'bg-[#8B0000]' : 'bg-slate-300'
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                        fullscreenAuto ? 'translate-x-3.5' : 'translate-x-0.5'
-                      }`}
-                    />
-                  </span>
-                  <span>Auto</span>
-                </label>
-              )}
-
-              {switchSettings.fullscreenManual.visible && (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={isFullscreen}
-                  onClick={toggleFullscreenManual}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    isFullscreen
-                      ? 'border-[#8B0000] bg-rose-50 text-[#8B0000]'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#8B0000]'
-                  }`}
-                >
-                  {isFullscreen ? (
-                    <Minimize2 className="h-3.5 w-3.5" />
-                  ) : (
-                    <Maximize2 className="h-3.5 w-3.5" />
-                  )}
-                  <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0"
-              >
-                <X className="h-4 w-4" />
-                <span>Fermer</span>
-              </button>
-            </div>
-          )}
+            <button
+              type="button"
+              data-demo-id="btn-fermer-fenetre"
+              onClick={onClose}
+              className={`inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer ${
+                isCompactChrome ? 'px-2.5 py-1.5' : 'px-3.5 py-2'
+              }`}
+            >
+              <X className={isCompactChrome ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
+              <span>Fermer</span>
+            </button>
+          </div>
         </div>
 
         {/* Body: Collapsible Left Vertical Sidebar Menu (like chatbot history sidebar) + Spacious Scrollable Viewport */}

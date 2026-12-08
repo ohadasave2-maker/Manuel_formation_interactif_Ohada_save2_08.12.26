@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Boutons — Planche Atomique Atelier Pratique</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .sheet { max-width: 960px; margin: auto; background: #1e1e1e; border: 1px solid #2c2c2c; border-radius: 16px; padding: 24px; }
+    h1 { font-size: 16px; margin-bottom: 16px; color: #ec4899; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    button { font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 9px 15px; }
+    .btn-primary { background: #ec4899; color: #fff; border: none; }
+    .btn-crimson { background: #8B0000; color: #fff; border: none; }
+    .btn-outline-pink { background: #141414; color: #f5f5f5; border: 1px solid #ec4899; }
+    .btn-ghost { background: #141414; color: #d4d4d4; border: 1px solid #2c2c2c; }
+    .btn-danger { background: rgba(244,63,94,0.14); color: #fda4af; border: 1px solid rgba(244,63,94,0.45); }
+    .btn-switch { background: #1e293b; color: #fcd34d; border: 1px solid #475569; }
+  </style>
+</head>
+<body data-figma-layer="button">
+  <div class="sheet">
+    <h1>04 · Les Boutons — Atelier Pratique (États Figma &amp; Motion Targets)</h1>
+    <div class="row">
+      <button class="btn-outline-pink" id="btn-demarrer">▶ Démarrer</button>
+      <button class="btn-primary" id="btn-envoyer">Envoyer ↵</button>
+      <button class="btn-crimson" id="btn-copier-cmd">Copier la commande</button>
+      <button class="btn-outline-pink" id="btn-executer-chat">Exécuter dans le Chat</button>
+      <button class="btn-ghost" id="btn-reinitialiser">↺ Réinitialiser</button>
+    </div>
+    <div class="row">
+      <button class="btn-switch" id="btn-switch-menu">⇄ Menu 1 / Menu 2</button>
+      <button class="btn-ghost" id="btn-inserer-ligne">+ Insérer ligne</button>
+      <button class="btn-ghost" id="btn-calculer-criticite">⚠ Calculer criticité</button>
+      <button class="btn-ghost" id="btn-exporter-word">↓ Exporter Word (.doc)</button>
+      <button class="btn-ghost" id="btn-exporter-excel">📊 Exporter Excel / CSV</button>
+      <button class="btn-danger" id="btn-supprimer-ligne">🗑 Supprimer ligne</button>
+    </div>
+    <div class="row">
+      <button class="btn-ghost" id="btn-wide-screen">🖥 Wide screen</button>
+      <button class="btn-ghost" id="btn-middle-screen">🖥 Middle screen</button>
+      <button class="btn-outline-pink" id="btn-normal-screen">✓ Normal screen</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Composant Principal — Visionneuse Motion CIA (SVG · Three.js · Paper.js)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .panel { max-width: 960px; margin: auto; background: #181818; border: 1px solid #2c2c2c; border-radius: 16px; overflow: hidden; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: #161616; border-bottom: 1px solid #2c2c2c; }
+    .tabs { display: flex; gap: 6px; background: #111111; border: 1px solid #2c2c2c; padding: 4px; border-radius: 10px; }
+    .tab { padding: 6px 12px; border-radius: 7px; font-size: 11.5px; font-weight: 700; color: #a8a8a8; border: none; background: transparent; }
+    .tab.active { background: #ec4899; color: #ffffff; }
+    .model-pills { display: flex; gap: 6px; }
+    .pill { padding: 5px 10px; border-radius: 7px; font-size: 11px; border: 1px solid #2c2c2c; background: #1e1e1e; color: #d4d4d4; }
+    .pill.active { border-color: #ec4899; color: #f472b6; }
+    .stage { position: relative; aspect-ratio: 16/9; background: radial-gradient(circle at 50% 45%, #271722 0%, #111111 72%); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .badge-engine { position: absolute; top: 14px; left: 16px; font-family: monospace; font-size: 10.5px; padding: 4px 9px; border-radius: 6px; background: rgba(20,20,20,0.85); border: 1px solid #3f3f46; color: #f472b6; }
+    .stage-visual { width: 520px; height: 260px; border: 1px solid rgba(236,72,153,0.35); border-radius: 14px; background: rgba(20,20,20,0.7); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px; align-items: center; }
+    .pillar { border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 10px; padding: 14px; text-align: center; }
+    .pillar strong { display: block; font-size: 13px; color: #ec4899; margin-bottom: 6px; }
+    .pillar span { font-size: 11px; color: #a8a8a8; }
+    .dock { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: #161616; border-top: 1px solid #2c2c2c; }
+    .dock-actions { display: flex; gap: 8px; }
+    .btn { padding: 6px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; border: 1px solid #2c2c2c; background: #1e1e1e; color: #f5f5f5; }
+    .btn.pink { background: #ec4899; border-color: #ec4899; color: #ffffff; }
+    .scrubber { flex: 1; display: flex; align-items: center; gap: 10px; font-family: monospace; font-size: 11px; color: #a8a8a8; }
+    .track { flex: 1; height: 6px; background: #2c2c2c; border-radius: 4px; overflow: hidden; }
+    .fill { width: 45%; height: 100%; background: #ec4899; }
+  </style>
+</head>
+<body data-figma-layer="component">
+  <section class="panel" id="comp-visionneuse-motion-cia">
+    <header class="topbar">
+      <div class="tabs">
+        <button class="tab">Schéma SVG</button>
+        <button class="tab active">Three.js · 3D</button>
+        <button class="tab">Paper.js · Tracé</button>
+      </div>
+      <div class="model-pills">
+        <span class="pill active">A1.1 · Pyramide 3 Lignes</span>
+        <span class="pill">A1.1 · Flux de Reddition</span>
+      </div>
+    </header>
+    <div class="stage">
+      <span class="badge-engine">Three.js SVGLoader · Extrusion 3D + Orbite</span>
+      <div class="stage-visual">
+        <div class="pillar"><strong>1ère Ligne</strong><span>Opérations &amp; Contrôle</span></div>
+        <div class="pillar"><strong>2ème Ligne</strong><span>Risques &amp; Conformité</span></div>
+        <div class="pillar"><strong>3ème Ligne</strong><span>Audit Interne Indépendant</span></div>
+      </div>
+    </div>
+    <footer class="dock">
+      <div class="dock-actions">
+        <button class="btn pink">⏸ Pause</button>
+        <button class="btn">↻ Rejouer</button>
+      </div>
+      <div class="scrubber">
+        <span>07.2 / 16.0 s</span>
+        <div class="track"><div class="fill"></div></div>
+      </div>
+      <button class="btn">🔍 Zoom plaque SVG</button>
+    </footer>
+  </section>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Les Boutons — Examen CIA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .board { max-width: 920px; margin: auto; background: #181818; border: 1px solid #2c2c2c; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+    .group-title { font-family: monospace; font-size: 11px; color: #ec4899; font-weight: 700; margin-bottom: 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { padding: 9px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; border: 1px solid #2c2c2c; background: #1e1e1e; color: #f5f5f5; }
+    .btn.pink { background: #ec4899; border-color: #ec4899; color: #ffffff; }
+    .btn.pink-soft { background: rgba(236,72,153,0.16); border-color: #ec4899; color: #f472b6; }
+    .btn.emerald { background: rgba(16,185,129,0.16); border-color: #10b981; color: #6ee7b7; }
+    .btn.muted { color: #71717a; border-color: #262626; background: #161616; }
+  </style>
+</head>
+<body data-figma-layer="button">
+  <section class="board" id="btns-examen-cia">
+    <div>
+      <div class="group-title">01 · NAVIGATION &amp; HUB THÈMES</div>
+      <div class="row">
+        <button class="btn pink">Consulter ce thème →</button>
+        <button class="btn pink-soft">Lancer les QCM</button>
+        <button class="btn">🔍 Rechercher</button>
+        <button class="btn pink-soft">QCM Section D (25)</button>
+        <button class="btn">← Thèmes</button>
+        <button class="btn pink">✕ Fermer</button>
+      </div>
+    </div>
+    <div>
+      <div class="group-title">02 · FILTRES &amp; CONTRÔLES MOTION PANEL</div>
+      <div class="row">
+        <button class="btn">Cours</button>
+        <button class="btn pink-soft">QCM</button>
+        <button class="btn">Schéma SVG</button>
+        <button class="btn pink">Three.js · 3D</button>
+        <button class="btn">Paper.js · Tracé</button>
+        <button class="btn pink">⏸ Pause / Lecture</button>
+        <button class="btn">↻ Rejouer</button>
+        <button class="btn">Zoom plaque SVG</button>
+      </div>
+    </div>
+    <div>
+      <div class="group-title">03 · PAGINATION &amp; CORRIGÉ QCM</div>
+      <div class="row">
+        <button class="btn muted">← Fiche précédente</button>
+        <button class="btn">Fiche suivante →</button>
+        <button class="btn emerald">Masquer le corrigé</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

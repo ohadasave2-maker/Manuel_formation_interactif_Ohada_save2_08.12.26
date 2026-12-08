@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+  <g id="comp-menu-contextuel-table" data-layer-level="component">
+    <rect width="720" height="380" rx="16" fill="#141414"/>
+
+    <!-- Menu 1 -->
+    <g id="sub-context-menu-1" data-layer-level="subcomponent">
+      <rect x="28" y="24" width="316" height="332" rx="14" fill="#0f172a" stroke="#334155"/>
+      <text x="44" y="50" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Actions Base Table</text>
+      <rect x="242" y="34" width="88" height="22" rx="6" fill="#1e293b" stroke="#475569"/>
+      <text x="286" y="49" fill="#fcd34d" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle">⇄ Menu 2</text>
+      <line x1="40" y1="68" x2="332" y2="68" stroke="#1e293b"/>
+      <text x="44" y="88" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">LIGNES (CRUD)</text>
+      <rect x="38" y="98" width="296" height="32" rx="8" fill="#ec4899"/>
+      <text x="50" y="118" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">+ Insérer ligne</text>
+      <text x="50" y="150" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="12">⎘ Dupliquer ligne</text>
+      <text x="50" y="182" fill="#fda4af" font-family="Plus Jakarta Sans, sans-serif" font-size="12">🗑 Supprimer ligne</text>
+      <text x="44" y="218" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">ARITHMÉTIQUE &amp; RISQUES</text>
+      <text x="50" y="246" fill="#34d399" font-family="Plus Jakarta Sans, sans-serif" font-size="12">∑ Rapprochement (C = A - B)</text>
+      <text x="50" y="278" fill="#fcd34d" font-family="Plus Jakarta Sans, sans-serif" font-size="12">⚠ Calculer criticité</text>
+      <text x="50" y="310" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="12">🎨 Appliquer couleurs risques</text>
+    </g>
+
+    <!-- Menu 2 -->
+    <g id="sub-context-menu-2" data-layer-level="subcomponent">
+      <rect x="376" y="24" width="316" height="332" rx="14" fill="#0f172a" stroke="#ec4899" stroke-width="1.5"/>
+      <text x="392" y="50" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Templates Doc &amp; Onglets</text>
+      <rect x="590" y="34" width="88" height="22" rx="6" fill="#1e293b" stroke="#475569"/>
+      <text x="634" y="49" fill="#fcd34d" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle">⇄ Menu 1</text>
+      <line x1="388" y1="68" x2="680" y2="68" stroke="#1e293b"/>
+      <text x="392" y="88" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">IMPORT / EXPORT</text>
+      <text x="398" y="118" fill="#38bdf8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">↑ Importer template ›</text>
+      <rect x="386" y="132" width="296" height="34" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="398" y="153" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">↓ Exporter Word (.doc)</text>
+      <text x="398" y="188" fill="#34d399" font-family="Plus Jakarta Sans, sans-serif" font-size="12">📊 Feuille Excel / CSV</text>
+      <text x="398" y="220" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif" font-size="12">📚 Classeur Multi-onglets</text>
+      <text x="398" y="264" fill="#fda4af" font-family="Plus Jakarta Sans, sans-serif" font-size="12">🗑 Supprimer étape</text>
+    </g>
+  </g>
+</svg>

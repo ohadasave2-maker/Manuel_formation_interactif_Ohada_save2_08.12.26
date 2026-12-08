@@ -35,6 +35,7 @@ interface ElearningAudioBarProps {
   variant?: 'overlay' | 'surface';
   hideAutoSwitch?: boolean;
   hideRecorderControls?: boolean;
+  audioOnly?: boolean;
 }
 
 function formatSeconds(sec: number): string {
@@ -59,6 +60,7 @@ export function ElearningAudioBar({
   variant = 'overlay',
   hideAutoSwitch = false,
   hideRecorderControls = false,
+  audioOnly = false,
 }: ElearningAudioBarProps) {
   const recorder = useScreenRecorder();
   const geminiLive = useGeminiLive();
@@ -85,20 +87,24 @@ export function ElearningAudioBar({
   const isRecActive = recorder.status === 'recording' || recorder.status === 'paused';
 
   const { switchSettings } = recorder;
-  const showElearningSwitch = switchSettings.elearning.visible;
-  const showAutoSwitch = !hideAutoSwitch && switchSettings.autoSlide.visible;
+  const showElearningSwitch = !audioOnly && switchSettings.elearning.visible;
+  const showAutoSwitch = !audioOnly && !hideAutoSwitch && switchSettings.autoSlide.visible;
   const showFullscreenAutoSwitch =
-    Boolean(onToggleFullscreenProp) && switchSettings.fullscreenAuto.visible;
+    !audioOnly && Boolean(onToggleFullscreenProp) && switchSettings.fullscreenAuto.visible;
   const showFullscreenManualBtn =
-    Boolean(onToggleFullscreenProp) && switchSettings.fullscreenManual.visible;
-  const showGeminiLiveSwitch = switchSettings.geminiLive.visible;
+    !audioOnly && Boolean(onToggleFullscreenProp) && switchSettings.fullscreenManual.visible;
+  const showGeminiLiveSwitch = !audioOnly && switchSettings.geminiLive.visible;
   const showRow1Switches =
     showElearningSwitch ||
     showAutoSwitch ||
     showFullscreenAutoSwitch ||
     showFullscreenManualBtn ||
     showGeminiLiveSwitch;
-  const showRow2Recorder = !hideRecorderControls && switchSettings.screenRecorder.visible;
+  const showRow2Recorder = !audioOnly && !hideRecorderControls && switchSettings.screenRecorder.visible;
+
+  if (audioOnly && !elearningEnabled) {
+    return null;
+  }
 
   if (!showRow1Switches && !elearningEnabled && !showRow2Recorder) {
     return null;
@@ -106,6 +112,7 @@ export function ElearningAudioBar({
 
   return (
     <div
+      data-demo-id="sub-elearning-bar"
       className={`flex w-full flex-col gap-2.5 rounded-xl border px-3.5 py-2.5 ${containerCls} ${
         compact ? 'text-xs' : 'text-xs sm:px-4'
       }`}

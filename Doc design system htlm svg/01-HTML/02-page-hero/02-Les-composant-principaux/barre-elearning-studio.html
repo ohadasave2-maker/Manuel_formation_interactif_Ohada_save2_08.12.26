@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Composant Principal — Barre E-Learning &amp; Studio Screen Recorder</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .bar { max-width: 1120px; margin: auto; border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .row + .row { border-top: 1px solid #2c2c2c; padding-top: 10px; }
+    .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill { border: 1px solid #2c2c2c; background: #141414; color: #f5f5f5; border-radius: 8px; padding: 6px 11px; font-size: 11px; font-weight: 600; }
+    .pill.on { border-color: #ec4899; background: rgba(236,72,153,0.14); }
+    .btn-pink { background: #ec4899; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 11px; font-weight: 700; }
+    .track { width: 140px; height: 6px; border-radius: 999px; background: #3a3a3a; overflow: hidden; }
+    .track-fill { width: 38%; height: 100%; background: #ec4899; }
+  </style>
+</head>
+<body data-figma-layer="component">
+  <div class="bar" id="comp-barre-elearning-studio">
+    <div class="row">
+      <div class="group">
+        <span class="pill on">E-learning · Activé</span>
+        <span class="pill">Auto · Manuel</span>
+        <span class="pill">Plein écran</span>
+        <span class="pill">📡 Live Gemini · Inactif</span>
+      </div>
+      <div class="group">
+        <button class="btn-pink">▶ Écouter</button>
+        <div class="track"><div class="track-fill"></div></div>
+        <span style="font-family:monospace;font-size:11px;color:#a8a8a8;">00:18 / 00:45</span>
+        <span class="pill">📄 Script</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="group">
+        <span class="pill on">Screen Recorder · Activé</span>
+        <span class="pill">● Prêt · Page Hero</span>
+      </div>
+      <div class="group">
+        <button class="btn-pink">● Démarrer REC</button>
+        <span class="pill">🖥 Écran OS</span>
+        <span class="pill">🎬 Vidéos (0)</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

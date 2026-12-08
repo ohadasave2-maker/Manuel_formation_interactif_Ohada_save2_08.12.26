@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Page — Page Hero Overlay (Présentation, Atelier Live &amp; Atelier pratique E-Audit)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; min-height: 100vh; padding: 20px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .container { width: 100%; max-width: 1160px; display: flex; flex-direction: column; gap: 14px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .tab-group { display: flex; align-items: center; gap: 4px; background: #1e1e1e; border: 1px solid #2c2c2c; border-radius: 10px; padding: 4px; }
+    .tab-btn { border: none; background: transparent; color: #d4d4d4; border-radius: 7px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { background: #ec4899; color: #ffffff; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; }
+    .brand-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#8B0000,#ec4899); display: grid; place-items: center; font-size: 13px; color: #fff; }
+    .pill { border: 1px solid #2c2c2c; background: #1e1e1e; color: #f5f5f5; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .pill-tools { border-color: rgba(236,72,153,0.45); display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: #ec4899; display: inline-block; }
+    .progress { display: flex; gap: 8px; max-width: 520px; width: 100%; margin: 0 auto; }
+    .seg { flex: 1; height: 6px; border-radius: 3px; background: #3a3a3a; }
+    .seg.active { background: #f5f5f5; }
+    .elearning-bar { border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .carousel-card { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 18px; overflow: hidden; min-height: 440px; }
+    .media-pane { background: linear-gradient(145deg,#111827,#250b16); display: grid; place-items: center; padding: 24px; border-right: 1px solid #2c2c2c; }
+    .media-mock { width: 100%; height: 100%; min-height: 360px; border-radius: 12px; border: 1px solid rgba(236,72,153,0.35); background: #0f172a; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pitch-pane { padding: 34px 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .tag { font-size: 11px; font-weight: 800; color: #ec4899; text-transform: uppercase; letter-spacing: 0.08em; }
+    h1 { font-size: 28px; line-height: 1.18; }
+    .desc { font-size: 14px; color: #a8a8a8; line-height: 1.55; }
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #e5e5e5; }
+    .stat { display: inline-flex; align-items: baseline; gap: 10px; align-self: flex-start; border: 1px solid #2c2c2c; background: rgba(20,20,20,0.7); border-radius: 12px; padding: 8px 14px; font-size: 12px; color: #a8a8a8; }
+    .stat strong { font-size: 20px; color: #f5f5f5; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .btn-pink { background: #ec4899; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-outline-pink { background: transparent; color: #f5f5f5; border: 1px solid #ec4899; border-radius: 8px; padding: 10px 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .footer { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body data-figma-layer="page" data-project="page-hero">
+  <div class="container">
+    <header class="topbar" data-figma-layer="component" id="comp-entete-hero">
+      <nav class="tab-group" aria-label="Modes de la fenêtre Hero et navigation">
+        <button class="tab-btn active" id="tab-hero-presentation">Présentation</button>
+        <button class="tab-btn" id="tab-hero-atelier-live">⊞ Atelier Live</button>
+        <button class="tab-btn" id="tab-hero-atelier-pratique">&gt;_ Atelier pratique</button>
+        <button class="tab-btn" id="tab-hero-navigation">🧭 Navigation ▾</button>
+      </nav>
+      <div class="brand"><span class="brand-icon">E</span><span>E-audit Suite</span></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="pill pill-tools" id="btn-hero-outils">⚙ Outils <span class="dot"></span> ▾</button>
+        <button class="pill" id="btn-close-hero">✕ Fermer</button>
+      </div>
+    </header>
+
+    <div class="progress" data-figma-layer="subcomponent">
+      <div class="seg active"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+    </div>
+
+    <div class="elearning-bar" data-figma-layer="component" id="comp-barre-elearning">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="pill" style="border-color:#ec4899;">● E-learning Activé</button>
+        <button class="pill">Auto · Manuel</button>
+        <button class="pill">⛶ Plein écran</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn-pink" style="padding:6px 12px;font-size:12px;">▶ Écouter</button>
+        <span style="font-family:monospace;color:#a8a8a8;">00:00 / 00:45</span>
+      </div>
+    </div>
+
+    <section class="carousel-card" data-figma-layer="component" id="comp-carte-carrousel-hero">
+      <div class="media-pane">
+        <div class="media-mock">
+          <div style="font-size:11px;color:#ec4899;font-weight:700;">APERÇU LOGICIEL E-AUDIT PRO</div>
+          <div style="font-size:18px;font-weight:800;">Cartographie, Programme de travail, Couverture &amp; FRAP</div>
+          <div style="font-size:12px;color:#94a3b8;">Capture écran interactive / SVG animable</div>
+        </div>
+      </div>
+      <div class="pitch-pane">
+        <span class="tag">01 · E-AUDIT PRO · SUITE MÉTIER</span>
+        <h1>Pilotez chaque mission d'audit interne selon les Normes IIA 2025</h1>
+        <p class="desc">Générez automatiquement vos cartographies des risques, programmes de vérifications, feuilles de couverture et FRAP normalisées.</p>
+        <ul class="bullets">
+          <li>✓ Structuration complète en tableaux d'audit normalisés</li>
+          <li>✓ Export direct Word (.doc) et Excel Multi-onglets</li>
+          <li>✓ Conformité native aux Normes Mondiales 13.2, 13.6 et 14.3</li>
+        </ul>
+        <div class="stat"><strong>×4</strong><span>Gain de productivité sur la préparation des papiers de travail</span></div>
+        <div class="cta-row">
+          <button class="btn-pink" id="btn-hero-start">Commencer avec E-audit</button>
+          <button class="btn-outline-pink" id="btn-hero-browse">Parcourir les étapes →</button>
+          <button class="pill" id="btn-hero-atelier">⊞ Atelier Pratique Live</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" data-figma-layer="subcomponent">
+      <button class="pill">Retour</button>
+      <div style="display:flex;gap:8px;">
+        <button class="pill">Accéder à la formation</button>
+        <button class="btn-pink">Suivant</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

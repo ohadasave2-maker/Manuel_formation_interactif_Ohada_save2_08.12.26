@@ -11,15 +11,12 @@ import {
   ClipboardCheck,
   Eye,
   EyeOff,
-  Maximize2,
-  Minimize2,
-  Moon,
   RotateCcw,
   Search,
-  Sun,
   X,
   XCircle,
 } from 'lucide-react';
+import { useCiaToolbox } from '../contexts/CiaToolboxContext';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
 import {
   CiaChoiceKey,
@@ -33,6 +30,8 @@ import {
   getQcmModelisationForEntry,
 } from '../data/examenCiaModelisations';
 import { CiaMotionPanel, CiaVizMode } from './cia-motion/CiaMotionPanel';
+import { PageNavigationTabs } from './PageNavigationTabs';
+import { ToolsMenuButton } from './ToolsMenuButton';
 
 interface ExamenCiaHeroOverlayProps {
   isOpen: boolean;
@@ -68,22 +67,19 @@ export function ExamenCiaHeroOverlay({
   groupsOverride,
   modeLabel = 'Mode statique',
   theme = 'dark',
-  onToggleTheme,
   initialExplorerOpen = false,
   initialEntryId,
   initialVizMode = 'svg',
   onClose,
 }: ExamenCiaHeroOverlayProps) {
   const {
-    fullscreenAuto,
-    toggleFullscreenAuto,
     isFullscreen,
-    toggleFullscreenManual,
     applyAutoFullscreenForView,
     registerFullscreenHost,
     updateRecordingContext,
-    switchSettings,
   } = useScreenRecorder();
+  const { recordCoursView, recordQcmAttempt } = useCiaToolbox();
+  const lastLoggedCoursRef = useRef<string | null>(null);
   const groups = groupsOverride && groupsOverride.length > 0 ? groupsOverride : EXAMEN_CIA_DATA.groups;
   const totalGroups = groups.length;
   const totalCours = useMemo(
@@ -132,10 +128,6 @@ export function ExamenCiaHeroOverlay({
   const detailScrollRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
-
-  const handleToggleFullscreen = useCallback(() => {
-    toggleFullscreenManual();
-  }, [toggleFullscreenManual]);
 
   useEffect(() => {
     if (isOpen) {
@@ -202,13 +194,36 @@ export function ExamenCiaHeroOverlay({
         `E-CIA EXAM · ${modeLabel}`,
         `${currentEntry.entry.code} — ${currentEntry.group.shortTitle}`
       );
+      if (
+        currentEntry.entry.kind === 'cours' &&
+        lastLoggedCoursRef.current !== currentEntry.entry.id
+      ) {
+        lastLoggedCoursRef.current = currentEntry.entry.id;
+        recordCoursView({
+          entryId: currentEntry.entry.id,
+          partie: 'Partie 1',
+          section: groupsOverride ? 'Mode dynamique' : currentEntry.group.sectionLabel,
+          chapitre: `${currentEntry.group.code} — ${currentEntry.group.title}`,
+          titre: currentEntry.entry.title,
+        });
+      }
     } else if (activeGroup) {
+      lastLoggedCoursRef.current = null;
       updateRecordingContext(
         `E-CIA EXAM · ${modeLabel}`,
         `${activeGroup.code} — ${activeGroup.shortTitle}`
       );
     }
-  }, [isOpen, explorerOpen, currentEntry, activeGroup, modeLabel, updateRecordingContext]);
+  }, [
+    isOpen,
+    explorerOpen,
+    currentEntry,
+    activeGroup,
+    modeLabel,
+    groupsOverride,
+    updateRecordingContext,
+    recordCoursView,
+  ]);
 
   const goToGroupSlide = (target: number) => {
     const clamped = Math.max(0, Math.min(totalGroups - 1, target));
@@ -339,11 +354,21 @@ export function ExamenCiaHeroOverlay({
             : 'min-h-screen max-w-[1360px] px-4 pt-6 pb-10 sm:px-8 sm:pt-7'
         }`}
       >
-        {/* Top Row: Entry count + Brand + Fullscreen + Theme Switch + Close */}
-        <div className="flex w-full items-center justify-between gap-4">
-          <div className="hidden items-center gap-2 text-xs text-[#a8a8a8] tabular-nums sm:flex sm:w-64">
-            <Award className="h-4 w-4 text-[#ec4899]" />
-            <span>
+        {/* Top Row: Active Page Tab + Navigation + Brand + Tools + Close */}
+        <div className="flex w-full flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <PageNavigationTabs
+              variant="overlay"
+              tabs={[
+                {
+                  id: 'examen-cia',
+                  label: 'E-CIA EXAM',
+                  icon: <Award className="h-3.5 w-3.5" />,
+                  active: true,
+                },
+              ]}
+            />
+            <span className="hidden text-xs text-[#a8a8a8] tabular-nums xl:inline">
               {totalCours} fiches · {totalQcm} QCM
             </span>
           </div>
@@ -355,57 +380,11 @@ export function ExamenCiaHeroOverlay({
             <span className="whitespace-nowrap">E-CIA EXAM · {modeLabel}</span>
           </div>
 
-          <div className="flex w-auto items-center justify-end gap-2 sm:w-64">
-            {switchSettings.fullscreenManual.visible && (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isFullscreen}
-                onClick={handleToggleFullscreen}
-                title={
-                  isFullscreen
-                    ? 'Désactiver le plein écran (mode normal)'
-                    : 'Activer le mode plein écran'
-                }
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  isFullscreen
-                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                    : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] hover:border-[#ec4899]'
-                }`}
-              >
-                {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                ) : (
-                  <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                )}
-                <span className="hidden sm:inline">
-                  {isFullscreen ? 'Mode normal' : 'Plein écran'}
-                </span>
-              </button>
-            )}
-            {onToggleTheme && (
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-                title={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-              >
-                {theme === 'dark' ? (
-                  <>
-                    <Sun className="h-3.5 w-3.5 text-[#ec4899]" />
-                    <span className="hidden sm:inline">Clair</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon className="h-3.5 w-3.5 text-[#ec4899]" />
-                    <span className="hidden sm:inline">Sombre</span>
-                  </>
-                )}
-              </button>
-            )}
+          <div className="flex items-center justify-end gap-2 shrink-0">
+            <ToolsMenuButton variant="overlay" />
             <button
               type="button"
+              data-demo-id="btn-fermer-fenetre"
               onClick={onClose}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] hover:text-white whitespace-nowrap shrink-0"
             >
@@ -748,7 +727,7 @@ export function ExamenCiaHeroOverlay({
               aria-label="Explorateur complet Examen CIA cours intégral"
             >
               {/* Explorer Header */}
-              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5 sm:px-6">
+              <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5 sm:px-6">
                 <div className="min-w-0">
                   <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase tabular-nums">
                     {currentEntry
@@ -772,31 +751,21 @@ export function ExamenCiaHeroOverlay({
                     </button>
                   )}
 
-                  {switchSettings.fullscreenManual.visible && (
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={isFullscreen}
-                      onClick={handleToggleFullscreen}
-                      title={
-                        isFullscreen
-                          ? 'Désactiver le plein écran (mode normal)'
-                          : 'Activer le mode plein écran'
-                      }
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                        isFullscreen
-                          ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                          : 'border-[#2c2c2c] bg-[#141414] text-[#f5f5f5] hover:border-[#ec4899]'
-                      }`}
-                    >
-                      {isFullscreen ? (
-                        <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                      ) : (
-                        <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                      )}
-                      <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-                    </button>
-                  )}
+                  <PageNavigationTabs
+                    variant="overlay"
+                    compact
+                    alignMenu="right"
+                    tabs={[
+                      {
+                        id: 'examen-cia-explorer',
+                        label: 'E-CIA EXAM',
+                        icon: <Award className="h-3 w-3" />,
+                        active: true,
+                      },
+                    ]}
+                  />
+
+                  <ToolsMenuButton variant="overlay" />
 
                   <button
                     type="button"
@@ -850,6 +819,7 @@ export function ExamenCiaHeroOverlay({
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
+                          data-demo-id="step-cia-zone-cours"
                           onClick={() =>
                             setKindFilter((prev) => (prev === 'cours' ? 'all' : 'cours'))
                           }
@@ -863,6 +833,7 @@ export function ExamenCiaHeroOverlay({
                         </button>
                         <button
                           type="button"
+                          data-demo-id="step-cia-zones-qcm"
                           onClick={() =>
                             setKindFilter((prev) => (prev === 'qcm' ? 'all' : 'qcm'))
                           }
@@ -1115,12 +1086,25 @@ export function ExamenCiaHeroOverlay({
                                     <button
                                       key={key}
                                       type="button"
-                                      onClick={() =>
+                                      onClick={() => {
                                         setSelectedAnswers((prev) => ({
                                           ...prev,
                                           [entry.id]: key,
-                                        }))
-                                      }
+                                        }));
+                                        recordQcmAttempt({
+                                          qcmId: entry.id,
+                                          qcmCode: entry.code,
+                                          partie: 'Partie 1',
+                                          section: groupsOverride
+                                            ? 'Mode dynamique'
+                                            : currentEntry.group.sectionLabel,
+                                          chapitre: `${currentEntry.group.code} — ${currentEntry.group.title}`,
+                                          titre: entry.title,
+                                          isCorrect: Boolean(
+                                            entry.correctKey && key === entry.correctKey
+                                          ),
+                                        });
+                                      }}
                                       className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${cardClass}`}
                                     >
                                       <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current/25 font-mono text-xs font-bold">
@@ -1308,58 +1292,6 @@ export function ExamenCiaHeroOverlay({
           </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {switchSettings.fullscreenAuto.visible && (
-              <label
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-                title="Activer ou désactiver le passage automatique en plein écran"
-              >
-                <input
-                  type="checkbox"
-                  checked={fullscreenAuto}
-                  onChange={toggleFullscreenAuto}
-                  className="sr-only"
-                />
-                <span
-                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                    fullscreenAuto ? 'bg-[#ec4899]' : 'bg-[#3a3a3a]'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                      fullscreenAuto ? 'translate-x-3.5' : 'translate-x-0.5'
-                    }`}
-                  />
-                </span>
-                <span>Plein écran auto</span>
-              </label>
-            )}
-
-            {switchSettings.fullscreenManual.visible && (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isFullscreen}
-                onClick={handleToggleFullscreen}
-                title={
-                  isFullscreen
-                    ? 'Désactiver le plein écran (mode normal)'
-                    : 'Activer le mode plein écran'
-                }
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  isFullscreen
-                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                    : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] hover:border-[#ec4899]'
-                }`}
-              >
-                {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                ) : (
-                  <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                )}
-                <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-              </button>
-            )}
-
             <button
               type="button"
               onClick={onClose}

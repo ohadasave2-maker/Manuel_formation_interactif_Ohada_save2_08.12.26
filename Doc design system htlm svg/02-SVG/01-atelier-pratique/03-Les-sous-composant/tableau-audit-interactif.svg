@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" width="920" height="210">
+  <g id="sub-tableau-audit-interactif" data-layer-level="subcomponent">
+    <rect x="10" y="10" width="900" height="190" rx="12" fill="#1e1e1e" stroke="#2c2c2c"/>
+    <rect x="10" y="10" width="900" height="44" rx="10" fill="#7B1E3A"/>
+    <text x="28" y="37" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Compte</text>
+    <text x="140" y="37" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Libellé</text>
+    <text x="380" y="37" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Solde BG (A)</text>
+    <text x="515" y="37" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Solde PV (B)</text>
+    <text x="655" y="37" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Écart (A-B)</text>
+    <text x="775" y="37" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Conclusion</text>
+
+    <!-- Row 1 with active cell -->
+    <g id="sub-table-row-1" data-layer-level="subcomponent">
+      <rect x="10" y="54" width="900" height="58" fill="#161616" stroke="#2c2c2c"/>
+      <text x="28" y="88" fill="#e5e5e5" font-family="monospace" font-size="12">571100</text>
+      <text x="140" y="88" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Caisse Siège</text>
+      <text x="380" y="88" fill="#e5e5e5" font-family="monospace" font-size="12">2 450 000</text>
+      <rect id="sub-active-cell" x="500" y="54" width="142" height="58" fill="#ec4899" fill-opacity="0.18" stroke="#ec4899" stroke-width="2"/>
+      <text x="515" y="88" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">1 850 000</text>
+      <rect x="652" y="72" width="84" height="22" rx="11" fill="#f43f5e" fill-opacity="0.24"/>
+      <text x="694" y="87" fill="#fda4af" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">-600 000</text>
+      <text x="775" y="88" fill="#fda4af" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Anomalie majeure</text>
+    </g>
+
+    <!-- Row 2 newly inserted -->
+    <g id="sub-table-row-inserted" data-layer-level="subcomponent">
+      <rect x="10" y="112" width="900" height="58" fill="#10b981" fill-opacity="0.12" stroke="#2c2c2c"/>
+      <text x="28" y="146" fill="#e5e5e5" font-family="monospace" font-size="12">571200</text>
+      <text x="140" y="146" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Caisse Agence Nord (+ Ligne)</text>
+      <text x="380" y="146" fill="#e5e5e5" font-family="monospace" font-size="12">950 000</text>
+      <text x="515" y="146" fill="#e5e5e5" font-family="monospace" font-size="12">950 000</text>
+      <rect x="652" y="130" width="46" height="22" rx="11" fill="#10b981" fill-opacity="0.22"/>
+      <text x="675" y="145" fill="#6ee7b7" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">0</text>
+      <text x="775" y="146" fill="#6ee7b7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Conforme</text>
+    </g>
+  </g>
+</svg>

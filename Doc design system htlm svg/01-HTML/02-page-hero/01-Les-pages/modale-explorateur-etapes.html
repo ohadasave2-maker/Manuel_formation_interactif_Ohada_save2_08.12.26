@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Page — Modale Explorateur d'Étapes (Page Hero)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 20px; }
+    .modal { max-width: 1280px; margin: auto; border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-height: 620px; }
+    .head { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid #2c2c2c; }
+    .body { display: grid; grid-template-columns: 270px 1fr; flex: 1; }
+    .aside { border-right: 1px solid #2c2c2c; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .phase { font-size: 10px; font-weight: 800; color: #a8a8a8; text-transform: uppercase; padding: 6px 8px 2px; }
+    .step-btn { text-align: left; padding: 8px 10px; border-radius: 8px; border: none; background: transparent; color: #f5f5f5; font-size: 12px; cursor: pointer; }
+    .step-btn.active { background: #ec4899; font-weight: 700; }
+    .detail { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+    .gain { border: 1px solid #2c2c2c; background: #141414; border-radius: 12px; padding: 12px 16px; font-size: 13px; }
+    .terminal { border: 1px solid #2c2c2c; background: #0d0d0d; border-radius: 12px; padding: 16px; font-family: monospace; font-size: 12px; line-height: 1.55; }
+    .pill { border: 1px solid #2c2c2c; background: #141414; color: #f5f5f5; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; }
+    .btn-pink { background: #ec4899; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; }
+  </style>
+</head>
+<body data-figma-layer="page" data-project="page-hero">
+  <div class="modal" id="page-modale-explorateur-etapes">
+    <header class="head">
+      <div><span style="font-size:11px;font-weight:800;color:#ec4899;">E-AUDIT PRO · EXPLORATEUR</span><h2>Étapes détaillées de la mission d'audit</h2></div>
+      <div style="display:flex;gap:8px;">
+        <button class="pill">← Retour à la présentation</button>
+        <button class="btn-pink">Accéder aux cours →</button>
+      </div>
+    </header>
+    <div class="body">
+      <aside class="aside">
+        <div class="phase">Phase de préparation</div>
+        <button class="step-btn">Collecte documentaire</button>
+        <button class="step-btn active">Cartographie des risques</button>
+        <div class="phase">Phase de réalisation</div>
+        <button class="step-btn">Programme de travail</button>
+        <button class="step-btn">Feuille de couverture</button>
+        <button class="step-btn">FRAP (Norme 14.3)</button>
+      </aside>
+      <main class="detail">
+        <div>
+          <span style="font-size:12px;color:#ec4899;font-weight:700;">Norme 13.2 · Évaluation des risques</span>
+          <h3 style="font-size:22px;margin-top:4px;">Cartographie des risques</h3>
+        </div>
+        <p style="font-size:14px;color:#d4d4d4;">Identifie les risques inhérents par processus, mesure la probabilité, l'impact et calcule automatiquement la criticité nette.</p>
+        <div class="gain"><strong style="color:#ec4899;">Votre gain :</strong> Table structurée à 30 lignes générée en moins de 15 secondes.</div>
+        <div class="terminal">[Command] = /Cartographie des risques<br/>[Processus] = Sécurité de la trésorerie caisse<br/>[Modele] : Domaine, risque, probabilité, impact, criticité</div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

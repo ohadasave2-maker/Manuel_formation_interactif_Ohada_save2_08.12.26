@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="eaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B0000"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+
+  <g id="page-atelier-pratique" data-layer-level="page">
+    <rect width="1440" height="900" fill="#141414"/>
+
+    <!-- Topbar Component -->
+    <g id="comp-atelier-topbar" data-layer-level="component">
+      <rect x="0" y="0" width="1440" height="58" fill="#181818"/>
+      <line x1="0" y1="58" x2="1440" y2="58" stroke="#2c2c2c" stroke-width="1.5"/>
+      <g id="btn-back-presentation" data-layer-level="button">
+        <rect x="18" y="13" width="148" height="32" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <text x="92" y="33" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">← Présentation Hero</text>
+      </g>
+      <g id="btn-screen-programme" data-layer-level="button">
+        <rect x="182" y="13" width="152" height="32" rx="8" fill="#ec4899"/>
+        <text x="258" y="33" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Programme de travail</text>
+      </g>
+      <g id="btn-screen-couverture" data-layer-level="button">
+        <rect x="344" y="13" width="150" height="32" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <text x="419" y="33" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Feuille de couverture</text>
+      </g>
+      <g id="btn-screen-frap" data-layer-level="button">
+        <rect x="504" y="13" width="76" height="32" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <text x="542" y="33" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">FRAP</text>
+      </g>
+      <g id="btn-screen-selector" data-layer-level="button">
+        <rect x="1164" y="13" width="142" height="32" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <text x="1235" y="33" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Normal screen ▾</text>
+      </g>
+      <g id="btn-fullscreen-toggle" data-layer-level="button">
+        <rect x="1316" y="13" width="106" height="32" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <text x="1369" y="33" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Plein écran</text>
+      </g>
+    </g>
+
+    <!-- Left Sidebar Component -->
+    <g id="comp-atelier-sidebar" data-layer-level="component">
+      <rect x="0" y="58" width="330" height="842" fill="#161616"/>
+      <line x1="330" y1="58" x2="330" y2="900" stroke="#2c2c2c" stroke-width="1.5"/>
+      <rect x="10" y="68" width="100" height="30" rx="6" fill="#ec4899"/>
+      <text x="60" y="87" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Menu Démarrer</text>
+      <rect x="115" y="68" width="102" height="30" rx="6" fill="#1e1e1e"/>
+      <text x="166" y="87" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Menu Contextuel</text>
+      <rect x="222" y="68" width="98" height="30" rx="6" fill="#1e1e1e"/>
+      <text x="271" y="87" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">RAG &amp; Aide</text>
+
+      <!-- Sidebar Selectors -->
+      <text x="18" y="132" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">1. LOGICIEL DE LA SUITE</text>
+      <rect x="18" y="140" width="294" height="36" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="30" y="162" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">E-audit pro</text>
+
+      <text x="18" y="202" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">2. PHASE OU CYCLE</text>
+      <rect x="18" y="210" width="294" height="36" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="30" y="232" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Phase de réalisation · Norme 13.6</text>
+
+      <text x="18" y="272" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">3. ÉTAPE DE MISSION</text>
+      <rect x="18" y="280" width="294" height="36" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="30" y="302" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Programme de travail — Caisse</text>
+
+      <g id="btn-insert-demarrer" data-layer-level="button">
+        <rect x="18" y="340" width="294" height="38" rx="10" fill="#ec4899"/>
+        <text x="165" y="364" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">▶ Générer et insérer la commande</text>
+      </g>
+    </g>
+
+    <!-- Main Chat & Table Stage -->
+    <g id="comp-atelier-chat-stage" data-layer-level="component">
+      <!-- User Prompt Bubble -->
+      <g id="sub-user-prompt-bubble" data-layer-level="subcomponent">
+        <rect x="660" y="88" width="732" height="94" rx="14" fill="#262626" stroke="#363636"/>
+        <text x="680" y="114" fill="#f5f5f5" font-family="monospace" font-size="12">[Command] = Programme de travail</text>
+        <text x="680" y="134" fill="#d4d4d4" font-family="monospace" font-size="12">[Processus] = Sécurité de la trésorerie caisse</text>
+        <text x="680" y="154" fill="#ec4899" font-family="monospace" font-size="12">[Modele] : Point de contrôle, Risque, Criticité, Contrôle audit</text>
+      </g>
+
+      <!-- Assistant Card + Audit Table -->
+      <g id="sub-assistant-table-card" data-layer-level="subcomponent">
+        <rect x="372" y="210" width="1020" height="360" rx="16" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <rect x="394" y="228" width="28" height="28" rx="7" fill="url(#eaGrad)"/>
+        <text x="408" y="246" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" text-anchor="middle">EA</text>
+        <text x="434" y="247" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">E-Audit Pro · Réponse structurée Norme 13.6</text>
+
+        <!-- Audit Table Subcomponent -->
+        <g id="sub-table-audit" data-layer-level="subcomponent">
+          <rect x="394" y="276" width="976" height="42" rx="8" fill="#7B1E3A"/>
+          <text x="412" y="302" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Réf</text>
+          <text x="490" y="302" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Point de contrôle</text>
+          <text x="720" y="302" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Risque identifié</text>
+          <text x="970" y="302" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Criticité</text>
+          <text x="1120" y="302" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Contrôle audit</text>
+
+          <!-- Highlighted Row 1 -->
+          <rect x="394" y="318" width="976" height="46" fill="#ec4899" fill-opacity="0.12" stroke="#ec4899" stroke-opacity="0.6"/>
+          <text x="412" y="346" fill="#f5f5f5" font-family="monospace" font-size="12">PT-01</text>
+          <text x="490" y="346" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Inventaire physique inopiné</text>
+          <text x="720" y="346" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Détournement d'espèces</text>
+          <rect x="966" y="330" width="92" height="22" rx="11" fill="#f43f5e" fill-opacity="0.22"/>
+          <text x="1012" y="345" fill="#fda4af" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Élevée (16)</text>
+          <text x="1120" y="346" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Vérifier + Double signature PV</text>
+
+          <!-- Row 2 -->
+          <rect x="394" y="364" width="976" height="46" fill="#181818" stroke="#2c2c2c"/>
+          <text x="412" y="392" fill="#a8a8a8" font-family="monospace" font-size="12">PT-02</text>
+          <text x="490" y="392" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Plafond d'encaisse autorisé</text>
+          <text x="720" y="392" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Conservation excessive sur site</text>
+          <rect x="966" y="376" width="92" height="22" rx="11" fill="#f59e0b" fill-opacity="0.22"/>
+          <text x="1012" y="391" fill="#fcd34d" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Moyenne (9)</text>
+          <text x="1120" y="392" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Vérifier + Rapprochement brouillard</text>
+        </g>
+      </g>
+
+      <!-- Bottom Composer Dock -->
+      <g id="sub-atelier-composer-dock" data-layer-level="subcomponent">
+        <rect x="330" y="828" width="1110" height="72" fill="#181818"/>
+        <line x1="330" y1="828" x2="1440" y2="828" stroke="#2c2c2c" stroke-width="1.5"/>
+        <g id="btn-open-demarrer" data-layer-level="button">
+          <rect x="356" y="844" width="118" height="40" rx="10" fill="#ec4899" fill-opacity="0.16" stroke="#ec4899"/>
+          <text x="415" y="868" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">▶ Démarrer</text>
+        </g>
+        <rect x="488" y="844" width="800" height="40" rx="10" fill="#121212" stroke="#2c2c2c"/>
+        <text x="506" y="868" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">[Command] = /Frap [Processus] = Rapprochement bancaire...</text>
+        <g id="btn-send-chat" data-layer-level="button">
+          <rect x="1302" y="844" width="114" height="40" rx="10" fill="#ec4899"/>
+          <text x="1359" y="868" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Envoyer ↵</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

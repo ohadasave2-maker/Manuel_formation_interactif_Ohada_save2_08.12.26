@@ -6,7 +6,6 @@ import {
   HelpCircle,
   Maximize2,
   RotateCcw,
-  Terminal,
   XCircle,
 } from 'lucide-react';
 import {
@@ -15,6 +14,7 @@ import {
   QcmQuestion,
   TOTAL_QCM_QUESTIONS,
 } from '../data/qcmData';
+import { PageNavigationTabs } from './PageNavigationTabs';
 import { QcmHeroOverlay, QcmTab } from './QcmHeroOverlay';
 
 interface QcmViewProps {
@@ -23,7 +23,7 @@ interface QcmViewProps {
   slideOpen: boolean;
   onOpenSlide: (index: number) => void;
   onCloseSlide: () => void;
-  onOpenAtelier: () => void;
+  onOpenAtelier?: () => void;
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
 }
@@ -36,7 +36,6 @@ export function QcmView({
   slideOpen,
   onOpenSlide,
   onCloseSlide,
-  onOpenAtelier,
   theme = 'light',
   onToggleTheme,
 }: QcmViewProps) {
@@ -401,14 +400,19 @@ export function QcmView({
               <Maximize2 className="h-3.5 w-3.5" />
               <span>Mode plein écran</span>
             </button>
-            <button
-              type="button"
-              onClick={onOpenAtelier}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <Terminal className="h-3.5 w-3.5 text-[#8B0000]" />
-              <span>Atelier Pratique</span>
-            </button>
+            <PageNavigationTabs
+              variant="default"
+              compact
+              alignMenu="right"
+              tabs={[
+                {
+                  id: 'qcm',
+                  label: 'QCM & Évaluation',
+                  icon: <ClipboardCheck className="h-3 w-3" />,
+                  active: true,
+                },
+              ]}
+            />
           </div>
         </div>
 

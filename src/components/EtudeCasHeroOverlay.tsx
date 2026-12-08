@@ -8,17 +8,14 @@ import {
   ChevronDown,
   ChevronRight,
   Copy,
-  Maximize2,
-  Minimize2,
-  Moon,
   RotateCcw,
   Search,
-  Sun,
-  Terminal,
   X,
   XCircle,
 } from 'lucide-react';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
+import { PageNavigationTabs } from './PageNavigationTabs';
+import { ToolsMenuButton } from './ToolsMenuButton';
 import {
   ETUDE_CAS_DATA,
   EtudeCasChoiceKey,
@@ -32,7 +29,7 @@ interface EtudeCasHeroOverlayProps {
   isOpen: boolean;
   selectedSoftwareId: string | null;
   onSelectSoftwareId: (softwareId: string | null) => void;
-  onOpenAtelier: () => void;
+  onOpenAtelier?: () => void;
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
   onClose: () => void;
@@ -51,20 +48,14 @@ export function EtudeCasHeroOverlay({
   isOpen,
   selectedSoftwareId,
   onSelectSoftwareId,
-  onOpenAtelier,
   theme = 'dark',
-  onToggleTheme,
   onClose,
 }: EtudeCasHeroOverlayProps) {
   const {
-    fullscreenAuto,
-    toggleFullscreenAuto,
     isFullscreen,
-    toggleFullscreenManual,
     applyAutoFullscreenForView,
     registerFullscreenHost,
     updateRecordingContext,
-    switchSettings,
   } = useScreenRecorder();
   const softwares = ETUDE_CAS_DATA.softwares;
   const totalSoftwares = softwares.length;
@@ -95,10 +86,6 @@ export function EtudeCasHeroOverlay({
   const detailScrollRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
-
-  const handleToggleFullscreen = useCallback(() => {
-    toggleFullscreenManual();
-  }, [toggleFullscreenManual]);
 
   useEffect(() => {
     if (isOpen) {
@@ -294,10 +281,20 @@ export function EtudeCasHeroOverlay({
         }`}
       >
         {/* Top Row */}
-        <div className="flex w-full items-center justify-between gap-4">
-          <div className="hidden items-center gap-2 text-xs text-[#a8a8a8] tabular-nums sm:flex sm:w-64">
-            <BookOpenCheck className="h-4 w-4 text-[#ec4899]" />
-            <span>
+        <div className="flex w-full flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <PageNavigationTabs
+              variant="overlay"
+              tabs={[
+                {
+                  id: 'etude-cas',
+                  label: 'Études de cas',
+                  icon: <BookOpenCheck className="h-3.5 w-3.5" />,
+                  active: true,
+                },
+              ]}
+            />
+            <span className="hidden text-xs text-[#a8a8a8] tabular-nums xl:inline">
               {TOTAL_ETUDE_CAS} études de cas · {totalSoftwares} logiciels
             </span>
           </div>
@@ -309,55 +306,8 @@ export function EtudeCasHeroOverlay({
             <span className="whitespace-nowrap">Étude de cas · Commandes</span>
           </div>
 
-          <div className="flex w-auto items-center justify-end gap-2 sm:w-64">
-            {switchSettings.fullscreenManual.visible && (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isFullscreen}
-                onClick={handleToggleFullscreen}
-                title={
-                  isFullscreen
-                    ? 'Désactiver le plein écran (mode normal)'
-                    : 'Activer le mode plein écran'
-                }
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  isFullscreen
-                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                    : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] hover:border-[#ec4899]'
-                }`}
-              >
-                {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                ) : (
-                  <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                )}
-                <span className="hidden sm:inline">
-                  {isFullscreen ? 'Mode normal' : 'Plein écran'}
-                </span>
-              </button>
-            )}
-            {onToggleTheme && (
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-                title={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-              >
-                {theme === 'dark' ? (
-                  <>
-                    <Sun className="h-3.5 w-3.5 text-[#ec4899]" />
-                    <span className="hidden sm:inline">Clair</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon className="h-3.5 w-3.5 text-[#ec4899]" />
-                    <span className="hidden sm:inline">Sombre</span>
-                  </>
-                )}
-              </button>
-            )}
+          <div className="flex items-center justify-end gap-2 shrink-0">
+            <ToolsMenuButton variant="overlay" />
             <button
               type="button"
               onClick={onClose}
@@ -623,7 +573,7 @@ export function EtudeCasHeroOverlay({
               aria-label="Explorateur des études de cas par logiciel"
             >
               {/* Explorer Header */}
-              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5 sm:px-6">
+              <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5 sm:px-6">
                 <div className="min-w-0">
                   <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase tabular-nums">
                     {currentEntry
@@ -640,43 +590,21 @@ export function EtudeCasHeroOverlay({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenAtelier();
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-                  >
-                    <Terminal className="h-3.5 w-3.5 text-[#ec4899]" />
-                    <span>Atelier Pratique</span>
-                  </button>
+                  <PageNavigationTabs
+                    variant="overlay"
+                    compact
+                    alignMenu="right"
+                    tabs={[
+                      {
+                        id: 'etude-cas-explorer',
+                        label: 'Études de cas',
+                        icon: <BookOpenCheck className="h-3 w-3" />,
+                        active: true,
+                      },
+                    ]}
+                  />
 
-                  {switchSettings.fullscreenManual.visible && (
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={isFullscreen}
-                      onClick={handleToggleFullscreen}
-                      title={
-                        isFullscreen
-                          ? 'Désactiver le plein écran (mode normal)'
-                          : 'Activer le mode plein écran'
-                      }
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                        isFullscreen
-                          ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                          : 'border-[#2c2c2c] bg-[#141414] text-[#f5f5f5] hover:border-[#ec4899]'
-                      }`}
-                    >
-                      {isFullscreen ? (
-                        <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                      ) : (
-                        <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                      )}
-                      <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-                    </button>
-                  )}
+                  <ToolsMenuButton variant="overlay" />
 
                   <button
                     type="button"
@@ -1182,58 +1110,6 @@ export function EtudeCasHeroOverlay({
           </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {switchSettings.fullscreenAuto.visible && (
-              <label
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-                title="Activer ou désactiver le passage automatique en plein écran"
-              >
-                <input
-                  type="checkbox"
-                  checked={fullscreenAuto}
-                  onChange={toggleFullscreenAuto}
-                  className="sr-only"
-                />
-                <span
-                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                    fullscreenAuto ? 'bg-[#ec4899]' : 'bg-[#3a3a3a]'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                      fullscreenAuto ? 'translate-x-3.5' : 'translate-x-0.5'
-                    }`}
-                  />
-                </span>
-                <span>Plein écran auto</span>
-              </label>
-            )}
-
-            {switchSettings.fullscreenManual.visible && (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isFullscreen}
-                onClick={handleToggleFullscreen}
-                title={
-                  isFullscreen
-                    ? 'Désactiver le plein écran (mode normal)'
-                    : 'Activer le mode plein écran'
-                }
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  isFullscreen
-                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                    : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] hover:border-[#ec4899]'
-                }`}
-              >
-                {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                ) : (
-                  <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                )}
-                <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-              </button>
-            )}
-
             <button
               type="button"
               onClick={onClose}

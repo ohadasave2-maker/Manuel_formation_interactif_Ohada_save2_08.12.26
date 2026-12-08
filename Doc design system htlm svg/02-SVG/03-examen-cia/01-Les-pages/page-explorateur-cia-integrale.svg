@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <g id="page-explorateur-cia-integrale" data-layer-level="page">
+    <rect width="1440" height="900" fill="#1e1e1e"/>
+    <rect width="1440" height="72" fill="#1e1e1e"/>
+    <line x1="0" y1="72" x2="1440" y2="72" stroke="#2c2c2c"/>
+    <text x="28" y="30" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">PARTIE 1 · SECTION D — QCM D'ENTRAÎNEMENT</text>
+    <text x="28" y="54" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700">Triangle de la fraude &amp; Normes 2025</text>
+
+    <!-- Left Sidebar -->
+    <g id="comp-barre-laterale-recherche-cia" data-layer-level="component">
+      <rect x="0" y="72" width="320" height="828" fill="#161616"/>
+      <line x1="320" y1="72" x2="320" y2="900" stroke="#2c2c2c"/>
+      <rect x="16" y="88" width="288" height="38" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="32" y="111" fill="#737373" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Rechercher (Norme 7.1, fraude...)</text>
+      <rect x="16" y="138" width="66" height="28" rx="6" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="49" y="156" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Cours</text>
+      <rect x="88" y="138" width="60" height="28" rx="6" fill="#ec4899" fill-opacity="0.18" stroke="#ec4899"/>
+      <text x="118" y="156" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">QCM</text>
+      <text x="298" y="156" fill="#a8a8a8" font-family="monospace" font-size="11" text-anchor="end">25 / 105</text>
+      <rect x="16" y="184" width="288" height="44" rx="8" fill="#ec4899"/>
+      <text x="30" y="210" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">QCM 01 · Glossaire Normes</text>
+      <text x="30" y="252" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">QCM 02 · Facture doublée</text>
+      <text x="30" y="286" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">QCM 03 · Bons antidatés</text>
+    </g>
+
+    <!-- Main Detail -->
+    <g id="comp-carte-qcm-interactif" data-layer-level="component">
+      <rect x="320" y="72" width="1120" height="828" fill="#141414"/>
+      <text x="364" y="128" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">QCM 01 — Qu'est-ce qui distingue la fraude de l'erreur ?</text>
+      <rect x="364" y="164" width="1020" height="54" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="386" y="196" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="14">A. Le montant financier de la perte subie par l'organisation</text>
+      <rect x="364" y="230" width="1020" height="54" rx="10" fill="#10b981" fill-opacity="0.16" stroke="#10b981"/>
+      <text x="386" y="262" fill="#6ee7b7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">B. Le caractère intentionnel de l'acte (tromperie, dissimulation) ✓</text>
+      <rect x="364" y="296" width="1020" height="54" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="386" y="328" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="14">C. La qualification juridique retenue par le tribunal</text>
+    </g>
+  </g>
+</svg>

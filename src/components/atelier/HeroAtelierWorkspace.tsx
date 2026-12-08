@@ -10,8 +10,6 @@ import {
   FileSpreadsheet,
   FileText,
   Layers,
-  Maximize2,
-  Minimize2,
   MousePointerClick,
   Play,
   Plus,
@@ -25,7 +23,6 @@ import {
 } from 'lucide-react';
 import { useAtelier } from '../../contexts/AtelierContext';
 import { useGeminiLive } from '../../contexts/GeminiLiveContext';
-import { useScreenRecorder } from '../../contexts/ScreenRecorderContext';
 import { DEMARRER_TREE } from '../../data/commandsData';
 import type { AtelierScreenMode, AtelierTable, AtelierTableAction } from '../../types/atelier';
 import { exportTableToFormat } from '../../utils/atelierFixtures';
@@ -76,7 +73,6 @@ export function HeroAtelierWorkspace({
   } = useAtelier();
 
   const { askGeminiDraftCommand, liveEnabled, connectionState } = useGeminiLive();
-  const { isFullscreen, toggleFullscreenManual, switchSettings } = useScreenRecorder();
 
   const [editingCell, setEditingCell] = useState<{
     tableId: string;
@@ -270,21 +266,7 @@ export function HeroAtelierWorkspace({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          {switchSettings.fullscreenManual.visible && (
-            <button
-              type="button"
-              onClick={toggleFullscreenManual}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-            >
-              {isFullscreen ? (
-                <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-              ) : (
-                <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-              )}
-              <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-            </button>
-          )}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onCloseHero}
@@ -304,6 +286,7 @@ export function HeroAtelierWorkspace({
           <div className="grid grid-cols-3 border-b border-[#2c2c2c] bg-[#141414]/60 p-1.5 gap-1">
             <button
               type="button"
+              data-demo-id="spec-menu-demarrer"
               onClick={() => setSidebarTab('demarrer')}
               className={`rounded-md px-2 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap ${
                 sidebarTab === 'demarrer'
@@ -326,6 +309,7 @@ export function HeroAtelierWorkspace({
             </button>
             <button
               type="button"
+              data-demo-id="wf-database-rag"
               onClick={() => setSidebarTab('rag')}
               className={`rounded-md px-2 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap ${
                 sidebarTab === 'rag'
@@ -1017,7 +1001,10 @@ export function HeroAtelierWorkspace({
           </div>
 
           {/* Zone de saisie des commandes + Bouton Rédiger avec Gemini Live */}
-          <div className="border-t border-[#2c2c2c] bg-[#141414]/80 p-3.5 sm:px-5">
+          <div
+            data-demo-id="spec-zone-saisie"
+            className="border-t border-[#2c2c2c] bg-[#141414]/80 p-3.5 sm:px-5"
+          >
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#a8a8a8] uppercase">
                 <Terminal className="h-3.5 w-3.5 text-[#ec4899]" />

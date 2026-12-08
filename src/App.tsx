@@ -1,38 +1,46 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Award,
+  BarChart3,
+  BookOpen,
   BookOpenCheck,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
   Circle,
   ClipboardCheck,
+  Compass,
   Film,
   HelpCircle,
+  Home,
+  Layers,
   Menu,
   Monitor,
-  Moon,
   Presentation,
   Radio,
   RotateCcw,
-  Settings,
-  Sun,
+  Table2,
   Terminal,
+  Timer,
   Video,
   X,
 } from 'lucide-react';
 import { AllerPlusLoinView } from './components/AllerPlusLoinView';
 import { AtelierView } from './components/AtelierView';
 import { CommandesView } from './components/CommandesView';
+import { DashboardCiaView } from './components/DashboardCiaView';
 import { DemarrerView } from './components/DemarrerView';
 import { EtudeCasView } from './components/EtudeCasView';
+import { ExamenBlancCiaView } from './components/ExamenBlancCiaView';
 import { CiaSubMode, ExamenCiaView } from './components/ExamenCiaView';
 import { FaqView } from './components/FaqView';
 import { GeminiLiveDock } from './components/GeminiLiveDock';
 import { InterfaceView } from './components/InterfaceView';
 import { KeyInfoSidebar } from './components/KeyInfoSidebar';
-import { HeroNavigationRequest, PageHeroOverlay } from './components/PageHeroOverlay';
+import { HeroNavigationRequest, HeroTab, PageHeroOverlay } from './components/PageHeroOverlay';
+import { PageNavigationTabs } from './components/PageNavigationTabs';
 import { ParcoursView } from './components/ParcoursView';
+import { ProductDemoOverlay } from './components/ProductDemoOverlay';
 import { QcmView } from './components/QcmView';
 import { RevisionView } from './components/RevisionView';
 import { LightboxAsset, ScreenshotViewerModal } from './components/ScreenshotViewerModal';
@@ -40,9 +48,17 @@ import { SoftwareDetailView } from './components/SoftwareDetailView';
 import { SommaireView } from './components/SommaireView';
 import { SuiteView } from './components/SuiteView';
 import { SwitchSettingsModal } from './components/SwitchSettingsModal';
+import { ToolsMenuButton } from './components/ToolsMenuButton';
 import { YouTubeLibraryModal } from './components/YouTubeLibraryModal';
-import { useGeminiLive } from './contexts/GeminiLiveContext';
+import {
+  AppMainPageId,
+  AppNavigationContext,
+  AppNavigationContextValue,
+} from './contexts/AppNavigationContext';
+import { useProductDemo } from './contexts/ProductDemoContext';
 import { useScreenRecorder } from './contexts/ScreenRecorderContext';
+import { useTheme } from './contexts/ThemeContext';
+import type { DemoNavigationTarget } from './data/productDemoData';
 import { ETUDE_CAS_DATA, TOTAL_ETUDE_CAS } from './data/etudeCasData';
 import { EXAMEN_CIA_DATA } from './data/examenCiaData';
 import { FAQ_MANUAL_DATA, getFaqDomainShortTitle } from './data/faqData';
@@ -51,7 +67,6 @@ import { QCM_MODULES, TOTAL_QCM_QUESTIONS } from './data/qcmData';
 import { CHAPTERS, ChapterId, SoftwareId, SUITE_SOFTWARES } from './data/suiteData';
 
 const STORAGE_KEY = 'eaudit_training_completed_chapters_v1';
-const THEME_STORAGE_KEY = 'eaudit_ui_theme_v1';
 
 type SidebarSectionKey =
   | 'interface'
@@ -61,12 +76,13 @@ type SidebarSectionKey =
   | 'etudesCas'
   | 'faq'
   | 'qcm';
-type AppTheme = 'light' | 'dark';
 
 export default function App() {
   const [activeChapter, setActiveChapter] = useState<ChapterId>('sommaire');
   const [interfaceMode, setInterfaceMode] = useState(false);
   const [examenCiaMode, setExamenCiaMode] = useState(false);
+  const [examenBlancCiaMode, setExamenBlancCiaMode] = useState(false);
+  const [dashboardCiaMode, setDashboardCiaMode] = useState(false);
   const [etudeCasMode, setEtudeCasMode] = useState(false);
   const [faqMode, setFaqMode] = useState(false);
   const [qcmMode, setQcmMode] = useState(false);
@@ -104,17 +120,15 @@ export default function App() {
   });
   const [lightboxAsset, setLightboxAsset] = useState<LightboxAsset | null>(null);
   const [heroOpen, setHeroOpen] = useState(true);
+  const [heroActiveTab, setHeroActiveTab] = useState<HeroTab>('presentation');
   const [heroNavRequest, setHeroNavRequest] = useState<HeroNavigationRequest | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<AppTheme>(() => {
-    try {
-      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === 'dark' || saved === 'light') return saved;
-    } catch {
-      // Ignore storage errors
-    }
-    return 'light';
-  });
+  const { polarity: theme, togglePolarity: handleToggleTheme } = useTheme();
+  const {
+    openDemo,
+    isOpen: demoOpen,
+    registerNavigateHandler,
+  } = useProductDemo();
 
   useEffect(() => {
     try {
@@ -124,28 +138,13 @@ export default function App() {
     }
   }, [completedChapters]);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('theme-dark', theme === 'dark');
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage errors
-    }
-  }, [theme]);
-
   const {
-    recorderEnabled,
     isFullscreen,
-    status: recStatus,
-    videos: recordedVideos,
     setLibraryOpen,
-    setSettingsModalOpen,
-    switchSettings,
     recorderNotice,
     clearNotice,
     updateRecordingContext,
   } = useScreenRecorder();
-  const { liveEnabled, toggleLiveEnabled } = useGeminiLive();
 
   useEffect(() => {
     if (heroOpen || selectedSoftwareId || (activeChapter === 'parcours' && slideOpen)) {
@@ -153,6 +152,10 @@ export default function App() {
     }
     if (interfaceMode) {
       updateRecordingContext('Interface logicielle', 'Guide interface');
+    } else if (examenBlancCiaMode) {
+      updateRecordingContext('E-CIA EXAM · Examen Blanc', 'Partie 1 (125 Q · 2 h 30)');
+    } else if (dashboardCiaMode) {
+      updateRecordingContext('E-CIA EXAM · Dashboard CIA', 'Toolbox & Métriques de révision');
     } else if (examenCiaMode) {
       if (ciaSubMode === 'dynamique') {
         updateRecordingContext('E-CIA EXAM · Mode dynamique', 'Cours dynamiques API n8n');
@@ -186,6 +189,8 @@ export default function App() {
     activeChapter,
     slideOpen,
     interfaceMode,
+    examenBlancCiaMode,
+    dashboardCiaMode,
     examenCiaMode,
     ciaSubMode,
     selectedExamenCiaGroupId,
@@ -198,10 +203,6 @@ export default function App() {
     updateRecordingContext,
   ]);
 
-  const handleToggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
-
   const toggleSidebarSection = (key: SidebarSectionKey) => {
     setOpenSidebarSections((prev) => ({ ...prev, [key]: !prev[key] }));
   };
@@ -209,6 +210,8 @@ export default function App() {
   const handleSelectInterface = (initialSlideIndex?: number) => {
     setInterfaceMode(true);
     setExamenCiaMode(false);
+    setExamenBlancCiaMode(false);
+    setDashboardCiaMode(false);
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
@@ -227,6 +230,8 @@ export default function App() {
   ) => {
     setExamenCiaMode(true);
     setCiaSubMode(subMode);
+    setExamenBlancCiaMode(false);
+    setDashboardCiaMode(false);
     setInterfaceMode(false);
     setEtudeCasMode(false);
     setFaqMode(false);
@@ -239,10 +244,42 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleSelectExamenBlancCia = (openSlides = false) => {
+    setExamenBlancCiaMode(true);
+    setDashboardCiaMode(false);
+    setExamenCiaMode(false);
+    setInterfaceMode(false);
+    setEtudeCasMode(false);
+    setFaqMode(false);
+    setQcmMode(false);
+    setSelectedSoftwareId(null);
+    setOpenSidebarSections((prev) => ({ ...prev, examenCia: true }));
+    setSlideOpen(openSlides);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectDashboardCia = () => {
+    setDashboardCiaMode(true);
+    setExamenBlancCiaMode(false);
+    setExamenCiaMode(false);
+    setInterfaceMode(false);
+    setEtudeCasMode(false);
+    setFaqMode(false);
+    setQcmMode(false);
+    setSelectedSoftwareId(null);
+    setOpenSidebarSections((prev) => ({ ...prev, examenCia: true }));
+    setSlideOpen(false);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleSelectEtudeCas = (softwareId: string | null = null, openSlides = true) => {
     setEtudeCasMode(true);
     setInterfaceMode(false);
     setExamenCiaMode(false);
+    setExamenBlancCiaMode(false);
+    setDashboardCiaMode(false);
     setFaqMode(false);
     setQcmMode(false);
     setSelectedEtudeCasSoftwareId(softwareId);
@@ -257,6 +294,8 @@ export default function App() {
     setFaqMode(true);
     setInterfaceMode(false);
     setExamenCiaMode(false);
+    setExamenBlancCiaMode(false);
+    setDashboardCiaMode(false);
     setEtudeCasMode(false);
     setQcmMode(false);
     setSelectedFaqDomain(domainNumber);
@@ -271,6 +310,8 @@ export default function App() {
     setQcmMode(true);
     setInterfaceMode(false);
     setExamenCiaMode(false);
+    setExamenBlancCiaMode(false);
+    setDashboardCiaMode(false);
     setEtudeCasMode(false);
     setFaqMode(false);
     setActiveQcmModuleIndex(moduleIndex);
@@ -284,6 +325,8 @@ export default function App() {
   const handleSelectChapter = (id: ChapterId, initialSlideIndex?: number) => {
     setInterfaceMode(false);
     setExamenCiaMode(false);
+    setExamenBlancCiaMode(false);
+    setDashboardCiaMode(false);
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
@@ -305,6 +348,8 @@ export default function App() {
   const handleSelectSoftware = (id: SoftwareId) => {
     setInterfaceMode(false);
     setExamenCiaMode(false);
+    setExamenBlancCiaMode(false);
+    setDashboardCiaMode(false);
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
@@ -322,10 +367,12 @@ export default function App() {
   };
 
   const handleOpenHeroSoftware = (slideIndex: number, openExplorer: boolean, stepIndex = 0) => {
+    setHeroActiveTab('presentation');
     setHeroNavRequest({
       slideIndex,
       openExplorer,
       stepIndex,
+      initialTab: 'presentation',
       nonce: Date.now() + Math.random(),
     });
     setHeroOpen(true);
@@ -349,158 +396,245 @@ export default function App() {
   const completedCount = trainingChapters.filter((c) => completedChapters.includes(c.id)).length;
   const progressPercent = Math.round((completedCount / trainingChapters.length) * 100);
 
-  return (
-    <div
-      className={`min-h-screen bg-[#F1F5F9] text-slate-900 transition-colors ${
-        theme === 'dark' ? 'theme-dark' : ''
-      }`}
-    >
-      {/* Sticky Top Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
-        <div
-          className={`mx-auto flex h-16 items-center justify-between gap-4 px-4 sm:px-6 ${
-            isFullscreen ? 'max-w-none' : 'max-w-[1440px]'
-          }`}
-        >
-          <button
-            type="button"
-            onClick={() => handleSelectChapter('sommaire')}
-            className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0000]"
-          >
-            <img
-              src="/assets/aistudio/logo_e4805bde.png"
-              alt="Logo E-audit learning"
-              referrerPolicy="no-referrer"
-              className="h-9 w-9 rounded-lg object-cover shadow-xs"
-            />
-            <span className="text-base font-bold tracking-tight text-slate-900">
-              E-audit learning
-            </span>
-          </button>
+  const activeChapterMeta = CHAPTERS.find((c) => c.id === activeChapter);
+  const activeSoftwareMeta = selectedSoftwareId
+    ? SUITE_SOFTWARES.find((s) => s.id === selectedSoftwareId)
+    : null;
 
-          <div className="flex items-center gap-2 shrink-0">
-            {switchSettings.geminiLive.visible && (
+  let currentPageId: AppMainPageId = 'sommaire';
+  let currentPageLabel = 'Sommaire';
+  let currentPageIcon = <Home className="h-3.5 w-3.5" />;
+
+  if (heroOpen) {
+    if (heroActiveTab === 'atelier-live') {
+      currentPageId = 'hero-atelier-live';
+      currentPageLabel = 'Atelier Live';
+      currentPageIcon = <Table2 className="h-3.5 w-3.5" />;
+    } else if (heroActiveTab === 'atelier-pratique') {
+      currentPageId = 'hero-atelier-pratique';
+      currentPageLabel = 'Atelier pratique';
+      currentPageIcon = <Terminal className="h-3.5 w-3.5" />;
+    } else {
+      currentPageId = 'hero-presentation';
+      currentPageLabel = 'Présentation';
+      currentPageIcon = <Presentation className="h-3.5 w-3.5" />;
+    }
+  } else if (interfaceMode) {
+    currentPageId = 'interface';
+    currentPageLabel = 'Guide Interface';
+    currentPageIcon = <Monitor className="h-3.5 w-3.5" />;
+  } else if (examenBlancCiaMode) {
+    currentPageId = 'examen-blanc-cia';
+    currentPageLabel = 'Examen Blanc CIA';
+    currentPageIcon = <Timer className="h-3.5 w-3.5" />;
+  } else if (dashboardCiaMode) {
+    currentPageId = 'dashboard-cia';
+    currentPageLabel = 'Dashboard CIA';
+    currentPageIcon = <BarChart3 className="h-3.5 w-3.5" />;
+  } else if (examenCiaMode) {
+    if (ciaSubMode === 'dynamique') {
+      currentPageId = 'examen-cia-dynamique';
+      currentPageLabel = 'E-CIA · Dynamique';
+      currentPageIcon = <Radio className="h-3.5 w-3.5" />;
+    } else {
+      currentPageId = 'examen-cia-statique';
+      currentPageLabel = 'E-CIA · Statique';
+      currentPageIcon = <Award className="h-3.5 w-3.5" />;
+    }
+  } else if (etudeCasMode) {
+    currentPageId = 'etude-cas';
+    currentPageLabel = 'Études de cas';
+    currentPageIcon = <BookOpenCheck className="h-3.5 w-3.5" />;
+  } else if (faqMode) {
+    currentPageId = 'faq';
+    currentPageLabel = 'Manuel FAQ';
+    currentPageIcon = <HelpCircle className="h-3.5 w-3.5" />;
+  } else if (qcmMode) {
+    currentPageId = 'qcm';
+    currentPageLabel = 'QCM & Évaluation';
+    currentPageIcon = <ClipboardCheck className="h-3.5 w-3.5" />;
+  } else if (selectedSoftwareId) {
+    currentPageId = `software:${selectedSoftwareId}`;
+    currentPageLabel = activeSoftwareMeta?.shortName ?? 'Logiciel';
+    currentPageIcon = <Layers className="h-3.5 w-3.5" />;
+  } else if (activeChapter !== 'sommaire') {
+    currentPageId = `chapter:${activeChapter}`;
+    currentPageLabel = activeChapterMeta?.shortTitle ?? 'Chapitre';
+    currentPageIcon =
+      activeChapter === 'atelier' ? (
+        <Terminal className="h-3.5 w-3.5" />
+      ) : (
+        <BookOpen className="h-3.5 w-3.5" />
+      );
+  }
+
+  const navigationContextValue: AppNavigationContextValue = {
+    currentPageId,
+    currentPageLabel,
+    openHeroTab: (tab) => {
+      setHeroActiveTab(tab);
+      setHeroNavRequest({
+        slideIndex: 0,
+        openExplorer: false,
+        initialTab: tab,
+        nonce: Date.now() + Math.random(),
+      });
+      setHeroOpen(true);
+    },
+    goToChapter: (id, initialSlideIndex) => {
+      setHeroOpen(false);
+      handleSelectChapter(id, initialSlideIndex);
+    },
+    goToSoftware: (id) => {
+      setHeroOpen(false);
+      handleSelectSoftware(id);
+    },
+    goToInterface: (initialSlideIndex) => {
+      setHeroOpen(false);
+      handleSelectInterface(initialSlideIndex);
+    },
+    goToExamenCia: (subMode = 'statique', openSlides = subMode === 'statique') => {
+      setHeroOpen(false);
+      handleSelectExamenCia(null, openSlides, subMode);
+    },
+    goToExamenBlancCia: (openSlides = false) => {
+      setHeroOpen(false);
+      handleSelectExamenBlancCia(openSlides);
+    },
+    goToDashboardCia: () => {
+      setHeroOpen(false);
+      handleSelectDashboardCia();
+    },
+    goToEtudeCas: (openSlides = true) => {
+      setHeroOpen(false);
+      handleSelectEtudeCas(null, openSlides);
+    },
+    goToFaq: (openSlides = true) => {
+      setHeroOpen(false);
+      handleSelectFaq(null, openSlides);
+    },
+    goToQcm: (moduleIndex = 0, openSlides = true) => {
+      setHeroOpen(false);
+      handleSelectQcm(moduleIndex, openSlides);
+    },
+  };
+
+  const navigateTargetRef = useRef<(target: DemoNavigationTarget) => void>(() => {});
+  navigateTargetRef.current = (target: DemoNavigationTarget) => {
+    if (target.type === 'hero') {
+      setHeroActiveTab(target.tab);
+      setHeroNavRequest({
+        slideIndex: 0,
+        openExplorer: Boolean(target.explorer),
+        initialTab: target.tab,
+        nonce: Date.now() + Math.random(),
+      });
+      setHeroOpen(true);
+    } else if (target.type === 'chapter') {
+      setHeroOpen(false);
+      handleSelectChapter(target.chapterId, target.slideIndex);
+    } else if (target.type === 'software') {
+      setHeroOpen(false);
+      handleSelectSoftware(target.softwareId);
+    } else if (target.type === 'interface') {
+      setHeroOpen(false);
+      handleSelectInterface(target.slideIndex);
+    } else if (target.type === 'examen-cia') {
+      setHeroOpen(false);
+      handleSelectExamenCia(null, target.openSlides ?? true, target.subMode);
+    } else if (target.type === 'etude-cas') {
+      setHeroOpen(false);
+      handleSelectEtudeCas(null, target.openSlides ?? false);
+    } else if (target.type === 'faq') {
+      setHeroOpen(false);
+      handleSelectFaq(null, target.openSlides ?? false);
+    } else if (target.type === 'qcm') {
+      setHeroOpen(false);
+      handleSelectQcm(0, target.openSlides ?? false);
+    }
+  };
+
+  const dispatchDemoNavigation = useCallback((target: DemoNavigationTarget) => {
+    navigateTargetRef.current(target);
+  }, []);
+
+  useEffect(() => {
+    registerNavigateHandler(dispatchDemoNavigation);
+    return () => registerNavigateHandler(null);
+  }, [registerNavigateHandler, dispatchDemoNavigation]);
+
+  return (
+    <AppNavigationContext.Provider value={navigationContextValue}>
+      <div
+        className={`min-h-screen bg-[#F1F5F9] text-slate-900 transition-colors ${
+          theme === 'dark' ? 'theme-dark' : ''
+        }`}
+      >
+        {/* Sticky Top Header */}
+        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
+          <div
+            className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 ${
+              isFullscreen ? 'max-w-none' : 'max-w-[1440px]'
+            }`}
+          >
+            <div className="flex flex-wrap items-center gap-3 min-w-0">
               <button
                 type="button"
-                role="switch"
-                aria-checked={liveEnabled}
-                onClick={toggleLiveEnabled}
-                aria-label="Activer ou désactiver la discussion Live Gemini"
-                title="Discussion vocale en direct avec Gemini (désactivée par défaut)"
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  liveEnabled
+                onClick={() => handleSelectChapter('sommaire')}
+                className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0000]"
+              >
+                <img
+                  src="/assets/aistudio/logo_e4805bde.png"
+                  alt="Logo E-audit learning"
+                  referrerPolicy="no-referrer"
+                  className="h-9 w-9 rounded-lg object-cover shadow-xs"
+                />
+                <span className="text-base font-bold tracking-tight text-slate-900 hidden sm:inline">
+                  E-audit learning
+                </span>
+              </button>
+
+              <PageNavigationTabs
+                variant="default"
+                tabs={[
+                  {
+                    id: currentPageId,
+                    label: currentPageLabel,
+                    icon: currentPageIcon,
+                    active: true,
+                  },
+                ]}
+              />
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => openDemo()}
+                title="Lancer la visite guidée interactive (Product Demo Tour)"
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  demoOpen
                     ? 'border-[#8B0000] bg-rose-50 text-[#8B0000]'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000]'
                 }`}
               >
-                <span
-                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                    liveEnabled ? 'bg-[#8B0000]' : 'bg-slate-300'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                      liveEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
-                    }`}
-                  />
-                </span>
-                <Radio className="h-3.5 w-3.5 text-[#8B0000]" />
-                <span className="hidden xl:inline">Live Gemini</span>
+                <Compass className="h-3.5 w-3.5 text-[#8B0000]" />
+                <span className="hidden sm:inline">Product Demo</span>
               </button>
-            )}
 
-            <button
-              type="button"
-              onClick={() => setSettingsModalOpen(true)}
-              aria-label="Ouvrir les paramètres des switchs"
-              title="Configurer les switchs des menus coulissants"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000] sm:gap-2 sm:px-3.5 whitespace-nowrap shrink-0"
-            >
-              <Settings className="h-4 w-4 text-[#8B0000]" />
-              <span className="hidden sm:inline">Paramètres</span>
-            </button>
+              <ToolsMenuButton variant="default" />
 
-            <button
-              type="button"
-              onClick={handleToggleTheme}
-              aria-label={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-              title={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000] sm:gap-2 sm:px-3.5 whitespace-nowrap shrink-0"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="h-4 w-4 text-[#ec4899]" />
-                  <span className="hidden sm:inline">Thème clair</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="h-4 w-4 text-slate-600" />
-                  <span className="hidden sm:inline">Thème sombre</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setLibraryOpen(true)}
-              aria-label="Ouvrir la vidéothèque Screen Recorder YouTube"
-              title="Vidéos enregistrées classées par section pour YouTube"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000] sm:gap-2 sm:px-3.5 whitespace-nowrap shrink-0"
-            >
-              {recorderEnabled && recStatus === 'recording' ? (
-                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#8B0000]" />
-              ) : (
-                <Film className="h-4 w-4 text-[#8B0000]" />
-              )}
-              <span className="hidden md:inline">Vidéos YouTube</span>
-              <span className="font-mono text-xs font-bold text-[#8B0000] tabular-nums">
-                ({recordedVideos.length})
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setHeroNavRequest(null);
-                setHeroOpen(true);
-              }}
-              aria-label="Ouvrir la présentation Page Hero"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000] sm:gap-2 sm:px-3.5 whitespace-nowrap shrink-0"
-            >
-              <Presentation className="h-4 w-4" />
-              <span className="hidden sm:inline">Page Hero</span>
-              <span className="sm:hidden">Hero</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleSelectChapter('atelier')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                !interfaceMode &&
-                !examenCiaMode &&
-                !etudeCasMode &&
-                !faqMode &&
-                !qcmMode &&
-                activeChapter === 'atelier'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-[#8B0000] text-white hover:bg-[#700000]'
-              }`}
-            >
-              <Terminal className="h-4 w-4" />
-              <span>Atelier Pratique</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Ouvrir le sommaire des chapitres"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden"
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label="Ouvrir le sommaire des chapitres"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden"
+              >
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
 
       {/* Mobile Sommaire Drawer */}
       {mobileMenuOpen && (
@@ -561,6 +695,8 @@ export default function App() {
               const isActive =
                 !interfaceMode &&
                 !examenCiaMode &&
+                !examenBlancCiaMode &&
+                !dashboardCiaMode &&
                 !etudeCasMode &&
                 !faqMode &&
                 !qcmMode &&
@@ -602,6 +738,8 @@ export default function App() {
                 const isSelected =
                   !interfaceMode &&
                   !examenCiaMode &&
+                  !examenBlancCiaMode &&
+                  !dashboardCiaMode &&
                   !etudeCasMode &&
                   !faqMode &&
                   !qcmMode &&
@@ -691,6 +829,39 @@ export default function App() {
                   <span className="truncate">Cours dynamiques (API n8n)</span>
                 </span>
                 <span className="font-mono text-[10px] opacity-80">n8n</span>
+              </button>
+
+              <p className="px-3 pt-1.5 text-[10px] font-bold tracking-wide text-slate-400 uppercase">
+                Simulation &amp; Toolbox CIA
+              </p>
+              <button
+                type="button"
+                onClick={() => handleSelectExamenBlancCia(false)}
+                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                  examenBlancCiaMode
+                    ? 'bg-[#8B0000] text-white'
+                    : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Timer className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Examen Blanc CIA</span>
+                </span>
+                <span className="font-mono text-[10px] tabular-nums opacity-80">125</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectDashboardCia()}
+                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                  dashboardCiaMode
+                    ? 'bg-[#8B0000] text-white'
+                    : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <BarChart3 className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Dashboard CIA</span>
+                </span>
               </button>
             </div>
           </div>
@@ -816,6 +987,7 @@ export default function App() {
               </div>
             </div>
           </div>
+
         </div>
       )}
 
@@ -948,6 +1120,8 @@ export default function App() {
                       const isActive =
                         !interfaceMode &&
                         !examenCiaMode &&
+                        !examenBlancCiaMode &&
+                        !dashboardCiaMode &&
                         !etudeCasMode &&
                         !faqMode &&
                         !qcmMode &&
@@ -1044,6 +1218,8 @@ export default function App() {
                       const isSelected =
                         !interfaceMode &&
                         !examenCiaMode &&
+                        !examenBlancCiaMode &&
+                        !dashboardCiaMode &&
                         !etudeCasMode &&
                         !faqMode &&
                         !qcmMode &&
@@ -1188,6 +1364,52 @@ export default function App() {
                         </span>
                         <span className="shrink-0 font-mono text-[10px] text-slate-400">
                           n8n
+                        </span>
+                      </button>
+                    </div>
+
+                    {/* Section 3 : Examen Blanc & Dashboard CIA */}
+                    <div className="border-t border-slate-100 pt-1.5 space-y-0.5">
+                      <p className="px-2.5 text-[10px] font-bold tracking-wide text-slate-400 uppercase">
+                        Simulation &amp; Toolbox
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectExamenBlancCia(false)}
+                        className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                          examenBlancCiaMode
+                            ? 'bg-rose-50 font-semibold text-[#8B0000]'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Timer
+                            className={`h-3.5 w-3.5 shrink-0 ${
+                              examenBlancCiaMode ? 'text-[#8B0000]' : 'text-slate-400'
+                            }`}
+                          />
+                          <span className="truncate text-xs">Examen Blanc CIA</span>
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums">
+                          125
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectDashboardCia()}
+                        className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                          dashboardCiaMode
+                            ? 'bg-rose-50 font-semibold text-[#8B0000]'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <BarChart3
+                            className={`h-3.5 w-3.5 shrink-0 ${
+                              dashboardCiaMode ? 'text-[#8B0000]' : 'text-slate-400'
+                            }`}
+                          />
+                          <span className="truncate text-xs">Dashboard CIA</span>
                         </span>
                       </button>
                     </div>
@@ -1411,12 +1633,32 @@ export default function App() {
                   </div>
                 )}
               </div>
+
             </nav>
           </div>
         </aside>
 
         {/* Part 2: Center Main Axis — Interface, FAQ, QCM, Sommaire, Cours ou Logiciel */}
-        <main className="min-w-0 flex-1">
+        <main
+          data-demo-id={
+            interfaceMode
+              ? 'page-interface'
+              : examenBlancCiaMode
+                ? 'page-examen-blanc-cia'
+                : dashboardCiaMode
+                  ? 'page-dashboard-cia'
+                  : examenCiaMode
+                    ? 'page-examen-cia'
+                    : etudeCasMode
+                      ? 'page-etude-cas'
+                      : faqMode
+                        ? 'page-faq'
+                        : qcmMode
+                          ? 'page-qcm'
+                          : 'page-sommaire'
+          }
+          className="min-w-0 flex-1"
+        >
           {interfaceMode && (
             <InterfaceView
               onGoToSommaire={() => handleSelectChapter('sommaire')}
@@ -1428,7 +1670,18 @@ export default function App() {
               onChangeSlide={setActiveSlideIndex}
             />
           )}
-          {examenCiaMode && !interfaceMode && (
+          {examenBlancCiaMode && !interfaceMode && (
+            <ExamenBlancCiaView
+              slideOpen={slideOpen}
+              onOpenSlide={() => setSlideOpen(true)}
+              onCloseSlide={() => setSlideOpen(false)}
+              theme={theme}
+            />
+          )}
+          {dashboardCiaMode && !interfaceMode && !examenBlancCiaMode && (
+            <DashboardCiaView />
+          )}
+          {examenCiaMode && !interfaceMode && !examenBlancCiaMode && !dashboardCiaMode && (
             <ExamenCiaView
               ciaSubMode={ciaSubMode}
               onSelectCiaSubMode={(mode) => {
@@ -1446,7 +1699,11 @@ export default function App() {
               onToggleTheme={handleToggleTheme}
             />
           )}
-          {etudeCasMode && !interfaceMode && !examenCiaMode && (
+          {etudeCasMode &&
+            !interfaceMode &&
+            !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode && (
             <EtudeCasView
               selectedSoftwareId={selectedEtudeCasSoftwareId}
               onSelectSoftwareId={setSelectedEtudeCasSoftwareId}
@@ -1458,7 +1715,12 @@ export default function App() {
               onToggleTheme={handleToggleTheme}
             />
           )}
-          {faqMode && !interfaceMode && !examenCiaMode && !etudeCasMode && (
+          {faqMode &&
+            !interfaceMode &&
+            !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
+            !etudeCasMode && (
             <FaqView
               selectedDomain={selectedFaqDomain}
               onSelectDomain={setSelectedFaqDomain}
@@ -1470,7 +1732,13 @@ export default function App() {
               onToggleTheme={handleToggleTheme}
             />
           )}
-          {qcmMode && !interfaceMode && !examenCiaMode && !etudeCasMode && !faqMode && (
+          {qcmMode &&
+            !interfaceMode &&
+            !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
+            !etudeCasMode &&
+            !faqMode && (
             <QcmView
               activeModuleIndex={activeQcmModuleIndex}
               onSelectModule={setActiveQcmModuleIndex}
@@ -1487,6 +1755,8 @@ export default function App() {
           )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1502,6 +1772,8 @@ export default function App() {
             )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1522,6 +1794,8 @@ export default function App() {
             )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1541,6 +1815,8 @@ export default function App() {
           )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1560,6 +1836,8 @@ export default function App() {
             )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1578,6 +1856,8 @@ export default function App() {
             )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1597,6 +1877,8 @@ export default function App() {
             )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1616,6 +1898,8 @@ export default function App() {
             )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1635,6 +1919,8 @@ export default function App() {
             )}
           {!interfaceMode &&
             !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
@@ -1655,7 +1941,10 @@ export default function App() {
         </main>
 
         {/* Part 3: Right Lateral Axis — Informations clés (tous les cours) */}
-        <div className="w-full shrink-0 lg:sticky lg:top-22 lg:w-72 xl:w-80">
+        <div
+          data-demo-id="comp-keyinfo-sidebar"
+          className="w-full shrink-0 lg:sticky lg:top-22 lg:w-72 xl:w-80"
+        >
           <KeyInfoSidebar />
         </div>
       </div>
@@ -1673,6 +1962,7 @@ export default function App() {
           theme={theme}
           onToggleTheme={handleToggleTheme}
           navigationRequest={heroNavRequest}
+          onTabChange={setHeroActiveTab}
           onClose={() => {
             setHeroOpen(false);
             setHeroNavRequest(null);
@@ -1688,6 +1978,9 @@ export default function App() {
 
       {/* Panneau de discussion en direct Gemini Live */}
       <GeminiLiveDock />
+
+      {/* Product Demo Tour Overlay */}
+      <ProductDemoOverlay />
 
       {/* Notification non intrusive de classement vidéo */}
       {recorderNotice && (
@@ -1717,6 +2010,7 @@ export default function App() {
           </button>
         </div>
       )}
-    </div>
+      </div>
+    </AppNavigationContext.Provider>
   );
 }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Page — Explorateur Intégral Examen CIA (Cours &amp; QCM)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; height: 100vh; display: flex; flex-direction: column; }
+    .head { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid #2c2c2c; background: #1e1e1e; }
+    .body { display: grid; grid-template-columns: 310px 1fr; flex: 1; min-height: 0; }
+    .sidebar { border-right: 1px solid #2c2c2c; background: #161616; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .search { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid #2c2c2c; background: #1e1e1e; color: #f5f5f5; font-size: 12px; }
+    .filters { display: flex; gap: 6px; justify-content: space-between; align-items: center; }
+    .chip { padding: 4px 10px; border-radius: 6px; border: 1px solid #2c2c2c; background: #1e1e1e; color: #a8a8a8; font-size: 11px; font-weight: 600; }
+    .chip.active { border-color: #ec4899; background: rgba(236,72,153,0.16); color: #ec4899; }
+    .nav-item { padding: 8px 10px; border-radius: 8px; font-size: 12px; color: #e5e5e5; }
+    .nav-item.active { background: #ec4899; color: #fff; font-weight: 700; }
+    .main { padding: 28px 34px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+    .pill { border: 1px solid #2c2c2c; background: #141414; color: #f5f5f5; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; }
+    .btn-pink { background: #ec4899; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; }
+    .qcm-choice { border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 10px; padding: 12px 14px; font-size: 13px; display: flex; gap: 10px; }
+    .qcm-choice.correct { border-color: #10b981; background: rgba(16,185,129,0.14); color: #6ee7b7; font-weight: 700; }
+  </style>
+</head>
+<body data-figma-layer="page" data-project="examen-cia">
+  <header class="head">
+    <div><span style="font-size:11px;font-weight:800;color:#ec4899;">PARTIE 1 · SECTION D — QCM D'ENTRAÎNEMENT</span><h2>Triangle de la fraude &amp; Normes 2025</h2></div>
+    <div style="display:flex;gap:8px;"><button class="pill">Mode normal</button><button class="pill">← Thèmes</button><button class="btn-pink">✕ Fermer</button></div>
+  </header>
+  <div class="body">
+    <aside class="sidebar" data-figma-layer="component">
+      <input class="search" placeholder="Rechercher (Norme 7.1, fraude, A1.1...)" readonly />
+      <div class="filters"><div><span class="chip">Cours</span> <span class="chip active">QCM</span></div><span style="font-family:monospace;font-size:11px;color:#a8a8a8;">25 / 105</span></div>
+      <div class="nav-item active">QCM 01 · Glossaire Normes — Caractère intentionnel</div>
+      <div class="nav-item">QCM 02 · Comptable saisissant deux fois une facture</div>
+      <div class="nav-item">QCM 03 · Responsable antidatant des bons de réception</div>
+    </aside>
+    <main class="main" data-figma-layer="component">
+      <h3 style="font-size:20px;">QCM 01 — Selon le glossaire des Normes mondiales d'audit interne, qu'est-ce qui distingue la fraude de l'erreur ?</h3>
+      <div class="qcm-choice"><strong>A.</strong><span>Le montant financier de la perte subie par l'organisation</span></div>
+      <div class="qcm-choice correct"><strong>B.</strong><span>Le caractère intentionnel de l'acte (tromperie, dissimulation)</span></div>
+      <div class="qcm-choice"><strong>C.</strong><span>La qualification juridique retenue par le tribunal</span></div>
+    </main>
+  </div>
+</body>
+</html>

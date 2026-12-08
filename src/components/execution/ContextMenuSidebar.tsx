@@ -310,6 +310,7 @@ export const ContextMenuSidebar: React.FC<ContextMenuSidebarProps> = ({
     return (
       <aside
         data-context-menu-sidebar="collapsed"
+        data-demo-id="spec-context-sous-menu"
         className="flex shrink-0 items-center justify-between rounded-2xl border border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900 lg:w-11 lg:flex-col lg:justify-start lg:gap-3 lg:px-1.5 lg:py-3"
       >
         <button
@@ -341,6 +342,7 @@ export const ContextMenuSidebar: React.FC<ContextMenuSidebarProps> = ({
   return (
     <aside
       data-context-menu-sidebar="open"
+      data-demo-id="spec-context-sous-menu"
       className="flex max-h-72 w-full shrink-0 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 lg:max-h-none lg:w-[248px] xl:w-[264px]"
     >
       {/* En-tête */}

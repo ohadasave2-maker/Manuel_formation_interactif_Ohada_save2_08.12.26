@@ -226,7 +226,7 @@ export function SuiteView({
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B0000] hover:underline whitespace-nowrap shrink-0"
                 >
                   <Maximize2 className="h-3.5 w-3.5" />
-                  <span>Plein écran</span>
+                  <span>Agrandir</span>
                 </button>
               </div>
               <button

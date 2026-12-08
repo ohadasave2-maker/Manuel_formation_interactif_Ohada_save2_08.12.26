@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sous-composant — Tableau Audit Interactif (CRUD & Risques)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .table-wrap { max-width: 920px; margin: auto; border: 1px solid #2c2c2c; border-radius: 12px; overflow: hidden; background: #1e1e1e; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { background: #7B1E3A; color: #fff; padding: 10px 12px; text-align: left; font-weight: 700; border-right: 1px solid rgba(255,255,255,0.16); }
+    td { padding: 10px 12px; border-top: 1px solid #2c2c2c; border-right: 1px solid #2c2c2c; color: #e5e5e5; }
+    td.cell-active { background: rgba(236,72,153,0.18); outline: 2px solid #ec4899; outline-offset: -2px; font-weight: 700; color: #fff; }
+    tr.row-new td { background: rgba(16,185,129,0.12); }
+    .risk-high { padding: 2px 8px; border-radius: 999px; background: rgba(244,63,94,0.22); color: #fda4af; font-weight: 700; font-size: 11px; }
+    .risk-ok { padding: 2px 8px; border-radius: 999px; background: rgba(16,185,129,0.2); color: #6ee7b7; font-weight: 700; font-size: 11px; }
+  </style>
+</head>
+<body data-figma-layer="subcomponent">
+  <div class="table-wrap" id="sub-tableau-audit-interactif">
+    <table>
+      <thead>
+        <tr>
+          <th>Compte</th>
+          <th>Libellé</th>
+          <th>Solde BG (A)</th>
+          <th>Solde PV (B)</th>
+          <th>Écart (A-B)</th>
+          <th>Conclusion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>571100</td>
+          <td>Caisse Siège</td>
+          <td>2 450 000</td>
+          <td class="cell-active">1 850 000</td>
+          <td><span class="risk-high">-600 000</span></td>
+          <td>Anomalie majeure</td>
+        </tr>
+        <tr class="row-new">
+          <td>571200</td>
+          <td>Caisse Agence Nord (+ Ligne)</td>
+          <td>950 000</td>
+          <td>950 000</td>
+          <td><span class="risk-ok">0</span></td>
+          <td>Conforme</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

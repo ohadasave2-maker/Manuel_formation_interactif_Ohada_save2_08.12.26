@@ -1807,6 +1807,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
         {/* Zone de saisie du chat : demi-hauteur par défaut, se déploie vers le haut au clic ou dès qu'un texte est saisi */}
         <section
           ref={composerSectionRef}
+          data-demo-id="spec-zone-saisie"
           onClick={() => {
             if (!isComposerExpanded) {
               setComposerFocused(true);
@@ -1821,6 +1822,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
         >
           {!isComposerExpanded && (
             <div
+              data-demo-id="spec-menu-demarrer"
               className="shrink-0"
               onClick={(e) => {
                 e.stopPropagation();

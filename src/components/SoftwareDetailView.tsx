@@ -4,6 +4,7 @@ import {
   Check,
   Clock,
   ExternalLink,
+  Layers,
   Maximize2,
   Play,
   ShieldCheck,
@@ -20,7 +21,9 @@ import { SoftwareId, SUITE_SOFTWARES } from '../data/suiteData';
 import { SlideAudioTrack, useSlideAudioPlayer } from '../hooks/useSlideAudioPlayer';
 import { CourseSlideItem, CourseSlideWindow } from './CourseSlideWindow';
 import { ElearningAudioBar } from './ElearningAudioBar';
+import { PageNavigationTabs } from './PageNavigationTabs';
 import type { LightboxAsset } from './ScreenshotViewerModal';
+import { ToolsMenuButton } from './ToolsMenuButton';
 
 interface SoftwareDetailViewProps {
   softwareId: SoftwareId;
@@ -118,6 +121,7 @@ export function SoftwareDetailView({
               <ElearningAudioBar
                 variant="surface"
                 compact
+                audioOnly
                 elearningEnabled={elearningEnabled}
                 onToggleElearning={() => setElearningEnabled((prev) => !prev)}
                 autoAdvance={autoAdvance}
@@ -403,9 +407,39 @@ export function SoftwareDetailView({
             <span>Retour au Sommaire</span>
           </button>
 
-          <span className="font-mono text-xs text-slate-400 tabular-nums">
-            Logiciel {swIndex + 1} / {SUITE_SOFTWARES.length}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <PageNavigationTabs
+              variant="default"
+              compact
+              alignMenu="right"
+              tabs={[
+                {
+                  id: `software:${softwareId}`,
+                  label: sw.shortName,
+                  icon: <Layers className="h-3 w-3" />,
+                  active: true,
+                },
+              ]}
+            />
+            {swElearning && (
+              <ToolsMenuButton
+                variant="default"
+                compact
+                showFullscreenButton={false}
+                elearning={{
+                  enabled: elearningEnabled,
+                  onToggle: () => setElearningEnabled((prev) => !prev),
+                  autoAdvance,
+                  onToggleAutoAdvance: () => setAutoAdvance((prev) => !prev),
+                  showTranscript,
+                  onToggleTranscript: () => setShowTranscript((prev) => !prev),
+                }}
+              />
+            )}
+            <span className="font-mono text-xs text-slate-400 tabular-nums">
+              Logiciel {swIndex + 1} / {SUITE_SOFTWARES.length}
+            </span>
+          </div>
         </div>
 
         <div className="mt-6 grid grid-cols-1 items-center gap-7 md:grid-cols-12">
@@ -460,6 +494,7 @@ export function SoftwareDetailView({
           <div className="mt-6 space-y-2 border-t border-slate-100 pt-5">
             <ElearningAudioBar
               variant="surface"
+              audioOnly
               elearningEnabled={elearningEnabled}
               onToggleElearning={() => setElearningEnabled((prev) => !prev)}
               autoAdvance={autoAdvance}
@@ -492,6 +527,18 @@ export function SoftwareDetailView({
         chapterId="sommaire"
         isCompleted={false}
         onMarkCompleted={() => {}}
+        toolsElearning={
+          swElearning
+            ? {
+                enabled: elearningEnabled,
+                onToggle: () => setElearningEnabled((prev) => !prev),
+                autoAdvance,
+                onToggleAutoAdvance: () => setAutoAdvance((prev) => !prev),
+                showTranscript,
+                onToggleTranscript: () => setShowTranscript((prev) => !prev),
+              }
+            : undefined
+        }
         nextChapterLabel={nextSw ? `Logiciel suivant : ${nextSw.shortName}` : 'Retour au Sommaire'}
         onGoNextChapter={() => {
           setPresentationOpen(false);

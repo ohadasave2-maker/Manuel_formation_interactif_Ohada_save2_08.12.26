@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320">
+  <g id="btns-examen-cia" data-layer-level="button">
+    <rect x="10" y="10" width="900" height="300" rx="16" fill="#181818" stroke="#2c2c2c"/>
+
+    <text x="32" y="42" fill="#ec4899" font-family="monospace" font-size="11" font-weight="700">01 · NAVIGATION &amp; HUB THÈMES</text>
+    <g id="btn-cia-consulter-theme" data-layer-level="button">
+      <rect x="32" y="54" width="166" height="36" rx="9" fill="#ec4899"/>
+      <text x="115" y="76" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Consulter ce thème →</text>
+    </g>
+    <g id="btn-cia-lancer-qcm" data-layer-level="button">
+      <rect x="208" y="54" width="132" height="36" rx="9" fill="#3b192b" stroke="#ec4899"/>
+      <text x="274" y="76" fill="#f472b6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Lancer les QCM</text>
+    </g>
+    <g id="btn-cia-rechercher" data-layer-level="button">
+      <rect x="350" y="54" width="118" height="36" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="409" y="76" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🔍 Rechercher</text>
+    </g>
+    <g id="btn-cia-section-d" data-layer-level="button">
+      <rect x="478" y="54" width="160" height="36" rx="9" fill="#3b192b" stroke="#ec4899"/>
+      <text x="558" y="76" fill="#f472b6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">QCM Section D (25)</text>
+    </g>
+    <g id="btn-cia-retour-themes" data-layer-level="button">
+      <rect x="648" y="54" width="104" height="36" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="700" y="76" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">← Thèmes</text>
+    </g>
+    <g id="btn-cia-fermer" data-layer-level="button">
+      <rect x="762" y="54" width="106" height="36" rx="9" fill="#ec4899"/>
+      <text x="815" y="76" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">✕ Fermer</text>
+    </g>
+
+    <text x="32" y="128" fill="#ec4899" font-family="monospace" font-size="11" font-weight="700">02 · FILTRES &amp; CONTRÔLES MOTION PANEL</text>
+    <g id="btn-cia-filtre-cours" data-layer-level="button">
+      <rect x="32" y="140" width="72" height="34" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="68" y="161" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Cours</text>
+    </g>
+    <g id="btn-cia-filtre-qcm" data-layer-level="button">
+      <rect x="114" y="140" width="66" height="34" rx="9" fill="#3b192b" stroke="#ec4899"/>
+      <text x="147" y="161" fill="#f472b6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">QCM</text>
+    </g>
+    <g id="btn-cia-tab-svg" data-layer-level="button">
+      <rect x="190" y="140" width="106" height="34" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="243" y="161" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Schéma SVG</text>
+    </g>
+    <g id="btn-cia-tab-three" data-layer-level="button">
+      <rect x="306" y="140" width="112" height="34" rx="9" fill="#ec4899"/>
+      <text x="362" y="161" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Three.js · 3D</text>
+    </g>
+    <g id="btn-cia-tab-paper" data-layer-level="button">
+      <rect x="428" y="140" width="118" height="34" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="487" y="161" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Paper.js · Tracé</text>
+    </g>
+    <g id="btn-cia-motion-play" data-layer-level="button">
+      <rect x="556" y="140" width="124" height="34" rx="9" fill="#ec4899"/>
+      <text x="618" y="161" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">⏸ Pause / Lecture</text>
+    </g>
+    <g id="btn-cia-motion-replay" data-layer-level="button">
+      <rect x="690" y="140" width="88" height="34" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="734" y="161" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">↻ Rejouer</text>
+    </g>
+    <g id="btn-cia-zoom-plaque" data-layer-level="button">
+      <rect x="788" y="140" width="106" height="34" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="841" y="161" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Zoom SVG</text>
+    </g>
+
+    <text x="32" y="216" fill="#ec4899" font-family="monospace" font-size="11" font-weight="700">03 · PAGINATION &amp; CORRIGÉ QCM</text>
+    <g id="btn-cia-fiche-precedente" data-layer-level="button">
+      <rect x="32" y="228" width="150" height="36" rx="9" fill="#161616" stroke="#262626"/>
+      <text x="107" y="250" fill="#71717a" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">← Fiche précédente</text>
+    </g>
+    <g id="btn-cia-fiche-suivante" data-layer-level="button">
+      <rect x="192" y="228" width="138" height="36" rx="9" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="261" y="250" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Fiche suivante →</text>
+    </g>
+    <g id="btn-cia-masquer-corrige" data-layer-level="button">
+      <rect x="340" y="228" width="160" height="36" rx="9" fill="#0f2922" stroke="#10b981"/>
+      <text x="420" y="250" fill="#6ee7b7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Masquer le corrigé</text>
+    </g>
+  </g>
+</svg>

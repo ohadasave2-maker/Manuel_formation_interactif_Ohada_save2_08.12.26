@@ -4,12 +4,7 @@ import {
   ArrowRight,
   Check,
   Copy,
-  Maximize2,
-  Minimize2,
-  Moon,
   Presentation,
-  Settings,
-  Sun,
   Table2,
   Terminal,
   X,
@@ -24,15 +19,33 @@ import {
   getHeroStepElearning,
 } from '../data/elearningData';
 import { HERO_SLIDES, HeroExplorerStep } from '../data/heroSlidesData';
+import {
+  MISSION_STEP_DATA_MAP,
+} from '../data/missionStepData';
+import type { GeneratedCommand } from '../types/execution';
 import { SlideAudioTrack, useSlideAudioPlayer } from '../hooks/useSlideAudioPlayer';
 import { HeroAtelierWorkspace } from './atelier/HeroAtelierWorkspace';
 import { ElearningAudioBar } from './ElearningAudioBar';
+import { CommandExecutionView } from './execution/CommandExecutionView';
 import { MissionStepDataView } from './MissionStepDataView';
+import { PageNavigationTabs } from './PageNavigationTabs';
+import { ToolsMenuButton } from './ToolsMenuButton';
+
+export type HeroTab = 'presentation' | 'atelier-live' | 'atelier-pratique';
+
+const HERO_ATELIER_PRATIQUE_COMMANDS: GeneratedCommand[] = Object.entries(
+  MISSION_STEP_DATA_MAP
+).map(([id, data]) => ({
+  stepId: id,
+  title: data.rootTitle,
+  commandText: data.command,
+}));
 
 export interface HeroNavigationRequest {
   slideIndex: number;
   openExplorer: boolean;
   stepIndex?: number;
+  initialTab?: HeroTab;
   nonce: number;
 }
 
@@ -42,32 +55,34 @@ interface PageHeroOverlayProps {
   onToggleTheme?: () => void;
   onClose: () => void;
   navigationRequest?: HeroNavigationRequest | null;
+  onTabChange?: (tab: HeroTab) => void;
 }
 
 export function PageHeroOverlay({
   isOpen,
   theme = 'dark',
-  onToggleTheme,
   onClose,
   navigationRequest = null,
+  onTabChange,
 }: PageHeroOverlayProps) {
   const {
-    fullscreenAuto,
-    toggleFullscreenAuto,
     isFullscreen,
     toggleFullscreenManual,
     applyAutoFullscreenForView,
     registerFullscreenHost,
     updateRecordingContext,
     switchSettings,
-    setSettingsModalOpen,
   } = useScreenRecorder();
 
   const { state: atelierState } = useAtelier();
 
   const [slideIndex, setSlideIndex] = useState(0);
-  const [atelierOpen, setAtelierOpen] = useState(false);
+  const [heroTab, setHeroTab] = useState<HeroTab>('presentation');
   const [explorerOpen, setExplorerOpen] = useState(false);
+
+  const isPresentation = heroTab === 'presentation';
+  const isAtelierLive = heroTab === 'atelier-live';
+  const isAtelierPratique = heroTab === 'atelier-pratique';
   const [explorerSlideIndex, setExplorerSlideIndex] = useState(0);
   const [explorerStepIndex, setExplorerStepIndex] = useState(0);
   const [copiedStepCommand, setCopiedStepCommand] = useState(false);
@@ -100,12 +115,18 @@ export function PageHeroOverlay({
     const clampedSlide = Math.max(0, Math.min(totalSlides - 1, navigationRequest.slideIndex));
     const maxStep = Math.max(0, (HERO_SLIDES[clampedSlide]?.explorerSteps.length ?? 1) - 1);
     const clampedStep = Math.max(0, Math.min(maxStep, navigationRequest.stepIndex ?? 0));
-    setAtelierOpen(false);
+    setHeroTab(navigationRequest.initialTab ?? 'presentation');
     setSlideIndex(clampedSlide);
     setExplorerSlideIndex(clampedSlide);
     setExplorerStepIndex(clampedStep);
     setExplorerOpen(navigationRequest.openExplorer);
   }, [isOpen, navigationRequest, totalSlides]);
+
+  useEffect(() => {
+    if (isOpen) {
+      onTabChange?.(heroTab);
+    }
+  }, [isOpen, heroTab, onTabChange]);
   const activeSlide = HERO_SLIDES[slideIndex] ?? HERO_SLIDES[0];
   const explorerSlide = HERO_SLIDES[explorerSlideIndex] ?? HERO_SLIDES[0];
   const activeExplorerStep: HeroExplorerStep | undefined =
@@ -149,7 +170,7 @@ export function PageHeroOverlay({
 
   const mainPlayer = useSlideAudioPlayer({
     track: mainTrack,
-    enabled: isOpen && !explorerOpen && !atelierOpen && elearningEnabled,
+    enabled: isOpen && !explorerOpen && isPresentation && elearningEnabled,
     autoAdvance,
     onEnded: handleMainAudioEnded,
   });
@@ -193,8 +214,10 @@ export function PageHeroOverlay({
 
   useEffect(() => {
     if (!isOpen) return;
-    if (atelierOpen) {
+    if (isAtelierLive) {
       updateRecordingContext('Page Hero · Atelier Live', `Écran : ${atelierState.screen}`);
+    } else if (isAtelierPratique) {
+      updateRecordingContext('Page Hero · Atelier pratique', 'Chat & Exécution des commandes');
     } else if (explorerOpen && activeExplorerStep) {
       updateRecordingContext('Page Hero · Étapes de mission', activeExplorerStep.title);
     } else {
@@ -202,7 +225,8 @@ export function PageHeroOverlay({
     }
   }, [
     isOpen,
-    atelierOpen,
+    isAtelierLive,
+    isAtelierPratique,
     atelierState.screen,
     explorerOpen,
     activeExplorerStep,
@@ -229,7 +253,7 @@ export function PageHeroOverlay({
             0,
             Math.min(totalSlides - 1, Number(args.slideIndex) || 0)
           );
-          setAtelierOpen(false);
+          setHeroTab('presentation');
           setExplorerOpen(false);
           setSlideIndex(targetIdx);
         } else if (action === 'open_explorer') {
@@ -242,7 +266,7 @@ export function PageHeroOverlay({
             0,
             Math.min(stepsLen - 1, Number(args.stepIndex) || 0)
           );
-          setAtelierOpen(false);
+          setHeroTab('presentation');
           setExplorerSlideIndex(targetSlide);
           setExplorerStepIndex(targetStep);
           setExplorerOpen(true);
@@ -250,9 +274,12 @@ export function PageHeroOverlay({
           setExplorerOpen(false);
         } else if (action === 'open_atelier') {
           setExplorerOpen(false);
-          setAtelierOpen(true);
+          setHeroTab('atelier-live');
+        } else if (action === 'open_atelier_pratique') {
+          setExplorerOpen(false);
+          setHeroTab('atelier-pratique');
         } else if (action === 'close_atelier') {
-          setAtelierOpen(false);
+          setHeroTab('presentation');
         } else if (action === 'toggle_fullscreen') {
           handleToggleFullscreen();
         }
@@ -319,13 +346,13 @@ export function PageHeroOverlay({
         return;
       }
 
-      if (atelierOpen) {
+      if (!isPresentation) {
         if (e.key === 'Escape' && !isTyping) {
           e.preventDefault();
           if (isFullscreen) {
             handleToggleFullscreen();
           } else {
-            setAtelierOpen(false);
+            setHeroTab('presentation');
           }
         }
         return;
@@ -351,7 +378,7 @@ export function PageHeroOverlay({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
     isOpen,
-    atelierOpen,
+    isPresentation,
     explorerOpen,
     explorerStepIndex,
     explorerSlide.explorerSteps.length,
@@ -391,40 +418,43 @@ export function PageHeroOverlay({
             : 'max-w-[1320px] px-4 pt-5 pb-8 sm:px-8 sm:pt-6'
         }`}
       >
-        {/* Top Row: Mode Switcher + Centered Brand + Theme Switch + Close */}
+        {/* Top Row: Mode Switcher + Navigation Tab + Centered Brand + Tools + Close */}
         <div className="flex w-full flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] p-1">
-            <button
-              type="button"
-              onClick={() => {
-                setExplorerOpen(false);
-                setAtelierOpen(false);
-              }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                !atelierOpen
-                  ? 'bg-[#ec4899] text-white'
-                  : 'text-[#d4d4d4] hover:text-white'
-              }`}
-            >
-              <Presentation className="h-3.5 w-3.5" />
-              <span>Présentation</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setExplorerOpen(false);
-                setAtelierOpen(true);
-              }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                atelierOpen
-                  ? 'bg-[#ec4899] text-white'
-                  : 'text-[#d4d4d4] hover:text-white'
-              }`}
-            >
-              <Table2 className="h-3.5 w-3.5" />
-              <span>Atelier Live</span>
-            </button>
-          </div>
+          <PageNavigationTabs
+            variant="overlay"
+            tabs={[
+              {
+                id: 'presentation',
+                label: 'Présentation',
+                icon: <Presentation className="h-3.5 w-3.5" />,
+                active: isPresentation,
+                onClick: () => {
+                  setExplorerOpen(false);
+                  setHeroTab('presentation');
+                },
+              },
+              {
+                id: 'atelier-live',
+                label: 'Atelier Live',
+                icon: <Table2 className="h-3.5 w-3.5" />,
+                active: isAtelierLive,
+                onClick: () => {
+                  setExplorerOpen(false);
+                  setHeroTab('atelier-live');
+                },
+              },
+              {
+                id: 'atelier-pratique',
+                label: 'Atelier pratique',
+                icon: <Terminal className="h-3.5 w-3.5" />,
+                active: isAtelierPratique,
+                onClick: () => {
+                  setExplorerOpen(false);
+                  setHeroTab('atelier-pratique');
+                },
+              },
+            ]}
+          />
 
           <div className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#f5f5f5]">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#8B0000] to-[#ec4899] text-base font-bold text-white">
@@ -433,41 +463,21 @@ export function PageHeroOverlay({
             <span className="whitespace-nowrap">E-audit Suite</span>
           </div>
 
-          <div className="flex w-auto items-center justify-end gap-2 sm:w-64">
+          <div className="flex items-center justify-end gap-2 shrink-0">
+            <ToolsMenuButton
+              variant="overlay"
+              elearning={{
+                enabled: elearningEnabled,
+                onToggle: () => setElearningEnabled((prev) => !prev),
+                autoAdvance,
+                onToggleAutoAdvance: () => setAutoAdvance((prev) => !prev),
+                showTranscript,
+                onToggleTranscript: () => setShowTranscript((prev) => !prev),
+              }}
+            />
             <button
               type="button"
-              onClick={() => setSettingsModalOpen(true)}
-              aria-label="Ouvrir les paramètres des switchs"
-              title="Paramètres des switchs des menus coulissants"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-            >
-              <Settings className="h-3.5 w-3.5 text-[#ec4899]" />
-              <span className="hidden sm:inline">Paramètres</span>
-            </button>
-
-            {onToggleTheme && (
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-                title={theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-              >
-                {theme === 'dark' ? (
-                  <>
-                    <Sun className="h-3.5 w-3.5 text-[#ec4899]" />
-                    <span className="hidden sm:inline">Clair</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon className="h-3.5 w-3.5 text-[#ec4899]" />
-                    <span className="hidden sm:inline">Sombre</span>
-                  </>
-                )}
-              </button>
-            )}
-            <button
-              type="button"
+              data-demo-id="btn-fermer-fenetre"
               onClick={onClose}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] hover:text-white whitespace-nowrap shrink-0"
             >
@@ -477,7 +487,7 @@ export function PageHeroOverlay({
           </div>
         </div>
 
-        {!atelierOpen && (
+        {isPresentation && (
           <>
             {/* Progress Bars */}
             <div
@@ -515,11 +525,12 @@ export function PageHeroOverlay({
         {/* E-learning Audio-Slide Controls Bar */}
         <div
           className={`mt-2 w-full transition-opacity ${
-            isFullscreen ? 'max-w-none' : atelierOpen ? 'max-w-[1400px]' : 'max-w-[1160px]'
+            isFullscreen ? 'max-w-none' : !isPresentation ? 'max-w-[1400px]' : 'max-w-[1160px]'
           } ${explorerOpen ? 'pointer-events-none opacity-30' : ''}`}
         >
           <ElearningAudioBar
-            compact={isFullscreen || atelierOpen}
+            compact={isFullscreen || !isPresentation}
+            audioOnly
             elearningEnabled={elearningEnabled}
             onToggleElearning={() => setElearningEnabled((prev) => !prev)}
             autoAdvance={autoAdvance}
@@ -528,15 +539,17 @@ export function PageHeroOverlay({
             onToggleFullscreen={handleToggleFullscreen}
             player={mainPlayer}
             trackTitle={
-              atelierOpen
-                ? `Atelier Pratique Live · ${atelierState.screen}`
-                : activeSlide.tag
+              isAtelierLive
+                ? `Atelier Live · ${atelierState.screen}`
+                : isAtelierPratique
+                  ? 'Atelier pratique · Chat E-Audit'
+                  : activeSlide.tag
             }
             showTranscript={showTranscript}
             onToggleTranscript={() => setShowTranscript((prev) => !prev)}
           />
 
-          {!atelierOpen && elearningEnabled && showTranscript && mainSlideElearning && (
+          {isPresentation && elearningEnabled && showTranscript && mainSlideElearning && (
             <div className="mt-2 rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] px-4 py-2.5 text-xs leading-relaxed text-[#d4d4d4]">
               <span className="font-semibold text-[#ec4899]">
                 Script présentation ({mainSlideElearning.page_titre}) :
@@ -546,8 +559,9 @@ export function PageHeroOverlay({
           )}
         </div>
 
-        {atelierOpen ? (
+        {isAtelierLive ? (
           <div
+            data-demo-id="page-hero-atelier-live"
             className={`mt-2.5 flex w-full flex-1 flex-col ${
               isFullscreen
                 ? 'h-[calc(100dvh-135px)] max-w-none'
@@ -555,9 +569,34 @@ export function PageHeroOverlay({
             }`}
           >
             <HeroAtelierWorkspace
-              onBackToPresentation={() => setAtelierOpen(false)}
+              onBackToPresentation={() => setHeroTab('presentation')}
               onCloseHero={onClose}
             />
+          </div>
+        ) : isAtelierPratique ? (
+          <div
+            data-demo-id="page-hero-atelier-pratique"
+            className={`mt-2.5 flex w-full flex-1 min-h-0 flex-col ${
+              isFullscreen
+                ? 'h-[calc(100dvh-135px)] max-w-none'
+                : 'h-[calc(100dvh-185px)] min-h-[540px] max-w-[1440px]'
+            }`}
+          >
+            <div
+              className={
+                theme === 'dark'
+                  ? 'dark flex h-full min-h-0 flex-col'
+                  : 'flex h-full min-h-0 flex-col'
+              }
+            >
+              <CommandExecutionView
+                commands={HERO_ATELIER_PRATIQUE_COMMANDS}
+                n8nBaseUrl="https://2dl3ntnj.rpcld.co"
+                isDark={theme === 'dark'}
+                defaultCommandsOpen={true}
+                onBackToCommands={() => setHeroTab('presentation')}
+              />
+            </div>
           </div>
         ) : (
         <>
@@ -584,6 +623,7 @@ export function PageHeroOverlay({
           </button>
 
           <div
+            data-demo-id="comp-hero-carousel"
             className={`flex flex-col overflow-hidden rounded-2xl border border-[#2c2c2c] bg-[#1e1e1e] ${
               isFullscreen ? 'flex-1 min-h-0' : ''
             }`}
@@ -715,7 +755,7 @@ export function PageHeroOverlay({
                         type="button"
                         onClick={() => {
                           setExplorerOpen(false);
-                          setAtelierOpen(true);
+                          setHeroTab('atelier-live');
                         }}
                         className={`inline-flex items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#141414] font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] hover:text-white whitespace-nowrap shrink-0 ${
                           isFullscreen
@@ -761,7 +801,7 @@ export function PageHeroOverlay({
               aria-modal="true"
               aria-label={`${explorerSlide.tag} — ${explorerSlide.explorerTitle}`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-4 sm:px-6">
+              <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-4 sm:px-6">
                 <div>
                   <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase">
                     {explorerSlide.tag}
@@ -772,31 +812,30 @@ export function PageHeroOverlay({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  {switchSettings.fullscreenManual.visible && (
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={isFullscreen}
-                      onClick={handleToggleFullscreen}
-                      title={
-                        isFullscreen
-                          ? 'Désactiver le plein écran (mode normal)'
-                          : 'Activer le mode plein écran'
-                      }
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                        isFullscreen
-                          ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                          : 'border-[#2c2c2c] bg-[#141414] text-[#f5f5f5] hover:border-[#ec4899]'
-                      }`}
-                    >
-                      {isFullscreen ? (
-                        <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                      ) : (
-                        <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                      )}
-                      <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-                    </button>
-                  )}
+                  <PageNavigationTabs
+                    variant="overlay"
+                    compact
+                    alignMenu="right"
+                    tabs={[
+                      {
+                        id: 'hero-explorer',
+                        label: 'Étapes de mission',
+                        icon: <Presentation className="h-3 w-3" />,
+                        active: true,
+                      },
+                    ]}
+                  />
+                  <ToolsMenuButton
+                    variant="overlay"
+                    elearning={{
+                      enabled: elearningEnabled,
+                      onToggle: () => setElearningEnabled((prev) => !prev),
+                      autoAdvance,
+                      onToggleAutoAdvance: () => setAutoAdvance((prev) => !prev),
+                      showTranscript,
+                      onToggleTranscript: () => setShowTranscript((prev) => !prev),
+                    }}
+                  />
                   <button
                     type="button"
                     onClick={() => setExplorerOpen(false)}
@@ -810,8 +849,8 @@ export function PageHeroOverlay({
                     onClick={onClose}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
                   >
-                    <span>Accéder aux cours</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <X className="h-3.5 w-3.5" />
+                    <span>Fermer</span>
                   </button>
                 </div>
               </div>
@@ -880,6 +919,7 @@ export function PageHeroOverlay({
                     <div className="space-y-2">
                       <ElearningAudioBar
                         compact
+                        audioOnly
                         elearningEnabled={elearningEnabled}
                         onToggleElearning={() => setElearningEnabled((prev) => !prev)}
                         autoAdvance={autoAdvance}
@@ -1020,87 +1060,6 @@ export function PageHeroOverlay({
           </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {switchSettings.autoSlide.visible && (
-              <label
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 ${
-                  !elearningEnabled ? 'pointer-events-none opacity-45' : ''
-                }`}
-                title="Basculer entre le défilement automatique à la fin de l'audio et le mode manuel"
-              >
-                <input
-                  type="checkbox"
-                  checked={autoAdvance}
-                  disabled={!elearningEnabled}
-                  onChange={() => setAutoAdvance((prev) => !prev)}
-                  className="sr-only"
-                />
-                <span
-                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                    autoAdvance && elearningEnabled ? 'bg-[#ec4899]' : 'bg-[#3a3a3a]'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                      autoAdvance && elearningEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
-                    }`}
-                  />
-                </span>
-                <span>Auto</span>
-              </label>
-            )}
-
-            {switchSettings.fullscreenAuto.visible && (
-              <label
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3 py-2.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-                title="Activer ou désactiver le passage automatique en plein écran"
-              >
-                <input
-                  type="checkbox"
-                  checked={fullscreenAuto}
-                  onChange={toggleFullscreenAuto}
-                  className="sr-only"
-                />
-                <span
-                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                    fullscreenAuto ? 'bg-[#ec4899]' : 'bg-[#3a3a3a]'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                      fullscreenAuto ? 'translate-x-3.5' : 'translate-x-0.5'
-                    }`}
-                  />
-                </span>
-                <span>Plein écran auto</span>
-              </label>
-            )}
-
-            {switchSettings.fullscreenManual.visible && (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isFullscreen}
-                onClick={handleToggleFullscreen}
-                title={
-                  isFullscreen
-                    ? 'Désactiver le plein écran (mode normal)'
-                    : 'Activer le mode plein écran'
-                }
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  isFullscreen
-                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
-                    : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] hover:border-[#ec4899]'
-                }`}
-              >
-                {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                ) : (
-                  <Maximize2 className="h-3.5 w-3.5 text-[#ec4899]" />
-                )}
-                <span>{isFullscreen ? 'Mode normal' : 'Plein écran'}</span>
-              </button>
-            )}
-
             <button
               type="button"
               onClick={onClose}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 116" width="1120" height="116">
+  <g id="comp-barre-elearning-studio" data-layer-level="component">
+    <rect width="1120" height="116" rx="14" fill="#1e1e1e" stroke="#2c2c2c"/>
+    <rect x="16" y="12" width="144" height="30" rx="8" fill="#ec4899" fill-opacity="0.14" stroke="#ec4899"/>
+    <text x="88" y="31" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">E-learning · Activé</text>
+    <rect x="168" y="12" width="108" height="30" rx="8" fill="#141414" stroke="#2c2c2c"/>
+    <text x="222" y="31" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Auto · Manuel</text>
+    <rect x="284" y="12" width="100" height="30" rx="8" fill="#141414" stroke="#2c2c2c"/>
+    <text x="334" y="31" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Plein écran</text>
+    <rect x="744" y="12" width="96" height="30" rx="8" fill="#ec4899"/>
+    <text x="792" y="31" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">▶ Écouter</text>
+    <rect x="852" y="24" width="140" height="6" rx="3" fill="#3a3a3a"/>
+    <rect x="852" y="24" width="54" height="6" rx="3" fill="#ec4899"/>
+    <text x="1004" y="31" fill="#a8a8a8" font-family="monospace" font-size="11">00:18 / 00:45</text>
+
+    <line x1="16" y1="56" x2="1104" y2="56" stroke="#2c2c2c"/>
+    <rect x="16" y="68" width="174" height="30" rx="8" fill="#ec4899" fill-opacity="0.14" stroke="#ec4899"/>
+    <text x="103" y="87" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Screen Recorder · Activé</text>
+    <rect x="774" y="68" width="122" height="30" rx="8" fill="#ec4899"/>
+    <text x="835" y="87" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">● Démarrer REC</text>
+    <rect x="904" y="68" width="98" height="30" rx="8" fill="#141414" stroke="#2c2c2c"/>
+    <text x="953" y="87" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Écran OS</text>
+    <rect x="1010" y="68" width="94" height="30" rx="8" fill="#141414" stroke="#2c2c2c"/>
+    <text x="1057" y="87" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Vidéos (0)</text>
+  </g>
+</svg>

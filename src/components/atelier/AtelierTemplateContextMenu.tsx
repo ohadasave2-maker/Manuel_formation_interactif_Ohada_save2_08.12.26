@@ -111,6 +111,7 @@ export const AtelierTemplateContextMenu: React.FC<AtelierTemplateContextMenuProp
     <div
       ref={menuRef}
       id="atelier-template-context-menu"
+      data-demo-id="spec-context-unifie"
       style={{ left: `${clampedX}px`, top: `${clampedY}px` }}
       className="fixed z-[15000] w-[295px] rounded-xl border border-slate-700 bg-[#0f172a] p-1.5 text-xs text-slate-100 shadow-2xl"
     >

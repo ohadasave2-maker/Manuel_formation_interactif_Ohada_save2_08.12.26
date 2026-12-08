@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <g id="comp-constructeur-commandes" data-layer-level="component">
+    <rect width="960" height="480" rx="16" fill="#f8fafc"/>
+    <rect x="24" y="24" width="300" height="432" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="42" y="54" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">Scénarios (11)</text>
+    <rect x="42" y="74" width="264" height="38" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="54" y="97" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">01 · Cartographie Trésorerie</text>
+    <rect x="42" y="120" width="264" height="38" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="54" y="143" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">02 · Programme Inventaire</text>
+    <rect x="42" y="166" width="264" height="38" rx="8" fill="#fff1f2" stroke="#8B0000" stroke-width="1.5"/>
+    <text x="54" y="189" fill="#8B0000" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">03 · Couverture Caisse ✓</text>
+    <rect x="42" y="212" width="264" height="38" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="54" y="235" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">04 · FRAP Rapprochement</text>
+
+    <rect x="344" y="24" width="592" height="432" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="366" y="54" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">Commande prête pour le Chat E-audit</text>
+    <g id="btn-run-in-chat" data-layer-level="button">
+      <rect x="676" y="34" width="156" height="32" rx="8" fill="#ffffff" stroke="#8B0000"/>
+      <text x="754" y="54" fill="#8B0000" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Exécuter dans le Chat</text>
+    </g>
+    <g id="btn-copy-command" data-layer-level="button">
+      <rect x="842" y="34" width="74" height="32" rx="8" fill="#8B0000"/>
+      <text x="879" y="54" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Copier</text>
+    </g>
+    <rect x="366" y="92" width="548" height="236" rx="10" fill="#0f172a"/>
+    <text x="384" y="124" fill="#ec4899" font-family="monospace" font-size="13">[Command] = Couverture</text>
+    <text x="384" y="148" fill="#f1f5f9" font-family="monospace" font-size="13">[Processus] = Sécurité trésorerie</text>
+    <text x="384" y="172" fill="#f1f5f9" font-family="monospace" font-size="13">[Modele de test] = no, compte, site, libelle...</text>
+    <text x="384" y="196" fill="#93c5fd" font-family="monospace" font-size="13">[Nature de test] = Rapprochement</text>
+    <text x="384" y="220" fill="#34d399" font-family="monospace" font-size="13">[Demo] = Activate</text>
+    <text x="384" y="244" fill="#f1f5f9" font-family="monospace" font-size="13">[Nb de lignes] = 15</text>
+  </g>
+</svg>

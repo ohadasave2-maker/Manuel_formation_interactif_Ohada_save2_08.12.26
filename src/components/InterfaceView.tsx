@@ -38,6 +38,7 @@ import {
   WHERE_TO_CLICK,
 } from '../data/interfaceManualData';
 import { CourseSlideItem, CourseSlideWindow } from './CourseSlideWindow';
+import { PageNavigationTabs } from './PageNavigationTabs';
 import type { LightboxAsset } from './ScreenshotViewerModal';
 
 interface InterfaceViewProps {
@@ -782,14 +783,18 @@ export function InterfaceView({
               <Play className="h-3.5 w-3.5" />
               <span>Ouvrir le guide illustré ({slides.length} slides)</span>
             </button>
-            <button
-              type="button"
-              onClick={onGoToSommaire}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <BookOpen className="h-3.5 w-3.5 text-[#8B0000]" />
-              <span>Aller au Sommaire du manuel</span>
-            </button>
+            <PageNavigationTabs
+              variant="default"
+              compact
+              tabs={[
+                {
+                  id: 'interface',
+                  label: 'Guide Interface',
+                  icon: <BookOpen className="h-3 w-3" />,
+                  active: true,
+                },
+              ]}
+            />
           </div>
         </div>
 
@@ -824,6 +829,7 @@ export function InterfaceView({
           {INTERFACE_TOPICS.map((topic) => (
             <div
               key={topic.id}
+              data-demo-id={topic.id === 'connexion' ? 'spec-login' : undefined}
               className="flex flex-col justify-between gap-4 px-6 py-4 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center"
             >
               <div className="min-w-0 flex-1">
@@ -924,7 +930,7 @@ export function InterfaceView({
                   className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-[#8B0000] whitespace-nowrap"
                 >
                   <Maximize2 className="h-3 w-3" />
-                  <span>Plein écran</span>
+                  <span>Agrandir</span>
                 </button>
                 <button
                   type="button"

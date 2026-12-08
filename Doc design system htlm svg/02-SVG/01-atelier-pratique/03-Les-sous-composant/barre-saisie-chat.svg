@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 180" width="880" height="180">
+  <g id="sub-barre-saisie-chat" data-layer-level="subcomponent">
+    <rect x="10" y="10" width="860" height="160" rx="16" fill="#1e1e1e" stroke="#2c2c2c"/>
+    <rect x="24" y="24" width="832" height="82" rx="10" fill="#121212" stroke="#2c2c2c"/>
+    <text x="40" y="50" fill="#ec4899" font-family="monospace" font-size="13">[Command] = Programme de travail</text>
+    <text x="40" y="72" fill="#f5f5f5" font-family="monospace" font-size="13">[Processus] = inventaire de caisse</text>
+    <text x="40" y="94" fill="#a8a8a8" font-family="monospace" font-size="13">[Nb de lignes] = 20</text>
+    <rect x="24" y="120" width="112" height="36" rx="8" fill="#141414" stroke="#ec4899"/>
+    <text x="80" y="142" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">▶ Démarrer</text>
+    <rect x="146" y="120" width="124" height="36" rx="8" fill="#141414" stroke="#2c2c2c"/>
+    <text x="208" y="142" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">✨ Brouillon IA</text>
+    <rect x="280" y="120" width="142" height="36" rx="8" fill="#141414" stroke="#2c2c2c"/>
+    <text x="351" y="142" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">Normal screen ▾</text>
+    <rect x="744" y="120" width="112" height="36" rx="8" fill="#ec4899"/>
+    <text x="800" y="142" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Envoyer ↵</text>
+  </g>
+</svg>

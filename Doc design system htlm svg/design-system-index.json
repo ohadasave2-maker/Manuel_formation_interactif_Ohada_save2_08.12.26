@@ -1,0 +1,183 @@
+{
+  "name": "E-Audit Front-End Design System (HTML + SVG)",
+  "version": "2.0.0",
+  "formatRoots": {
+    "html": "01-HTML",
+    "svg": "02-SVG"
+  },
+  "hierarchyLevels": [
+    "01-Les-pages",
+    "02-Les-composant-principaux",
+    "03-Les-sous-composant",
+    "04-Les-boutons"
+  ],
+  "motionEngines": ["Remotion", "Three.js (SVGLoader)", "Paper.js (importSVG)"],
+  "tokens": {
+    "bgPrimary": "#141414",
+    "bgSurface": "#1e1e1e",
+    "borderSubtle": "#2c2c2c",
+    "accentPink": "#ec4899",
+    "accentPinkHover": "#db2777",
+    "auditBordeaux": "#7B1E3A",
+    "auditCrimson": "#8B0000",
+    "textPrimary": "#f5f5f5",
+    "textMuted": "#a8a8a8",
+    "success": "#10b981",
+    "danger": "#f43f5e",
+    "warning": "#f59e0b"
+  },
+  "projects": [
+    {
+      "id": "atelier-pratique",
+      "folder": "01-atelier-pratique",
+      "label": "Atelier Pratique",
+      "tiers": {
+        "01-Les-pages": ["page-atelier-pratique"],
+        "02-Les-composant-principaux": [
+          "constructeur-commandes",
+          "espace-execution-chat",
+          "menu-demarrer-cascade",
+          "menu-contextuel-table"
+        ],
+        "03-Les-sous-composant": [
+          "tableau-audit-interactif",
+          "barre-saisie-chat",
+          "selecteur-ecran-screen-selector",
+          "modale-cellule-context-actions"
+        ],
+        "04-Les-boutons": ["boutons-atelier-pratique"]
+      }
+    },
+    {
+      "id": "page-hero",
+      "folder": "02-page-hero",
+      "label": "Page Hero (3 onglets)",
+      "tiers": {
+        "01-Les-pages": ["page-hero-overlay", "modale-explorateur-etapes"],
+        "02-Les-composant-principaux": [
+          "entete-navigation-hero",
+          "carte-carrousel-slide",
+          "barre-elearning-studio",
+          "explorateur-etapes-mission"
+        ],
+        "03-Les-sous-composant": [
+          "carte-statistique-kpi",
+          "bloc-commande-terminal",
+          "barre-progression-audio"
+        ],
+        "04-Les-boutons": ["boutons-page-hero"]
+      }
+    },
+    {
+      "id": "examen-cia",
+      "folder": "03-examen-cia",
+      "label": "Examen CIA",
+      "tiers": {
+        "01-Les-pages": ["page-examen-cia-themes", "page-explorateur-cia-integrale"],
+        "02-Les-composant-principaux": [
+          "carrousel-theme-cia",
+          "barre-laterale-recherche-cia",
+          "visionneuse-motion-cia",
+          "carte-qcm-interactif"
+        ],
+        "03-Les-sous-composant": [
+          "item-fiche-cours-cia",
+          "selecteur-onglets-motion",
+          "choix-reponse-qcm"
+        ],
+        "04-Les-boutons": ["boutons-examen-cia"]
+      }
+    },
+    {
+      "id": "composants-speciaux",
+      "folder": "05-Les-composant-speciaux",
+      "label": "Composants Spéciaux",
+      "tiers": {
+        "01-Dossier-menu-contextuel": [
+          "menu-contextuel-unifie",
+          "menu-contextuel-sous-menu-edition-selection",
+          "menu-contextuel-sous-menu-lignes-crud",
+          "menu-contextuel-sous-menu-colonnes",
+          "menu-contextuel-sous-menu-arithmetique",
+          "menu-contextuel-sous-menu-risques-fraude",
+          "menu-contextuel-sous-menu-echantillon-papier-travail",
+          "menu-contextuel-sous-menu-templates-doc"
+        ],
+        "02-Dossier-zone-de-saisie": ["zone-de-saisie"],
+        "03-Dossier-menu-demarrer": ["menu-demarrer"],
+        "04-Dossier-login": ["composant-login"]
+      }
+    },
+    {
+      "id": "etapes-mission-logiciel",
+      "folder": "06-Les-composant-etape-de-mission-par-logiciel",
+      "label": "Étapes par Logiciel",
+      "tiers": {
+        "01-E-audit-pro": [
+          "etape-01-collecte-documentaire",
+          "etape-02-questionnaire-prise-connaissance",
+          "etape-03-cartographie-processus",
+          "etape-04-cartographie-risques",
+          "etape-05-referentiel-controle-interne",
+          "etape-06-rapport-orientation",
+          "etape-07-programme-travail",
+          "etape-08-feuille-couverture",
+          "etape-09-frap",
+          "etape-10-synthese-frap",
+          "etape-11-rapport-provisoire",
+          "etape-12-reunion-cloture",
+          "etape-13-rapport-final",
+          "etape-14-suivi-recos"
+        ],
+        "02-E-cartographie": [
+          "etape-01-cartographie-processus",
+          "etape-02-question-identification-risques",
+          "etape-03-identification-risques",
+          "etape-04-evaluation-risques",
+          "etape-05-plan-action-couverture-risques",
+          "etape-06-maj-cartographie-n1"
+        ],
+        "03-E-controle": [
+          "etape-01-grille-controle-permanent",
+          "etape-02-feuille-test-controle-permanent",
+          "etape-03-synthese-anomalies-permanentes"
+        ],
+        "04-E-CIA-EXAM": [
+          "zone-de-cours",
+          "zones-de-qcm"
+        ],
+        "05-E-REVISION": [
+          "etape-01-design-controle-interne",
+          "etape-02-matrice-controle-comptes",
+          "etape-03-regles-methodes-comptables",
+          "etape-04-lead-balance",
+          "etape-05-leadsheet",
+          "etape-06-revue-analytique-generale",
+          "etape-07-analyse-variations",
+          "etape-08-feuille-couverture-aa040",
+          "etape-09-feuille-couverture-dd040"
+        ],
+        "06-E-audit-plan": [
+          "etape-01-cartographie-processus-univers",
+          "etape-02-question-identification-risques",
+          "etape-03-identification-risques",
+          "etape-04-evaluation-risques",
+          "etape-05-plan-action-couverture",
+          "etape-06-hierarchisation-risques",
+          "etape-07-priorisation-plan-annuel"
+        ]
+      }
+    },
+    {
+      "id": "composants-integralite",
+      "folder": "07-Les-composant-en-integralite",
+      "label": "En Intégralité",
+      "flatItems": [
+        "integrale-01-toutes-les-pages",
+        "integrale-02-composants-speciaux-et-sous-composants",
+        "integrale-03-etapes-de-mission-par-logiciel",
+        "integrale-04-architecture-totale-boutons-et-outils"
+      ]
+    }
+  ]
+}

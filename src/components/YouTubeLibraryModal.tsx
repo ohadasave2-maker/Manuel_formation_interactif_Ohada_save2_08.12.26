@@ -20,6 +20,7 @@ import {
   RecordedVideoItem,
   triggerVideoDownload,
 } from '../utils/videoStorage';
+import { ToolsMenuButton } from './ToolsMenuButton';
 
 function formatDuration(sec: number): string {
   const safe = Math.max(0, Math.floor(sec));
@@ -124,17 +125,24 @@ export function YouTubeLibraryModal() {
     }
   };
 
+  const { isFullscreen } = useScreenRecorder();
   return (
     <div
       data-recorder-ignore="true"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-xs sm:p-6"
+      className={`fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/65 backdrop-blur-xs ${
+        isFullscreen ? 'p-0' : 'p-3 sm:p-6'
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="Vidéothèque Screen Recorder pour YouTube"
       onClick={() => setLibraryOpen(false)}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl"
+        className={`flex flex-col overflow-hidden bg-white text-slate-900 shadow-2xl ${
+          isFullscreen
+            ? 'h-dvh w-screen max-w-none max-h-none rounded-none border-0'
+            : 'max-h-[92vh] w-full max-w-5xl rounded-2xl border border-slate-200'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -186,6 +194,8 @@ export function YouTubeLibraryModal() {
                 <span>Tout vider</span>
               </button>
             )}
+
+            <ToolsMenuButton variant="default" compact />
 
             <button
               type="button"

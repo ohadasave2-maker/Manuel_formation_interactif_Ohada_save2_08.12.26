@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="ciaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B0000"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <g id="page-examen-cia-themes" data-layer-level="page">
+    <rect width="1440" height="900" fill="#141414"/>
+
+    <!-- Header -->
+    <text x="90" y="42" fill="#a8a8a8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">80 fiches · 25 QCM</text>
+    <rect x="572" y="20" width="32" height="32" rx="8" fill="url(#ciaGrad)"/>
+    <text x="588" y="41" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" text-anchor="middle">CIA</text>
+    <text x="616" y="42" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800">E-CIA EXAM · Mode dynamique</text>
+    <rect x="1156" y="20" width="100" height="34" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+    <text x="1206" y="41" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">Mode normal</text>
+    <rect x="1266" y="20" width="86" height="34" rx="8" fill="#1e1e1e" stroke="#2c2c2c"/>
+    <text x="1309" y="41" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle">✕ Fermer</text>
+
+    <!-- Progress Bars -->
+    <rect x="350" y="76" width="84" height="6" rx="3" fill="#f5f5f5"/>
+    <rect x="442" y="76" width="84" height="6" rx="3" fill="#3a3a3a"/>
+    <rect x="534" y="76" width="84" height="6" rx="3" fill="#3a3a3a"/>
+    <rect x="626" y="76" width="84" height="6" rx="3" fill="#3a3a3a"/>
+    <rect x="718" y="76" width="84" height="6" rx="3" fill="#3a3a3a"/>
+    <rect x="810" y="76" width="84" height="6" rx="3" fill="#3a3a3a"/>
+    <rect x="902" y="76" width="84" height="6" rx="3" fill="#3a3a3a"/>
+    <rect x="994" y="76" width="84" height="6" rx="3" fill="#3a3a3a"/>
+
+    <!-- Carousel Card -->
+    <g id="comp-carrousel-theme-cia" data-layer-level="component">
+      <rect x="90" y="116" width="1260" height="680" rx="18" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <rect x="90" y="116" width="630" height="680" rx="18" fill="#161616"/>
+      <line x1="720" y1="116" x2="720" y2="796" stroke="#2c2c2c"/>
+      <text x="124" y="158" fill="#ec4899" font-family="monospace" font-size="12" font-weight="700">THÈME A1 · A1.1 – A1.5</text>
+
+      <!-- Entry List Items -->
+      <g id="sub-item-fiche-a11" data-layer-level="subcomponent">
+        <rect x="124" y="182" width="562" height="48" rx="10" fill="#1e1e1e" stroke="#ec4899"/>
+        <rect x="136" y="194" width="48" height="24" rx="6" fill="#ec4899"/>
+        <text x="160" y="210" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">A1.1</text>
+        <text x="198" y="210" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Les Trois Lignes de maîtrise — Architecture</text>
+      </g>
+      <rect x="124" y="242" width="562" height="48" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="160" y="270" fill="#d4d4d4" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">A1.2</text>
+      <text x="198" y="270" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Évolution 2013 → 2020</text>
+      <rect x="124" y="302" width="562" height="48" rx="10" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="160" y="330" fill="#d4d4d4" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">A1.3</text>
+      <text x="198" y="330" fill="#e5e5e5" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Objectif création &amp; protection de valeur</text>
+
+      <!-- Right Motion Panel -->
+      <text x="754" y="158" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">PARTIE 1 · SECTION A · THÈME A1</text>
+      <text x="754" y="194" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">Fondements du modèle des Trois Lignes</text>
+
+      <g id="comp-visionneuse-motion-cia" data-layer-level="component">
+        <rect x="754" y="220" width="562" height="410" rx="14" fill="#141414" stroke="#2c2c2c"/>
+        <rect x="976" y="236" width="106" height="28" rx="6" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <text x="1029" y="254" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Schéma SVG</text>
+        <rect x="1088" y="236" width="106" height="28" rx="6" fill="#ec4899"/>
+        <text x="1141" y="254" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Three.js · 3D</text>
+        <rect x="1200" y="236" width="104" height="28" rx="6" fill="#1e1e1e" stroke="#2c2c2c"/>
+        <text x="1252" y="254" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Paper.js · Tracé</text>
+        <rect x="772" y="278" width="526" height="332" rx="10" fill="#1b0910" stroke="#ec4899" stroke-opacity="0.4"/>
+        <text x="1035" y="450" fill="#F78CA0" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Scène Three.js 3D + Extrusion SVG-Pyramide</text>
+      </g>
+
+      <g id="btn-cia-consulter" data-layer-level="button">
+        <rect x="754" y="660" width="194" height="42" rx="8" fill="#ec4899"/>
+        <text x="851" y="685" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Consulter ce thème →</text>
+      </g>
+      <g id="btn-cia-rechercher" data-layer-level="button">
+        <rect x="962" y="660" width="218" height="42" rx="8" fill="#1e1e1e" stroke="#ec4899"/>
+        <text x="1071" y="685" fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Rechercher (Cours &amp; QCM)</text>
+      </g>
+    </g>
+  </g>
+</svg>

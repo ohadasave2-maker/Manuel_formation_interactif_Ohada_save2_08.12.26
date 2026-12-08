@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Composant Principal — Carrousel Thème CIA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .card { max-width: 1080px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 16px; overflow: hidden; }
+    .left { border-right: 1px solid #2c2c2c; background: #161616; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .item { display: flex; align-items: center; gap: 10px; border: 1px solid #2c2c2c; background: #1e1e1e; border-radius: 10px; padding: 9px 12px; font-size: 12px; }
+    .right { padding: 26px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .btn-pink { background: #ec4899; color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 12px; font-weight: 700; align-self: flex-start; }
+  </style>
+</head>
+<body data-figma-layer="component">
+  <section class="card" id="comp-carrousel-theme-cia">
+    <div class="left">
+      <div style="font-family:monospace;font-size:11px;color:#ec4899;font-weight:700;">A2 · Principes de Gouvernance</div>
+      <div class="item"><strong>A2.1</strong><span>Principes 1 à 3 — Organe de gouvernance</span></div>
+      <div class="item"><strong>A2.2</strong><span>Principes 4 à 6 — Rôle de l'audit interne</span></div>
+      <div class="item"><strong>A2.3</strong><span>Principe 1 — Intégrité &amp; Redevabilité</span></div>
+    </div>
+    <div class="right">
+      <span style="font-size:11px;color:#ec4899;font-weight:800;">SECTION A · THÈME A2</span>
+      <h3>Les 6 Principes Fondamentaux du Modèle IIA</h3>
+      <p style="font-size:13px;color:#a8a8a8;">5 fiches de synthèse et 5 animations SVG / Three.js / Paper.js associées.</p>
+      <button class="btn-pink">Consulter ce thème →</button>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340">
+  <g id="comp-menu-demarrer-cascade" data-layer-level="component">
+    <rect width="980" height="340" rx="16" fill="#141414"/>
+
+    <!-- Col 1: Logiciels -->
+    <g id="demarrer-col-logiciels" data-layer-level="subcomponent">
+      <rect x="16" y="16" width="228" height="308" rx="12" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="30" y="42" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">1. LOGICIELS</text>
+      <rect x="24" y="56" width="212" height="36" rx="8" fill="#ec4899"/>
+      <text x="36" y="78" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">E-audit pro ›</text>
+      <text x="36" y="114" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">E-cartographie ›</text>
+      <text x="36" y="150" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">E-révision ›</text>
+      <text x="36" y="186" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">E-contrôle ›</text>
+      <text x="36" y="222" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">E-CIA exam ›</text>
+    </g>
+
+    <!-- Col 2: Phases -->
+    <g id="demarrer-col-phases" data-layer-level="subcomponent">
+      <rect x="256" y="16" width="228" height="308" rx="12" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="270" y="42" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">2. PHASES / CYCLES</text>
+      <text x="276" y="78" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Phase de préparation ›</text>
+      <rect x="264" y="94" width="212" height="36" rx="8" fill="#ec4899"/>
+      <text x="276" y="116" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Phase de réalisation ›</text>
+      <text x="276" y="152" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Phase de conclusion ›</text>
+    </g>
+
+    <!-- Col 3: Étapes -->
+    <g id="demarrer-col-etapes" data-layer-level="subcomponent">
+      <rect x="496" y="16" width="228" height="308" rx="12" fill="#1e1e1e" stroke="#2c2c2c"/>
+      <text x="510" y="42" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">3. ÉTAPES DE MISSION</text>
+      <text x="516" y="78" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Cartographie des risques ›</text>
+      <rect x="504" y="94" width="212" height="36" rx="8" fill="#ec4899"/>
+      <text x="516" y="116" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Programme de travail ›</text>
+      <text x="516" y="152" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Feuille de couverture ›</text>
+      <text x="516" y="188" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">FRAP (Norme 14.3) ›</text>
+    </g>
+
+    <!-- Col 4: Modes -->
+    <g id="demarrer-col-modes" data-layer-level="subcomponent">
+      <rect x="736" y="16" width="228" height="308" rx="12" fill="#1e1e1e" stroke="#ec4899" stroke-width="1.5"/>
+      <text x="750" y="42" fill="#ec4899" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">4. MODES D'EXÉCUTION</text>
+      <rect x="744" y="56" width="212" height="36" rx="8" fill="#ec4899"/>
+      <text x="756" y="78" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Mode Normal ↵</text>
+      <text x="756" y="114" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Mode Avancé ↵</text>
+      <text x="756" y="150" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Mode Document ↵</text>
+      <text x="756" y="186" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Mode Database ↵</text>
+      <text x="756" y="222" fill="#d4d4d4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Methodo audit ↵</text>
+    </g>
+  </g>
+</svg>

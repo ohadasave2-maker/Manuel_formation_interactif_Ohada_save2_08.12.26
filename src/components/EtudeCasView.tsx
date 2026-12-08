@@ -11,7 +11,6 @@ import {
   Maximize2,
   RotateCcw,
   Search,
-  Terminal,
   X,
   XCircle,
 } from 'lucide-react';
@@ -24,6 +23,7 @@ import {
   getEtudeCasKey,
 } from '../data/etudeCasData';
 import { EtudeCasHeroOverlay } from './EtudeCasHeroOverlay';
+import { PageNavigationTabs } from './PageNavigationTabs';
 
 interface EtudeCasViewProps {
   selectedSoftwareId: string | null;
@@ -31,7 +31,7 @@ interface EtudeCasViewProps {
   slideOpen: boolean;
   onOpenSlide: () => void;
   onCloseSlide: () => void;
-  onOpenAtelier: () => void;
+  onOpenAtelier?: () => void;
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
 }
@@ -51,7 +51,6 @@ export function EtudeCasView({
   slideOpen,
   onOpenSlide,
   onCloseSlide,
-  onOpenAtelier,
   theme = 'light',
   onToggleTheme,
 }: EtudeCasViewProps) {
@@ -425,14 +424,19 @@ export function EtudeCasView({
               <BookOpenCheck className="h-3.5 w-3.5 text-[#8B0000]" />
               <span>{showOverviewMeta ? 'Masquer logiciels' : 'Logiciels couverts'}</span>
             </button>
-            <button
-              type="button"
-              onClick={onOpenAtelier}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <Terminal className="h-3.5 w-3.5 text-[#8B0000]" />
-              <span>Tester dans l’Atelier</span>
-            </button>
+            <PageNavigationTabs
+              variant="default"
+              compact
+              alignMenu="right"
+              tabs={[
+                {
+                  id: 'etude-cas',
+                  label: 'Études de cas',
+                  icon: <BookOpenCheck className="h-3 w-3" />,
+                  active: true,
+                },
+              ]}
+            />
           </div>
         </div>
 
@@ -607,7 +611,6 @@ export function EtudeCasView({
           isOpen={slideOpen}
           selectedSoftwareId={selectedSoftwareId}
           onSelectSoftwareId={onSelectSoftwareId}
-          onOpenAtelier={onOpenAtelier}
           theme={theme}
           onToggleTheme={onToggleTheme}
           onClose={onCloseSlide}

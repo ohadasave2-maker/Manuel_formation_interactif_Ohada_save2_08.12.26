@@ -149,6 +149,7 @@ export function ParcoursView({
             <ElearningAudioBar
               variant="surface"
               compact
+              audioOnly
               elearningEnabled={elearningEnabled}
               onToggleElearning={() => setElearningEnabled((prev) => !prev)}
               autoAdvance={autoAdvance}
@@ -460,6 +461,14 @@ export function ParcoursView({
         chapterId="parcours"
         isCompleted={isCompleted}
         onMarkCompleted={onMarkCompleted}
+        toolsElearning={{
+          enabled: elearningEnabled,
+          onToggle: () => setElearningEnabled((prev) => !prev),
+          autoAdvance,
+          onToggleAutoAdvance: () => setAutoAdvance((prev) => !prev),
+          showTranscript,
+          onToggleTranscript: () => setShowTranscript((prev) => !prev),
+        }}
         nextChapterLabel="Chapitre 05 : E-Révision (Partie 7)"
         onGoNextChapter={() => onSelectChapter('revision')}
       />

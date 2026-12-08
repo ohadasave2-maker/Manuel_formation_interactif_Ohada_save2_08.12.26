@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sous-Composant — États Choix Réponse QCM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .grid { max-width: 760px; margin: auto; display: flex; flex-direction: column; gap: 12px; }
+    .state { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: 11px; border: 1px solid #2c2c2c; background: #1e1e1e; font-size: 13px; }
+    .left { display: flex; align-items: center; gap: 12px; }
+    .key { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: #262626; }
+    .tag { font-family: monospace; font-size: 10.5px; opacity: 0.85; }
+    .state.hover { border-color: #ec4899; background: #241920; }
+    .state.hover .key { background: #ec4899; color: #ffffff; }
+    .state.correct { border-color: #10b981; background: rgba(16,185,129,0.13); color: #6ee7b7; }
+    .state.correct .key { background: #10b981; color: #052e16; }
+    .state.wrong { border-color: #f43f5e; background: rgba(244,63,94,0.13); color: #fda4af; }
+    .state.wrong .key { background: #f43f5e; color: #ffffff; }
+  </style>
+</head>
+<body data-figma-layer="subcomponent">
+  <section class="grid" id="sub-choix-reponse-qcm">
+    <div class="state"><div class="left"><span class="key">A</span><span>Option standard par défaut (non sélectionnée)</span></div><span class="tag">STATE · DEFAULT</span></div>
+    <div class="state hover"><div class="left"><span class="key">B</span><span>Option survolée / focus actif au clavier</span></div><span class="tag">STATE · HOVER</span></div>
+    <div class="state correct"><div class="left"><span class="key">C</span><span>Bonne réponse validée — Norme IIA respectée</span></div><span class="tag">STATE · CORRECT (#10b981)</span></div>
+    <div class="state wrong"><div class="left"><span class="key">D</span><span>Réponse incorrecte — Explication affichée ci-dessous</span></div><span class="tag">STATE · WRONG (#f43f5e)</span></div>
+  </section>
+</body>
+</html>

@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
-import { CIA_VECTOR_ICONS, CiaSlideMotionSpec } from '../../data/ciaMotionCatalog';
+import { CiaSlideMotionSpec } from '../../data/ciaMotionCatalog';
+import { getSlideSvgAsset } from '../../data/ciaSvgLibrary';
+import { buildThreeModelForSlide } from './threeBuilders';
 
 interface CiaThreeStageProps {
   spec: CiaSlideMotionSpec;
@@ -50,15 +52,15 @@ function createGlowTexture(accentHex: string): THREE.CanvasTexture {
   return tex;
 }
 
-function createContactShadowTexture(): THREE.CanvasTexture {
+function createContactShadowTexture(isLight: boolean): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 256;
   const ctx = c.getContext('2d');
   if (ctx) {
     const grad = ctx.createRadialGradient(128, 128, 18, 128, 128, 128);
-    grad.addColorStop(0, 'rgba(0, 0, 0, 0.55)');
-    grad.addColorStop(0.65, 'rgba(0, 0, 0, 0.18)');
+    grad.addColorStop(0, isLight ? 'rgba(15, 23, 42, 0.25)' : 'rgba(0, 0, 0, 0.55)');
+    grad.addColorStop(0.65, isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(0, 0, 0, 0.18)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 256, 256);
@@ -102,33 +104,6 @@ function createSvgBoardTexture(
   return tex;
 }
 
-function createIconSpriteTexture(
-  svgMarkup: string,
-  maxAnisotropy: number,
-  onReady?: () => void
-): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
-  const ctx = canvas.getContext('2d');
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = maxAnisotropy;
-
-  const sized = svgMarkup.replace('width="48" height="48"', 'width="224" height="224"');
-  const img = new Image();
-  img.onload = () => {
-    if (ctx) {
-      ctx.clearRect(0, 0, 256, 256);
-      ctx.drawImage(img, 16, 16, 224, 224);
-      tex.needsUpdate = true;
-      onReady?.();
-    }
-  };
-  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sized)}`;
-  return tex;
-}
-
 function toSvgDataUri(svgMarkup: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
 }
@@ -146,6 +121,9 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
   const focusModeRef = useRef(focusMode);
   const timeRef = useRef(0);
 
+  const isLightStage = Boolean(spec.lightStage);
+  const svgAsset = getSlideSvgAsset(spec.slideOrder);
+
   useEffect(() => {
     playingRef.current = playing;
   }, [playing]);
@@ -156,6 +134,7 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
 
   useEffect(() => {
     timeRef.current = 0;
+    setFocusMode('scene');
   }, [spec.itemCode]);
 
   useEffect(() => {
@@ -183,10 +162,8 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
     setWebglError(false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-    renderer.setPixelRatio(
-      isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2)
-    );
+    renderer.toneMappingExposure = isLightStage ? 1.05 : 1.15;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -208,24 +185,26 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
     canvas.addEventListener('webglcontextrestored', onContextRestored);
 
     const scene = new THREE.Scene();
-    const bgHex = 0x12060a;
-    scene.background = new THREE.Color(bgHex);
-    scene.fog = new THREE.FogExp2(bgHex, 0.036);
+    const bgColor = new THREE.Color(spec.stageBgHex);
+    scene.background = bgColor;
+    scene.fog = new THREE.FogExp2(bgColor.getHex(), isLightStage ? 0.022 : 0.036);
 
     const camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.1, 100);
-    camera.position.set(0, 2.3, 9.6);
+    camera.position.set(0, 2.1, 9.2);
 
-    // Mandatory studio environment reflection (RoomEnvironment)
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
     pmremGenerator.dispose();
 
-    // 3-point warm/cool studio lighting
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x2a0c16, 0.75);
+    const hemiLight = new THREE.HemisphereLight(
+      isLightStage ? 0xffffff : 0x93c5fd,
+      isLightStage ? 0xcbd5e1 : 0x2a0c16,
+      isLightStage ? 0.95 : 0.78
+    );
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1e6, 1.85);
+    const keyLight = new THREE.DirectionalLight(0xfff1e6, isLightStage ? 1.6 : 1.85);
     keyLight.position.set(5, 8, 6);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -242,7 +221,7 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
     const accentColor = new THREE.Color(spec.accentHex);
     const secondaryColor = new THREE.Color(spec.secondaryHex);
 
-    const rimLight = new THREE.PointLight(accentColor, 3.2, 24, 1.5);
+    const rimLight = new THREE.PointLight(accentColor, 3.0, 24, 1.5);
     rimLight.position.set(-4.5, 3.2, -3.5);
     scene.add(rimLight);
 
@@ -250,7 +229,6 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
     fillPoint.position.set(4.5, 1.8, 3.5);
     scene.add(fillPoint);
 
-    // Disposable resource registry
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.Material[] = [];
     const textures: THREE.Texture[] = [];
@@ -270,20 +248,19 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
 
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     const glowTex = trackTex(createGlowTexture(spec.accentHex));
-    const shadowTex = trackTex(createContactShadowTexture());
+    const shadowTex = trackTex(createContactShadowTexture(isLightStage));
     const svgBoardTex = trackTex(createSvgBoardTexture(spec.svgMarkup, maxAniso));
 
-    // Materials with calibrated roughness/metalness contrast
     const darkObsidianMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0x1e141c,
+        color: isLightStage ? 0x1e293b : 0x1e141c,
         roughness: 0.72,
-        metalness: 0.15,
+        metalness: 0.16,
       })
     );
     const brushedMetalMat = trackMat(
       new THREE.MeshPhysicalMaterial({
-        color: 0xe2e8f0,
+        color: isLightStage ? 0x94a3b8 : 0xe2e8f0,
         roughness: 0.22,
         metalness: 0.88,
         clearcoat: 0.4,
@@ -293,7 +270,7 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
       new THREE.MeshPhysicalMaterial({
         color: accentColor,
         emissive: accentColor,
-        emissiveIntensity: 0.28,
+        emissiveIntensity: isLightStage ? 0.16 : 0.28,
         roughness: 0.26,
         metalness: 0.72,
         clearcoat: 0.7,
@@ -303,7 +280,7 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
       new THREE.MeshPhysicalMaterial({
         color: secondaryColor,
         emissive: secondaryColor,
-        emissiveIntensity: 0.22,
+        emissiveIntensity: isLightStage ? 0.14 : 0.22,
         roughness: 0.3,
         metalness: 0.68,
       })
@@ -315,13 +292,12 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
         metalness: 0.05,
         transmission: isSoftwareGl ? 0 : 0.78,
         transparent: true,
-        opacity: isSoftwareGl ? 0.32 : 0.92,
+        opacity: isSoftwareGl ? 0.35 : 0.92,
         ior: 1.5,
         thickness: 0.4,
       })
     );
 
-    // Contact shadow grounding plane
     const contactShadow = new THREE.Mesh(
       trackGeo(new THREE.PlaneGeometry(11, 11)),
       trackMat(
@@ -329,7 +305,7 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
           map: shadowTex,
           transparent: true,
           depthWrite: false,
-          opacity: 0.55,
+          opacity: isLightStage ? 0.42 : 0.55,
         })
       )
     );
@@ -337,11 +313,10 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
     contactShadow.position.y = -1.62;
     scene.add(contactShadow);
 
-    // Grounded architectural circular plinth (multi-part)
     const plinthGroup = new THREE.Group();
     const baseDisc = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(3.8, 4.1, 0.2, 64)),
-      darkObsidianMat
+      isLightStage ? brushedMetalMat : darkObsidianMat
     );
     baseDisc.position.y = -1.5;
     baseDisc.receiveShadow = true;
@@ -354,396 +329,69 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
     plinthGroup.add(baseDisc, trimRing);
     scene.add(plinthGroup);
 
-    // =========================================================================
+    // Build bespoke 3D model for this exact slide
+    const built = buildThreeModelForSlide(spec, {
+      scene,
+      isSoftwareGl,
+      maxAniso,
+      accentColor,
+      secondaryColor,
+      darkObsidianMat,
+      brushedMetalMat,
+      accentMetalMat,
+      secondaryMetalMat,
+      glassMat,
+      glowTex,
+      svgBoardTex,
+      trackGeo,
+      trackMat,
+      trackTex,
+    });
+    scene.add(built.sculptureGroup);
+    if (built.hidePlaque) {
+      built.svgDioramaGroup.position.set(2.05, 0.24, 0.22);
+    }
+    scene.add(built.svgDioramaGroup);
+
     // Floating Volumetric 3D SVG Showcase Plaque (uses the slide's real SVG)
-    // =========================================================================
     const boardGroup = new THREE.Group();
-    const boardBack = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(4.06, 2.34, 0.08)),
-      darkObsidianMat
-    );
-    boardBack.castShadow = true;
-    const boardRim = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(4.14, 2.42, 0.04)),
-      accentMetalMat
-    );
-    boardRim.position.z = -0.03;
-    const boardFace = new THREE.Mesh(
-      trackGeo(new THREE.PlaneGeometry(3.92, 2.2)),
-      trackMat(new THREE.MeshBasicMaterial({ map: svgBoardTex }))
-    );
-    boardFace.position.z = 0.045;
-    const boardGlass = new THREE.Mesh(
-      trackGeo(new THREE.PlaneGeometry(3.96, 2.24)),
-      trackMat(
-        new THREE.MeshBasicMaterial({
-          color: 0xffffff,
-          transparent: true,
-          opacity: 0.06,
-          depthWrite: false,
-        })
-      )
-    );
-    boardGlass.position.z = 0.07;
-
-    boardGroup.add(boardRim, boardBack, boardFace, boardGlass);
-    boardGroup.position.set(1.75, 0.32, -0.35);
-    boardGroup.rotation.y = -0.24;
-    scene.add(boardGroup);
-
-    // =========================================================================
-    // Composite 3D Sculpture Group (Left/Center-Left focal structure)
-    // =========================================================================
-    const sculptureRoot = new THREE.Group();
-    sculptureRoot.position.set(-1.95, 0, 0.25);
-    scene.add(sculptureRoot);
-
-    const nodeAnchors: { obj: THREE.Object3D; halo: THREE.Sprite }[] = [];
-    const animParts: {
-      wireCore?: THREE.Mesh;
-      innerCore?: THREE.Mesh;
-      ringA?: THREE.Mesh;
-      ringB?: THREE.Mesh;
-      traveler?: THREE.Mesh;
-      pillars: THREE.Group[];
-      tiers: THREE.Group[];
-      carouselGroup?: THREE.Group;
-      shieldGroup?: THREE.Group;
-    } = { pillars: [], tiers: [] };
-
-    const addNodeBeacon = (
-      parent: THREE.Object3D,
-      pos: THREE.Vector3,
-      iconKey: keyof typeof CIA_VECTOR_ICONS,
-      idx: number
-    ) => {
-      const nodeGroup = new THREE.Group();
-      nodeGroup.position.copy(pos);
-
-      const orb = new THREE.Mesh(
-        trackGeo(new THREE.SphereGeometry(0.24, 28, 28)),
-        idx % 2 === 0 ? accentMetalMat : secondaryMetalMat
+    if (!built.hidePlaque) {
+      const boardBack = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(4.06, 2.34, 0.08)),
+        darkObsidianMat
       );
-      orb.castShadow = true;
-
-      const ring = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(0.35, 0.02, 12, 48)),
-        brushedMetalMat
-      );
-      ring.rotation.x = Math.PI / 2;
-
-      const iconTex = trackTex(
-        createIconSpriteTexture(CIA_VECTOR_ICONS[iconKey], maxAniso)
-      );
-      const iconSprite = new THREE.Sprite(
-        trackMat(
-          new THREE.SpriteMaterial({
-            map: iconTex,
-            transparent: true,
-            depthWrite: false,
-          })
-        )
-      );
-      iconSprite.scale.set(0.46, 0.46, 1);
-      iconSprite.position.set(0, 0.02, 0.28);
-
-      const halo = new THREE.Sprite(
-        trackMat(
-          new THREE.SpriteMaterial({
-            map: glowTex,
-            blending: THREE.AdditiveBlending,
-            transparent: true,
-            depthWrite: false,
-            opacity: 0.55,
-          })
-        )
-      );
-      halo.scale.set(1.3, 1.3, 1);
-
-      nodeGroup.add(orb, ring, iconSprite, halo);
-      parent.add(nodeGroup);
-      nodeAnchors.push({ obj: nodeGroup, halo });
-      return nodeGroup;
-    };
-
-    if (spec.threePreset === 'three-lines-pillars') {
-      // 3-column architectural structure + crowning beam + node beacons
-      const subBase = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(1.75, 1.9, 0.18, 48)),
-        brushedMetalMat
-      );
-      subBase.position.y = -1.3;
-      sculptureRoot.add(subBase);
-
-      const heights = [1.4, 1.8, 2.2];
-      const offsets = [-1.05, 0, 1.05];
-      offsets.forEach((ox, idx) => {
-        const pGrp = new THREE.Group();
-        pGrp.position.set(ox, -1.2, idx === 1 ? 0.35 : -0.2);
-        const h = heights[idx];
-        const plinth = new THREE.Mesh(
-          trackGeo(new THREE.BoxGeometry(0.56, 0.18, 0.56)),
-          darkObsidianMat
-        );
-        plinth.position.y = 0.09;
-        const shaft = new THREE.Mesh(
-          trackGeo(new THREE.CylinderGeometry(0.18, 0.22, h, 24)),
-          idx === 1 ? accentMetalMat : brushedMetalMat
-        );
-        shaft.position.y = 0.18 + h / 2;
-        shaft.castShadow = true;
-        const cap = new THREE.Mesh(
-          trackGeo(new THREE.BoxGeometry(0.5, 0.14, 0.5)),
-          secondaryMetalMat
-        );
-        cap.position.y = 0.18 + h + 0.07;
-        pGrp.add(plinth, shaft, cap);
-        sculptureRoot.add(pGrp);
-        animParts.pillars.push(pGrp);
-      });
-
-      const crownRing = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(1.45, 0.032, 16, 100)),
+      boardBack.castShadow = !isSoftwareGl;
+      const boardRim = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(4.14, 2.42, 0.04)),
         accentMetalMat
       );
-      crownRing.rotation.x = Math.PI / 2;
-      crownRing.position.y = 1.25;
-      sculptureRoot.add(crownRing);
-      animParts.ringA = crownRing;
-
-      spec.nodes.forEach((nd, i) => {
-        const angle = -Math.PI / 2 + (i * Math.PI * 2) / spec.nodes.length;
-        const r = 1.48;
-        addNodeBeacon(
-          sculptureRoot,
-          new THREE.Vector3(Math.cos(angle) * r, 1.25 + (i === 0 ? 0.45 : -0.25), Math.sin(angle) * r),
-          nd.iconKey,
-          i
-        );
-      });
-    } else if (spec.threePreset === 'evolution-orbit') {
-      // Dual gyroscopic rings + glowing icosahedron core + orbiting traveler
-      const core = new THREE.Mesh(
-        trackGeo(new THREE.OctahedronGeometry(0.58, 1)),
-        accentMetalMat
+      boardRim.position.z = -0.03;
+      const boardFace = new THREE.Mesh(
+        trackGeo(new THREE.PlaneGeometry(3.92, 2.2)),
+        trackMat(new THREE.MeshBasicMaterial({ map: svgBoardTex }))
       );
-      const wire = new THREE.Mesh(
-        trackGeo(new THREE.IcosahedronGeometry(0.92, 1)),
+      boardFace.position.z = 0.045;
+      const boardGlass = new THREE.Mesh(
+        trackGeo(new THREE.PlaneGeometry(3.96, 2.24)),
         trackMat(
           new THREE.MeshBasicMaterial({
-            color: spec.secondaryHex,
-            wireframe: true,
+            color: 0xffffff,
             transparent: true,
-            opacity: 0.55,
-          })
-        )
-      );
-      const rA = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(1.65, 0.04, 18, 120)),
-        accentMetalMat
-      );
-      rA.rotation.x = Math.PI / 2.4;
-      const rB = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(1.35, 0.028, 16, 100)),
-        secondaryMetalMat
-      );
-      rB.rotation.set(Math.PI / 3, Math.PI / 5, 0);
-
-      const traveler = new THREE.Mesh(
-        trackGeo(new THREE.SphereGeometry(0.14, 24, 24)),
-        brushedMetalMat
-      );
-      const travHalo = new THREE.Sprite(
-        trackMat(
-          new THREE.SpriteMaterial({
-            map: glowTex,
-            blending: THREE.AdditiveBlending,
-            transparent: true,
+            opacity: 0.06,
             depthWrite: false,
           })
         )
       );
-      travHalo.scale.set(0.95, 0.95, 1);
-      traveler.add(travHalo);
+      boardGlass.position.z = 0.07;
 
-      sculptureRoot.add(core, wire, rA, rB, traveler);
-      animParts.innerCore = core;
-      animParts.wireCore = wire;
-      animParts.ringA = rA;
-      animParts.ringB = rB;
-      animParts.traveler = traveler;
-
-      spec.nodes.forEach((nd, i) => {
-        const angle = (i * Math.PI * 2) / spec.nodes.length;
-        addNodeBeacon(
-          sculptureRoot,
-          new THREE.Vector3(Math.cos(angle) * 1.65, Math.sin(angle) * 0.45, Math.sin(angle) * 1.65),
-          nd.iconKey,
-          i
-        );
-      });
-    } else if (spec.threePreset === 'six-principles-carousel') {
-      // 3D carousel ring of volumetric principle medallions + central crystal prism
-      const prism = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(0.35, 0.52, 1.45, 6)),
-        glassMat
-      );
-      prism.position.y = 0.05;
-      const innerCore = new THREE.Mesh(
-        trackGeo(new THREE.OctahedronGeometry(0.34, 0)),
-        accentMetalMat
-      );
-      innerCore.position.y = 0.05;
-      const orbitTrack = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(1.65, 0.025, 12, 100)),
-        brushedMetalMat
-      );
-      orbitTrack.rotation.x = Math.PI / 2;
-      sculptureRoot.add(prism, innerCore, orbitTrack);
-      animParts.innerCore = innerCore;
-      animParts.ringA = orbitTrack;
-
-      const cGrp = new THREE.Group();
-      sculptureRoot.add(cGrp);
-      animParts.carouselGroup = cGrp;
-
-      spec.nodes.forEach((nd, i) => {
-        const angle = (i * Math.PI * 2) / spec.nodes.length;
-        const r = 1.65;
-        const station = addNodeBeacon(
-          cGrp,
-          new THREE.Vector3(Math.sin(angle) * r, 0.15 * Math.cos(i), Math.cos(angle) * r),
-          nd.iconKey,
-          i
-        );
-        const disk = new THREE.Mesh(
-          trackGeo(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 32)),
-          darkObsidianMat
-        );
-        disk.rotation.x = Math.PI / 2;
-        disk.position.z = -0.18;
-        station.add(disk);
-      });
-    } else if (spec.threePreset === 'governance-crown') {
-      // Stepped governance pyramid/temple with pediment roof & pillars
-      const tierCount = 3;
-      for (let tIdx = 0; tIdx < tierCount; tIdx++) {
-        const tGrp = new THREE.Group();
-        const w = 2.6 - tIdx * 0.55;
-        const stepMesh = new THREE.Mesh(
-          trackGeo(new THREE.BoxGeometry(w, 0.26, w * 0.72)),
-          tIdx === 2 ? accentMetalMat : darkObsidianMat
-        );
-        stepMesh.position.y = -1.22 + tIdx * 0.3;
-        stepMesh.castShadow = true;
-        const trim = new THREE.Mesh(
-          trackGeo(new THREE.BoxGeometry(w + 0.04, 0.04, w * 0.72 + 0.04)),
-          brushedMetalMat
-        );
-        trim.position.y = stepMesh.position.y + 0.14;
-        tGrp.add(stepMesh, trim);
-        sculptureRoot.add(tGrp);
-        animParts.tiers.push(tGrp);
-      }
-
-      // Classical governance columns supporting pediment roof
-      const colOffsets = [-0.62, 0, 0.62];
-      colOffsets.forEach((cx) => {
-        const col = new THREE.Mesh(
-          trackGeo(new THREE.CylinderGeometry(0.09, 0.11, 1.15, 20)),
-          brushedMetalMat
-        );
-        col.position.set(cx, 0.15, 0);
-        sculptureRoot.add(col);
-      });
-
-      const roofShape = new THREE.Shape();
-      roofShape.moveTo(-1.05, 0);
-      roofShape.lineTo(1.05, 0);
-      roofShape.lineTo(0, 0.62);
-      roofShape.closePath();
-      const roofGeo = trackGeo(
-        new THREE.ExtrudeGeometry(roofShape, {
-          depth: 0.75,
-          bevelEnabled: true,
-          bevelThickness: 0.04,
-          bevelSize: 0.04,
-          bevelSegments: 2,
-        })
-      );
-      roofGeo.center();
-      const roofMesh = new THREE.Mesh(roofGeo, accentMetalMat);
-      roofMesh.position.set(0, 1.05, 0);
-      roofMesh.castShadow = true;
-      sculptureRoot.add(roofMesh);
-      animParts.innerCore = roofMesh;
-
-      spec.nodes.forEach((nd, i) => {
-        const angle = (i * Math.PI * 2) / spec.nodes.length;
-        addNodeBeacon(
-          sculptureRoot,
-          new THREE.Vector3(Math.cos(angle) * 1.62, 0.35 + (i % 2) * 0.45, Math.sin(angle) * 1.15),
-          nd.iconKey,
-          i
-        );
-      });
-    } else {
-      // 'shield-controls': Multi-layer beveled extruded 3D shield + defensive rings
-      const shieldShape = new THREE.Shape();
-      shieldShape.moveTo(0, 1.25);
-      shieldShape.bezierCurveTo(0.85, 1.05, 1.05, 0.85, 1.05, 0.25);
-      shieldShape.bezierCurveTo(1.05, -0.55, 0.55, -1.05, 0, -1.35);
-      shieldShape.bezierCurveTo(-0.55, -1.05, -1.05, -0.55, -1.05, 0.25);
-      shieldShape.bezierCurveTo(-1.05, 0.85, -0.85, 1.05, 0, 1.25);
-
-      const shieldGeo = trackGeo(
-        new THREE.ExtrudeGeometry(shieldShape, {
-          depth: 0.22,
-          bevelEnabled: true,
-          bevelThickness: 0.06,
-          bevelSize: 0.05,
-          bevelSegments: 3,
-        })
-      );
-      shieldGeo.center();
-
-      const shieldGrp = new THREE.Group();
-      const outerShield = new THREE.Mesh(shieldGeo, accentMetalMat);
-      outerShield.castShadow = true;
-      const innerPlate = new THREE.Mesh(shieldGeo, darkObsidianMat);
-      innerPlate.scale.set(0.72, 0.72, 1.25);
-      innerPlate.position.z = 0.04;
-      const centerEmblem = new THREE.Mesh(
-        trackGeo(new THREE.OctahedronGeometry(0.28, 0)),
-        secondaryMetalMat
-      );
-      centerEmblem.position.z = 0.22;
-
-      const defenseRing = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(1.58, 0.03, 14, 96)),
-        brushedMetalMat
-      );
-      defenseRing.rotation.x = Math.PI / 2.2;
-
-      shieldGrp.add(outerShield, innerPlate, centerEmblem, defenseRing);
-      sculptureRoot.add(shieldGrp);
-      animParts.shieldGroup = shieldGrp;
-      animParts.ringA = defenseRing;
-      animParts.innerCore = centerEmblem;
-
-      spec.nodes.forEach((nd, i) => {
-        const angle = -Math.PI / 4 + (i * Math.PI * 2) / spec.nodes.length;
-        addNodeBeacon(
-          sculptureRoot,
-          new THREE.Vector3(Math.cos(angle) * 1.55, Math.sin(angle) * 0.95, Math.sin(angle) * 0.75),
-          nd.iconKey,
-          i
-        );
-      });
+      boardGroup.add(boardRim, boardBack, boardFace, boardGlass);
+      boardGroup.position.set(1.75, 0.32, -0.35);
+      boardGroup.rotation.y = -0.24;
+      scene.add(boardGroup);
     }
 
-    // Starfield / subtle ambient particles (Points)
-    const particleCount = 180;
+    // Subtle ambient particles
+    const particleCount = 160;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       const r = 6 + Math.random() * 7;
@@ -762,7 +410,7 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
           color: spec.accentHex,
           size: 0.055,
           transparent: true,
-          opacity: 0.55,
+          opacity: isLightStage ? 0.35 : 0.55,
         })
       )
     );
@@ -772,7 +420,6 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
       renderer.compile(scene, camera);
     }
 
-    // Pointer tilt tracking
     let targetMx = 0;
     let targetMy = 0;
     let currentMx = 0;
@@ -790,7 +437,6 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
     containerEl.addEventListener('pointermove', onPointerMove);
     containerEl.addEventListener('pointerleave', onPointerLeave);
 
-    // Resize sync
     const syncSize = () => {
       const w = containerEl.clientWidth;
       const h = containerEl.clientHeight;
@@ -846,79 +492,70 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
         return;
       }
 
-      // Smooth damped pointer parallax
       const dampDt = Math.max(0.008, rawDt);
       currentMx = THREE.MathUtils.damp(currentMx, targetMx, 5, dampDt);
       currentMy = THREE.MathUtils.damp(currentMy, targetMy, 5, dampDt);
 
-      // Camera target based on Scene vs Plaque SVG inspection focus
-      if (focusModeRef.current === 'board') {
+      if (!built.hidePlaque && focusModeRef.current === 'board') {
         _targetCam.set(1.75 + currentMx * 0.45, 0.35 - currentMy * 0.35, 3.65);
         _lookAt.set(1.75, 0.32, -0.35);
       } else {
         _targetCam.set(
-          Math.sin(t * 0.25) * 0.7 + currentMx * 1.15,
-          1.35 - currentMy * 0.55,
-          8.6
+          built.defaultCamPos.x + Math.sin(t * 0.25) * 0.7 + currentMx * 1.15,
+          built.defaultCamPos.y - currentMy * 0.55,
+          built.defaultCamPos.z
         );
-        _lookAt.set(-0.15, 0.12, 0);
+        _lookAt.copy(built.defaultLookAt);
       }
       camera.position.x = THREE.MathUtils.damp(camera.position.x, _targetCam.x, 4.5, dampDt);
       camera.position.y = THREE.MathUtils.damp(camera.position.y, _targetCam.y, 4.5, dampDt);
       camera.position.z = THREE.MathUtils.damp(camera.position.z, _targetCam.z, 4.5, dampDt);
       camera.lookAt(_lookAt);
 
-      // Float & orient the 3D SVG Showcase Plaque
-      boardGroup.position.y = 0.32 + Math.sin(t * 1.1) * 0.08;
-      boardGroup.rotation.y =
-        focusModeRef.current === 'board'
+      if (!built.hidePlaque) {
+        const isBoardFocus = focusModeRef.current === 'board';
+        boardGroup.position.y = 0.32 + Math.sin(t * 1.1) * 0.08;
+        boardGroup.rotation.y = isBoardFocus
           ? THREE.MathUtils.damp(boardGroup.rotation.y, 0, 5, dampDt)
           : -0.22 + Math.sin(t * 0.5) * 0.06;
 
-      // Animate sculpture parts per preset
-      sculptureRoot.rotation.y = Math.sin(t * 0.32) * 0.22;
-      if (animParts.innerCore) {
-        animParts.innerCore.rotation.y = t * 0.65;
-        animParts.innerCore.rotation.x = Math.sin(t * 0.4) * 0.18;
+        built.svgDioramaGroup.position.x = THREE.MathUtils.damp(
+          built.svgDioramaGroup.position.x,
+          isBoardFocus ? 4.8 : 1.86,
+          5,
+          dampDt
+        );
+        built.svgDioramaGroup.position.z = THREE.MathUtils.damp(
+          built.svgDioramaGroup.position.z,
+          isBoardFocus ? -1.8 : 0.24,
+          5,
+          dampDt
+        );
+        built.svgDioramaGroup.position.y = 0.34 + Math.sin(t * 1.1 + 0.6) * 0.08;
+        built.svgDioramaGroup.rotation.y = -0.22 + Math.sin(t * 0.5) * 0.06;
+        const nextScale = THREE.MathUtils.damp(
+          built.svgDioramaGroup.scale.x,
+          isBoardFocus ? 0.42 : 1.0,
+          5,
+          dampDt
+        );
+        built.svgDioramaGroup.scale.setScalar(nextScale);
+      } else {
+        built.svgDioramaGroup.position.y = 0.24 + Math.sin(t * 1.1) * 0.08;
+        built.svgDioramaGroup.rotation.y = -0.26 + Math.sin(t * 0.45) * 0.07;
       }
-      if (animParts.wireCore) {
-        animParts.wireCore.rotation.y = -t * 0.35;
-        animParts.wireCore.rotation.z = t * 0.2;
-      }
-      if (animParts.ringA) {
-        animParts.ringA.rotation.z = t * 0.45;
-      }
-      if (animParts.ringB) {
-        animParts.ringB.rotation.y = t * 0.55;
-      }
-      if (animParts.traveler) {
-        const a = t * 1.35;
-        animParts.traveler.position.set(Math.cos(a) * 1.65, Math.sin(a * 2) * 0.35, Math.sin(a) * 1.65);
-      }
-      if (animParts.carouselGroup) {
-        animParts.carouselGroup.rotation.y = t * 0.42;
-      }
-      if (animParts.shieldGroup) {
-        animParts.shieldGroup.rotation.y = Math.sin(t * 0.8) * 0.28;
-        animParts.shieldGroup.position.y = Math.sin(t * 1.4) * 0.08;
-      }
-      animParts.pillars.forEach((p, idx) => {
-        p.position.y = -1.2 + Math.sin(t * 1.6 + idx * 1.1) * 0.05;
-      });
-      animParts.tiers.forEach((tr, idx) => {
-        tr.position.y = Math.sin(t * 1.3 + idx * 0.8) * 0.03;
-      });
+
+      built.animate(t, rawDt);
       particles.rotation.y = t * 0.04;
 
-      // Project semantic 3D node labels cleanly into DOM overlay
-      nodeAnchors.forEach((anchor, idx) => {
+      built.nodeAnchors.forEach((anchor, idx) => {
         const pulse = 0.5 + 0.5 * Math.sin(t * 2.2 - idx * 1.25);
         anchor.obj.scale.setScalar(0.95 + 0.14 * pulse);
         anchor.halo.material.opacity = 0.25 + 0.55 * pulse;
 
         const labelEl = labelRefs.current[idx];
         if (!labelEl) return;
-        if (focusModeRef.current === 'board') {
+        if (!built.hidePlaque && focusModeRef.current === 'board') {
           labelEl.style.opacity = '0';
           return;
         }
@@ -933,7 +570,7 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
         const px = (_vec3.x * 0.5 + 0.5) * w;
         const py = (-_vec3.y * 0.5 + 0.5) * h;
         labelEl.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, -100%)`;
-        labelEl.style.opacity = (0.72 + 0.28 * pulse).toFixed(2);
+        labelEl.style.opacity = (0.76 + 0.24 * pulse).toFixed(2);
       });
 
       renderer.render(scene, camera);
@@ -967,15 +604,16 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
       envTarget.dispose();
       renderer?.dispose();
     };
-  }, [spec]);
+  }, [spec, isLightStage]);
 
   return (
     <div className="space-y-2.5">
       <div
         ref={containerRef}
-        className={`relative w-full overflow-hidden rounded-xl border border-[#2c2c2c] bg-[#12060a] ${
-          compact ? 'aspect-[16/9] max-h-[290px]' : 'aspect-[16/9] max-h-[440px]'
-        }`}
+        className={`relative w-full overflow-hidden rounded-xl border ${
+          isLightStage ? 'border-slate-300' : 'border-[#2c2c2c]'
+        } ${compact ? 'aspect-[16/9] max-h-[290px]' : 'aspect-[16/9] max-h-[440px]'}`}
+        style={{ backgroundColor: spec.stageBgHex }}
       >
         {webglError ? (
           <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-white p-4 text-center">
@@ -993,11 +631,18 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
             <div ref={mountRef} className="h-full w-full" />
 
             {/* Semantic DOM Title Overlay */}
-            <div className="pointer-events-none absolute top-3 left-3.5 max-w-[72%]">
-              <p className="text-[10px] font-bold tracking-wider text-[#F78CA0] uppercase tabular-nums">
-                Slide {String(spec.slideOrder).padStart(2, '0')} / 25 · Three.js 3D · {spec.itemCode}
+            <div className="pointer-events-none absolute top-3 left-3.5 max-w-[74%]">
+              <p
+                className="text-[10px] font-bold tracking-wider uppercase tabular-nums"
+                style={{ color: isLightStage ? '#be185d' : '#F78CA0' }}
+              >
+                Slide {String(spec.slideOrder).padStart(2, '0')} / 25 · Three.js 3D · {spec.itemCode} · {svgAsset.folder}
               </p>
-              <h5 className="truncate text-sm font-bold text-white drop-shadow sm:text-base">
+              <h5
+                className={`truncate text-sm font-bold sm:text-base ${
+                  isLightStage ? 'text-slate-900' : 'text-white drop-shadow'
+                }`}
+              >
                 {spec.threeTitle}
               </h5>
             </div>
@@ -1010,10 +655,18 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
                   ref={(el) => {
                     labelRefs.current[idx] = el;
                   }}
-                  className="absolute top-0 left-0 rounded-md border border-white/15 bg-[#12060a]/80 px-2 py-0.5 text-center transition-opacity duration-150"
+                  className={`absolute top-0 left-0 rounded-md border px-2 py-0.5 text-center transition-opacity duration-150 ${
+                    isLightStage
+                      ? 'border-slate-300 bg-white/95 shadow-sm'
+                      : 'border-white/15 bg-[#12060a]/85'
+                  }`}
                   style={{ opacity: 0 }}
                 >
-                  <span className="block text-[11px] font-bold whitespace-nowrap text-white">
+                  <span
+                    className={`block text-[11px] font-bold whitespace-nowrap ${
+                      isLightStage ? 'text-slate-900' : 'text-white'
+                    }`}
+                  >
                     {nd.label}
                   </span>
                 </div>
@@ -1022,11 +675,19 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
 
             {/* Compact Bottom Dock Controls */}
             <div className="absolute right-3 bottom-3 left-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#12060a]/90 px-2 py-1">
+              <div
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 ${
+                  isLightStage
+                    ? 'border-slate-300 bg-white/95 shadow-sm'
+                    : 'border-white/15 bg-[#12060a]/90'
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setPlaying((p) => !p)}
-                  className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#ec4899] whitespace-nowrap shrink-0"
+                  className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold transition-colors hover:bg-[#ec4899] hover:text-white whitespace-nowrap shrink-0 ${
+                    isLightStage ? 'text-slate-800' : 'text-white'
+                  }`}
                 >
                   {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                   <span>{playing ? 'Pause' : 'Lecture'}</span>
@@ -1037,21 +698,31 @@ export function CiaThreeStage({ spec, compact = false }: CiaThreeStageProps) {
                     timeRef.current = 0;
                     setPlaying(true);
                   }}
-                  className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold text-[#d4d4d4] transition-colors hover:bg-white/10 hover:text-white whitespace-nowrap shrink-0"
+                  className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    isLightStage
+                      ? 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      : 'text-[#d4d4d4] hover:bg-white/10 hover:text-white'
+                  }`}
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Rejouer</span>
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setFocusMode((m) => (m === 'scene' ? 'board' : 'scene'))}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#12060a]/90 px-2.5 py-1.5 text-[11px] font-semibold text-white transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-              >
-                <Sparkles className="h-3 w-3 text-[#ec4899]" />
-                <span>{focusMode === 'scene' ? 'Zoom plaque SVG' : 'Vue scène 3D'}</span>
-              </button>
+              {spec.slideOrder !== 16 && (
+                <button
+                  type="button"
+                  onClick={() => setFocusMode((m) => (m === 'scene' ? 'board' : 'scene'))}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 ${
+                    isLightStage
+                      ? 'border-slate-300 bg-white/95 text-slate-900 shadow-sm'
+                      : 'border-white/15 bg-[#12060a]/90 text-white'
+                  }`}
+                >
+                  <Sparkles className="h-3 w-3 text-[#ec4899]" />
+                  <span>{focusMode === 'scene' ? 'Zoom plaque SVG' : 'Vue scène 3D'}</span>
+                </button>
+              )}
             </div>
           </>
         )}

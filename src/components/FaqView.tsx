@@ -9,7 +9,6 @@ import {
   HelpCircle,
   Maximize2,
   Search,
-  Terminal,
   X,
 } from 'lucide-react';
 import {
@@ -19,6 +18,7 @@ import {
   getFaqDomainShortTitle,
 } from '../data/faqData';
 import { FaqHeroOverlay } from './FaqHeroOverlay';
+import { PageNavigationTabs } from './PageNavigationTabs';
 
 interface FaqViewProps {
   selectedDomain: number | null;
@@ -26,7 +26,7 @@ interface FaqViewProps {
   slideOpen: boolean;
   onOpenSlide: () => void;
   onCloseSlide: () => void;
-  onOpenAtelier: () => void;
+  onOpenAtelier?: () => void;
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
 }
@@ -44,7 +44,6 @@ export function FaqView({
   slideOpen,
   onOpenSlide,
   onCloseSlide,
-  onOpenAtelier,
   theme = 'light',
   onToggleTheme,
 }: FaqViewProps) {
@@ -244,14 +243,19 @@ export function FaqView({
               <HelpCircle className="h-3.5 w-3.5 text-[#8B0000]" />
               <span>{showMetaDetails ? 'Masquer objectifs' : 'Public & objectifs'}</span>
             </button>
-            <button
-              type="button"
-              onClick={onOpenAtelier}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <Terminal className="h-3.5 w-3.5 text-[#8B0000]" />
-              <span>Tester dans l’Atelier</span>
-            </button>
+            <PageNavigationTabs
+              variant="default"
+              compact
+              alignMenu="right"
+              tabs={[
+                {
+                  id: 'faq',
+                  label: 'Manuel FAQ',
+                  icon: <HelpCircle className="h-3 w-3" />,
+                  active: true,
+                },
+              ]}
+            />
           </div>
         </div>
 
@@ -451,7 +455,6 @@ export function FaqView({
           isOpen={slideOpen}
           selectedDomain={selectedDomain}
           onSelectDomain={onSelectDomain}
-          onOpenAtelier={onOpenAtelier}
           theme={theme}
           onToggleTheme={onToggleTheme}
           onClose={onCloseSlide}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Composant Principal — Carte QCM Interactif CIA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .qcm-card { max-width: 780px; margin: auto; background: #181818; border: 1px solid #2c2c2c; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .qcm-meta { font-family: monospace; font-size: 11px; color: #ec4899; font-weight: 700; letter-spacing: 0.04em; }
+    .qcm-question { font-size: 16px; font-weight: 700; line-height: 1.45; }
+    .choices { display: flex; flex-direction: column; gap: 10px; }
+    .choice { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid #2c2c2c; background: #1e1e1e; font-size: 13px; }
+    .choice.correct { border-color: #10b981; background: rgba(16,185,129,0.12); color: #6ee7b7; }
+    .badge { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-weight: 800; font-size: 12px; background: #262626; color: #f5f5f5; }
+    .choice.correct .badge { background: #10b981; color: #052e16; }
+    .toolbar { display: flex; gap: 10px; }
+    .btn { padding: 8px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; border: 1px solid #2c2c2c; background: #1e1e1e; color: #f5f5f5; }
+    .corrige { border: 1px solid #10b981; background: rgba(16,185,129,0.08); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .corrige h4 { font-size: 13px; color: #10b981; }
+    .corrige p { font-size: 12.5px; color: #d4d4d4; line-height: 1.55; }
+  </style>
+</head>
+<body data-figma-layer="component">
+  <article class="qcm-card" id="comp-carte-qcm-interactif">
+    <div class="qcm-meta">SECTION D · QCM 01 · TRIANGLE DE LA FRAUDE &amp; NORMES 2025</div>
+    <h2 class="qcm-question">Selon le glossaire des Normes internationales d'audit interne 2025, quel élément distingue fondamentalement la fraude d'une simple erreur ?</h2>
+    <div class="choices">
+      <div class="choice"><span class="badge">A</span><span>Le seuil de matérialité financière de l'anomalie</span></div>
+      <div class="choice correct"><span class="badge">B</span><span>Le caractère intentionnel de l'acte de tromperie ou de dissimulation</span></div>
+      <div class="choice"><span class="badge">C</span><span>La qualification pénale préalable par un tribunal</span></div>
+      <div class="choice"><span class="badge">D</span><span>L'implication systématique de plusieurs personnes en collusion</span></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn">Masquer le corrigé</button>
+      <button class="btn">↻ Rejouer</button>
+    </div>
+    <div class="corrige">
+      <h4>Bonne réponse (B) : Le caractère intentionnel de l'acte</h4>
+      <p>L'intention distingue la fraude de l'erreur. La tromperie, la dissimulation ou la falsification en sont les manifestations directes, indépendamment du montant.</p>
+    </div>
+  </article>
+</body>
+</html>

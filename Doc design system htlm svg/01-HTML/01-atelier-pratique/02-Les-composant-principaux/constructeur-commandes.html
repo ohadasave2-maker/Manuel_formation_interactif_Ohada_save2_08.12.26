@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Composant Principal — Constructeur de commandes (AtelierView)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 28px; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; max-width: 1120px; margin: auto; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
+    .card-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .preset-btn { width: 100%; text-align: left; padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 12px; font-weight: 600; margin-bottom: 6px; cursor: pointer; display: flex; justify-content: space-between; }
+    .preset-btn.active { border-color: #8B0000; background: #fff1f2; color: #8B0000; }
+    .rub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 14px; }
+    .rub-chip { padding: 6px 8px; border-radius: 6px; border: 1px solid #e2e8f0; background: #fff; font-size: 11px; font-weight: 600; color: #475569; }
+    .rub-chip.active { border-color: #8B0000; background: #fff1f2; color: #8B0000; }
+    .cmd-pre { background: #0f172a; color: #f1f5f9; border-radius: 10px; padding: 14px; font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.55; margin-top: 10px; }
+    .actions { display: flex; gap: 8px; }
+    .btn-outline { border: 1px solid #8B0000; color: #8B0000; background: #fff; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-solid { border: none; background: #8B0000; color: #fff; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body data-figma-layer="component">
+  <div class="grid">
+    <section class="card" id="comp-presets-list">
+      <div class="card-title"><span>Scénarios (11)</span><button class="btn-outline" style="padding:4px 8px;font-size:11px;">Réinitialiser</button></div>
+      <button class="preset-btn"><span>01 · Cartographie Trésorerie Caisse</span></button>
+      <button class="preset-btn"><span>02 · Programme Inventaire de caisse</span></button>
+      <button class="preset-btn active"><span>03 · Feuille de couverture Caisse</span><span>✓</span></button>
+      <button class="preset-btn"><span>04 · FRAP Rapprochement bancaire</span></button>
+      <button class="preset-btn"><span>07 · Révision Immobilisations DD040</span></button>
+    </section>
+
+    <section class="card" id="comp-command-builder">
+      <div class="card-title">
+        <span>Commande prête pour le Chat E-audit</span>
+        <div class="actions">
+          <button class="btn-outline" id="btn-run-in-chat">Exécuter dans le Chat</button>
+          <button class="btn-solid" id="btn-copy-command">Copier</button>
+        </div>
+      </div>
+      <div class="rub-grid">
+        <span class="rub-chip active">Processus ✓</span>
+        <span class="rub-chip active">Domaine ✓</span>
+        <span class="rub-chip active">Risque ✓</span>
+        <span class="rub-chip active">Criticité ✓</span>
+        <span class="rub-chip">Assertion</span>
+        <span class="rub-chip active">Contrôle audit ✓</span>
+      </div>
+      <pre class="cmd-pre">[Command] = Couverture
+[Processus] = Sécurité trésorerie
+[Modele de test] = no, compte, site, libelle, solde BG, Solde Pv inventaire
+[Nature de test] = Rapprochement
+[CTR X] = 3
+[Demo] = Activate
+[Nb de lignes] = 15</pre>
+    </section>
+  </div>
+</body>
+</html>

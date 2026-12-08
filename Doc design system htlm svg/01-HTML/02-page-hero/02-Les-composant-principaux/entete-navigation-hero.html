@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Composant Principal — Entête &amp; Navigation Hero (Onglets + Navigation + Outils)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #141414; color: #f5f5f5; padding: 28px; }
+    .wrap { max-width: 1120px; margin: auto; display: flex; flex-direction: column; gap: 14px; background: #181818; border: 1px solid #2c2c2c; border-radius: 14px; padding: 18px 22px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .tab-group { display: flex; align-items: center; gap: 4px; background: #141414; border: 1px solid #2c2c2c; border-radius: 9px; padding: 4px; }
+    .tab-btn { border: none; background: transparent; color: #d4d4d4; border-radius: 6px; padding: 6px 11px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .tab-btn.active { background: #ec4899; color: #ffffff; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .badge { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#8B0000,#ec4899); display: grid; place-items: center; color: #fff; font-size: 13px; }
+    .btn { border: 1px solid #2c2c2c; background: #1e1e1e; color: #f5f5f5; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-tools { border-color: rgba(236,72,153,0.5); }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: #ec4899; display: inline-block; }
+    .tabs { display: flex; gap: 8px; max-width: 520px; width: 100%; margin: 0 auto; }
+    .tab { flex: 1; height: 6px; border-radius: 3px; background: #3a3a3a; }
+    .tab.active { background: #f5f5f5; }
+  </style>
+</head>
+<body data-figma-layer="component">
+  <div class="wrap" id="comp-entete-navigation-hero">
+    <div class="row">
+      <div class="tab-group">
+        <button class="tab-btn active" id="tab-presentation">Présentation</button>
+        <button class="tab-btn" id="tab-atelier-live">⊞ Atelier Live</button>
+        <button class="tab-btn" id="tab-atelier-pratique">&gt;_ Atelier pratique</button>
+        <button class="tab-btn" id="tab-navigation">🧭 Navigation ▾</button>
+      </div>
+      <div class="brand"><span class="badge">E</span><span>E-audit Suite</span></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-tools" id="btn-outils">⚙ Outils <span class="dot"></span> ▾</button>
+        <button class="btn" id="btn-fermer">✕ Fermer</button>
+      </div>
+    </div>
+    <div class="tabs"><div class="tab active"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div></div>
+    <div style="text-align:center;font-size:12px;color:#a8a8a8;">Étape 1 sur 5</div>
+  </div>
+</body>
+</html>

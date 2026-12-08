@@ -1,0 +1,1127 @@
+[
+  {
+    "Question": "Selon le Domaine I des Normes internationales d'audit interne, quelle est la finalité première de l'audit interne ?",
+    "Response A": "Garantir l'absence totale d'erreurs dans les états financiers de l'organisation",
+    "Response B": "Renforcer la capacité de l'organisation à créer de la valeur et à œuvrer pour sa protection et sa pérennité",
+    "Response C": "Remplacer la direction générale dans la prise des décisions stratégiques à risque",
+    "Response D": "Assurer le contrôle quotidien des opérations comptables et de trésorerie",
+    "Bonne reponse": "Renforcer la capacité de l'organisation à créer de la valeur et à œuvrer pour sa protection et sa pérennité",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La mission de l'audit interne consiste à renforcer la capacité de l'organisation à créer de la valeur et à la protéger durablement par une assurance, un conseil, un éclairage et une prospective indépendants et objectifs. Pourquoi les autres sont écartées : A : L'audit fournit une assurance raisonnable, jamais une garantie absolue. C : La prise de décision relève de la direction et du Conseil. D : Le contrôle quotidien appartient à la première ligne opérationnelle. Référence liée (Section A – Domaine I, Mission de l'audit interne) : La mission précise que l'audit interne agit en fournissant au Conseil et aux directions des prestations fondées sur les risques."
+  },
+  {
+    "Question": "Parmi les éléments suivants, lequel est une condition essentielle pour que l'audit interne atteigne son efficacité maximale ?",
+    "Response A": "Le responsable de l'audit interne est rattaché hiérarchiquement et fonctionnellement au directeur financier",
+    "Response B": "Les auditeurs internes participent à la validation préalable de tous les paiements fournisseurs",
+    "Response C": "La fonction d'audit interne est indépendante et rend directement compte au Conseil",
+    "Response D": "L'audit interne concentre exclusivement ses travaux sur les missions de conseil",
+    "Bonne reponse": "La fonction d'audit interne est indépendante et rend directement compte au Conseil",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Le Domaine I souligne que l'audit interne est le plus efficace lorsqu'il est indépendant, rend directement compte au Conseil et est mené par des professionnels qualifiés libres de toute influence indue. Pourquoi les autres sont écartées : A : Un rattachement fonctionnel au DAF compromet l'indépendance sur les domaines financiers. B : Valider des paiements constitue une tâche opérationnelle qui altère l'objectivité. D : Les services d'assurance et de conseil doivent rester équilibrés. Référence liée (Section A – Domaine I, Mission de l'audit interne) : L'efficacité repose sur la qualification, le rattachement direct au Conseil et l'objectivité."
+  },
+  {
+    "Question": "Dans le Cadre de référence international des pratiques professionnelles (CRIPP), quel élément possède un caractère obligatoire lorsque le domaine ciblé entre dans le périmètre d'une mission ?",
+    "Response A": "Les Guides pratiques d'audit des technologies de l'information (GTAG)",
+    "Response B": "Les Exigences thématiques",
+    "Response C": "Les Exemples de preuve de la conformité figurant dans les Normes",
+    "Response D": "Les Lignes directrices internationales complémentaires",
+    "Bonne reponse": "Les Exigences thématiques",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le CRIPP distingue les dispositions obligatoires (Normes internationales d'audit interne et Exigences thématiques) et les dispositions complémentaires facultatives (Lignes directrices, Guides pratiques et GTAG). Pourquoi les autres sont écartées : A et D : Les GTAG et Lignes directrices sont facultatifs et fournissent des conseils et bonnes pratiques. C : Les exemples de preuve dans les Normes ne sont ni des exigences impératives ni les seuls moyens de démontrer la conformité. Référence liée (Section A – À propos du CRIPP) : Lorsque l'un des thèmes visés par une Exigence thématique figure dans le périmètre, les auditeurs doivent s'y conformer."
+  },
+  {
+    "Question": "Dans le texte des Normes internationales d'audit interne, quelle est la signification précise du verbe « devrait » (« should ») ?",
+    "Response A": "Une exigence impérative à laquelle aucune dérogation n'est admise",
+    "Response B": "Une pratique optionnelle laissée à la libre appréciation de chaque auditeur junior",
+    "Response C": "Une pratique courante et privilégiée décrite dans les éléments à prendre en compte pour la mise en œuvre",
+    "Response D": "Une règle juridique imposée exclusivement au secteur public",
+    "Bonne reponse": "Une pratique courante et privilégiée décrite dans les éléments à prendre en compte pour la mise en œuvre",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Les Normes utilisent « doit » pour les exigences obligatoires, « devrait » pour les pratiques courantes et privilégiées, et « peut » pour les pratiques optionnelles. Pourquoi les autres sont écartées : A : Une exigence impérative est formulée avec le terme « doit ». B : Les pratiques optionnelles utilisent le terme « peut ». D : Ce vocabulaire s'applique à toutes les organisations, privées comme publiques. Référence liée (Section A – Glossaire, « Devrait ») : Traduction de « should » utilisée pour décrire les pratiques privilégiées, mais non obligatoires."
+  },
+  {
+    "Question": "En fournissant une assurance sur la fiabilité des informations, le respect des lois, la protection des actifs et la culture de l'éthique, à quoi l'audit interne contribue-t-il au-delà de l'organisation elle-même ?",
+    "Response A": "À la suppression de tout audit externe légal",
+    "Response B": "À la garantie de rentabilité des actionnaires",
+    "Response C": "À la prise en charge directe de la conformité réglementaire par les auditeurs",
+    "Response D": "À l'intérêt général et au renforcement de la confiance du grand public",
+    "Bonne reponse": "À l'intérêt général et au renforcement de la confiance du grand public",
+    "Commentaire des reponses": "La bonne réponse est la réponse D. Les Fondamentaux des Normes rappellent que l'audit interne produit des effets au-delà de l'organisation, contribuant à sa stabilité globale, à sa durabilité et à la confiance du grand public. Pourquoi les autres sont écartées : A : L'audit interne ne remplace pas le commissaire aux comptes ou l'auditeur légal. B : Il soutient l'atteinte des objectifs sans garantir la rentabilité. C : La gestion de la conformité reste sous la responsabilité du management. Référence liée (Section A – Fondamentaux, L'audit interne et l'intérêt général) : L'intérêt général englobe le bien-être socio-économique d'une société et des parties prenantes."
+  },
+  {
+    "Question": "Qui confère officiellement son mandat à la fonction d'audit interne dans une entreprise privée ?",
+    "Response A": "Le Conseil, après information et échanges avec le responsable de l'audit interne et la direction générale",
+    "Response B": "Le directeur général seul, par une note de service interne",
+    "Response C": "Le responsable de l'audit interne, de sa propre initiative",
+    "Response D": "Le directeur administratif et financier lors du vote du budget",
+    "Bonne reponse": "Le Conseil, après information et échanges avec le responsable de l'audit interne et la direction générale",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Le mandat définit l'autorité, le rôle et les responsabilités de l'audit interne ; il est conféré et approuvé par le Conseil (via la charte), avec le concours du responsable de l'audit interne et les observations de la direction générale. Pourquoi les autres sont écartées : B et D : La direction générale ou un directeur fonctionnel ne peut pas fixer seule le mandat de l'audit interne. C : Le responsable de l'audit interne propose et éclaire, mais ne s'auto-mandate pas. Référence liée (Section A – Norme 6.1 Mandat d'audit interne) : Le Conseil approuve la charte qui intègre le mandat."
+  },
+  {
+    "Question": "À quelle fréquence minimale le responsable de l'audit interne doit-il officiellement examiner si des changements justifient une mise à jour du mandat d'audit interne ?",
+    "Response A": "Uniquement lors de l'évaluation externe de la qualité tous les cinq ans",
+    "Response B": "Au moins une fois par an",
+    "Response C": "Chaque mois lors du comité de direction",
+    "Response D": "Uniquement lors du recrutement d'un nouvel auditeur junior",
+    "Bonne reponse": "Au moins une fois par an",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Bien que des changements majeurs (acquisition, réorganisation, évolution des Normes ou nouvelles lois) puissent survenir à tout moment, le responsable de l'audit interne devrait prendre officiellement en compte ces évolutions au moins une fois par an. Pourquoi les autres sont écartées : A : Attendre cinq ans laisserait un mandat obsolète face aux risques. C : Une révision mensuelle formelle avec le Conseil est excessive. D : L'arrivée d'un junior ne modifie pas le mandat de la fonction. Référence liée (Section A – Norme 6.1 Mandat d'audit interne) : Les circonstances justifiant un suivi du mandat doivent être examinées périodiquement."
+  },
+  {
+    "Question": "Une direction opérationnelle refuse de communiquer les journaux comptables détaillés et les accès en lecture seule au logiciel de caisse lors d'une mission prévue au plan. Quelle règle est directement enfreinte ?",
+    "Response A": "L'obligation pour l'audit interne de réaliser ses missions sans coût supplémentaire",
+    "Response B": "La responsabilité du management de rédiger lui-même le programme de travail de l'audit",
+    "Response C": "Le droit d'accès illimité de l'audit interne aux données, documents, informations, personnes et biens",
+    "Response D": "Le principe d'externalisation partielle des travaux sensibles",
+    "Bonne reponse": "Le droit d'accès illimité de l'audit interne aux données, documents, informations, personnes et biens",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Le Conseil et la direction générale doivent collaborer pour garantir à l'audit interne un accès libre et illimité à tout ce qui est nécessaire à l'exercice de son mandat. Pourquoi les autres sont écartées : A : Le coût de la mission n'est pas en cause. B : Le programme de travail relève exclusivement des auditeurs internes (Norme 13.6). D : L'externalisation n'est pas liée à un refus d'accès interne. Référence liée (Section A – Norme 6.3 Soutien apporté par le Conseil et la direction générale) : L'accès illimité est une condition indispensable au respect du mandat."
+  },
+  {
+    "Question": "À quelle fréquence minimale le Conseil et le responsable de l'audit interne devraient-ils se réunir à huis clos, sans la présence de la direction générale ?",
+    "Response A": "Une fois tous les cinq ans, à l'occasion de la revue externe",
+    "Response B": "Uniquement lorsqu'une fraude impliquant un dirigeant est prouvée",
+    "Response C": "Au moins une fois par an, et idéalement une fois par trimestre selon les meilleures pratiques",
+    "Response D": "Jamais, car toute réunion doit inclure le directeur général par transparence",
+    "Bonne reponse": "Au moins une fois par an, et idéalement une fois par trimestre selon les meilleures pratiques",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. La Norme 6.3 prévoit que le Conseil rencontre périodiquement le responsable de l'audit interne sans la direction générale, au moins une fois par an et idéalement chaque trimestre. Pourquoi les autres sont écartées : A et B : Attendre 5 ans ou une fraude avérée empêche un dialogue préventif libre. D : Les séances privées protègent l'indépendance pour aborder les sujets sensibles. Référence liée (Section A – Norme 6.3 Soutien apporté par le Conseil et la direction générale) : Le responsable de l'audit informe toutefois la DG de la tenue de la rencontre, sauf sujet l'impliquant."
+  },
+  {
+    "Question": "Dans une institution du secteur public, une loi fixe directement le mandat et la position de l'audit interne et interdit au responsable de l'audit interne de les modifier. Que doit faire ce dernier ?",
+    "Response A": "Déclarer automatiquement l'ensemble de la fonction non conforme à toutes les Normes",
+    "Response B": "Ignorer la loi afin d'appliquer uniquement les dispositions des Normes de l'IIA",
+    "Response C": "Reporter les prescriptions légales dans la charte, procéder à un examen ciblé périodique et documenter les éventuels écarts",
+    "Response D": "Demander au Conseil d'administration d'abroger la loi nationale",
+    "Bonne reponse": "Reporter les prescriptions légales dans la charte, procéder à un examen ciblé périodique et documenter les éventuels écarts",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Dans le secteur public, lorsque la loi fixe le mandat, le responsable de l'audit interne reporte ces dispositions dans la charte, documente toute impossibilité de conformité stricte et applique toutes les autres exigences. Pourquoi les autres sont écartées : A : La Norme 4.1 demande d'appliquer toutes les autres dispositions et de documenter l'écart, sans abandonner les Normes. B et D : La loi s'impose à l'organisation publique. Référence liée (Section A – Norme 6.1 et Application dans le secteur public) : Un examen ciblé périodique permet de rester aligné sur l'esprit des Normes."
+  },
+  {
+    "Question": "Quel est le rôle principal de la direction générale concernant le mandat d'audit interne ?",
+    "Response A": "Approuver seule la charte d'audit interne et fixer les limites de périmètre des missions",
+    "Response B": "Exprimer ses attentes lors des échanges avec le Conseil et promouvoir l'autorité de l'audit interne dans l'organisation",
+    "Response C": "Sélectionner les auditeurs affectés à chaque mission sensible",
+    "Response D": "Réviser les rapports d'audit avant que le responsable de l'audit interne ne les approuve",
+    "Bonne reponse": "Exprimer ses attentes lors des échanges avec le Conseil et promouvoir l'autorité de l'audit interne dans l'organisation",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les conditions indispensables de la Norme 6.1 attribuent à la direction générale le rôle d'exprimer son point de vue et ses attentes, puis de soutenir et promouvoir l'autorité de la fonction en interne. Pourquoi les autres sont écartées : A : L'approbation de la charte appartient au Conseil. C : L'affectation des ressources de mission relève du responsable ou superviseur de l'audit interne. D : La DG ne censure pas les rapports d'audit. Référence liée (Section A – Norme 6.1 Mandat d'audit interne) : Le soutien visible de la direction générale facilite la coopération des audités."
+  },
+  {
+    "Question": "Dans une organisation disposant de plusieurs organes de gouvernance (par exemple un conseil d'administration et un comité d'audit), que désigne le terme « Conseil » dans les Normes ?",
+    "Response A": "Uniquement le comité de direction générale élargi",
+    "Response B": "Le ou les organes habilités à doter la fonction d'audit interne de l'autorité, du rôle et des responsabilités appropriés",
+    "Response C": "Le président des représentants du personnel uniquement",
+    "Response D": "Le cabinet de commissariat aux comptes chargé de certifier les bilans",
+    "Bonne reponse": "Le ou les organes habilités à doter la fonction d'audit interne de l'autorité, du rôle et des responsabilités appropriés",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le Glossaire précise que lorsqu'une organisation compte plusieurs organes de gouvernance, le « Conseil » désigne celui ou ceux investis du pouvoir d'habiliter et de superviser l'audit interne (souvent le comité d'audit). Pourquoi les autres sont écartées : A : La direction générale est distincte du Conseil. C et D : Ni les représentants du personnel ni les auditeurs externes ne sont l'organe de gouvernance interne. Référence liée (Section A – Glossaire, « Conseil ») : En l'absence de tel organe, il désigne la plus haute instance dirigeante."
+  },
+  {
+    "Question": "Parmi les éléments suivants, lequel doit figurer a minima dans toute charte d'audit interne conformément aux Normes ?",
+    "Response A": "Le détail des salaires individuels de chaque membre de l'équipe d'audit interne",
+    "Response B": "La liste nominative des fournisseurs qui seront audités durant les cinq prochaines années",
+    "Response C": "La Mission de l'audit interne, l'engagement à respecter les Normes, le mandat et les rattachements hiérarchiques",
+    "Response D": "Le programme de travail détaillé de toutes les missions de l'exercice en cours",
+    "Bonne reponse": "La Mission de l'audit interne, l'engagement à respecter les Normes, le mandat et les rattachements hiérarchiques",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. La Norme 6.2 impose quatre éléments minimaux : la Mission, l'engagement de conformité aux Normes, le mandat (périmètre, nature des services, responsabilités, soutien attendu de la DG) et le positionnement/rattachements. Pourquoi les autres sont écartées : A : Les salaires sont confidentiels et relèvent des RH. B et D : Le plan annuel et les programmes de travail sont des documents dynamiques distincts de la charte. Référence liée (Section A – Norme 6.2 Charte d'audit interne) : La charte constitue le document officiel fondateur de la fonction."
+  },
+  {
+    "Question": "Avant de soumettre la charte d'audit interne à l'approbation formelle du Conseil, quelle démarche le responsable de l'audit interne doit-il obligatoirement mener ?",
+    "Response A": "La faire valider par les responsables des unités opérationnelles qui seront auditées",
+    "Response B": "Discuter du projet de charte avec le Conseil et la direction générale pour confirmer une compréhension et des attentes partagées",
+    "Response C": "La publier sur le site internet commercial de l'entreprise",
+    "Response D": "Demander au commissaire aux comptes de la cosigner",
+    "Bonne reponse": "Discuter du projet de charte avec le Conseil et la direction générale pour confirmer une compréhension et des attentes partagées",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 6.2 exige que le responsable de l'audit interne discute du projet de charte avec le Conseil et la direction générale afin qu'elle reflète précisément leurs attentes. Pourquoi les autres sont écartées : A : Les responsables audités ne négocient pas la charte. C et D : Ni la publication externe ni la cosignature du CAC ne sont exigées. Référence liée (Section A – Norme 6.2 Charte d'audit interne) : La concertation préalable assure l'adhésion au mandat avant l'approbation finale par le Conseil."
+  },
+  {
+    "Question": "Pourquoi le responsable de l'audit interne doit-il adapter les modèles standards de charte d'audit interne disponibles sur le marché ?",
+    "Response A": "Pour éviter d'avoir à solliciter l'approbation du Conseil",
+    "Response B": "Pour refléter les spécificités de l'organisation influant sur le mandat, le périmètre, les rattachements et les services",
+    "Response C": "Pour supprimer l'engagement de conformité aux Normes internationales",
+    "Response D": "Pour réduire le périmètre d'intervention aux seules opérations de caisse",
+    "Bonne reponse": "Pour refléter les spécificités de l'organisation influant sur le mandat, le périmètre, les rattachements et les services",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La mise en œuvre de la Norme 6.2 précise que même s'il existe des modèles, la charte doit être adaptée à la taille, à la structure, au secteur réglementaire et aux attentes propres de l'organisation. Pourquoi les autres sont écartées : A : L'approbation du Conseil reste obligatoire. C : L'engagement aux Normes est obligatoire. D : Restreindre arbitrairement le périmètre affaiblit la fonction. Référence liée (Section A – Norme 6.2 Charte d'audit interne) : La charte précise aussi les processus de GRH, de budget et d'évaluation liés au rattachement."
+  },
+  {
+    "Question": "Que doit inclure la charte d'audit interne lorsque le responsable de l'audit interne se voit confier durablement des responsabilités en dehors du champ de l'audit interne ?",
+    "Response A": "Une clause dispensant ces activités de tout contrôle pendant cinq ans",
+    "Response B": "Le détail, la nature de ces responsabilités hors audit et les mesures de protection associées pour préserver l'indépendance",
+    "Response C": "L'interdiction pour le Conseil d'examiner ces responsabilités supplémentaires",
+    "Response D": "Une délégation totale de la rédaction de la charte au directeur opérationnel concerné",
+    "Bonne reponse": "Le détail, la nature de ces responsabilités hors audit et les mesures de protection associées pour préserver l'indépendance",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Selon la Norme 7.1, si le responsable de l'audit interne assume des fonctions hors audit (ex. conformité ou gestion des risques), la charte doit en détailler la nature, la durée et les garanties mises en place. Pourquoi les autres sont écartées : A : Ces domaines doivent au contraire être couverts par une assurance compensatoire indépendante. C et D : Le Conseil approuve ces rôles et les mesures de protection. Référence liée (Section A – Norme 7.1 et Norme 6.2) : La transparence dans la charte encadre les atteintes potentielles à l'indépendance."
+  },
+  {
+    "Question": "Dans quel cas précis le Conseil et le responsable de l'audit interne devraient-ils réexaminer la charte d'audit interne sans attendre la revue périodique habituelle ?",
+    "Response A": "Lorsqu'un fournisseur change d'adresse postale",
+    "Response B": "Lors d'une acquisition importante, d'une refonte stratégique majeure ou de l'arrivée d'un nouveau responsable de l'audit interne",
+    "Response C": "À la fin de chaque mission d'inventaire de caisse mensuel",
+    "Response D": "Lorsque deux auditeurs juniors partent en congé annuel",
+    "Bonne reponse": "Lors d'une acquisition importante, d'une refonte stratégique majeure ou de l'arrivée d'un nouveau responsable de l'audit interne",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 6.2 et la Norme 6.1 citent notamment le recrutement d'un nouveau responsable de l'audit, une acquisition ou restructuration majeure, des changements importants de gouvernance ou de profil de risque. Pourquoi les autres sont écartées : A, C et D : Ce sont des événements courants de gestion qui n'affectent ni l'autorité ni le mandat de la fonction. Référence liée (Section A – Norme 6.2 Charte d'audit interne) : La charte doit toujours rester alignée avec la réalité de l'organisation."
+  },
+  {
+    "Question": "Quelle différence essentielle distingue une mission d'assurance d'une mission de conseil réalisée par l'audit interne ?",
+    "Response A": "Les missions de conseil ne sont pas soumises aux exigences d'objectivité",
+    "Response B": "Dans une mission d'assurance, l'auditeur fixe principalement les objectifs et le périmètre pour fournir une évaluation indépendante ; en conseil, ils sont convenus avec le demandeur",
+    "Response C": "Les missions d'assurance impliquent que l'auditeur rédige et signe les procédures à la place du management",
+    "Response D": "Les missions de conseil exigent toujours un rapport public transmis aux régulateurs externes",
+    "Bonne reponse": "Dans une mission d'assurance, l'auditeur fixe principalement les objectifs et le périmètre pour fournir une évaluation indépendante ; en conseil, ils sont convenus avec le demandeur",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. En assurance (relation tripartite : audité, auditeur, utilisateur/Conseil), l'audit interne fixe ses objectifs et évalue les écarts par rapport à des critères. En conseil (relation bipartite : auditeur et demandeur), la nature et le périmètre font l'objet d'un accord sans assumer de responsabilité de gestion. Pourquoi les autres sont écartées : A : L'objectivité s'applique à tous les services. C : L'auditeur ne prend jamais de responsabilité managériale. D : La diffusion dépend de la mission et de l'accord. Référence liée (Section A – Glossaire & Norme 13.3) : Les deux types de services relèvent pleinement des Normes."
+  },
+  {
+    "Question": "Un directeur des achats sollicite l'audit interne pour animer un atelier afin d'aider son équipe à identifier les risques d'un futur logiciel de commande et à réfléchir aux contrôles adaptés. Comment qualifier cette intervention ?",
+    "Response A": "Un service d'assurance portant sur la conformité réglementaire",
+    "Response B": "Une mission interdite car l'audit interne ne peut jamais intervenir avant la mise en production",
+    "Response C": "Un service de conseil (consulting)",
+    "Response D": "Une délégation de maîtrise d'ouvrage transférant la responsabilité du logiciel à l'audit interne",
+    "Bonne reponse": "Un service de conseil (consulting)",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Le Glossaire cite expressément « des conseils portant sur la conception et la mise en œuvre de nouveaux processus, systèmes et produits » et « l'animation d'ateliers d'échanges au sujet des risques et des dispositifs de maîtrise » comme exemples de services de conseil. Pourquoi les autres sont écartées : A : Il n'y a pas d'évaluation indépendante sur un processus existant en vue de délivrer une assurance. B : Ce conseil préventif est autorisé s'il n'y a pas de prise de responsabilité de gestion. D : La direction garde la responsabilité des choix finaux. Référence liée (Section A – Glossaire, « Services de conseil ») : L'auditeur conseille et facilite sans décider à la place du management."
+  },
+  {
+    "Question": "Parmi les missions suivantes, laquelle relève typiquement d'un service d'assurance ?",
+    "Response A": "Dispenser une formation aux chefs d'agence sur le nouveau manuel de caisse",
+    "Response B": "Évaluer de manière objective l'efficacité des contrôles de rapprochement bancaire sur un exercice écoulé afin de conclure sur leur fiabilité",
+    "Response C": "Animer une session de brainstorming sur la stratégie commerciale de l'année suivante",
+    "Response D": "Rédiger le projet initial de politique de remboursement des frais de déplacement pour le service RH",
+    "Bonne reponse": "Évaluer de manière objective l'efficacité des contrôles de rapprochement bancaire sur un exercice écoulé afin de conclure sur leur fiabilité",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les services d'assurance consistent en une évaluation objective d'éléments probants pour formuler une conclusion indépendante sur la gouvernance, la gestion des risques ou le contrôle (audits financiers, de conformité, opérationnels ou IT). Pourquoi les autres sont écartées : A, C et D : Formation, animation d'ateliers et accompagnement à la conception de politiques relèvent des services de conseil. Référence liée (Section A – Glossaire, « Services d'assurance ») : L'assurance peut être limitée ou raisonnable selon l'étendue des procédures."
+  },
+  {
+    "Question": "Un auditeur interne participe à une mission de conseil visant à améliorer le dispositif de contrôle des stocks. Quelle limite ne doit-il jamais franchir pendant cette mission ?",
+    "Response A": "Analyser les données historiques de pertes de stocks",
+    "Response B": "Proposer plusieurs options d'amélioration possibles à la direction",
+    "Response C": "Prendre des décisions opérationnelles ou assumer la responsabilité de la mise en œuvre des nouveaux contrôles",
+    "Response D": "Consigner les travaux effectués dans des documents de travail",
+    "Bonne reponse": "Prendre des décisions opérationnelles ou assumer la responsabilité de la mise en œuvre des nouveaux contrôles",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Le Domaine V et la Norme 7.1 rappellent que dans les missions de conseil, l'auditeur interne ne doit endosser aucune responsabilité de gestion ou d'encadrement. Pourquoi les autres sont écartées : A, B et D : Analyser des données, formuler des options et documenter les travaux font partie de la démarche normale et rigoureuse du conseil. Référence liée (Section A – Domaine V, p. 98) : Le management choisit et met en œuvre la solution retenue."
+  },
+  {
+    "Question": "L'équipe d'audit interne a réalisé l'an dernier une mission de conseil pour aider à structurer un nouveau processus de facturation. Aujourd'hui, le comité d'audit demande un audit d'assurance sur ce même processus. Que doit faire le responsable de l'audit interne ?",
+    "Response A": "Refuser catégoriquement la mission car tout conseil interdit à vie d'auditer le processus",
+    "Response B": "Vérifier que le conseil fourni n'altère pas l'objectivité et affecter si possible des auditeurs n'ayant pas pris part à la mission de conseil",
+    "Response C": "Affecter exactement les mêmes auditeurs pour gagner du temps de prise de connaissance",
+    "Response D": "Demander au directeur commercial de signer la conclusion d'assurance",
+    "Bonne reponse": "Vérifier que le conseil fourni n'altère pas l'objectivité et affecter si possible des auditeurs n'ayant pas pris part à la mission de conseil",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Selon la Norme 2.2, lorsque l'audit interne réalise une mission d'assurance là où il a précédemment fourni du conseil, le responsable doit vérifier que le conseil n'altère pas l'objectivité et allouer les ressources de façon à préserver l'objectivité individuelle. Pourquoi les autres sont écartées : A : Ce n'est pas interdit à vie si l'objectivité est gérée. C : Réaffecter les mêmes auditeurs crée un fort biais d'auto-évaluation. D : Le management ne signe pas la conclusion de l'audit. Référence liée (Section A – Norme 2.2 Garantir l'objectivité) : La gestion des ressources permet d'éviter qu'un auditeur évalue son propre travail."
+  },
+  {
+    "Question": "Lorsqu'une organisation recourt à un service de conseil en investigation de fraude demandé par la direction générale, quel aspect doit être défini préalablement ?",
+    "Response A": "La garantie que l'auditeur pourra prononcer des sanctions disciplinaires contre les suspects",
+    "Response B": "L'accord avec les parties prenantes concernées sur la nature, le périmètre d'intervention et les livrables attendus",
+    "Response C": "La suppression de toute obligation de confidentialité envers les tiers",
+    "Response D": "Le transfert automatique de la mission au directeur comptable",
+    "Bonne reponse": "L'accord avec les parties prenantes concernées sur la nature, le périmètre d'intervention et les livrables attendus",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La nature et le périmètre des prestations de conseil (dont les investigations et les ateliers) font l'objet d'un accord avec les parties prenantes concernées, et l'évaluation formelle des risques ou critères peut être adaptée selon cet accord. Pourquoi les autres sont écartées : A : Les sanctions disciplinaires relèvent de la direction et des RH. C : La confidentialité reste impérative (Principe 5). D : Le directeur comptable n'a pas vocation à mener une investigation indépendante. Référence liée (Section A – Glossaire & Normes 13.2, 13.4) : L'accord initial cadre clairement l'étendue des travaux de conseil."
+  },
+  {
+    "Question": "Un auditeur interne réalise une mission d'assurance opérationnelle sur la gestion des tournées de livraison d'une usine. Quelle est l'orientation principale de ce type d'audit ?",
+    "Response A": "Vérifier uniquement le calcul arithmétique des déclarations fiscales annuelles",
+    "Response B": "Évaluer l'efficacité, l'efficience et l'économie des opérations au regard des objectifs de l'activité",
+    "Response C": "Rédiger les bons de commande des camions de livraison",
+    "Response D": "Certifier les comptes consolidés auprès des marchés financiers",
+    "Bonne reponse": "Évaluer l'efficacité, l'efficience et l'économie des opérations au regard des objectifs de l'activité",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Un audit opérationnel ou de performance examine comment une activité atteint ses objectifs en utilisant ses ressources de façon efficace (résultats), efficiente (rapport coût/résultat) et économe. Pourquoi les autres sont écartées : A : Cela relève d'un audit fiscal ou de conformité. C : C'est une tâche opérationnelle. D : La certification légale des comptes relève de l'auditeur externe. Référence liée (Section A – Glossaire, « Services d'assurance » & Norme 9.1) : Les audits opérationnels visent la performance des processus."
+  },
+  {
+    "Question": "Dans le cadre d'un audit d'assurance sur la cybersécurité et les accès informatiques, quel document du CRIPP vient soutenir l'auditeur sur les risques IT spécifiques ?",
+    "Response A": "Uniquement le manuel de procédures de caisse de l'entreprise",
+    "Response B": "Les Guides pratiques d'audit des technologies de l'information (GTAG)",
+    "Response C": "Le registre des assemblées générales d'actionnaires",
+    "Response D": "Les factures d'achat de fournitures de bureau",
+    "Bonne reponse": "Les Guides pratiques d'audit des technologies de l'information (GTAG)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les GTAG (Global Technology Audit Guides), qui font partie des Lignes directrices internationales du CRIPP, fournissent aux auditeurs les connaissances pratiques pour conduire des missions sur les risques IT et de sécurité de l'information. Pourquoi les autres sont écartées : A, C et D : Ces documents internes n'offrent pas de référentiel méthodologique en cybersécurité. Référence liée (Section A – À propos du CRIPP, p. 6) : Les GTAG complètent les Normes et les éventuelles Exigences thématiques applicables."
+  },
+  {
+    "Question": "Quelle affirmation décrit le mieux la notion d'assurance « raisonnable » fournie par une mission d'audit interne ?",
+    "Response A": "L'auditeur certifie à 100 % qu'aucune anomalie ni fraude n'existe dans le processus examiné",
+    "Response B": "L'auditeur s'appuie sur des tests adaptés et un jugement professionnel pour atteindre un degré élevé mais non absolu de confiance",
+    "Response C": "L'auditeur ne collecte aucune preuve écrite et se fie uniquement aux déclarations verbales",
+    "Response D": "L'auditeur engage sa responsabilité financière personnelle en cas de perte ultérieure",
+    "Bonne reponse": "L'auditeur s'appuie sur des tests adaptés et un jugement professionnel pour atteindre un degré élevé mais non absolu de confiance",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. En raison des limites inhérentes au contrôle interne (erreur humaine, collusion, échantillonnage, coût/bénéfice), l'audit interne procure une assurance raisonnable ou limitée, mais jamais absolue. Pourquoi les autres sont écartées : A et D : Une garantie absolue est impossible et contraire à la Norme 4.2. C : Les travaux exigent des éléments probants fiables et suffisants (Norme 14.1). Référence liée (Section A – Glossaire, « Services d'assurance » & Norme 4.2) : La conscience professionnelle n'exige pas l'infaillibilité."
+  },
+  {
+    "Question": "Dans une entreprise, le responsable de l'audit interne rend compte fonctionnellement au comité d'audit (Conseil) et hiérarchiquement (administrativement) au directeur financier. Quel risque majeur ce rattachement administratif crée-t-il selon les Normes ?",
+    "Response A": "Aucun risque, car le directeur financier maîtrise mieux les chiffres que le directeur général",
+    "Response B": "Une atteinte potentielle à l'indépendance lorsque l'audit porte sur la trésorerie ou la comptabilité qui relèvent du directeur financier",
+    "Response C": "L'impossibilité pour l'audit interne d'utiliser un logiciel de gestion d'audit",
+    "Response D": "L'obligation de confier l'audit des ressources humaines au commissaire aux comptes",
+    "Bonne reponse": "Une atteinte potentielle à l'indépendance lorsque l'audit porte sur la trésorerie ou la comptabilité qui relèvent du directeur financier",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 7.1 donne précisément cet exemple : un responsable de l'audit interne rattaché hiérarchiquement à un cadre autre que le directeur général (comme le DAF) voit son indépendance menacée s'il audite la trésorerie qui relève également du DAF. Pourquoi les autres sont écartées : A : La compétence technique du DAF ne supprime pas le lien hiérarchique compromettant. C et D : Ces conséquences sont sans fondement. Référence liée (Section A – Norme 7.1 Indépendance au sein de l'organisation, p. 49) : La pratique de référence rattache hiérarchiquement le RAI au directeur général."
+  },
+  {
+    "Question": "À quelle fréquence le responsable de l'audit interne doit-il confirmer formellement au Conseil l'indépendance de la fonction d'audit interne ?",
+    "Response A": "Tous les cinq ans lors de l'évaluation externe de la qualité",
+    "Response B": "Au moins une fois par an",
+    "Response C": "Uniquement lors de sa prise de fonction initiale",
+    "Response D": "Tous les dix ans ou lors d'une fusion",
+    "Bonne reponse": "Au moins une fois par an",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 7.1 impose au responsable de l'audit interne de confirmer au Conseil, au moins une fois par an, l'indépendance de la fonction et de lui signaler tout incident ayant pu y porter atteinte ainsi que les mesures de protection prises. Pourquoi les autres sont écartées : A, C et D : Des échéances aussi espacées ne permettent pas au Conseil d'exercer une surveillance continue de l'indépendance. Référence liée (Section A – Norme 7.1 Indépendance au sein de l'organisation) : Cette confirmation annuelle est une exigence impérative (« doit »)."
+  },
+  {
+    "Question": "En raison d'une urgence réglementaire, le Conseil demande temporairement au responsable de l'audit interne de superviser la fonction conformité pendant six mois. Quelle règle s'applique aux missions d'assurance sur cette fonction conformité ?",
+    "Response A": "L'équipe d'audit interne peut auditer librement la conformité dès le lendemain du transfert",
+    "Response B": "Un tiers indépendant doit réaliser ou superviser les missions d'assurance durant le mandat provisoire et pendant les 12 mois suivant la fin du mandat",
+    "Response C": "La fonction conformité est dispensée de tout audit pendant les trois années suivantes",
+    "Response D": "Seul le responsable de l'audit interne doit rédiger le rapport d'assurance sur ses propres travaux",
+    "Bonne reponse": "Un tiers indépendant doit réaliser ou superviser les missions d'assurance durant le mandat provisoire et pendant les 12 mois suivant la fin du mandat",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 7.1 exige que lorsqu'un responsable de l'audit interne exerce à titre provisoire des responsabilités hors audit, un tiers indépendant réalise les missions d'assurance pendant le mandat provisoire et les 12 mois qui suivent, avec un plan de transfert au management. Pourquoi les autres sont écartées : A et D : Auditer sa propre gestion provisoire viole l'indépendance. C : Exclure un domaine à risque est inacceptable. Référence liée (Section A – Norme 7.1 Indépendance au sein de l'organisation) : L'auditeur doit même juger si le risque d'apparence perdure au-delà de 12 mois."
+  },
+  {
+    "Question": "Lors de la préparation du budget annuel, la direction générale réduit de 45 % le budget de l'audit interne, l'empêchant de couvrir les principaux risques du plan d'audit. Quelle est la responsabilité du responsable de l'audit interne ?",
+    "Response A": "Accepter en silence la coupe budgétaire et réduire secrètement la qualité des tests",
+    "Response B": "Déterminer les conséquences sur le mandat et le plan, en informer le Conseil et proposer une stratégie pour pallier les lacunes",
+    "Response C": "Facturer ses heures d'audit directement aux directions auditées sans accord",
+    "Response D": "Transférer la totalité du plan d'audit au service comptable",
+    "Bonne reponse": "Déterminer les conséquences sur le mandat et le plan, en informer le Conseil et proposer une stratégie pour pallier les lacunes",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Selon les Normes 8.2 et 10.1, des restrictions budgétaires empêchant d'exécuter le plan constituent une entrave ; le responsable de l'audit interne doit alerter sans délai le Conseil (et la DG) des impacts et proposer des solutions. Pourquoi les autres sont écartées : A : Baisser la qualité sans alerter viole les Normes. C et D : Ces options ne sont ni conformes ni indépendantes. Référence liée (Section A – Norme 8.2 Ressources & Norme 7.1) : Le Conseil se concerte avec la DG pour garantir des ressources suffisantes."
+  },
+  {
+    "Question": "Dans une organisation, qui doit autoriser la nomination et la révocation du responsable de l'audit interne afin de garantir l'indépendance de la fonction ?",
+    "Response A": "Le directeur des ressources humaines seul",
+    "Response B": "Le Conseil, après avis ou concertation avec la direction générale",
+    "Response C": "Le directeur financier uniquement",
+    "Response D": "Les auditeurs internes seniors par vote interne",
+    "Bonne reponse": "Le Conseil, après avis ou concertation avec la direction générale",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les Normes 7.1 et 7.2 précisent parmi les conditions indispensables que le Conseil doit autoriser la nomination et la révocation du responsable de l'audit interne et participer au processus de recrutement en concertation avec la direction générale. Pourquoi les autres sont écartées : A et C : Si un dirigeant seul pouvait révoquer le RAI, celui-ci subirait des pressions inacceptables. D : Le personnel d'audit ne nomme pas son directeur. Référence liée (Section A – Normes 7.1 et 7.2) : Le Conseil sollicite le point de vue de la DG tout en gardant l'autorité de décision."
+  },
+  {
+    "Question": "À l'issue d'une mission sur les achats, la direction générale demande au responsable de l'audit interne de retirer un constat majeur relatif à des contrats attribués sans appel d'offres. Quelle doit être la réaction du responsable de l'audit interne ?",
+    "Response A": "Supprimer le constat pour préserver une relation harmonieuse avec la direction générale",
+    "Response B": "Maintenir le constat s'il est fondé sur des éléments probants et, en cas de désaccord persistant compromettant l'exercice des responsabilités, en référer au Conseil",
+    "Response C": "Publier immédiatement le rapport provisoire dans la presse locale",
+    "Response D": "Remplacer le constat par une simple remarque orale non documentée",
+    "Bonne reponse": "Maintenir le constat s'il est fondé sur des éléments probants et, en cas de désaccord persistant compromettant l'exercice des responsabilités, en référer au Conseil",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les pressions visant à modifier ou supprimer des constats étayés sont une atteinte directe à l'indépendance (Norme 7.1). Selon la Norme 8.1 et la Norme 13.1, l'auditeur cherche d'abord le dialogue, ne modifie pas ses conclusions sans motif valable et saisit le Conseil si le blocage persiste. Pourquoi les autres sont écartées : A et D : Céder à la pression viole l'intégrité (Norme 1.1) et l'indépendance. C : La divulgation publique non autorisée viole la confidentialité. Référence liée (Section A – Normes 7.1, 8.1 et 13.1) : Le rattachement au Conseil protège contre toute ingérence."
+  },
+  {
+    "Question": "Si le Conseil et la direction générale décident d'écarter l'une des « conditions indispensables » du Domaine III, et que le responsable de l'audit interne partage cet avis parce que d'autres mesures permettent d'atteindre le même résultat, que doit-il faire ?",
+    "Response A": "Ne rien écrire afin de ne pas attirer l'attention d'un évaluateur externe",
+    "Response B": "Consigner les raisons pour lesquelles la condition a été jugée non nécessaire ainsi que les options compensatoires envisagées",
+    "Response C": "Démissionner immédiatement car aucune adaptation n'est permise",
+    "Response D": "Supprimer le Domaine III de la charte d'audit interne",
+    "Bonne reponse": "Consigner les raisons pour lesquelles la condition a été jugée non nécessaire ainsi que les options compensatoires envisagées",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. L'introduction du Domaine III prévoit qu'en cas d'accord sur le caractère non nécessaire d'une condition indispensable, le RAI doit consigner les motifs et les solutions compensatoires mises en place. Si en revanche il est en désaccord avec ce refus, il peut conclure à la non-conformité et consigner les motifs pour l'évaluateur externe. Pourquoi les autres sont écartées : A et D : L'absence de traçabilité compromet l'évaluation qualité. C : Des options alternatives peuvent parfois produire les mêmes résultats. Référence liée (Section A – Domaine III, Désaccord sur les conditions indispensables, p. 39) : La documentation garantit la transparence vis-à-vis du Conseil et des évaluateurs."
+  },
+  {
+    "Question": "Quelle est la fréquence maximale autorisée entre deux évaluations externes de la qualité d'une fonction d'audit interne selon la Norme 8.4 ?",
+    "Response A": "Au moins une fois par an",
+    "Response B": "Au moins une fois tous les trois ans",
+    "Response C": "Au moins une fois tous les cinq ans",
+    "Response D": "Uniquement lors de la création du service",
+    "Bonne reponse": "Au moins une fois tous les cinq ans",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Le programme d'assurance et d'amélioration de la qualité (PAAQ) combine des évaluations internes (surveillance continue et auto-évaluations périodiques annuelles) et une évaluation externe réalisée au moins tous les cinq ans. Pourquoi les autres sont écartées : A : L'évaluation interne est communiquée au moins annuellement, pas l'externe. B : Trois ans peut être choisi volontairement, mais le plafond normatif est de cinq ans. D : Une évaluation unique est insuffisante. Référence liée (Section A – Norme 8.4 Évaluation externe de la qualité) : Le Conseil et le RAI peuvent décider d'accroître la fréquence en cas de changement majeur."
+  },
+  {
+    "Question": "Deux entreprises du même secteur décident de faire évaluer leur fonction d'audit interne mutuellement l'une par l'autre (évaluation croisée à deux). Cette démarche est-elle conforme aux exigences d'indépendance de l'évaluation externe de la qualité ?",
+    "Response A": "Oui, dès lors qu'elles appartiennent à des groupes juridiques distincts",
+    "Response B": "Non, car les évaluations réciproques par des pairs entre deux organisations ne sont pas considérées comme indépendantes",
+    "Response C": "Oui, à condition que les deux directeurs d'audit se connaissent depuis plus de dix ans",
+    "Response D": "Oui, car la Norme 8.4 n'exige aucune indépendance pour les pairs",
+    "Bonne reponse": "Non, car les évaluations réciproques par des pairs entre deux organisations ne sont pas considérées comme indépendantes",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 8.4 précise explicitement que les évaluations réciproques entre deux organisations ne sont pas indépendantes (risque de complaisance mutuelle). En revanche, un dispositif impliquant au moins trois pairs peut être considéré comme indépendant. Pourquoi les autres sont écartées : A, C et D : Ces affirmations contredisent les critères d'indépendance de la Norme 8.4, qui impose également qu'au moins un évaluateur détienne un titre CIA valide. Référence liée (Section A – Norme 8.4 Évaluation externe de la qualité, p. 60) : Au moins trois organisations paires sont requises dans un programme par les pairs."
+  },
+  {
+    "Question": "Lors de la sélection d'une équipe d'évaluation externe de la qualité, quelle qualification obligatoire la Norme 8.4 impose-t-elle au sein de l'équipe ?",
+    "Response A": "Tous les membres doivent être d'anciens commissaires aux comptes de l'entité",
+    "Response B": "Au moins une personne de l'équipe doit détenir un titre d'Auditeur interne certifié (CIA®) en cours de validité",
+    "Response C": "L'équipe doit être composée exclusivement de cadres internes issus de la direction financière",
+    "Response D": "Aucun diplôme ni certification n'est requis si l'évaluateur connaît le secteur",
+    "Bonne reponse": "Au moins une personne de l'équipe doit détenir un titre d'Auditeur interne certifié (CIA®) en cours de validité",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 8.4 exige expressément qu'au moins un membre de l'équipe d'évaluation externe qualifiée et indépendante détienne un titre CIA en cours de validité. Pourquoi les autres sont écartées : A : L'audit externe financier compromettrait l'indépendance de l'évaluateur (p. 60). C : Les collaborateurs d'autres fonctions internes ne sont pas indépendants. D : La certification CIA valide d'au moins un membre est impérative. Référence liée (Section A – Norme 8.4 Évaluation externe de la qualité, p. 58) : L'évaluateur soumet directement ses résultats complets au Conseil."
+  },
+  {
+    "Question": "Quelle situation compromet l'indépendance de la fonction d'audit interne lorsque le responsable de l'audit interne démissionne et que l'organisation tarde à nommer son successeur ?",
+    "Response A": "Le Conseil désigne un remplaçant qualifié à titre provisoire",
+    "Response B": "La fonction d'audit interne est rattachée directement au comité d'audit pendant la transition",
+    "Response C": "Un chef de service opérationnel assure l'intérim tout en continuant à valider les opérations auditées sans mesure de protection",
+    "Response D": "Les auditeurs seniors poursuivent les missions approuvées dans le plan annuel",
+    "Bonne reponse": "Un chef de service opérationnel assure l'intérim tout en continuant à valider les opérations auditées sans mesure de protection",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Si le poste devient vacant, le Conseil devrait désigner un ou plusieurs remplaçants provisoires qualifiés et indépendants. Confier l'intérim à un responsable opérationnel sans garanties ni supervision indépendante crée un conflit majeur. Pourquoi les autres sont écartées : A, B et D : Ces pratiques préservent la continuité et la gouvernance de la fonction. Référence liée (Section A – Domaine III, p. 39 & Norme 7.1) : L'absence d'ingérence opérationnelle est fondamentale à tout moment."
+  },
+  {
+    "Question": "Dans le Modèle des Trois Lignes de l'IIA, quel acteur constitue la première ligne ?",
+    "Response A": "Le comité d'audit du conseil d'administration",
+    "Response B": "Le management opérationnel qui possède et gère directement les risques et les contrôles au quotidien",
+    "Response C": "La fonction d'audit interne",
+    "Response D": "L'autorité de régulation externe du secteur bancaire",
+    "Bonne reponse": "Le management opérationnel qui possède et gère directement les risques et les contrôles au quotidien",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La première ligne regroupe les directions et collaborateurs opérationnels qui fournissent les produits/services aux clients et gèrent les risques et contrôles dans leurs processus courants. Pourquoi les autres sont écartées : A : Le Conseil/comité d'audit est l'organe de gouvernance. C : L'audit interne constitue la troisième ligne. D : Les régulateurs sont des prestataires ou parties prenantes externes. Référence liée (Section A – Modèle des Trois Lignes IIA & Norme 9.1) : La clarté des rôles évite les cumuls incompatibles."
+  },
+  {
+    "Question": "Quel est le rôle caractéristique de la deuxième ligne dans le Modèle des Trois Lignes de l'IIA ?",
+    "Response A": "Fournir une assurance indépendante directe au Conseil sur l'ensemble de la gouvernance",
+    "Response B": "Exécuter les ventes et encaisser les espèces au guichet",
+    "Response C": "Apporter expertise, soutien, surveillance et remise en question sur les questions liées aux risques (gestion des risques, conformité, contrôle interne)",
+    "Response D": "Approuver le budget de la fonction d'audit interne",
+    "Bonne reponse": "Apporter expertise, soutien, surveillance et remise en question sur les questions liées aux risques (gestion des risques, conformité, contrôle interne)",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. La deuxième ligne rassemble les fonctions spécialisées (risk management, conformité, sécurité des SI, contrôle qualité, contrôle financier) rattachées au management pour soutenir et surveiller la maîtrise des risques. Pourquoi les autres sont écartées : A : L'assurance indépendante au Conseil revient à la troisième ligne (audit interne). B : C'est le rôle de la première ligne. D : L'approbation du budget d'audit relève du Conseil. Référence liée (Section A – Modèle des Trois Lignes IIA & Norme 9.5) : L'audit interne peut se coordonner avec la deuxième ligne."
+  },
+  {
+    "Question": "Parmi les activités suivantes en gestion des risques, laquelle est strictement incompatible avec le rôle de la fonction d'audit interne ?",
+    "Response A": "Évaluer la conception et l'efficacité du processus de gestion des risques de l'organisation",
+    "Response B": "Animer un atelier pour aider le management à identifier ses principaux risques opérationnels",
+    "Response C": "Fixer l'appétence pour le risque de l'entreprise et décider des réponses opérationnelles à mettre en œuvre",
+    "Response D": "Examiner la cohérence des principaux risques avec les objectifs stratégiques dans le cadre du plan d'audit",
+    "Bonne reponse": "Fixer l'appétence pour le risque de l'entreprise et décider des réponses opérationnelles à mettre en œuvre",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. Définir l'appétence au risque appartient au Conseil et à la direction générale, et choisir/déployer les réponses aux risques relève du management (Norme 11.5). L'audit interne ne doit pas assumer la gestion opérationnelle des risques. Pourquoi les autres sont écartées : A et D : Ce sont des missions d'assurance au cœur de la Norme 9.1 et 9.4. B : La facilitation d'ateliers est un service de conseil autorisé. Référence liée (Section A – Rôle de l'audit interne dans la gestion des risques) : L'audit évalue et conseille sans prendre la main sur le pilotage des risques."
+  },
+  {
+    "Question": "Lorsqu'il envisage de s'appuyer sur les travaux d'un autre prestataire d'assurance interne (comme la fonction conformité) ou externe, que doit faire le responsable de l'audit interne selon la Norme 9.5 ?",
+    "Response A": "Accepter systématiquement ses conclusions sans vérification pour économiser du temps d'audit",
+    "Response B": "Évaluer ses conflits d'intérêts, sa compétence, sa méthodologie et la solidité de ses constats, et consigner ce qui fonde sa confiance",
+    "Response C": "Transférer la responsabilité juridique des conclusions de l'audit interne à ce prestataire",
+    "Response D": "Interdire toute communication entre les équipes pour préserver le secret",
+    "Bonne reponse": "Évaluer ses conflits d'intérêts, sa compétence, sa méthodologie et la solidité de ses constats, et consigner ce qui fonde sa confiance",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 9.5 impose au responsable de l'audit interne d'évaluer l'objectivité, l'indépendance, la compétence, la conscience professionnelle et les preuves du prestataire, et de documenter les bases de sa confiance tout en restant responsable de ses propres conclusions. Pourquoi les autres sont écartées : A : Une confiance aveugle manque de conscience professionnelle. C : Le RAI reste toujours responsable des conclusions de l'audit interne. D : La Norme 9.5 encourage au contraire la coordination. Référence liée (Section A – Norme 9.5 Coordination et utilisation d'autres travaux) : Une cartographie d'assurance combinée facilite cette coordination."
+  },
+  {
+    "Question": "Dans quel cas le responsable de l'audit interne peut-il s'appuyer sur l'identification des risques réalisée par la direction générale pour bâtir son plan d'audit interne ?",
+    "Response A": "Uniquement si le directeur général signe une décharge de responsabilité",
+    "Response B": "Lorsqu'il est parvenu à la conclusion que les processus de gestion des risques de l'organisation sont efficaces",
+    "Response C": "Dans tous les cas, car la direction connaît toujours mieux les risques que l'audit interne",
+    "Response D": "Jamais, même dans une organisation dotée d'une gestion des risques très mature",
+    "Bonne reponse": "Lorsqu'il est parvenu à la conclusion que les processus de gestion des risques de l'organisation sont efficaces",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 9.4 indique que la fonction d'audit interne devrait valider de manière indépendante les principaux risques et ne devrait se fier aux informations fournies par la direction sur les risques que si elle a conclu à l'efficacité des processus de gestion des risques. Pourquoi les autres sont écartées : A, C et D : La confiance dépend d'une évaluation objective de la maturité du dispositif, non d'une règle aveugle. Référence liée (Section A – Norme 9.4 Plan d'audit interne, p. 69) : L'audit interne conserve son indépendance d'appréciation."
+  },
+  {
+    "Question": "Quel avantage principal offre la réalisation d'une cartographie des prestataires d'assurance (approche d'assurance combinée) recommandée par la Norme 9.5 ?",
+    "Response A": "Supprimer définitivement la fonction conformité et la fonction contrôle interne",
+    "Response B": "Mettre en évidence les zones de double emploi et les lacunes dans la couverture des principaux risques",
+    "Response C": "Éviter d'avoir à présenter le plan d'audit interne au Conseil",
+    "Response D": "Permettre à la direction générale de noter les auditeurs internes",
+    "Bonne reponse": "Mettre en évidence les zones de double emploi et les lacunes dans la couverture des principaux risques",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. En reliant chaque catégorie de risque significatif aux entités qui fournissent de l'assurance (1re, 2e, 3e lignes et externes), la cartographie révèle les zones sous-couvertes et réduit la redondance des contrôles. Pourquoi les autres sont écartées : A : Les lignes de maîtrise restent complémentaires. C : Le plan annuel doit toujours être approuvé par le Conseil. D : La DG n'évalue pas seule la performance de l'audit interne. Référence liée (Section A – Norme 9.5 Coordination et utilisation d'autres travaux, p. 73) : L'assurance combinée optimise la valeur ajoutée globale."
+  },
+  {
+    "Question": "Une PME en forte croissance crée sa fonction d'audit interne avec un seul auditeur interne en poste. Que précisent les Normes concernant la supervision et l'assurance qualité de cette fonction d'une seule personne ?",
+    "Response A": "Elle est dispensée de tout programme d'assurance et d'amélioration de la qualité",
+    "Response B": "Elle doit recourir à une aide extérieure à la fonction d'audit interne pour assurer une évaluation interne et une supervision adéquates",
+    "Response C": "Le responsable des ventes peut valider les papiers de travail d'audit pour compenser",
+    "Response D": "Elle ne peut pas appliquer les Normes tant qu'elle compte moins de cinq auditeurs",
+    "Bonne reponse": "Elle doit recourir à une aide extérieure à la fonction d'audit interne pour assurer une évaluation interne et une supervision adéquates",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les Fondamentaux (p. 9) soulignent que lorsqu'une fonction d'audit interne n'est constituée que d'une seule personne, un PAAQ adéquat exige de faire appel à une aide extérieure à la fonction (pour éviter qu'une personne s'auto-évalue sans regard critique indépendant). Pourquoi les autres sont écartées : A et D : Les Normes s'appliquent quelle que soit la taille de la fonction. C : Un opérationnel ne dispose ni de la compétence ni de l'indépendance requises. Référence liée (Section A – Fondamentaux, Fonctions de taille restreinte, p. 9) : Des mesures adaptées garantissent le respect des principes."
+  },
+  {
+    "Question": "Pendant une mission sur les ventes, un auditeur interne découvre un système de fausses remises accordées à un client proche du directeur commercial. Le chef de mission lui demande de ne pas mentionner ce point pour ne pas créer de conflit avant la clôture de l'exercice. Que doit faire l'auditeur au regard de la Norme 1.1 ?",
+    "Response A": "Accepter d'omettre le constat puisque le chef de mission est son supérieur hiérarchique",
+    "Response B": "Refuser de dissimuler un fait matériel, en discuter avec son superviseur et faire remonter la préoccupation selon la méthodologie d'audit",
+    "Response C": "Envoyer un message anonyme à tous les clients de l'entreprise",
+    "Response D": "Modifier les chiffres dans son document de travail pour faire disparaître l'écart",
+    "Bonne reponse": "Refuser de dissimuler un fait matériel, en discuter avec son superviseur et faire remonter la préoccupation selon la méthodologie d'audit",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 1.1 (Honnêteté et courage professionnel) interdit de dissimuler ou d'omettre des constats pertinents et oblige à révéler tous les faits matériels susceptibles d'affecter la capacité de l'organisation à prendre des décisions éclairées. Pourquoi les autres sont écartées : A et D : Dissimuler ou falsifier un constat est un manquement grave à l'intégrité. C : Une diffusion externe est inappropriée. Référence liée (Section B – Norme 1.1 Honnêteté et courage professionnel) : En cas de blocage par le chef de mission, l'auditeur saisit le responsable de l'audit interne."
+  },
+  {
+    "Question": "Un auditeur interne découvre que le directeur général utilise régulièrement les ressources et véhicules de l'entreprise à des fins personnelles en violation du code d'éthique de la société. À qui le responsable de l'audit interne doit-il signaler cette violation selon la Norme 1.2 ?",
+    "Response A": "Au directeur financier adjoint uniquement",
+    "Response B": "Au Conseil",
+    "Response C": "Aux collaborateurs du service logistique",
+    "Response D": "À personne si le montant reste inférieur au budget annuel du marketing",
+    "Bonne reponse": "Au Conseil",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 1.2 précise que si les auditeurs internes découvrent qu'un membre de la direction générale s'est conduit d'une manière contraire aux attentes éthiques de l'organisation, le responsable de l'audit interne devrait signaler cette violation au Conseil. Pourquoi les autres sont écartées : A et C : Des subordonnés ou collègues n'ont pas l'autorité nécessaire sur le DG. D : Les écarts éthiques d'un dirigeant doivent être traités quelle que soit leur taille relative. Référence liée (Section B – Norme 1.2 Attentes éthiques de l'organisation, p. 19) : Si le président du Conseil est impliqué, l'alerte vise l'ensemble du Conseil."
+  },
+  {
+    "Question": "La certification CIA® d'un auditeur interne a expiré il y a deux ans faute de déclaration de formation continue, mais il continue d'apposer la mention « CIA » sur sa signature de courriel professionnelle. Quelle norme enfreint-il directement ?",
+    "Response A": "La Norme 1.3 Aspects légaux et comportements éthiques",
+    "Response B": "La Norme 6.1 Mandat d'audit interne",
+    "Response C": "La Norme 9.5 Coordination et utilisation d'autres travaux",
+    "Response D": "La Norme 11.4 Erreurs et omissions",
+    "Bonne reponse": "La Norme 1.3 Aspects légaux et comportements éthiques",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. La Norme 1.3 cite explicitement parmi les comportements déshonorants : « se targuer de détenir une certification ou afficher des références alors que la qualification est expirée ou inactive, qu'elle a été révoquée ou qu'elle n'a jamais été obtenue ». Pourquoi les autres sont écartées : B, C et D : Ces normes traitent du mandat, de la coordination d'assurance et de la correction d'erreurs dans les rapports définitifs. Référence liée (Section B – Norme 1.3 & Norme 3.2) : La présentation fallacieuse de ses qualifications nuit à la profession."
+  },
+  {
+    "Question": "Lors d'une mission dans une filiale industrielle, les auditeurs identifient le rejet illégal d'eaux usées toxiques en violation de la réglementation environnementale, pratique apparemment tolérée par la direction locale. Quelle action est conforme à la Norme 1.3 ?",
+    "Response A": "Fermer les yeux car le problème est technique et ne touche pas les états financiers",
+    "Response B": "Consigner les faits, consulter le conseiller juridique selon la méthodologie et signaler l'incident aux personnes ou entités habilitées à agir",
+    "Response C": "Négocier avec la direction locale pour supprimer le point en échange d'une promesse orale",
+    "Response D": "Détruire les photographies prises lors de l'inspection physique",
+    "Bonne reponse": "Consigner les faits, consulter le conseiller juridique selon la méthodologie et signaler l'incident aux personnes ou entités habilitées à agir",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Selon la Norme 1.3, les auditeurs doivent respecter les lois applicables, ne jamais fermer les yeux sur des agissements illégaux tolérés par l'organisation et signaler les violations aux personnes ou entités ayant l'autorité pour agir conformément aux lois et politiques. Pourquoi les autres sont écartées : A et C : Tolérer une infraction légale est un comportement déshonorant. D : Détruire des preuves est illégal et contraire à l'éthique. Référence liée (Section B – Norme 1.3 Aspects légaux et comportements éthiques, p. 19-20) : Le suivi des mesures correctives est ensuite assuré."
+  },
+  {
+    "Question": "Pourquoi le responsable de l'audit interne demande-t-il généralement à chaque auditeur de signer annuellement une attestation d'adhésion au code d'éthique et aux attentes légales ?",
+    "Response A": "Pour prouver sa conformité aux Normes 1.2 et 1.3 et formaliser l'engagement individuel à reconnaître et respecter ces règles",
+    "Response B": "Pour remplacer l'obligation de réaliser une évaluation externe de la qualité",
+    "Response C": "Pour transférer toute la responsabilité de la conformité de l'entreprise au service d'audit",
+    "Response D": "Pour autoriser les auditeurs à accepter des cadeaux de valeur des fournisseurs",
+    "Bonne reponse": "Pour prouver sa conformité aux Normes 1.2 et 1.3 et formaliser l'engagement individuel à reconnaître et respecter ces règles",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Les exemples de preuve de la conformité des Normes 1.2 et 1.3 citent explicitement l'attestation signée par laquelle chaque auditeur reconnaît comprendre et s'engage à observer les règles éthiques et attentes légales. Pourquoi les autres sont écartées : B : L'évaluation externe reste obligatoire tous les 5 ans. C : La direction demeure responsable de la conformité de l'entreprise. D : Les cadeaux compromettant l'objectivité sont interdits. Référence liée (Section B – Normes 1.2 et 1.3) : L'engagement écrit soutient la culture éthique au sein de la fonction."
+  },
+  {
+    "Question": "Un auditeur interne affecté à l'audit d'un entrepôt qu'il a déjà contrôlé trois fois par le passé suppose d'emblée que « le chef de dépôt est très sérieux et les contrôles fonctionnent bien comme d'habitude », ce qui le conduit à alléger ses vérifications. Quel biais illustre cette attitude ?",
+    "Response A": "Le biais d'auto-évaluation",
+    "Response B": "Le biais de familiarité",
+    "Response C": "Un conflit d'intérêts financier",
+    "Response D": "Le biais de confirmation statistique",
+    "Bonne reponse": "Le biais de familiarité",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 2.1 définit le biais de familiarité comme le fait de faire des suppositions sur la base d'expériences passées, ce qui compromet le scepticisme professionnel. Pourquoi les autres sont écartées : A : Le biais d'auto-évaluation consiste à manquer de regard critique sur son propre travail antérieur. C : Aucun intérêt financier personnel n'est mentionné. D : Ce n'est pas le terme retenu par la Norme 2.1. Référence liée (Section B – Norme 2.1 Objectivité individuelle, p. 21) : La rotation périodique des auditeurs sur les sites aide à prévenir ce biais."
+  },
+  {
+    "Question": "Une auditrice interne a été recrutée il y a 8 mois en provenance du service paie, où elle était responsable de la validation mensuelle des bulletins. Peut-elle diriger aujourd'hui une mission d'assurance portant sur ce même service paie ?",
+    "Response A": "Oui, car son expertise technique lui permet d'identifier plus vite les failles",
+    "Response B": "Oui, si elle signe une simple note expliquant qu'elle restera neutre",
+    "Response C": "Non, car son objectivité est présumée altérée pour toute mission d'assurance portant sur une activité dont elle a eu la responsabilité au cours des 12 mois précédents",
+    "Response D": "Non, il est interdit à tout ancien salarié opérationnel de devenir auditeur interne",
+    "Bonne reponse": "Non, car son objectivité est présumée altérée pour toute mission d'assurance portant sur une activité dont elle a eu la responsabilité au cours des 12 mois précédents",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. La Norme 2.2 stipule expressément que l'objectivité d'un auditeur interne est présumée altérée lorsqu'il réalise des services d'assurance pour une activité dont il a eu la responsabilité au cours des 12 mois précédents. Pourquoi les autres sont écartées : A et B : Une déclaration personnelle ou la maîtrise technique ne lève pas cette présomption. D : La mobilité interne vers l'audit est possible en respectant ce délai de 12 mois (p. 78). Référence liée (Section B – Norme 2.2 Garantir l'objectivité) : Elle pourrait toutefois intervenir en conseil en étant transparente avant d'accepter."
+  },
+  {
+    "Question": "La politique générale de l'entreprise autorise les salariés à accepter des cadeaux clients d'une valeur maximale de 100 000 FCFA (environ 150 EUR), tandis que la méthodologie interne du service audit fixe une limite stricte à zéro cadeau. Un fournisseur offre un coffret de 40 000 FCFA à un auditeur en fin de mission. Que doit faire l'auditeur ?",
+    "Response A": "Accepter le coffret car sa valeur est inférieure au plafond fixé par l'entreprise",
+    "Response B": "Refuser le coffret car les auditeurs internes doivent suivre la politique la plus restrictive et éviter tout ce qui peut compromettre ou sembler compromettre leur objectivité",
+    "Response C": "Accepter le coffret et le partager avec l'équipe pour éviter un avantage individuel",
+    "Response D": "Accepter le coffret à condition de rédiger un rapport défavorable au fournisseur",
+    "Bonne reponse": "Refuser le coffret car les auditeurs internes doivent suivre la politique la plus restrictive et éviter tout ce qui peut compromettre ou sembler compromettre leur objectivité",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 2.2 précise que lorsque la fonction d'audit interne applique une politique plus restrictive que celle de l'organisation, les auditeurs doivent suivre la politique la plus restrictive et refuser tout cadeau pouvant compromettre ou paraître compromettre leur jugement. Pourquoi les autres sont écartées : A, C et D : Ni le plafond de l'entreprise, ni le partage en équipe, ni une posture inverse ne justifient de violer la règle interne plus stricte. Référence liée (Section B – Norme 2.2 Garantir l'objectivité, p. 23) : L'apparence d'objectivité est aussi importante que l'objectivité réelle."
+  },
+  {
+    "Question": "Parmi les systèmes d'évaluation et de rémunération suivants des auditeurs internes, lequel risque le plus de nuire à leur objectivité selon la Norme 2.2 ?",
+    "Response A": "Un bonus lié à la qualité des dossiers de travail vérifiée lors de la supervision",
+    "Response B": "Une rémunération variable indexée sur le nombre de constats rédigés et sur les économies de coûts imposées aux directions auditées",
+    "Response C": "Un avancement prenant en compte la réussite à la certification CIA® et les formations suivies",
+    "Response D": "Un salaire fixe complété par une évaluation basée sur le respect du plan d'audit et des Normes",
+    "Bonne reponse": "Une rémunération variable indexée sur le nombre de constats rédigés et sur les économies de coûts imposées aux directions auditées",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 2.2 cite explicitement comme pratiques nuisibles : mesurer la performance au nombre de constats formulés, aux économies de coûts ou suppressions de postes imposées, ou baser la rémunération principalement sur l'avis de l'audité. Pourquoi les autres sont écartées : A, C et D : Ces critères encouragent la compétence et la qualité méthodologique sans biaiser les conclusions. Référence liée (Section B – Norme 2.2 Garantir l'objectivité, p. 23) : De tels incitatifs poussent à exagérer ou à taire des constats."
+  },
+  {
+    "Question": "Deux mois après la diffusion du rapport définitif d'audit sur les marchés de travaux, le responsable de l'audit interne découvre que l'auditeur principal possédait en secret des parts dans l'entreprise adjudicataire auditée. Que doit-il faire selon la Norme 2.3 ?",
+    "Response A": "Ne rien signaler puisque la mission est déjà clôturée et archivée",
+    "Response B": "Discuter de cette préoccupation avec la direction de l'activité examinée, le Conseil, la direction générale et les autres parties prenantes concernées pour décider des mesures correctives",
+    "Response C": "Se contenter de muter l'auditeur dans un autre bureau sans informer les destinataires du rapport",
+    "Response D": "Supprimer les documents de travail compromettants des archives",
+    "Bonne reponse": "Discuter de cette préoccupation avec la direction de l'activité examinée, le Conseil, la direction générale et les autres parties prenantes concernées pour décider des mesures correctives",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 2.3 exige que si, une fois la mission achevée, un manquement nuisant à la fiabilité réelle ou perçue des constats, recommandations ou conclusions est découvert, le responsable de l'audit interne en discute avec les parties concernées et prenne les mesures pour y remédier (en lien avec la Norme 11.4). Pourquoi les autres sont écartées : A et C : Laisser un rapport potentiellement biaisé en circulation trompe les décideurs. D : Supprimer des dossiers viole la Norme 14.6. Référence liée (Section B – Norme 2.3 Signalement des atteintes à l'objectivité) : L'objectivité doit être protégée même a posteriori."
+  },
+  {
+    "Question": "Lors de la planification d'une mission, un auditeur constate qu'il existe une atteinte en apparence (mais sans biais réel) à son objectivité vis-à-vis d'un chef de service. Quelle option peut être retenue par le responsable de l'audit interne ?",
+    "Response A": "Ignorer la situation tant qu'aucun audité ne dépose de plainte écrite",
+    "Response B": "Réaffecter l'auditeur, ajuster le périmètre, ou s'il s'agit d'une simple apparence à risque minime, en discuter avec le management et documenter la décision et les mesures de gestion",
+    "Response C": "Demander à l'auditeur de travailler de façon anonyme sans signer ses papiers de travail",
+    "Response D": "Annuler définitivement toute vérification sur ce service pour les cinq prochaines années",
+    "Bonne reponse": "Réaffecter l'auditeur, ajuster le périmètre, ou s'il s'agit d'une simple apparence à risque minime, en discuter avec le management et documenter la décision et les mesures de gestion",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 2.3 propose plusieurs solutions : réaffectation, replanification, ajustement du périmètre, externalisation ou, pour une préoccupation limitée à l'apparence, échange transparent avec la direction et documentation de la mesure d'atténuation. Pourquoi les autres sont écartées : A : Une atteinte apparente non gérée nuit à la crédibilité de l'audit. C et D : L'anonymat des dossiers viole la Norme 14.6 et l'annulation crée une zone aveugle. Référence liée (Section B – Norme 2.3 Signalement des atteintes à l'objectivité, p. 25) : Toute décision doit être consignée."
+  },
+  {
+    "Question": "Le plan d'audit annuel prévoit un audit complexe des modèles de tarification d'assurance et des risques actuariels, mais aucun membre de l'équipe d'audit interne ne maîtrise l'actuariat. Que doit faire le responsable de l'audit interne selon la Norme 3.1 ?",
+    "Response A": "Réaliser la mission uniquement sur les aspects administratifs simples et éviter les modèles mathématiques",
+    "Response B": "Obtenir les compétences nécessaires, par exemple en recourant à un prestataire externe qualifié ou à un expert interne indépendant",
+    "Response C": "Demander au directeur technique de l'actuariat d'auditer lui-même son propre service",
+    "Response D": "Affecter un auditeur junior pour qu'il apprenne l'actuariat seul sans encadrement",
+    "Bonne reponse": "Obtenir les compétences nécessaires, par exemple en recourant à un prestataire externe qualifié ou à un expert interne indépendant",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 3.1 impose que la fonction possède collectivement les compétences requises ou les obtienne (recours à un prestataire externe, expert invité, formation/supervision adaptée). Les auditeurs ne doivent fournir que des services pour lesquels ils sont compétents ou en mesure de développer les compétences. Pourquoi les autres sont écartées : A : Contourner le cœur du risque rend l'audit inutile. C : L'auto-audit manque d'indépendance. D : L'apprentissage sur le tas sans compétence de supervision compromet la qualité. Référence liée (Section B – Norme 3.1 Compétence & Norme 10.2) : Le responsable tient un inventaire des compétences."
+  },
+  {
+    "Question": "Quelle affirmation reflète exactement les exigences de la Norme 3.2 relative à la formation professionnelle continue ?",
+    "Response A": "Seuls les auditeurs débutants ayant moins de deux ans d'expérience doivent suivre une formation continue",
+    "Response B": "Tous les auditeurs internes doivent entretenir et développer en permanence leurs compétences, et les titulaires de certifications doivent remplir les exigences de formation continue, dont l'éthique pour l'IIA",
+    "Response C": "La formation professionnelle continue consiste exclusivement à assister à des séminaires payants à l'étranger",
+    "Response D": "Le suivi de la formation continue est facultatif dès lors que l'auditeur possède le titre CIA®",
+    "Bonne reponse": "Tous les auditeurs internes doivent entretenir et développer en permanence leurs compétences, et les titulaires de certifications doivent remplir les exigences de formation continue, dont l'éthique pour l'IIA",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 3.2 exige une formation théorique et pratique continue pour tous les auditeurs internes ; les certifiés doivent respecter les règles de leur organisme (pour l'IIA, cela inclut une formation annuelle en éthique). Pourquoi les autres sont écartées : A et D : L'obligation concerne tous les auditeurs, y compris et surtout les certifiés qui risquent la perte de leur titre. C : L'auto-formation, le mentorat, les webinaires gratuits et les missions encadrées en font aussi partie. Référence liée (Section B – Norme 3.2 Formation professionnelle continue) : Le responsable de l'audit interne prévoit un budget dédié."
+  },
+  {
+    "Question": "Dans l'exercice de la Norme 3.1, quels domaines de compétence les auditeurs internes devraient-ils développer en priorité ?",
+    "Response A": "Uniquement les écritures comptables historiques sans s'intéresser aux technologies",
+    "Response B": "Les processus de gouvernance, gestion des risques et contrôle, les outils d'analyse de données, les risques omniprésents comme la fraude, et les enjeux émergents",
+    "Response C": "Uniquement la rédaction commerciale de supports publicitaires",
+    "Response D": "Les techniques de négociation de contrats commerciaux pour le compte de l'entreprise",
+    "Bonne reponse": "Les processus de gouvernance, gestion des risques et contrôle, les outils d'analyse de données, les risques omniprésents comme la fraude, et les enjeux émergents",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les éléments de mise en œuvre de la Norme 3.1 listent précisément la communication, les processus de GRC, la finance et les SI, les risques omniprésents (fraude), la collecte/analyse de données, les contextes légaux/économiques/sociaux et les tendances émergentes. Pourquoi les autres sont écartées : A : L'analyse de données et les technologies sont désormais essentielles. C et D : Ces compétences relèvent des fonctions commerciales opérationnelles. Référence liée (Section B – Norme 3.1 Compétence, p. 27) : Les compétences allient savoirs, savoir-faire et aptitudes."
+  },
+  {
+    "Question": "Lors d'une mission de revue qualité interne, un auditeur constate qu'une nouvelle norme est entrée en vigueur mais que le manuel méthodologique interne n'a pas encore été actualisé. À qui incombe l'obligation d'établir, de documenter et de maintenir à jour les méthodologies conformément aux Normes ?",
+    "Response A": "Au comité de direction commerciale",
+    "Response B": "Au responsable de l'audit interne",
+    "Response C": "À l'auditeur junior affecté à la dernière mission",
+    "Response D": "Au commissaire aux comptes externe",
+    "Bonne reponse": "Au responsable de l'audit interne",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 4.1 (en lien avec la Norme 9.3) stipule que les méthodologies de la fonction d'audit interne doivent être établies, documentées et maintenues conformément aux Normes par le responsable de l'audit interne, qui doit former l'équipe et s'assurer de leur respect. Pourquoi les autres sont écartées : A, C et D : Ni les opérationnels, ni un junior isolé, ni le CAC ne pilotent le manuel méthodologique d'audit interne. Référence liée (Section B – Norme 4.1 & Norme 9.3 Méthodologies) : Le responsable examine les Normes lors de chaque modification."
+  },
+  {
+    "Question": "Dans une situation exceptionnelle, une loi nationale interdit à la fonction d'audit interne de respecter une exigence précise d'une norme de l'IIA. Quelle conduite est conforme à la Norme 4.1 ?",
+    "Response A": "Renoncer totalement à se conformer à l'ensemble des autres Normes de l'IIA",
+    "Response B": "Respecter la loi, appliquer toutes les autres dispositions des Normes, mettre en place des mesures alternatives si possible, documenter la situation et procéder à une communication appropriée",
+    "Response C": "Enfreindre la loi nationale pour respecter la norme professionnelle",
+    "Response D": "Cacher cette divergence dans les communications destinées au Conseil et à la direction générale",
+    "Bonne reponse": "Respecter la loi, appliquer toutes les autres dispositions des Normes, mettre en place des mesures alternatives si possible, documenter la situation et procéder à une communication appropriée",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 4.1 prévoit que lorsque la législation ou réglementation interdit de se conformer à certaines dispositions, les auditeurs doivent respecter toutes les autres dispositions, documenter la situation, les mesures alternatives, leur impact et les raisons sous-jacentes, et en informer les parties prenantes (Normes 8.3, 12.1, 15.1). Pourquoi les autres sont écartées : A et D : Dissimuler ou abandonner les autres normes viole la conformité. C : La Norme 1.3 interdit toute activité illégale. Référence liée (Section B – Norme 4.1 Conformité aux Normes) : La transparence préserve la crédibilité."
+  },
+  {
+    "Question": "Lors de la planification d'un audit sur les inventaires de caisse dans 40 agences, le chef de mission décide d'utiliser un outil automatisé pour analyser 100 % des écritures plutôt que de vérifier manuellement seulement trois agences proches du siège. Quel aspect de la Norme 4.2 (Conscience professionnelle) illustre le mieux ce choix ?",
+    "Response A": "L'utilisation de techniques, d'outils et de technologies adéquats ainsi que l'optimisation du rapport coût/bénéfice et de l'étendue des travaux",
+    "Response B": "La délégation de la responsabilité finale de la mission au prestataire informatique",
+    "Response C": "La garantie d'une infaillibilité absolue des auditeurs internes",
+    "Response D": "Le remplacement complet du jugement professionnel par le logiciel",
+    "Bonne reponse": "L'utilisation de techniques, d'outils et de technologies adéquats ainsi que l'optimisation du rapport coût/bénéfice et de l'étendue des travaux",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. La Norme 4.2 demande d'évaluer huit éléments pour faire preuve de conscience professionnelle, dont le rapport coût/bénéfice, l'étendue des travaux et le recours à des techniques, outils et technologies d'analyse de données adéquats. Pourquoi les autres sont écartées : B : La responsabilité reste à l'audit interne. C : La conscience professionnelle n'exige pas l'infaillibilité. D : La technologie soutient le jugement professionnel sans le remplacer. Référence liée (Section B – Norme 4.2 Conscience professionnelle, p. 32-33) : L'outillage accroît la valeur ajoutée."
+  },
+  {
+    "Question": "Lors d'un examen de conception (design) des contrôles d'un nouveau processus, les auditeurs constatent que les contrôles clés n'ont pas du tout été conçus ni formalisés. Que recommande la Norme 4.2 au regard de l'équilibre coût/bénéfice ?",
+    "Response A": "Tester malgré tout 500 transactions pendant trois semaines pour prouver que le contrôle absent ne fonctionne pas",
+    "Response B": "Évaluer si engager des coûts complets de tests d'efficacité opérationnelle vaut le bénéfice attendu alors que la conception est déjà défaillante",
+    "Response C": "Clôturer la mission immédiatement avec une conclusion « satisfaisante »",
+    "Response D": "Créer soi-même les contrôles manquants sans prévenir la direction",
+    "Bonne reponse": "Évaluer si engager des coûts complets de tests d'efficacité opérationnelle vaut le bénéfice attendu alors que la conception est déjà défaillante",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les éléments de mise en œuvre de la Norme 4.2 citent exactement ce cas : « si les dispositifs de maîtrise d'une activité examinée ne sont pas conçus de manière adéquate, les bénéfices d'une évaluation complète de leur efficacité risquent de ne pas valoir les coûts engendrés ». Pourquoi les autres sont écartées : A : Tester l'efficacité d'un contrôle inexistant gaspille les ressources. C : L'absence de conception est un constat majeur. D : L'auditeur ne conçoit pas de façon opérationnelle les contrôles en mission d'assurance. Référence liée (Section B – Norme 4.2, p. 33) : L'auditeur concentre les ressources là où elles créent le plus de valeur."
+  },
+  {
+    "Question": "Lors d'un entretien, un chef comptable explique avec assurance que trois virements urgents sans pièces justificatives étaient « exceptionnels et verbalement validés par le directeur général ». Quel comportement traduit le scepticisme professionnel exigé par la Norme 4.3 ?",
+    "Response A": "Accepter immédiatement cette explication orale par courtoisie envers un cadre expérimenté",
+    "Response B": "Accuser formellement le chef comptable de détournement avant toute vérification",
+    "Response C": "Évaluer de manière critique la fiabilité de cette déclaration, poser des questions précises et rechercher des éléments probants corroborants et indépendants",
+    "Response D": "Écarter ces trois virements de l'échantillon pour éviter un retard de planning",
+    "Bonne reponse": "Évaluer de manière critique la fiabilité de cette déclaration, poser des questions précises et rechercher des éléments probants corroborants et indépendants",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. La Norme 4.3 définit le scepticisme professionnel comme une attitude de curiosité et d'évaluation critique de la fiabilité des informations, incitant à demander des précisions et à obtenir des preuves supplémentaires face à des déclarations potentiellement incomplètes ou incohérentes. Pourquoi les autres sont écartées : A : La confiance aveugle contredit le scepticisme. B : L'auditeur ne présume pas la culpabilité sans preuve. D : Exclure des anomalies fausserait l'audit. Référence liée (Section B – Norme 4.3 Scepticisme professionnel) : La corroboration auprès de sources indépendantes renforce la fiabilité."
+  },
+  {
+    "Question": "À la fin d'une mission sur le lancement d'un nouveau produit rentable, un auditeur interne utilise les études financières confidentielles collectées pendant l'audit pour acheter des actions de l'entreprise avant l'annonce officielle au public. Quelle norme est directement violée ?",
+    "Response A": "La Norme 5.1 Utilisation de l'information",
+    "Response B": "La Norme 9.1 Compréhension des processus de gouvernance",
+    "Response C": "La Norme 13.4 Critères d'évaluation",
+    "Response D": "La Norme 14.4 Recommandations et plans d'action",
+    "Bonne reponse": "La Norme 5.1 Utilisation de l'information",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. La Norme 5.1 interdit d'utiliser les informations recueillies pour en retirer un bénéfice personnel ou nuire aux objectifs légitimes de l'organisation, citant expressément l'achat ou la vente d'actions (délit d'initié) parmi les exemples de détournement d'information. Pourquoi les autres sont écartées : B, C et D : Ces normes ne portent pas sur l'usage personnel des informations confidentielles. Référence liée (Section B – Norme 5.1 Utilisation de l'information, p. 35) : L'accès illimité impose un usage strictement professionnel."
+  },
+  {
+    "Question": "Dans quel cas exceptionnel un auditeur interne est-il autorisé par la Norme 5.2 à divulguer des informations confidentielles à une partie externe non habilitée en interne ?",
+    "Response A": "Lorsqu'un ancien collègue devenu consultant lui demande des modèles de contrats fournisseurs",
+    "Response B": "Lorsque des membres de sa famille s'intéressent aux salaires des dirigeants de l'entreprise",
+    "Response C": "Lorsqu'une responsabilité légale ou professionnelle l'y oblige (par exemple une réquisition judiciaire ou une obligation légale de signalement), après consultation juridique appropriée",
+    "Response D": "Lorsqu'il souhaite illustrer un article sur les réseaux sociaux avec des données réelles non anonymisées de son employeur",
+    "Bonne reponse": "Lorsqu'une responsabilité légale ou professionnelle l'y oblige (par exemple une réquisition judiciaire ou une obligation légale de signalement), après consultation juridique appropriée",
+    "Commentaire des reponses": "La bonne réponse est la réponse C. La Norme 5.2 interdit toute divulgation d'informations confidentielles à des parties non habilitées, « à moins qu'une responsabilité légale ou professionnelle ne les y oblige ». Le responsable devrait consulter un conseiller juridique pour apprécier les obligations et privilèges légaux. Pourquoi les autres sont écartées : A, B et D : Ces situations constituent des divulgations non autorisées portant atteinte à la confidentialité et à la vie privée. Référence liée (Section B – Norme 5.2 Protection de l'information, p. 36) : La protection s'applique aux données numériques, papier et orales."
+  },
+  {
+    "Question": "Une mission d'audit sur la gestion des ressources humaines s'achève. Pendant les travaux, trois auditeurs disposaient d'un accès complet au module paie et aux dossiers médicaux du personnel. Quelle mesure immédiate doit être prise selon la Norme 5.2 ?",
+    "Response A": "Conserver indéfiniment les droits d'accès au cas où une autre mission aurait lieu dans cinq ans",
+    "Response B": "Retirer les habilitations d'accès aux données sensibles dès qu'elles ne sont plus nécessaires et gérer la conservation/destruction des documents selon les procédures",
+    "Response C": "Imprimer tous les dossiers salariaux pour les stocker dans un bureau ouvert",
+    "Response D": "Transmettre les fichiers de salaires bruts par messagerie personnelle non chiffrée",
+    "Bonne reponse": "Retirer les habilitations d'accès aux données sensibles dès qu'elles ne sont plus nécessaires et gérer la conservation/destruction des documents selon les procédures",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 5.2 exige expressément le traitement des accès aux informations confidentielles (originaux ou copies) lorsque celles-ci ne sont plus nécessaires, ainsi que des règles strictes de garde, conservation, chiffrement et destruction. Pourquoi les autres sont écartées : A, C et D : Maintenir des accès inutiles, imprimer sans protection ou envoyer par courriel personnel augmente fortement le risque de fuite par inadvertance ou malveillance. Référence liée (Section B – Norme 5.2 Protection de l'information, p. 36-37) : Les salaires et dossiers du personnel sont explicitement cités comme sensibles."
+  },
+  {
+    "Question": "Un auditeur interne envoie par erreur à un fournisseur un tableau Excel contenant les prix confidentiels d'un concurrent lors d'un échange de courriels. Quel principe ou norme cette erreur met-elle directement en évidence ?",
+    "Response A": "La gestion du risque qu'une information soit divulguée, ou sa confidentialité compromise, par inadvertance (Norme 5.2)",
+    "Response B": "L'obligation de consulter les fournisseurs avant de fixer le plan d'audit (Norme 9.4)",
+    "Response C": "Le biais de familiarité envers les achats (Norme 2.1)",
+    "Response D": "Le seuil d'appétence aux risques de trésorerie (Norme 11.5)",
+    "Bonne reponse": "La gestion du risque qu'une information soit divulguée, ou sa confidentialité compromise, par inadvertance (Norme 5.2)",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. La Norme 5.2 précise explicitement que « les auditeurs internes doivent gérer le risque qu'une information soit divulguée, ou sa confidentialité compromise, par inadvertance » grâce à des contrôles sur les courriels, le chiffrement et les accès. Pourquoi les autres sont écartées : B, C et D : Aucune de ces normes ne traite de la fuite accidentelle d'informations confidentielles. Référence liée (Section B – Norme 5.2 Protection de l'information) : Les collaborateurs externes travaillant avec l'audit doivent adhérer aux mêmes exigences."
+  },
+  {
+    "Question": "Un auditeur interne utilise son expertise acquise lors d'une mission confidentielle sur la recette secrète d'un logiciel interne de son employeur pour développer un outil concurrent à vendre à son propre compte le week-end. Que viole-t-il principalement ?",
+    "Response A": "Uniquement le principe de conscience professionnelle concernant le temps de travail",
+    "Response B": "La Norme 5.1 (Utilisation de l'information) et la Norme 2.2 (Conflit d'intérêts)",
+    "Response C": "Uniquement la Norme 14.6 sur la pagination des papiers de travail",
+    "Response D": "Aucune norme tant que le logiciel est développé en dehors des heures de bureau",
+    "Bonne reponse": "La Norme 5.1 (Utilisation de l'information) et la Norme 2.2 (Conflit d'intérêts)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 5.1 cite explicitement parmi les exemples de détournement d'information l'utilisation de savoirs opérationnels internes pour « concevoir un produit concurrent », et la Norme 2.2 vise les activités en concurrence avec les intérêts de l'organisation. Pourquoi les autres sont écartées : A et C : Ce ne sont pas les enjeux principaux. D : Développer un produit concurrent grâce aux informations internes est prohibé même hors horaires de travail. Référence liée (Section B – Normes 5.1 et 2.2) : Le respect de la propriété de l'information est impératif."
+  },
+  {
+    "Question": "Selon le Glossaire et la Norme 9.1, comment se définit la gouvernance d'une organisation ?",
+    "Response A": "L'ensemble des écritures comptables passées en fin d'exercice fiscal",
+    "Response B": "Le dispositif comprenant les processus et structures mis en place par le Conseil afin d'informer, de diriger, de gérer et de suivre les activités de l'organisation en vue de réaliser ses objectifs",
+    "Response C": "La seule vérification physique des stocks et des immobilisations par le contrôle de gestion",
+    "Response D": "Les règles de sécurité informatique installées sur le serveur de paie",
+    "Bonne reponse": "Le dispositif comprenant les processus et structures mis en place par le Conseil afin d'informer, de diriger, de gérer et de suivre les activités de l'organisation en vue de réaliser ses objectifs",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le Glossaire définit la gouvernance comme l'architecture de processus et de structures pilotée par le Conseil pour informer, diriger, gérer et surveiller l'organisation vers ses objectifs (y compris la culture éthique, la gestion des performances et la coordination des lignes de maîtrise). Pourquoi les autres sont écartées : A, C et D : Ce sont des activités opérationnelles ou techniques très partielles, loin de la gouvernance globale. Référence liée (Section C – Glossaire, « Gouvernance » & Norme 9.1) : La gouvernance encadre la gestion des risques et le contrôle."
+  },
+  {
+    "Question": "Dans le cadre de la Norme 9.1, pour comprendre efficacement les processus de gouvernance d'une organisation, quel aspect le responsable de l'audit interne doit-il notamment examiner ?",
+    "Response A": "Uniquement le montant des frais de téléphonie des agences régionales",
+    "Response B": "La manière dont l'organisation établit ses objectifs stratégiques, favorise une culture de l'éthique, structure ses fonctions et coordonne la communication entre le Conseil, les prestataires d'assurance et les directions",
+    "Response C": "Exclusivement les factures d'entretien des véhicules de fonction",
+    "Response D": "Les préférences personnelles des fournisseurs en matière de logiciels",
+    "Bonne reponse": "La manière dont l'organisation établit ses objectifs stratégiques, favorise une culture de l'éthique, structure ses fonctions et coordonne la communication entre le Conseil, les prestataires d'assurance et les directions",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 9.1 énumère sept axes clés de compréhension de la gouvernance : définition des objectifs et décisions, surveillance GR/contrôle, culture éthique, gestion des performances et responsabilité de rendre compte, structuration des fonctions, communication sur risques/contrôles, et coordination des acteurs d'assurance. Pourquoi les autres sont écartées : A, C et D : Ces éléments mineurs ou externes ne relèvent pas de la gouvernance globale. Référence liée (Section C – Norme 9.1 Compréhension des processus de gouvernance, de gestion des risques et de contrôle, p. 62) : L'examen des chartes et procès-verbaux du Conseil éclaire cette analyse."
+  },
+  {
+    "Question": "Dans la gouvernance d'entreprise, quelle est la responsabilité centrale du Conseil (ou conseil d'administration) par rapport à la direction générale ?",
+    "Response A": "Gérer les commandes quotidiennes de matières premières et signer les chèques courants",
+    "Response B": "Définir les orientations stratégiques, nommer et superviser la direction générale, veiller à la protection des intérêts des parties prenantes et approuver l'appétence pour le risque",
+    "Response C": "Effectuer la saisie des factures clients dans le logiciel comptable",
+    "Response D": "Remplacer le responsable des ventes lors de ses déplacements",
+    "Bonne reponse": "Définir les orientations stratégiques, nommer et superviser la direction générale, veiller à la protection des intérêts des parties prenantes et approuver l'appétence pour le risque",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le Conseil assure la surveillance stratégique, l'orientation, la gouvernance de la rémunération des dirigeants, le suivi des risques majeurs et l'obligation de rendre compte aux actionnaires/parties prenantes, tandis que la DG assure l'exécution stratégique et opérationnelle. Pourquoi les autres sont écartées : A, C et D : Le Conseil exerce un rôle de gouvernance et de surveillance, jamais de gestion opérationnelle courante. Référence liée (Section C – Glossaire, « Conseil » & « Direction générale ») : La séparation entre surveillance et exécution prévient les abus de pouvoir."
+  },
+  {
+    "Question": "Lorsqu'un auditeur interne évalue l'efficacité de la gouvernance dans une organisation publique décentralisée, quelle source documentaire lui fournit l'information la plus pertinente sur le rôle réel joué par le Conseil dans la prise de décision ?",
+    "Response A": "Les bons de livraison des fournitures administratives",
+    "Response B": "Les chartes du Conseil et de ses comités spécialisés, ainsi que les ordres du jour et procès-verbaux de leurs réunions",
+    "Response C": "Les feuilles de présence journalières des agents d'accueil",
+    "Response D": "Les prospectus publicitaires destinés aux usagers",
+    "Bonne reponse": "Les chartes du Conseil et de ses comités spécialisés, ainsi que les ordres du jour et procès-verbaux de leurs réunions",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 9.1 recommande d'examiner la charte du Conseil et de ses comités spécialisés (comité d'audit, comité des risques, comité des rémunérations), ainsi que les ordres du jour et procès-verbaux pour évaluer la maturité et l'effectivité de la gouvernance. Pourquoi les autres sont écartées : A, C et D : Ces documents opérationnels ne reflètent pas le fonctionnement des instances de gouvernance. Référence liée (Section C – Norme 9.1, p. 63-64) : Des entretiens avec les acteurs clés de la gouvernance complètent cet examen."
+  },
+  {
+    "Question": "Dans un grand groupe international coté, pourquoi la création d'un comité d'audit composé majoritairement d'administrateurs indépendants renforce-t-elle la gouvernance ?",
+    "Response A": "Parce qu'il permet au directeur financier de valider ses propres états financiers sans contrôle",
+    "Response B": "Parce qu'il assure une surveillance objective et spécialisée de l'information financière, du contrôle interne, de la gestion des risques et des audits interne et externe",
+    "Response C": "Parce qu'il supprime le besoin de disposer d'une direction générale",
+    "Response D": "Parce qu'il garantit que l'entreprise ne paiera plus d'impôts",
+    "Bonne reponse": "Parce qu'il assure une surveillance objective et spécialisée de l'information financière, du contrôle interne, de la gestion des risques et des audits interne et externe",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Un comité d'audit indépendant apporte expertise financière et neutralité dans la supervision du reporting, du dispositif de maîtrise des risques et de l'indépendance des auditeurs internes et externes. Pourquoi les autres sont écartées : A : La présence du DAF comme décideur détruirait l'indépendance du comité. C et D : Le comité d'audit complète la gouvernance sans remplacer la direction ni exonérer d'obligations légales. Référence liée (Section C – Gouvernance organisationnelle & Normes 6.1, 7.1, 8.1) : Dans le secteur public, la mise en place d'un comité d'audit externe préserve l'indépendance (p. 126)."
+  },
+  {
+    "Question": "Qu'est-ce que l'obligation de rendre compte (« accountability ») dans le cadre d'un système de gouvernance efficace ?",
+    "Response A": "La possibilité pour les dirigeants de transférer toutes leurs erreurs aux employés subalternes",
+    "Response B": "La responsabilité clairement définie et assumée par les organes et dirigeants de justifier leurs décisions, actions et performances devant les parties prenantes appropriées",
+    "Response C": "L'envoi mensuel d'un bilan simplifié à tous les fournisseurs",
+    "Response D": "L'interdiction pour le Conseil de poser des questions à la direction générale",
+    "Bonne reponse": "La responsabilité clairement définie et assumée par les organes et dirigeants de justifier leurs décisions, actions et performances devant les parties prenantes appropriées",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 9.1 associe la gouvernance à une « gestion efficace des performances, assortie d'une obligation de rendre compte », qui implique des rôles clairs, des objectifs mesurables et des mécanismes de reddition de comptes. Pourquoi les autres sont écartées : A et D : Elles vont à l'encontre de la responsabilité et de la transparence. C : Les fournisseurs ne sont pas destinataires de la reddition de comptes stratégique interne. Référence liée (Section C – Norme 9.1, p. 62) : Sans obligation de rendre compte, le contrôle interne perd son autorité."
+  },
+  {
+    "Question": "Lors d'une mission de gouvernance portant sur les filiales d'une banque régionale, les auditeurs observent que le directeur des risques et le responsable de la conformité n'assistent jamais aux réunions des comités locaux et que leurs alertes restent sans réponse. Que révèle principalement ce constat ?",
+    "Response A": "Une amélioration de l'efficience grâce à des réunions plus courtes",
+    "Response B": "Une faiblesse de gouvernance affectant la coordination et la communication des informations relatives aux risques et aux dispositifs de maîtrise",
+    "Response C": "Un problème exclusif de maintenance informatique",
+    "Response D": "Une conformité exemplaire au modèle des Trois Lignes",
+    "Bonne reponse": "Une faiblesse de gouvernance affectant la coordination et la communication des informations relatives aux risques et aux dispositifs de maîtrise",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Selon la Norme 9.1, une gouvernance efficace exige que l'organisation communique les informations sur les risques et contrôles et coordonne les activités entre le Conseil, les prestataires d'assurance et les directions. Ignorer la 2e ligne affaiblit la maîtrise des risques. Pourquoi les autres sont écartées : A et D : Exclure les fonctions de maîtrise crée un déficit de surveillance. C : Le problème est organisationnel et culturel, non matériel. Référence liée (Section C – Norme 9.1, p. 62) : L'auditeur interne évalue l'adéquation réelle des mécanismes de gouvernance."
+  },
+  {
+    "Question": "Quelle expression désigne l'attitude, les valeurs et l'exemple concret donnés par le Conseil et la direction générale en matière d'intégrité et de respect des règles au sein de l'organisation ?",
+    "Response A": "L'échantillonnage statistique stratifié",
+    "Response B": "Le ton donné par la direction (« tone at the top »)",
+    "Response C": "Le risque de liquidité bancaire",
+    "Response D": "La séparation des exercices comptables",
+    "Bonne reponse": "Le ton donné par la direction (« tone at the top »)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le ton donné par la direction (« tone at the top ») fonde la culture organisationnelle et l'environnement de contrôle : les collaborateurs imitent ce que les dirigeants tolèrent ou sanctionnent réellement, bien plus que ce qui est écrit sur papier. Pourquoi les autres sont écartées : A, C et D : Ce sont respectivement une méthode de test, un risque financier et une assertion comptable. Référence liée (Section C – Culture organisationnelle & COSO Environnement de contrôle) : Un bon « tone at the top » freine la rationalisation des comportements contraires à l'éthique."
+  },
+  {
+    "Question": "Une entreprise dispose d'un code d'éthique complet, mais tolère régulièrement qu'un directeur commercial performant contourne les règles d'attribution des marchés sans sanction. Quel effet cette situation a-t-elle sur la culture organisationnelle ?",
+    "Response A": "Elle renforce la culture de conformité en encourageant la flexibilité commerciale",
+    "Response B": "Elle sape la crédibilité du programme d'éthique et envoie le signal que la performance à court terme prime sur les règles",
+    "Response C": "Elle n'a aucun impact tant que le code d'éthique est affiché à l'entrée du siège",
+    "Response D": "Elle élimine automatiquement le risque de fraude",
+    "Bonne reponse": "Elle sape la crédibilité du programme d'éthique et envoie le signal que la performance à court terme prime sur les règles",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Une culture éthique repose sur l'alignement entre le discours, les valeurs, les incitations et l'application cohérente des sanctions disciplinaires à tous les niveaux hiérarchiques. L'impunité des profils performants détruit la culture de contrôle. Pourquoi les autres sont écartées : A, C et D : Des règles non appliquées sont inefficaces et facilitent au contraire les dérives. Référence liée (Section C – Culture et éthique & Norme 1.2) : La cohérence des sanctions protège la culture."
+  },
+  {
+    "Question": "Dans l'évaluation des risques liés à la responsabilité sociale et environnementale (RSE / ESG), quel est un rôle clé de l'audit interne ?",
+    "Response A": "Publier directement le bilan carbone de l'entreprise sans vérification de la direction",
+    "Response B": "Évaluer la fiabilité des données extra-financières publiées et l'efficacité des processus de gouvernance, gestion des risques et contrôle liés aux engagements environnementaux et sociaux",
+    "Response C": "Fixer seul les objectifs écologiques stratégiques de l'industrie",
+    "Response D": "Ignorer les normes environnementales tant qu'elles ne modifient pas le solde de caisse",
+    "Bonne reponse": "Évaluer la fiabilité des données extra-financières publiées et l'efficacité des processus de gouvernance, gestion des risques et contrôle liés aux engagements environnementaux et sociaux",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les enjeux RSE/ESG (environnement, social, gouvernance) exposent l'organisation à des risques réglementaires, opérationnels et de réputation ; l'audit interne fournit une assurance sur la fiabilité du reporting de durabilité et la maîtrise des risques associés. Pourquoi les autres sont écartées : A et C : Le pilotage et la publication appartiennent au management. D : La Norme 9.1 vise expressément la fiabilité des informations financières et opérationnelles et la conformité. Référence liée (Section C – Gouvernance et RSE & Norme 13.2, p. 102) : Les rapports ESG sont cités dans les sources d'évaluation."
+  },
+  {
+    "Question": "Pour être véritablement efficace dans la prévention et la détection des écarts éthiques, quelle caractéristique doit posséder une ligne d'alerte éthique (dispositif de lancement d'alerte) ?",
+    "Response A": "Exiger que l'employé demande d'abord l'autorisation écrite de son supérieur direct avant de signaler une anomalie",
+    "Response B": "Garantir la confidentialité, la possibilité de signalement anonyme si la loi le permet, l'accessibilité aux parties prenantes et une protection effective contre les représailles",
+    "Response C": "Être gérée exclusivement par le service visé par les soupçons",
+    "Response D": "Ne traiter que les dossiers accompagnés d'un jugement de tribunal",
+    "Bonne reponse": "Garantir la confidentialité, la possibilité de signalement anonyme si la loi le permet, l'accessibilité aux parties prenantes et une protection effective contre les représailles",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les salariés n'utilisent une ligne d'alerte que s'ils ont confiance dans la confidentialité, l'indépendance du traitement et l'absence de représailles. Pourquoi les autres sont écartées : A : Si le supérieur est impliqué, cette règle bloque toute alerte. C : L'indépendance du traitement est vitale. D : L'alerte vise justement à détecter tôt des faits avant toute procédure judiciaire. Référence liée (Section C – Gouvernance éthique et conformité) : Les lignes d'alerte comptent parmi les outils les plus efficaces de détection précoce."
+  },
+  {
+    "Question": "Une banque lance un produit de crédit mobile sans consulter l'équipe de conformité réglementaire ni vérifier les exigences de lutte contre le blanchiment de capitaux (LBC/FT). Quelle catégorie de risque est immédiatement accrue ?",
+    "Response A": "Le risque de conformité et le risque de réputation",
+    "Response B": "Uniquement le risque de panne électrique du siège",
+    "Response C": "Uniquement le risque de change sur les devises étrangères",
+    "Response D": "Le risque d'obsolescence du mobilier de bureau",
+    "Bonne reponse": "Le risque de conformité et le risque de réputation",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Le non-respect des lois et règlements LBC/FT expose l'organisation à des sanctions financières et pénales (risque de conformité) ainsi qu'à une perte de confiance du public et des partenaires (risque de réputation). Pourquoi les autres sont écartées : B, C et D : Ces risques n'ont aucun lien direct avec l'absence de contrôle réglementaire sur un nouveau produit financier. Référence liée (Section C – Norme 9.1 & Norme 11.5, p. 62, 88) : La conformité aux lois et règlements figure parmi les quatre grands domaines de risque."
+  },
+  {
+    "Question": "Comment s'articulent la culture organisationnelle et les mécanismes formels de contrôle interne ?",
+    "Response A": "Des procédures écrites détaillées suffisent toujours à compenser une culture d'entreprise tolérant le contournement des règles",
+    "Response B": "Une culture saine soutient l'application volontaire des contrôles là où les procédures ne peuvent pas tout prévoir, tandis qu'une culture toxique conduit à contourner les contrôles formels",
+    "Response C": "La culture organisationnelle n'a aucune influence sur l'efficacité des contrôles informatiques",
+    "Response D": "Seules les petites entreprises ont une culture organisationnelle",
+    "Bonne reponse": "Une culture saine soutient l'application volontaire des contrôles là où les procédures ne peuvent pas tout prévoir, tandis qu'une culture toxique conduit à contourner les contrôles formels",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les contrôles formels (« hard controls » : signatures, mots de passe, règles écrites) dépendent étroitement des contrôles informels (« soft controls » : culture, valeurs, intégrité, exemplarité). Sans culture adéquate, même les meilleurs contrôles formels sont contournés. Pourquoi les autres sont écartées : A et C : Les humains contournent facilement les règles et accès si la culture les y pousse. D : Toute organisation possède une culture. Référence liée (Section C – Culture organisationnelle & Environnement de contrôle) : L'auditeur tient compte de la culture lors de la planification (Norme 9.4)."
+  },
+  {
+    "Question": "Selon le Glossaire des Normes internationales d'audit interne, quelle est la définition exacte du « risque » ?",
+    "Response A": "Uniquement la perte financière certaine déjà constatée dans les comptes de l'exercice",
+    "Response B": "L'effet positif ou négatif de l'incertitude sur les objectifs",
+    "Response C": "Une erreur humaine commise par un nouvel employé durant sa période d'essai",
+    "Response D": "L'absence de manuel de procédures comptables",
+    "Bonne reponse": "L'effet positif ou négatif de l'incertitude sur les objectifs",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le Glossaire définit le risque comme « l'effet positif ou négatif de l'incertitude sur les objectifs », rappelant ainsi que le risque inclut à la fois les menaces (effets négatifs) et les opportunités (effets positifs). Pourquoi les autres sont écartées : A : Une perte déjà certaine et réalisée est un fait accompli, non une incertitude future. C et D : Ce sont des causes potentielles ou des faiblesses de contrôle, pas la définition du risque. Référence liée (Section C – Glossaire, « Risque » & Norme 9.4, p. 70) : Les risques sont toujours analysés par rapport aux objectifs."
+  },
+  {
+    "Question": "Quelle distinction fondamentale sépare le « risque inhérent » du « risque résiduel » ?",
+    "Response A": "Le risque inhérent existe en l'absence de toute action de la direction, tandis que le risque résiduel est la part qui subsiste après la mise en œuvre des actions et contrôles de la direction",
+    "Response B": "Le risque résiduel est toujours supérieur au risque inhérent",
+    "Response C": "Le risque inhérent ne concerne que le secteur public et le risque résiduel le secteur privé",
+    "Response D": "Le risque résiduel disparaît automatiquement dès qu'une procédure est imprimée",
+    "Bonne reponse": "Le risque inhérent existe en l'absence de toute action de la direction, tandis que le risque résiduel est la part qui subsiste après la mise en œuvre des actions et contrôles de la direction",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Le Glossaire définit le risque inhérent comme la combinaison de facteurs internes et externes existant sans action du management, et le risque résiduel comme ce qui reste une fois les dispositifs de maîtrise déployés et fonctionnels. Pourquoi les autres sont écartées : B : Les contrôles réduisent le risque résiduel en dessous du risque inhérent (sauf contrôle nuisible). C et D : Ces affirmations sont fausses. Référence liée (Section C – Glossaire, « Risque inhérent » et « Risque résiduel ») : L'auditeur évalue le risque résiduel pour apprécier l'importance des constats (Norme 14.3)."
+  },
+  {
+    "Question": "Une société agro-industrielle dépend d'un fournisseur unique situé dans une zone instable pour un ingrédient clé. Aucune solution de secours n'existe et l'usine risque un arrêt total de production pendant trois mois. Quelle catégorie de risque domine ici ?",
+    "Response A": "Un risque opérationnel (chaîne d'approvisionnement et continuité d'activité)",
+    "Response B": "Un risque d'erreur d'arrondi comptable",
+    "Response C": "Un risque de réévaluation des immobilisations corporelles",
+    "Response D": "Un risque exclusivement fiscal",
+    "Bonne reponse": "Un risque opérationnel (chaîne d'approvisionnement et continuité d'activité)",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. L'interruption de la chaîne logistique liée à un fournisseur unique menace directement la continuité des opérations et la production de valeur : c'est un risque opérationnel majeur (pouvant aussi avoir des répercussions financières et stratégiques). Pourquoi les autres sont écartées : B, C et D : Ces risques comptables ou fiscaux ne reflètent pas le problème central de rupture d'approvisionnement. Référence liée (Section C – Norme 13.2, p. 102) : Les principales catégories incluent les risques stratégiques, opérationnels, financiers et de conformité."
+  },
+  {
+    "Question": "Dans une matrice d'évaluation des risques, quels sont les deux critères principaux traditionnellement utilisés pour apprécier la criticité (le caractère significatif) d'un risque ?",
+    "Response A": "L'ancienneté du directeur et le nombre de pages de la procédure",
+    "Response B": "La probabilité d'occurrence et l'impact potentiel",
+    "Response C": "Le coût du logiciel d'audit et le nombre d'auditeurs juniors",
+    "Response D": "La date de clôture de l'exercice et la devise de facturation",
+    "Bonne reponse": "La probabilité d'occurrence et l'impact potentiel",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Selon le Glossaire et les Normes 13.2 et 14.3, le caractère significatif d'un risque est généralement évalué en combinant sa probabilité d'occurrence et son impact sur les objectifs de l'organisation (souvent représentés sur une carte de chaleur). Pourquoi les autres sont écartées : A, C et D : Ces éléments ne mesurent pas l'exposition au risque. Référence liée (Section C – Glossaire, « Évaluation des risques » & Norme 13.2) : D'autres critères complémentaires comme la vélocité peuvent affiner l'analyse."
+  },
+  {
+    "Question": "Une nouvelle loi sur la protection des données personnelles entre en vigueur dans six mois, avec un délai très court de mise en conformité et des sanctions immédiates dès le premier incident. Quelle dimension complémentaire du risque est particulièrement élevée dans ce cas ?",
+    "Response A": "La vélocité du risque (rapidité avec laquelle l'événement se matérialise et produit son impact)",
+    "Response B": "La liquidité des titres cotés en bourse",
+    "Response C": "La rotation des stocks de pièces détachées",
+    "Response D": "La séparation des tâches de caisse",
+    "Bonne reponse": "La vélocité du risque (rapidité avec laquelle l'événement se matérialise et produit son impact)",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Outre la probabilité et l'impact, les référentiels de gestion des risques prennent en compte la vélocité (vitesse à laquelle un risque frappe et affecte l'entité) et l'adaptabilité. Une sanction immédiate traduit une vélocité élevée laissant peu de temps pour réagir. Pourquoi les autres sont écartées : B, C et D : Aucun de ces concepts ne mesure la rapidité d'impact d'un risque. Référence liée (Section C – Concepts avancés d'évaluation des risques) : La vélocité oriente la priorisation des plans d'audit évolutifs (Norme 9.4)."
+  },
+  {
+    "Question": "La direction décide d'acquérir un concurrent majeur sans réaliser d'étude approfondie sur la compatibilité des cultures d'entreprise ni sur l'endettement du groupe, compromettant la position de l'entreprise sur le marché à long terme. De quel type de risque s'agit-il principalement ?",
+    "Response A": "Un risque stratégique",
+    "Response B": "Un risque de comptage physique de petite caisse",
+    "Response C": "Un risque de panne d'imprimante au service courrier",
+    "Response D": "Un risque technique de saisie des congés payés",
+    "Bonne reponse": "Un risque stratégique",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Les risques stratégiques affectent les choix fondamentaux, le positionnement concurrentiel, la gouvernance à long terme et la capacité globale de l'organisation à créer de la valeur (acquisitions, choix de marché, modèles économiques). Pourquoi les autres sont écartées : B, C et D : Ce sont des risques opérationnels ou administratifs mineurs. Référence liée (Section C – Norme 9.1 et Norme 13.2) : Les audits devraient relier l'activité examinée à la stratégie de l'entité."
+  },
+  {
+    "Question": "Quelle différence précise le Glossaire établit-il entre « l'appétence pour le risque » et la « tolérance au risque » ?",
+    "Response A": "Les deux termes sont des synonymes parfaits et interchangeables en toute situation",
+    "Response B": "L'appétence pour le risque désigne le type et le niveau global de risque qu'une organisation est prête à accepter, tandis que la tolérance au risque désigne la variation acceptable dans l'atteinte d'objectifs spécifiques",
+    "Response C": "La tolérance au risque est fixée par les fournisseurs et l'appétence par les clients",
+    "Response D": "L'appétence pour le risque s'applique uniquement aux risques de fraude alors que la tolérance s'applique uniquement aux risques informatiques",
+    "Bonne reponse": "L'appétence pour le risque désigne le type et le niveau global de risque qu'une organisation est prête à accepter, tandis que la tolérance au risque désigne la variation acceptable dans l'atteinte d'objectifs spécifiques",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le Glossaire définit l'appétence comme l'orientation globale du risque accepté pour mener la stratégie, et la tolérance comme la marge de variation acceptable autour d'un objectif précis (ex. un délai de livraison de 48h ± 4h). Pourquoi les autres sont écartées : A : La tolérance est plus opérationnelle et tactique que l'appétence globale. C et D : Ces définitions sont erronées. Référence liée (Section C – Glossaire, « Appétence pour le risque » et « Tolérance au risque ») : Ces seuils guident l'audit interne (Norme 11.5)."
+  },
+  {
+    "Question": "Face à un risque identifié sur une nouvelle activité chimique présentant un potentiel d'accidents mortels et de sanctions majeures impossible à maîtriser à un coût raisonnable, l'entreprise décide de ne pas lancer cette activité. Quelle réponse au risque a-t-elle choisie ?",
+    "Response A": "Le partage (ou transfert) du risque",
+    "Response B": "L'évitement du risque",
+    "Response C": "L'acceptation du risque",
+    "Response D": "La dissimulation du risque",
+    "Bonne reponse": "L'évitement du risque",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. L'évitement consiste à renoncer à l'activité, au produit ou au marché qui génère le risque lorsqu'aucune mesure de maîtrise ne permet de le ramener dans la tolérance de l'organisation. Pourquoi les autres sont écartées : A : Le partage consiste par exemple à souscrire une assurance ou sous-traiter une partie de l'exposition. C : L'acceptation consiste à ne prendre aucune mesure nouvelle pour modifier le niveau de risque. D : Dissimuler un risque n'est pas une stratégie de gestion. Référence liée (Section C – Cadres ERM : Réponses au risque) : Les quatre réponses classiques sont éviter, réduire, partager et accepter."
+  },
+  {
+    "Question": "Une entreprise de transport souscrit une police d'assurance complète couvrant les marchandises transportées contre le vol et les accidents. Quelle réponse au risque met-elle en œuvre ?",
+    "Response A": "L'évitement du risque",
+    "Response B": "Le partage (ou transfert) du risque",
+    "Response C": "La suppression totale du risque inhérent",
+    "Response D": "Le contournement du contrôle interne",
+    "Bonne reponse": "Le partage (ou transfert) du risque",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Souscrire une assurance, conclure une couverture financière ou former une coentreprise permet de partager ou de transférer une part de l'impact financier d'un risque à un tiers. Pourquoi les autres sont écartées : A : L'entreprise continue l'activité de transport, elle ne l'évite pas. C : L'assurance réduit l'impact financier résiduel mais n'élimine pas le risque inhérent de sinistre ni le risque de réputation. D : Cela n'a aucun rapport. Référence liée (Section C – Cadres ERM : Réponses au risque) : Même assuré, un risque conserve des impacts non transférables."
+  },
+  {
+    "Question": "Dans le référentiel COSO ERM (« Management des risques de l'entreprise – Intégration avec la stratégie et la performance »), quelle est la logique centrale qui relie ses cinq composantes ?",
+    "Response A": "Le management des risques est un exercice isolé réalisé uniquement en fin d'année par la comptabilité",
+    "Response B": "Le management des risques est intégré dès la gouvernance, la culture, la définition de la stratégie et la gestion de la performance afin de créer et préserver la valeur",
+    "Response C": "Le management des risques consiste uniquement à dresser la liste des fraudes comptables passées",
+    "Response D": "Les cinq composantes s'appliquent exclusivement aux banques centrales",
+    "Bonne reponse": "Le management des risques est intégré dès la gouvernance, la culture, la définition de la stratégie et la gestion de la performance afin de créer et préserver la valeur",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le cadre COSO ERM repose sur cinq composantes intégrées : (1) Gouvernance et culture, (2) Stratégie et définition des objectifs, (3) Performance, (4) Revue et révision, (5) Information, communication et reporting. Pourquoi les autres sont écartées : A et C : Il s'agit d'un processus continu et prospectif lié à la stratégie, pas d'un exercice comptable annuel ou rétrospectif. D : COSO ERM s'applique à toute organisation. Référence liée (Section C – Référentiels ERM : COSO ERM) : L'audit interne évalue cette intégration selon la Norme 9.1."
+  },
+  {
+    "Question": "Selon le référentiel ISO 31000 sur le management du risque, quel est l'objectif fondamental du processus de gestion des risques ?",
+    "Response A": "Éliminer toute incertitude de l'environnement économique",
+    "Response B": "La création et la protection de la valeur par une amélioration de la performance, l'encouragement à l'innovation et l'atteinte des objectifs",
+    "Response C": "Transférer la totalité de la gestion des risques à la fonction d'audit interne",
+    "Response D": "Imposer un format unique de tableau Excel pour toutes les entreprises du monde",
+    "Bonne reponse": "La création et la protection de la valeur par une amélioration de la performance, l'encouragement à l'innovation et l'atteinte des objectifs",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La norme ISO 31000 place la création et la préservation de la valeur au cœur du management du risque, en s'appuyant sur des principes (intégrée, structurée, adaptée, inclusive, dynamique, fondée sur les meilleures informations, facteurs humains/culturels, amélioration continue). Pourquoi les autres sont écartées : A : L'incertitude ne peut jamais être totalement supprimée. C : L'audit interne évalue le dispositif sans le gérer. D : ISO 31000 est un cadre adaptable, non un formulaire rigide. Référence liée (Section C – Référentiels ERM : ISO 31000) : L'audit interne s'y réfère lors de l'évaluation du processus ERM."
+  },
+  {
+    "Question": "À l'issue d'un audit, une direction opérationnelle refuse de mettre en œuvre un plan d'action visant à corriger une faille critique de sécurité informatique, choisissant d'assumer le risque. Le responsable de l'audit interne estime que ce risque dépasse le seuil de tolérance de l'organisation. Quelle est la bonne séquence d'actions selon la Norme 11.5 ?",
+    "Response A": "Mettre en œuvre lui-même les correctifs informatiques pendant le week-end",
+    "Response B": "Échanger d'abord avec la direction responsable concernée, puis en discuter avec la direction générale et, si le problème demeure non résolu, le soumettre au Conseil",
+    "Response C": "Saisir immédiatement la presse sans parler à la direction générale",
+    "Response D": "Classer le dossier sans suite puisque le management est libre d'accepter tout risque",
+    "Bonne reponse": "Échanger d'abord avec la direction responsable concernée, puis en discuter avec la direction générale et, si le problème demeure non résolu, le soumettre au Conseil",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Selon la Norme 11.5 (Communication relative à l'acceptation des risques), la réponse au risque ne relève pas du RAI. Il doit d'abord discuter avec la direction concernée ; si aucun accord n'est trouvé, il en parle à la direction générale ; si le risque reste inacceptable et non résolu, il remonte la question au Conseil. Pourquoi les autres sont écartées : A : L'auditeur ne prend pas de responsabilité opérationnelle. C et D : L'escalade interne graduée protège l'organisation. Référence liée (Section C – Norme 11.5 Communication relative à l'acceptation des risques, p. 88-89) : Le Conseil tranche en dernier ressort avec la direction."
+  },
+  {
+    "Question": "Dans le cycle complet de gestion des risques de l'organisation, quelle étape suit immédiatement l'identification et l'évaluation (cotation) des risques ?",
+    "Response A": "La suppression des objectifs stratégiques de l'entreprise",
+    "Response B": "Le choix et la mise en œuvre du traitement ou de la réponse au risque (éviter, réduire, partager ou accepter)",
+    "Response C": "La publication des salaires des auditeurs internes",
+    "Response D": "La rédaction de l'avis de clôture de l'exercice fiscal",
+    "Bonne reponse": "Le choix et la mise en œuvre du traitement ou de la réponse au risque (éviter, réduire, partager ou accepter)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le processus logique de gestion des risques suit l'établissement du contexte et des objectifs, l'identification des risques, leur analyse/évaluation (probabilité et impact), le choix et le déploiement de la réponse au risque, puis le suivi et le reporting continu. Pourquoi les autres sont écartées : A, C et D : Ces éléments ne font pas partie des étapes du cycle de gestion des risques. Référence liée (Section C – Processus de gestion des risques & Norme 9.1) : La maîtrise des risques implique l'adaptation continue des contrôles."
+  },
+  {
+    "Question": "Pour évaluer si le dispositif de gestion des risques d'une entreprise est réellement mature et efficace, quel indicateur l'auditeur interne doit-il observer en priorité selon la Norme 9.1 ?",
+    "Response A": "Uniquement le nombre de classeurs de procédures stockés dans les archives",
+    "Response B": "Si les risques significatifs sont effectivement identifiés, évalués de façon cohérente avec l'appétence définie, traités par des contrôles adéquats et suivis dans les prises de décision",
+    "Response C": "Si le responsable des risques organise des réceptions trimestrielles",
+    "Response D": "Si le comité de direction utilise des graphiques colorés dans ses diapositives",
+    "Bonne reponse": "Si les risques significatifs sont effectivement identifiés, évalués de façon cohérente avec l'appétence définie, traités par des contrôles adéquats et suivis dans les prises de décision",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La maturité d'un processus ERM ne se mesure pas à l'apparence des documents, mais à son intégration réelle dans l'identification des risques clés, le respect de l'appétence au risque et l'efficacité des actions de maîtrise. Pourquoi les autres sont écartées : A, C et D : Ce sont des éléments superficiels qui ne garantissent aucune maîtrise réelle. Référence liée (Section C – Norme 9.1, p. 62-63) : Les quatre domaines clés couvrent l'information, les opérations, les actifs et la conformité."
+  },
+  {
+    "Question": "Selon le référentiel COSO de contrôle interne, quelles sont les trois catégories d'objectifs que le contrôle interne vise à assurer raisonnablement ?",
+    "Response A": "L'élimination de la concurrence, l'augmentation des prix et la réduction des effectifs",
+    "Response B": "Les objectifs liés aux opérations, au reporting (fiabilité de l'information financière et non financière) et à la conformité aux lois et règlements",
+    "Response C": "Uniquement la sécurité physique des bâtiments et la gestion du courrier",
+    "Response D": "La fixation du taux directeur de la banque centrale",
+    "Bonne reponse": "Les objectifs liés aux opérations, au reporting (fiabilité de l'information financière et non financière) et à la conformité aux lois et règlements",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le cube COSO distingue trois catégories d'objectifs : Opérations (efficacité, efficience, protection des actifs), Reporting (fiabilité, transparence et exactitude des informations internes et externes) et Conformité (respect des lois et règlements). Pourquoi les autres sont écartées : A et D : Ils relèvent de la stratégie concurrentielle ou de la politique monétaire publique. C : C'est une vision très réductrice des opérations. Référence liée (Section C – Référentiel COSO Contrôle Interne & Norme 9.1) : Ces trois catégories rejoignent les quatre domaines de la Norme 9.1."
+  },
+  {
+    "Question": "Dans le référentiel COSO de contrôle interne, quelles sont les cinq composantes indissociables d'un dispositif de contrôle interne efficace ?",
+    "Response A": "Planification, recrutement, facturation, recouvrement et archivage",
+    "Response B": "Environnement de contrôle, évaluation des risques, activités de contrôle, information et communication, et activités de pilotage (suivi)",
+    "Response C": "Probabilité, impact, vélocité, criticité et appétence",
+    "Response D": "Mandat, charte, programme de travail, FRAP et rapport final",
+    "Bonne reponse": "Environnement de contrôle, évaluation des risques, activités de contrôle, information et communication, et activités de pilotage (suivi)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le cadre COSO Contrôle Interne repose sur cinq composantes : (1) Environnement de contrôle, (2) Évaluation des risques, (3) Activités de contrôle, (4) Information et communication, (5) Activités de pilotage (surveillance continue et évaluations ponctuelles). Pourquoi les autres sont écartées : A : Ce sont des processus métiers. C : Ce sont des critères de gestion des risques. D : Ce sont des étapes/livrables de l'audit interne. Référence liée (Section C – Référentiel COSO Contrôle Interne) : Les 17 principes COSO déclinent ces cinq composantes."
+  },
+  {
+    "Question": "Dans un grand magasin, l'accès au coffre-fort principal nécessite deux clés distinctes détenues par deux responsables différents, et le logiciel ERP bloque automatiquement toute saisie de commande dépassant le plafond autorisé. À quel type de contrôle appartiennent ces mécanismes ?",
+    "Response A": "Des contrôles détectifs",
+    "Response B": "Des contrôles préventifs",
+    "Response C": "Des contrôles correctifs",
+    "Response D": "Des contrôles purement statistiques",
+    "Bonne reponse": "Des contrôles préventifs",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Un contrôle préventif est conçu pour empêcher la survenance d'une erreur, d'un accès non autorisé ou d'une fraude avant même que la transaction ne se réalise (double clé, séparation des tâches, blocage informatique de plafond). Pourquoi les autres sont écartées : A : Un contrôle détectif repère une anomalie après qu'elle s'est produite. C : Un contrôle correctif répare ou rétablit une situation après détection. D : Ce n'est pas une catégorie de contrôle COSO. Référence liée (Section C – Typologie des contrôles & Norme 13.2, p. 103) : Les quatre grandes natures sont préventif, détectif, directif et correctif."
+  },
+  {
+    "Question": "Chaque fin de mois, un comptable indépendant du caissier réalise un rapprochement bancaire entre les relevés reçus de la banque et les écritures enregistrées en comptabilité, puis soumet les écarts au DAF pour signature. De quel type de contrôle s'agit-il ?",
+    "Response A": "Un contrôle préventif",
+    "Response B": "Un contrôle détectif",
+    "Response C": "Un contrôle directif",
+    "Response D": "Un contrôle automatisé de saisie",
+    "Bonne reponse": "Un contrôle détectif",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le rapprochement bancaire (tout comme l'inventaire physique de caisse ou de stocks) intervient après l'enregistrement des opérations afin d'identifier les anomalies, omissions, doublons ou détournements déjà survenus : c'est un contrôle détectif clé. Pourquoi les autres sont écartées : A : Il n'empêche pas l'erreur au moment du paiement, il la décèle a posteriori. C : Un contrôle directif oriente les comportements (politiques, formations). D : L'opération est effectuée par un contrôle humain a posteriori. Référence liée (Section C – Typologie des contrôles & Norme 13.2) : La combinaison de contrôles préventifs et détectifs assure une maîtrise robuste."
+  },
+  {
+    "Question": "Après une cyberattaque ayant chiffré le serveur de facturation, l'entreprise déclenche son plan de reprise d'activité (PRA) et restaure ses bases à partir des sauvegardes hors ligne vérifiées. Comment classe-t-on ce dispositif de sauvegarde et de restauration ?",
+    "Response A": "Un contrôle préventif",
+    "Response B": "Un contrôle correctif",
+    "Response C": "Un contrôle de séparation des exercices",
+    "Response D": "Un contrôle d'autorisation préalable",
+    "Bonne reponse": "Un contrôle correctif",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Un contrôle correctif vise à corriger les effets d'un incident ou d'une anomalie déjà survenue et à rétablir un fonctionnement normal (restauration de sauvegarde, plan de continuité/reprise, écriture de régularisation). Pourquoi les autres sont écartées : A et D : Ils agissent avant l'incident pour l'empêcher. C : C'est une assertion d'audit financier. Référence liée (Section C – Typologie des contrôles, Norme 13.2, p. 103) : Les contrôles correctifs limitent l'impact final des risques."
+  },
+  {
+    "Question": "Parmi les situations suivantes dans le cycle trésorerie et achats, laquelle constitue le cumul de fonctions incompatibles le plus critique ?",
+    "Response A": "Le gardien de l'entrée note l'immatriculation des camions tandis que le comptable saisit les factures d'électricité",
+    "Response B": "La même personne crée les nouveaux fournisseurs dans la base maître, approuve les factures à payer et exécute les virements bancaires",
+    "Response C": "Le responsable RH vérifie les bulletins de paie tandis que le magasinier compte les stocks de matières premières",
+    "Response D": "Un auditeur interne vérifie les rapprochements bancaires préparés par la comptabilité",
+    "Bonne reponse": "La même personne crée les nouveaux fournisseurs dans la base maître, approuve les factures à payer et exécute les virements bancaires",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Une séparation saine des tâches dissocie quatre fonctions incompatibles : autorisation, exécution/garde des actifs, enregistrement/comptabilisation et vérification/rapprochement. Réunir la création du tiers, l'approbation du paiement et l'exécution du virement permet de créer un fournisseur fictif et de détourner des fonds sans obstacle. Pourquoi les autres sont écartées : A, C et D : Ces répartitions séparent correctement les responsabilités. Référence liée (Section C – Contrôle interne : séparation des tâches) : En cas d'effectif réduit, des contrôles compensatoires s'imposent."
+  },
+  {
+    "Question": "Dans une petite agence régionale qui ne dispose que de deux employés administratifs, il est impossible d'assurer une séparation complète entre la tenue de la caisse et l'enregistrement des recettes. Quel dispositif le management doit-il mettre en place pour pallier cette limite ?",
+    "Response A": "Supprimer toute vérification pour éviter les frais de supervision",
+    "Response B": "Mettre en place des contrôles compensatoires tels que des inventaires physiques inopinés fréquents par le chef d'agence et la revue indépendante des journaux de caisse au siège",
+    "Response C": "Autoriser le caissier à modifier librement les soldes antérieurs dans le logiciel",
+    "Response D": "Confier le rapprochement de caisse au meilleur ami du caissier",
+    "Bonne reponse": "Mettre en place des contrôles compensatoires tels que des inventaires physiques inopinés fréquents par le chef d'agence et la revue indépendante des journaux de caisse au siège",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Lorsqu'une taille restreinte rend la séparation totale des tâches économiquement ou pratiquement impossible, le management doit instaurer des contrôles compensatoires (supervision managériale renforcée, contrôles inopinés, revues analytiques indépendantes) pour ramener le risque résiduel à un niveau acceptable. Pourquoi les autres sont écartées : A, C et D : Ces pratiques aggravent l'opportunité de fraude. Référence liée (Section C – Contrôles compensatoires & COSO) : L'auditeur évalue si les contrôles compensatoires réduisent efficacement le risque."
+  },
+  {
+    "Question": "Quelle différence existe-t-il entre les contrôles généraux informatiques (ITGC / CGSI) et les contrôles applicatifs ?",
+    "Response A": "Les contrôles généraux concernent l'ensemble de l'environnement SI (gestion des accès, changements de programmes, sauvegardes, exploitation), tandis que les contrôles applicatifs sont intégrés au sein d'un logiciel métier précis pour sécuriser la saisie, le traitement et la sortie des transactions",
+    "Response B": "Les contrôles applicatifs ne concernent que les serveurs physiques et les climatisations",
+    "Response C": "Les contrôles généraux informatiques ne s'appliquent qu'aux tableaux papier",
+    "Response D": "Il n'existe aucune différence ; les deux notions désignent uniquement l'antivirus du poste de travail",
+    "Bonne reponse": "Les contrôles généraux concernent l'ensemble de l'environnement SI (gestion des accès, changements de programmes, sauvegardes, exploitation), tandis que les contrôles applicatifs sont intégrés au sein d'un logiciel métier précis pour sécuriser la saisie, le traitement et la sortie des transactions",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Les ITGC garantissent la fiabilité globale du socle informatique (habilitations, gestion des développements/modifications, exploitation et continuité), sans lesquels les contrôles applicatifs automatisés (contrôles de format, champs obligatoires, rapprochement automatique 3 voies) peuvent être contournés. Pourquoi les autres sont écartées : B, C et D : Ces descriptions inversent ou réduisent gravement la portée des deux notions. Référence liée (Section C – Contrôles informatiques & GTAG) : L'auditeur teste d'abord les ITGC avant de s'appuyer sur les contrôles applicatifs."
+  },
+  {
+    "Question": "Lors d'un audit du processus de paiement, l'auditeur teste d'abord si les règles de validation à deux signatures prévues dans la procédure permettent bien de couvrir le risque de paiement frauduleux, avant même de vérifier sur un échantillon de 30 factures si les deux signatures figurent réellement sur les pièces. Quelle distinction méthodologique applique-t-il ?",
+    "Response A": "Il évalue d'abord l'adéquation de la conception du contrôle (design) avant de tester son efficacité opérationnelle",
+    "Response B": "Il confond une mission de conseil avec une mission d'investigation judiciaire",
+    "Response C": "Il applique une sanction disciplinaire avant d'avoir collecté des preuves",
+    "Response D": "Il remplace le programme de travail par la charte d'audit",
+    "Bonne reponse": "Il évalue d'abord l'adéquation de la conception du contrôle (design) avant de tester son efficacité opérationnelle",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Les Normes 13.2, 13.6 et 14.3 distinguent clairement l'évaluation de l'adéquation de la conception (le contrôle tel que pensé permet-il de maîtriser le risque ?) et les tests d'efficacité opérationnelle (le contrôle fonctionne-t-il réellement et de façon constante dans le temps ?). Pourquoi les autres sont écartées : B, C et D : Elles sont sans lien avec cette logique de test en deux temps. Référence liée (Section C – Norme 13.6, p. 110 & Norme 14.3, p. 115) : Si la conception est inadéquate, tester l'application n'est pas toujours pertinent."
+  },
+  {
+    "Question": "Même si un dispositif de contrôle interne est parfaitement conçu et appliqué avec rigueur, pourquoi ne peut-il fournir qu'une assurance raisonnable et jamais absolue ?",
+    "Response A": "Parce que les Normes interdisent au management d'atteindre 100 % d'efficacité",
+    "Response B": "En raison de limites inhérentes telles que les erreurs de jugement humain, le contournement des contrôles par la direction, la collusion entre plusieurs personnes et la contrainte coûts/bénéfices",
+    "Response C": "Parce que les logiciels comptables ne savent pas additionner sans erreur",
+    "Response D": "Uniquement dans les entreprises qui n'emploient pas d'auditeurs internes certifiés",
+    "Bonne reponse": "En raison de limites inhérentes telles que les erreurs de jugement humain, le contournement des contrôles par la direction, la collusion entre plusieurs personnes et la contrainte coûts/bénéfices",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le référentiel COSO identifie des limites inhérentes universelles au contrôle interne : défaillances humaines, biais décisionnels, collusion neutralisant la séparation des tâches, contournement délibéré par des dirigeants et arbitrage économique entre le coût d'un contrôle et le risque couvert. Pourquoi les autres sont écartées : A, C et D : Ces affirmations sont inexactes. Référence liée (Section C – Limites inhérentes du contrôle interne & COSO) : Le coût d'un contrôle ne doit pas dépasser le bénéfice attendu."
+  },
+  {
+    "Question": "Un contrôle automatisé de l'ERP bloque l'enregistrement d'une facture fournisseur lorsque la quantité facturée dépasse celle du bon de réception. Quels sont les deux avantages majeurs de ce contrôle applicatif par rapport à un contrôle manuel équivalent ?",
+    "Response A": "Il supprime le besoin de sauvegarder les données et dispense d'avoir un service achats",
+    "Response B": "Il s'applique de manière cohérente à 100 % des transactions dès lors que le paramétrage et les accès informatiques sont maîtrisés, et il réduit le risque d'erreur humaine ou de fatigue",
+    "Response C": "Il empêche toute forme de collusion physique à l'extérieur de l'entreprise",
+    "Response D": "Il garantit que le fournisseur est économiquement solvable",
+    "Bonne reponse": "Il s'applique de manière cohérente à 100 % des transactions dès lors que le paramétrage et les accès informatiques sont maîtrisés, et il réduit le risque d'erreur humaine ou de fatigue",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les contrôles automatisés offrent fiabilité, systématisation sur toute la population et rapidité, à condition que les contrôles généraux informatiques (ITGC sur le paramétrage et les droits d'accès) soient efficaces. Pourquoi les autres sont écartées : A : Les sauvegardes et fonctions métiers restent indispensables. C et D : Un rapprochement informatique sur quantités reçues ne prévient ni une collusion en amont ni une faillite fournisseur. Référence liée (Section C – Contrôles manuels vs automatisés) : L'auditeur privilégie l'analyse des paramètres et des ITGC."
+  },
+  {
+    "Question": "Selon le Glossaire des Normes, qu'est-ce qui caractérise principalement la « fraude » par rapport à une simple « erreur » ?",
+    "Response A": "Un montant dépassant obligatoirement un million de FCFA",
+    "Response B": "Le caractère intentionnel de l'acte marqué par la tromperie, la dissimulation, la malhonnêteté, le détournement ou la falsification pour obtenir un avantage illégitime ou illégal",
+    "Response C": "Le fait que l'anomalie figure dans un compte de trésorerie plutôt que dans un compte de stocks",
+    "Response D": "La défaillance d'un système informatique ancien",
+    "Bonne reponse": "Le caractère intentionnel de l'acte marqué par la tromperie, la dissimulation, la malhonnêteté, le détournement ou la falsification pour obtenir un avantage illégitime ou illégal",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. L'intention délibérée de tromper ou de dissimuler distingue fondamentalement la fraude de l'erreur involontaire. La fraude peut viser des actifs ou des informations, au profit d'un individu ou de son entreprise. Pourquoi les autres sont écartées : A : Même une fraude de faible montant demeure une fraude. C : La fraude peut toucher tous les cycles et actifs, pas uniquement la caisse. D : Une panne technique sans intention n'est pas une fraude. Référence liée (Section D – Glossaire, « Fraude », p. 11) : La trahison de la confiance est également visée par la définition."
+  },
+  {
+    "Question": "Dans le modèle du « losange de la fraude » (extension du triangle de la fraude de Cressey), quel quatrième élément s'ajoute à la pression, à l'opportunité et à la rationalisation ?",
+    "Response A": "La matérialité comptable",
+    "Response B": "La capacité (position, compétences techniques et sang-froid permettant de réaliser et dissimuler la fraude)",
+    "Response C": "La sanction pénale encourue",
+    "Response D": "La revue analytique trimestrielle",
+    "Bonne reponse": "La capacité (position, compétences techniques et sang-froid permettant de réaliser et dissimuler la fraude)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le triangle classique réunit Pression (besoin/motivation), Opportunité et Rationalisation. Wolfe et Hermanson ont ajouté la Capacité dans le losange de la fraude : la personne doit avoir l'autorité, la maîtrise technique, l'intelligence ou l'aplomb pour exploiter la faille. Pourquoi les autres sont écartées : A, C et D : Aucun de ces termes ne constitue le quatrième sommet du losange de la fraude. Référence liée (Section D – Concepts du risque de fraude) : L'évaluation du potentiel de fraude tient compte des postes clés à fort pouvoir d'influence."
+  },
+  {
+    "Question": "Un caissier encaisse les paiements en espèces de clients de passage mais ne les enregistre jamais dans le logiciel de caisse ni sur le brouillard manuel, et conserve directement l'argent. De quel schéma classique de détournement d'actifs s'agit-il ?",
+    "Response A": "Un écrémage des recettes avant enregistrement (« skimming »)",
+    "Response B": "Une sous-évaluation volontaire des provisions pour litiges",
+    "Response C": "Une erreur involontaire de séparation des exercices",
+    "Response D": "Un paiement par double saisie accidentelle d'une facture fournisseur",
+    "Bonne reponse": "Un écrémage des recettes avant enregistrement (« skimming »)",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. Le « skimming » consiste à soustraire des fonds avant leur enregistrement comptable initial (souvent difficile à détecter par les seuls comptes, nécessitant des recoupements externes, inventaires ou analyses de marges/souches de reçus). Pourquoi les autres sont écartées : B : Il s'agit d'une manipulation des états financiers, pas d'un vol d'espèces. C et D : Ce sont des erreurs comptables et non un schéma de détournement intentionnel. Référence liée (Section D – Schémas de fraude : détournement d'actifs) : Des reçus prénumérotés suivis de façon indépendante réduisent ce risque."
+  },
+  {
+    "Question": "Un employé du service recouvrement détourne le chèque réglé par le client A, puis masque le retard en affectant le paiement ultérieur du client B au compte du client A, et ainsi de suite dans une fuite en avant continue. Comment nomme-t-on ce mécanisme frauduleux ?",
+    "Response A": "La fraude aux notes de frais",
+    "Response B": "Le chevauchement ou cavalerie sur comptes clients (« lapping »)",
+    "Response C": "La corruption passive par pot-de-vin",
+    "Response D": "Le test de cheminement (« walkthrough »)",
+    "Bonne reponse": "Le chevauchement ou cavalerie sur comptes clients (« lapping »)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le « lapping » consiste à voler des règlements clients successifs et à dissimuler l'impayé en imputant les paiements de clients suivants sur les soldes précédents. Le coupable ne peut généralement pas prendre de congés sans que le système s'effondre. Pourquoi les autres sont écartées : A et C : Ce sont d'autres catégories de fraude (décaissements et corruption). D : Le walkthrough est une technique d'audit d'observation. Référence liée (Section D – Schémas de fraude : détournement d'actifs) : La rotation de postes, la séparation entre encaissement et lettrage, et l'envoi de relevés clients indépendants contrecarrent le lapping."
+  },
+  {
+    "Question": "Pour atteindre ses objectifs annuels et décrocher une prime importante, la direction financière comptabilise le 29 décembre des livraisons qui ne seront expédiées et facturées aux clients qu'au mois de janvier suivant. Comment qualifier cette pratique ?",
+    "Response A": "Une optimisation fiscale légitime",
+    "Response B": "Une fraude aux états financiers par manipulation délibérée de la séparation des exercices (ventes anticipées / fictives)",
+    "Response C": "Un détournement d'espèces en caisse",
+    "Response D": "Un simple retard administratif sans incidence financière",
+    "Bonne reponse": "Une fraude aux états financiers par manipulation délibérée de la séparation des exercices (ventes anticipées / fictives)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Gonfler artificiellement le chiffre d'affaires de l'exercice clos en enregistrant délibérément des produits de l'exercice suivant viole l'assertion de séparation des exercices et relève de la fraude aux états financiers (avantage illégitime lié à la prime et à l'image financière). Pourquoi les autres sont écartées : A et D : L'acte est intentionnel et fausse significativement les comptes. C : Il n'y a pas de vol d'espèces. Référence liée (Section D – Schémas de fraude aux états financiers & Glossaire) : Le recoupement des factures de fin d'année avec les bons de livraison datés détecte ce schéma."
+  },
+  {
+    "Question": "Lors d'un appel d'offres pour la construction d'un entrepôt, le responsable des achats divulgue en secret le prix cible de ses concurrents à un entrepreneur en échange d'un versement personnel de 5 % du contrat. De quel schéma de fraude s'agit-il ?",
+    "Response A": "Une fraude de paie par salarié fantôme",
+    "Response B": "Un cas de corruption et de collusion (commission occulte / « kickback »)",
+    "Response C": "Un détournement d'information à des fins purement statistiques",
+    "Response D": "Une erreur d'imputation analytique",
+    "Bonne reponse": "Un cas de corruption et de collusion (commission occulte / « kickback »)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La corruption consiste à utiliser son pouvoir ou son influence dans une transaction commerciale pour obtenir un avantage illégitime (pot-de-vin, commission occulte/kickback, manipulation d'appel d'offres). Pourquoi les autres sont écartées : A : Aucun salaire fictif n'est versé. C et D : Il s'agit d'un acte intentionnel viciant la mise en concurrence. Référence liée (Section D – Schémas de fraude : corruption) : L'analyse des appels d'offres à un seul soumissionnaire régulier ou à écarts de prix anormaux aide à repérer ces pratiques."
+  },
+  {
+    "Question": "Lors de la planification d'une mission d'assurance sur la sécurité de la trésorerie et des caisses, quelle exigence la Norme 13.2 impose-t-elle aux auditeurs internes en matière de fraude ?",
+    "Response A": "Attendre que le directeur financier dépose une plainte avant d'envisager l'existence d'un risque de fraude",
+    "Response B": "Prendre en compte les risques spécifiques liés à la fraude dans l'évaluation des risques de la mission",
+    "Response C": "Garantir par écrit qu'aucune fraude ne peut survenir dans le processus audité",
+    "Response D": "Exclure le risque de fraude du programme de travail pour ne pas froisser le caissier",
+    "Bonne reponse": "Prendre en compte les risques spécifiques liés à la fraude dans l'évaluation des risques de la mission",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La Norme 13.2 exige formellement que pour identifier les risques à examiner lors de la planification de chaque mission, les auditeurs internes « prennent en compte les risques spécifiques liés à la fraude ». Pourquoi les autres sont écartées : A et D : La prise en compte de la fraude est proactive et obligatoire dès la planification. C : L'audit procure une assurance raisonnable, jamais une garantie absolue (Norme 4.2). Référence liée (Section D – Norme 13.2 Évaluation des risques dans le cadre de la mission, p. 101) : Ces risques orientent les tests de contrôle."
+  },
+  {
+    "Question": "Un auditeur interne constate qu'un contrôle clé de double signature sur les chèques fonctionne parfaitement selon les pièces testées, mais que les deux signataires appartiennent à la même famille et valident systématiquement leurs opérations mutuelles sans vérification réelle. Que démontre cette situation ?",
+    "Response A": "Que la double signature suffit à rendre toute fraude impossible",
+    "Response B": "Que la collusion peut neutraliser une séparation des tâches pourtant bien conçue sur le papier",
+    "Response C": "Que le risque inhérent du cycle trésorerie est devenu nul",
+    "Response D": "Qu'il s'agit uniquement d'une erreur informatique mineure",
+    "Bonne reponse": "Que la collusion peut neutraliser une séparation des tâches pourtant bien conçue sur le papier",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La collusion entre deux personnes chargées d'un contrôle mutuel constitue l'une des principales limites inhérentes du contrôle interne et recrée une opportunité de fraude malgré des procédures formelles adéquates. Pourquoi les autres sont écartées : A et C : Aucun contrôle n'annule le risque inhérent ni n'est invulnérable face à une entente délibérée. D : L'enjeu est humain et comportemental, non informatique. Référence liée (Section D – Norme 4.2 & Limites du contrôle interne) : Des audits inopinés et l'analyse de données complètent la séparation des tâches."
+  },
+  {
+    "Question": "Au cours de la phase de réalisation d'une mission sur les notes de frais, l'auditeur relève plusieurs justificatifs scannés identiques présentés à deux mois d'intervalle par un même chef de secteur. Quelle attitude impose la Norme 4.3 (Scepticisme professionnel) ?",
+    "Response A": "Supposer automatiquement qu'il s'agit d'un simple bug d'impression et ne rien approfondir",
+    "Response B": "Évaluer de manière critique ces indices, élargir l'analyse sur l'ensemble des notes de frais de ce collaborateur et collecter des preuves complémentaires avant de qualifier l'écart",
+    "Response C": "Organiser immédiatement une réunion publique avec tout le personnel pour dénoncer l'intéressé",
+    "Response D": "Ignorer les pièces si elles ont déjà été validées par son supérieur hiérarchique",
+    "Bonne reponse": "Évaluer de manière critique ces indices, élargir l'analyse sur l'ensemble des notes de frais de ce collaborateur et collecter des preuves complémentaires avant de qualifier l'écart",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Face à des informations incohérentes ou potentiellement frauduleuses, la Norme 4.3 et la Norme 14.2 demandent de faire preuve de curiosité critique, d'adapter les analyses (avec approbation du responsable de l'audit interne si le programme évolue) et de documenter les faits probants sans accuser sans preuve. Pourquoi les autres sont écartées : A et D : Ignorer un indice évident manque de conscience professionnelle. C : La confidentialité et les droits des personnes doivent être respectés. Référence liée (Section D – Normes 4.3 et 14.2) : La récurrence aide à distinguer l'erreur isolée du schéma intentionnel."
+  },
+  {
+    "Question": "Parmi les signaux d'alerte comportementaux (« red flags ») suivants, lequel doit particulièrement retenir l'attention d'un auditeur interne lors d'une mission sur un service trésorerie ou achats ?",
+    "Response A": "Un collaborateur qui utilise ses droits annuels à congés payés et forme son remplaçant avant de partir",
+    "Response B": "Un responsable qui refuse systématiquement de prendre ses congés depuis plusieurs années, travaille tard seul et s'oppose à toute délégation de ses accès",
+    "Response C": "Un comptable qui demande une clarification écrite sur une nouvelle procédure fiscale",
+    "Response D": "Un acheteur qui lance des appels d'offres ouverts avec au moins cinq fournisseurs indépendants",
+    "Bonne reponse": "Un responsable qui refuse systématiquement de prendre ses congés depuis plusieurs années, travaille tard seul et s'oppose à toute délégation de ses accès",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le refus persistant de prendre des congés ou de partager/déléguer ses tâches est un signal d'alerte comportemental classique : l'auteur d'une fraude continue (comme le lapping ou de fausses écritures) craint que son remplaçant ne découvre les anomalies en son absence. Pourquoi les autres sont écartées : A, C et D : Ce sont des pratiques saines de gouvernance et de contrôle interne. Référence liée (Section D – Détection et signaux d'alerte de fraude) : Un signal d'alerte oriente les tests sans prouver la fraude à lui seul."
+  },
+  {
+    "Question": "Pour détecter des factures fournisseurs fictives ou des salariés fantômes dans une base de données de 50 000 paiements, quelle requête d'analyse de données est la plus pertinente ?",
+    "Response A": "Tirer au hasard cinq factures papier archivées par ordre alphabétique",
+    "Response B": "Croiser la table des coordonnées bancaires (RIB) et adresses des fournisseurs avec celle des salariés de l'entreprise, et rechercher les numéros de factures en doublon ou séquentiels",
+    "Response C": "Vérifier uniquement le total annuel des achats avec le budget marketing",
+    "Response D": "Demander oralement au comptable fournisseurs s'il connaît des doublons dans son fichier",
+    "Bonne reponse": "Croiser la table des coordonnées bancaires (RIB) et adresses des fournisseurs avec celle des salariés de l'entreprise, et rechercher les numéros de factures en doublon ou séquentiels",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les tests automatisés sur 100 % de la population (Norme 14.1 et 14.2) permettent de repérer immédiatement les correspondances suspectes (même RIB, même adresse ou même téléphone entre salarié et fournisseur), les paiements juste sous les seuils d'approbation et les doublons. Pourquoi les autres sont écartées : A et C : Ces approches passent facilement à côté de schémas cachés dans la masse. D : Une simple déclaration orale ne suffit pas face à un risque de fraude. Référence liée (Section D – Techniques d'analyse de données et détection de fraude) : L'analyse de données améliore fortement la détection."
+  },
+  {
+    "Question": "Un chef de service comptable passe régulièrement des écritures d'ajustement manuel le dimanche soir, juste en dessous du seuil de 500 000 FCFA nécessitant la contre-signature du directeur financier. Quelle combinaison de signaux d'alerte observe-t-on ici ?",
+    "Response A": "Des signaux purement réglementaires liés aux droits de douane",
+    "Response B": "Des signaux d'alerte comptables et de contournement des contrôles (écritures manuelles hors horaires ouvrés et fractionnement sous les seuils d'autorisation)",
+    "Response C": "Des indicateurs de performance opérationnelle positive",
+    "Response D": "La preuve que le logiciel ERP fonctionne sans faille",
+    "Bonne reponse": "Des signaux d'alerte comptables et de contournement des contrôles (écritures manuelles hors horaires ouvrés et fractionnement sous les seuils d'autorisation)",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les écritures manuelles passées à des heures inhabituelles (nuit, week-end, jours fériés) et les montants concentrés juste sous les plafonds de validation (« fractionnement ») sont des indicateurs majeurs de manipulation ou de contournement des seuils de contrôle. Pourquoi les autres sont écartées : A, C et D : Ces options méconnaissent la signification évidente d'un contournement délibéré des limites d'autorisation. Référence liée (Section D – Signaux d'alerte documentaires et comptables) : L'analyse des journaux d'écritures (« journal entry testing ») cible ces anomalies."
+  },
+  {
+    "Question": "À quoi sert l'application de la loi de Benford lors d'un contrôle analytique automatisé sur des milliers de notes de frais ou de factures ?",
+    "Response A": "À calculer automatiquement le taux de TVA applicable dans chaque pays",
+    "Response B": "À comparer la distribution attendue des premiers chiffres significatifs des montants avec la distribution réelle afin de repérer des anomalies ou des montants inventés par l'homme",
+    "Response C": "À vérifier si les factures ont été imprimées sur du papier officiel",
+    "Response D": "À prouver légalement devant un tribunal l'identité du fraudeur",
+    "Bonne reponse": "À comparer la distribution attendue des premiers chiffres significatifs des montants avec la distribution réelle afin de repérer des anomalies ou des montants inventés par l'homme",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Dans des séries naturelles de données financières, le chiffre « 1 » apparaît environ 30,1 % du temps en première position contre environ 4,6 % pour le « 9 ». Des pics anormaux (souvent juste sous un seuil d'approbation comme 48 ou 49, ou 98/99) signalent de possibles fabrications humaines à investiguer. Pourquoi les autres sont écartées : A et C : Hors sujet. D : C'est un outil statistique de ciblage, jamais une preuve juridique à lui seul. Référence liée (Section D – Analyse de données en détection de fraude) : Utile sur de vastes populations homogènes."
+  },
+  {
+    "Question": "Pour prévenir efficacement le risque de collusion et de fraude dans les postes à manipulation financière sensible (trésorerie, achats, paie), quelle mesure préventive combinée est la plus efficace ?",
+    "Response A": "Permettre au même salarié d'occuper ce poste vingt ans sans aucune rotation ni congés",
+    "Response B": "Associer la séparation des tâches, la rotation périodique ou les congés obligatoires d'au moins une à deux semaines consécutives avec remplacement effectif, et une culture éthique forte",
+    "Response C": "Supprimer les rapprochements bancaires pour responsabiliser davantage les équipes",
+    "Response D": "Ne réaliser aucun contrôle sur les antécédents lors du recrutement aux postes sensibles",
+    "Bonne reponse": "Associer la séparation des tâches, la rotation périodique ou les congés obligatoires d'au moins une à deux semaines consécutives avec remplacement effectif, et une culture éthique forte",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Les congés obligatoires avec reprise effective des tâches par un autre collaborateur (accompagnés de la séparation des fonctions, de la revue d'accès et de vérifications préalables à l'embauche) découragent fortement les fraudes continues qui exigent la présence permanente du fraudeur pour être masquées. Pourquoi les autres sont écartées : A, C et D : Elles augmentent directement l'opportunité de fraude. Référence liée (Section D – Contrôles préventifs anti-fraude) : La prévention réduit le coût bien moindre que la réparation après fraude."
+  },
+  {
+    "Question": "Dans une entreprise multi-sites gérant d'importants fonds en espèces, quel contrôle détectif dissuade efficacement les caissiers de prélever de l'argent dans la caisse en espérant le remettre avant la fin du mois ?",
+    "Response A": "Annoncer six mois à l'avance la date et l'heure exactes de l'inventaire physique de caisse",
+    "Response B": "Réaliser des inventaires physiques inopinés de caisse rapprochés immédiatement du solde théorique issu du brouillard ou du logiciel",
+    "Response C": "Laisser le caissier compter lui-même sa caisse et envoyer un simple SMS de confirmation au siège",
+    "Response D": "Autoriser les « bons pour » informels non approuvés dans le tiroir-caisse",
+    "Bonne reponse": "Réaliser des inventaires physiques inopinés de caisse rapprochés immédiatement du solde théorique issu du brouillard ou du logiciel",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. L'effet de surprise d'un inventaire inopiné mené par une personne indépendante (en présence du caissier jusqu'à la signature contradictoire du PV d'inventaire) empêche le fraudeur de combler temporairement un trou de caisse avant l'arrivée du contrôleur. Pourquoi les autres sont écartées : A : Prévenir à l'avance permet de reconstituer ou masquer le déficit. C et D : L'auto-comptage sans témoin ni rapprochement et les « bons pour » non validés facilitent les prélèvements personnels. Référence liée (Section D – Contrôles détectifs anti-fraude) : Cet effet dissuasif relie détection et prévention."
+  },
+  {
+    "Question": "Pourquoi une politique claire de « tolérance zéro » envers la fraude, assortie de sanctions disciplinaires et judiciaires cohérentes quel que soit le rang hiérarchique, contribue-t-elle à réduire le risque de fraude ?",
+    "Response A": "Elle augmente la tentation de détourner de petits montants",
+    "Response B": "Elle agit à la fois sur la rationalisation (en supprimant les fausses justifications) et sur la perception de détection et de conséquence",
+    "Response C": "Elle remplace l'ensemble des contrôles d'accès informatiques et des rapprochements bancaires",
+    "Response D": "Elle dispense les auditeurs internes d'évaluer le risque de fraude en mission",
+    "Bonne reponse": "Elle agit à la fois sur la rationalisation (en supprimant les fausses justifications) et sur la perception de détection et de conséquence",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Lorsque tous les collaborateurs constatent que les règles s'appliquent équitablement à chacun et que les fraudes sont sanctionnées sans complaisance, l'auto-justification (« tout le monde le fait » ou « la direction ferme les yeux ») devient beaucoup plus difficile. Pourquoi les autres sont écartées : A : Elle produit l'effet inverse. C et D : La culture et les sanctions complètent les contrôles techniques sans les remplacer. Référence liée (Section D – Prévention et culture anti-fraude & Norme 1.2) : La cohérence des sanctions protège la culture éthique."
+  },
+  {
+    "Question": "Lorsqu'un audit de routine met au jour des indices sérieux et convergents d'une fraude complexe impliquant des paiements internationaux et des falsifications numériques, quelle précaution doit immédiatement guider l'équipe d'audit interne concernant ses compétences et la suite des travaux ?",
+    "Response A": "Conduire seule des perquisitions informatiques invasives et des interrogatoires policiers sans formation spécialisée ni coordination",
+    "Response B": "Évaluer si l'équipe possède les compétences d'investigation requises (Norme 3.1) et se coordonner avec le responsable de l'audit interne, le conseiller juridique et, si besoin, des spécialistes certifiés en investigation de fraude",
+    "Response C": "Informer immédiatement la personne soupçonnée afin de lui laisser le temps d'expliquer pourquoi les fichiers ont disparu",
+    "Response D": "Modifier les documents originaux sur le serveur pour tester si le logiciel enregistre les changements",
+    "Bonne reponse": "Évaluer si l'équipe possède les compétences d'investigation requises (Norme 3.1) et se coordonner avec le responsable de l'audit interne, le conseiller juridique et, si besoin, des spécialistes certifiés en investigation de fraude",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Une investigation de fraude exige des compétences juridiques, d'entretien et de forensique numérique spécifiques (Norme 3.1), ainsi qu'un protocole encadré avec le service juridique et la direction appropriée non impliquée afin d'éviter de compromettre les preuves ou les procédures légales. Pourquoi les autres sont écartées : A : Mener des investigations sans compétence ni mandat viole la Norme 3.1 et risque d'annuler les poursuites. C et D : Prévenir le suspect ou altérer les serveurs détruit les preuves. Référence liée (Section D – Rôle de l'audit interne en investigation & Norme 3.1) : La rigueur procédurale protège l'organisation."
+  },
+  {
+    "Question": "Lors d'une investigation sur une fraude suspectée aux factures fournisseurs, les auditeurs recueillent les originaux de bons de réception falsifiés et des copies d'image disque informatique. Quelle règle fondamentale doivent-ils respecter pour garantir que ces éléments restent recevables devant une juridiction ?",
+    "Response A": "Écrire des annotations au stylo rouge directement sur les documents originaux pour souligner les ratures",
+    "Response B": "Maintenir une chaîne de traçabilité et de conservation rigoureuse (« chain of custody ») en sécurisant les originaux intactes, en travaillant sur des copies et en consignant chaque accès ou transfert",
+    "Response C": "Conserver les originaux dans un tiroir non verrouillé accessible à tous les stagiaires",
+    "Response D": "Envoyer les documents originaux par courrier simple non recommandé au fournisseur suspect",
+    "Bonne reponse": "Maintenir une chaîne de traçabilité et de conservation rigoureuse (« chain of custody ») en sécurisant les originaux intactes, en travaillant sur des copies et en consignant chaque accès ou transfert",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. La préservation des éléments probants et le maintien d'une chaîne de possession documentée (qui a saisi la pièce, quand, où elle est stockée sous clé, qui y a accédé) sont indispensables pour prouver l'intégrité des preuves en justice ou en procédure disciplinaire. Pourquoi les autres sont écartées : A, C et D : Altérer un original, le laisser sans sécurité ou s'en dessaisir ruine sa valeur probante. Référence liée (Section D – Techniques d'investigation et préservation des preuves) : Les analyses se font toujours sur des copies certifiées conformes."
+  },
+  {
+    "Question": "Au cours d'un entretien mené dans le cadre d'une investigation de fraude, comment l'auditeur ou l'investigateur doit-il formuler ses constatations et conduire l'échange dans les documents de travail et les rapports ?",
+    "Response A": "Affirmer la culpabilité pénale du salarié dans les papiers de travail dès les premiers soupçons pour accélérer son licenciement",
+    "Response B": "S'appuyer sur des faits objectifs, vérifiables et non biaisés, en évitant les accusations non prouvées, et réserver la qualification juridique définitive aux juristes et aux tribunaux",
+    "Response C": "Promettre au suspect l'impunité totale devant le procureur s'il signe une reconnaissance de dette",
+    "Response D": "Enregistrer clandestinement des conversations privées en violation des lois locales sur la vie privée",
+    "Bonne reponse": "S'appuyer sur des faits objectifs, vérifiables et non biaisés, en évitant les accusations non prouvées, et réserver la qualification juridique définitive aux juristes et aux tribunaux",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Conformément aux Normes 1.3, 11.2 et 14.3, l'auditeur interne décrit objectivement les faits matériels, les écarts constatés et les preuves documentées, sans porter d'accusation diffamatoire ni empiéter sur le rôle du juge. Pourquoi les autres sont écartées : A : Qualifier prématurément de « coupable » expose l'organisation à des poursuites en diffamation. C : L'auditeur n'a aucun pouvoir de négocier des poursuites publiques. D : La Norme 1.3 interdit tout acte illégal. Référence liée (Section D – Rôle en investigation & Normes 1.3, 11.2, 14.3) : L'objectivité et le respect de la loi priment en toute circonstance."
+  }
+]
