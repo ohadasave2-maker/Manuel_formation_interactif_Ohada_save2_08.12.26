@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   Award,
   BarChart3,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -16,6 +18,7 @@ import {
   RotateCcw,
   Save,
   Search,
+  StickyNote,
   Timer,
   X,
   XCircle,
@@ -40,6 +43,77 @@ import {
 import { PageNavigationTabs } from './PageNavigationTabs';
 
 const CHOICE_KEYS: CiaMockChoiceKey[] = ['A', 'B', 'C', 'D'];
+const EXAMEN_BLANC_DRAFT_STORAGE_KEY = 'eaudit_examen_blanc_draft_v1';
+
+function createSessionId(): string {
+  return `eb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+}
+
+interface ExamenBlancDraftState {
+  activeSessionId: string;
+  selectedPartieId: CiaExamPartieId;
+  activeTab: ExamenBlancTab;
+  runMode: ExamenBlancRunMode;
+  sectionFilter: 'all' | CiaMockSectionCode;
+  selectedAnswers: Record<string, CiaMockChoiceKey>;
+  correctedQuestions: Record<string, boolean>;
+  elapsedSec: number;
+  examSubmitted: boolean;
+  sessionRecorded: boolean;
+  sessionStarted: boolean;
+  startedAt: string | null;
+}
+
+function loadDraftState(): ExamenBlancDraftState {
+  const fallback: ExamenBlancDraftState = {
+    activeSessionId: createSessionId(),
+    selectedPartieId: 'partie-1',
+    activeTab: 'questionnaire',
+    runMode: 'examen',
+    sectionFilter: 'all',
+    selectedAnswers: {},
+    correctedQuestions: {},
+    elapsedSec: 0,
+    examSubmitted: false,
+    sessionRecorded: false,
+    sessionStarted: false,
+    startedAt: null,
+  };
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(EXAMEN_BLANC_DRAFT_STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<ExamenBlancDraftState>;
+    return {
+      activeSessionId:
+        typeof parsed.activeSessionId === 'string' && parsed.activeSessionId.trim()
+          ? parsed.activeSessionId
+          : fallback.activeSessionId,
+      selectedPartieId: parsed.selectedPartieId ?? fallback.selectedPartieId,
+      activeTab: parsed.activeTab === 'corrige' ? 'corrige' : 'questionnaire',
+      runMode: parsed.runMode === 'entrainement' ? 'entrainement' : 'examen',
+      sectionFilter: parsed.sectionFilter ?? 'all',
+      selectedAnswers:
+        parsed.selectedAnswers && typeof parsed.selectedAnswers === 'object'
+          ? parsed.selectedAnswers
+          : {},
+      correctedQuestions:
+        parsed.correctedQuestions && typeof parsed.correctedQuestions === 'object'
+          ? parsed.correctedQuestions
+          : {},
+      elapsedSec:
+        typeof parsed.elapsedSec === 'number' && parsed.elapsedSec >= 0
+          ? parsed.elapsedSec
+          : 0,
+      examSubmitted: Boolean(parsed.examSubmitted),
+      sessionRecorded: Boolean(parsed.sessionRecorded),
+      sessionStarted: Boolean(parsed.sessionStarted),
+      startedAt: typeof parsed.startedAt === 'string' ? parsed.startedAt : null,
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 interface ExamenBlancCiaViewProps {
   slideOpen: boolean;
@@ -65,14 +139,36 @@ export function ExamenBlancCiaView({
   embeddedInStaticMode = false,
 }: ExamenBlancCiaViewProps) {
   const nav = useAppNavigation();
-  const { settings, toggleSetting, recordExamenBlancSession } = useCiaToolbox();
+  const {
+    settings,
+    toggleSetting,
+    setResultModeExamenBlanc,
+    notes,
+    openNoteComposer,
+    telemetry,
+    upsertExamenBlancSession,
+    setExamenBlancSessionIncluded,
+  } = useCiaToolbox();
 
-  const [selectedPartieId, setSelectedPartieId] = useState<CiaExamPartieId>('partie-1');
-  const [activeTab, setActiveTab] = useState<ExamenBlancTab>('questionnaire');
-  const [runMode, setRunMode] = useState<ExamenBlancRunMode>('examen');
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, CiaMockChoiceKey>>({});
-  const [correctedQuestions, setCorrectedQuestions] = useState<Record<string, boolean>>({});
-  const [sectionFilter, setSectionFilter] = useState<'all' | CiaMockSectionCode>('all');
+  const initialDraft = useMemo(() => loadDraftState(), []);
+
+  const [activeSessionId, setActiveSessionId] = useState<string>(initialDraft.activeSessionId);
+  const [selectedPartieId, setSelectedPartieId] = useState<CiaExamPartieId>(
+    initialDraft.selectedPartieId
+  );
+  const [activeTab, setActiveTab] = useState<ExamenBlancTab>(initialDraft.activeTab);
+  const [runMode, setRunMode] = useState<ExamenBlancRunMode>(
+    settings.resultModeExamenBlanc === 'immediatement' ? 'entrainement' : 'examen'
+  );
+  const [sectionFilter, setSectionFilter] = useState<'all' | CiaMockSectionCode>(
+    initialDraft.sectionFilter
+  );
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, CiaMockChoiceKey>>(
+    initialDraft.selectedAnswers
+  );
+  const [correctedQuestions, setCorrectedQuestions] = useState<Record<string, boolean>>(
+    initialDraft.correctedQuestions
+  );
   const [statusFilter, setStatusFilter] = useState<
     'all' | 'unanswered' | 'answered' | 'correct' | 'wrong'
   >('all');
@@ -83,11 +179,14 @@ export function ExamenBlancCiaView({
   const [showNavigatorGrid, setShowNavigatorGrid] = useState(false);
   const [overlayStartIdx, setOverlayStartIdx] = useState(0);
 
-  // Chronometer state (official 2h30 = 9000s for Partie 1)
+  // Chronometer & Session recording state (official 2h30 = 9000s for Partie 1)
   const durationSec = EXAMEN_BLANC_PARTIE_1_SPEC.dureeSecondes;
-  const [elapsedSec, setElapsedSec] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(initialDraft.elapsedSec);
   const [timerRunning, setTimerRunning] = useState(false);
-  const [examSubmitted, setExamSubmitted] = useState(false);
+  const [examSubmitted, setExamSubmitted] = useState(initialDraft.examSubmitted);
+  const [sessionRecorded, setSessionRecorded] = useState(initialDraft.sessionRecorded);
+  const [sessionStarted, setSessionStarted] = useState(initialDraft.sessionStarted);
+  const [startedAt, setStartedAt] = useState<string | null>(initialDraft.startedAt);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   const questions = EXAMEN_BLANC_PARTIE_1_QUESTIONS;
@@ -95,25 +194,93 @@ export function ExamenBlancCiaView({
     CIA_EXAM_PARTIE_SPECS.find((p) => p.id === selectedPartieId) ??
     EXAMEN_BLANC_PARTIE_1_SPEC;
 
-  const commitSessionToToolbox = useCallback(
-    (finalElapsedSec: number) => {
-      const answeredItems = questions.filter((q) => selectedAnswers[q.id] !== undefined);
+  const activeSessionNumber = useMemo(
+    () => telemetry.examenBlancLogs.find((e) => e.id === activeSessionId)?.sessionNumber,
+    [telemetry.examenBlancLogs, activeSessionId]
+  );
+
+  useEffect(() => {
+    try {
+      const draft: ExamenBlancDraftState = {
+        activeSessionId,
+        selectedPartieId,
+        activeTab,
+        runMode,
+        sectionFilter,
+        selectedAnswers,
+        correctedQuestions,
+        elapsedSec,
+        examSubmitted,
+        sessionRecorded,
+        sessionStarted,
+        startedAt,
+      };
+      window.localStorage.setItem(EXAMEN_BLANC_DRAFT_STORAGE_KEY, JSON.stringify(draft));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [
+    activeSessionId,
+    selectedPartieId,
+    activeTab,
+    runMode,
+    sectionFilter,
+    selectedAnswers,
+    correctedQuestions,
+    elapsedSec,
+    examSubmitted,
+    sessionRecorded,
+    sessionStarted,
+    startedAt,
+  ]);
+
+  const syncSessionToToolbox = useCallback(
+    (opts?: {
+      elapsed?: number;
+      answers?: Record<string, CiaMockChoiceKey>;
+      mode?: ExamenBlancRunMode;
+      secFilter?: 'all' | CiaMockSectionCode;
+      status?: 'en_cours' | 'terminee';
+      included?: boolean;
+      startedAtOverride?: string | null;
+    }) => {
+      const answersMap = opts?.answers ?? selectedAnswers;
+      const modeVal = opts?.mode ?? runMode;
+      const secVal = opts?.secFilter ?? sectionFilter;
+      const elapsedVal = opts?.elapsed ?? elapsedSec;
+      const statusVal = opts?.status ?? (examSubmitted ? 'terminee' : 'en_cours');
+      const includedVal = opts?.included ?? sessionRecorded;
+      const startIso = opts?.startedAtOverride ?? startedAt ?? new Date().toISOString();
+
+      const answeredItems = questions.filter((q) => answersMap[q.id] !== undefined);
       const correctItems = answeredItems.filter(
-        (q) => selectedAnswers[q.id] === q.correctKey
+        (q) => answersMap[q.id] === q.correctKey
       );
       const wrongCount = answeredItems.length - correctItems.length;
 
-      const saved = recordExamenBlancSession({
-        partie: 'Partie 1',
-        section: 'Sections A–D',
-        chapitre: 'Examen complet Partie 1 (125 Q)',
-        titre: `Examen blanc Partie 1 — ${runMode === 'examen' ? 'Mode Examen' : 'Entraînement'}`,
-        mode: runMode,
+      return upsertExamenBlancSession({
+        id: activeSessionId,
+        partie: activeSpec.code,
+        section: secVal === 'all' ? 'Sections A–D' : secVal,
+        chapitre:
+          secVal === 'all'
+            ? `Examen complet ${activeSpec.code} (${questions.length} Q)`
+            : `Examen ciblé · ${secVal}`,
+        titre: `Examen blanc ${activeSpec.code} — ${
+          modeVal === 'examen' ? 'Examen réel' : 'Entraînement'
+        }${secVal !== 'all' ? ` (${secVal})` : ''}`,
+        mode: modeVal,
+        sectionFilter: secVal,
+        durationTargetSec: durationSec,
+        chronometreActif: settings.recordChronometre,
+        startedAt: startIso,
+        status: statusVal,
+        includedInStats: includedVal,
         totalQuestions: questions.length,
         answeredCount: answeredItems.length,
         correctCount: correctItems.length,
         wrongCount,
-        sessionTimeSec: settings.recordChronometre ? finalElapsedSec : 0,
+        sessionTimeSec: settings.recordChronometre ? elapsedVal : 0,
         questionResults: answeredItems.map((q) => ({
           qcmId: q.id,
           qcmCode: q.code,
@@ -121,29 +288,35 @@ export function ExamenBlancCiaView({
           section: q.section,
           chapitre: q.chapitre,
           titre: q.title,
-          isCorrect: selectedAnswers[q.id] === q.correctKey,
+          isCorrect: answersMap[q.id] === q.correctKey,
         })),
       });
-
-      if (saved) {
-        const chronoSummary = settings.recordChronometre
-          ? ` · ${formatChrono(saved.sessionTimeSec)}`
-          : ' · Chrono désactivé';
-        setSavedNotice(
-          `Session enregistrée dans Toolbox CIA (${saved.correctCount}/${saved.answeredCount} · ${saved.correctRate} %${chronoSummary}).`
-        );
-      } else {
-        setSavedNotice(
-          'Session terminée. L’enregistrement automatique est désactivé dans Toolbox CIA.'
-        );
-      }
     },
-    [questions, selectedAnswers, runMode, recordExamenBlancSession, settings.recordChronometre]
+    [
+      selectedAnswers,
+      runMode,
+      sectionFilter,
+      elapsedSec,
+      examSubmitted,
+      sessionRecorded,
+      startedAt,
+      questions,
+      upsertExamenBlancSession,
+      activeSessionId,
+      activeSpec.code,
+      durationSec,
+      settings.recordChronometre,
+    ]
   );
+
+  const syncLatestRef = useRef(syncSessionToToolbox);
+  syncLatestRef.current = syncSessionToToolbox;
+  const sessionRecordedRef = useRef(sessionRecorded);
+  sessionRecordedRef.current = sessionRecorded;
 
   // Live chronometer tick
   useEffect(() => {
-    if (!timerRunning || examSubmitted || !settings.recordChronometre) return;
+    if (!timerRunning || examSubmitted) return;
     const id = window.setInterval(() => {
       setElapsedSec((prev) => {
         const next = prev + 1;
@@ -151,20 +324,83 @@ export function ExamenBlancCiaView({
           setTimerRunning(false);
           setExamSubmitted(true);
           setActiveTab('corrige');
-          commitSessionToToolbox(durationSec);
           return durationSec;
         }
         return next;
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [timerRunning, examSubmitted, durationSec, commitSessionToToolbox, settings.recordChronometre]);
+  }, [timerRunning, examSubmitted, durationSec]);
+
+  // Periodic sync every 5 seconds while session is recorded and running
+  useEffect(() => {
+    if (!sessionRecorded || !sessionStarted || !timerRunning) return;
+    if (elapsedSec > 0 && elapsedSec % 5 === 0) {
+      syncLatestRef.current({ elapsed: elapsedSec, included: true });
+    }
+  }, [elapsedSec, sessionRecorded, sessionStarted, timerRunning]);
+
+  // Auto-finalize when time reaches official duration
+  useEffect(() => {
+    if (elapsedSec >= durationSec && examSubmitted) {
+      if (sessionRecordedRef.current) {
+        const saved = syncLatestRef.current({
+          elapsed: durationSec,
+          status: 'terminee',
+          included: true,
+        });
+        setSavedNotice(
+          `Temps écoulé — Session #${saved.sessionNumber ?? ''} enregistrée (${saved.correctCount}/${saved.answeredCount} · ${saved.correctRate} %).`
+        );
+      } else {
+        setExamenBlancSessionIncluded(activeSessionId, false);
+        setSavedNotice(
+          'Temps écoulé. La coche « Session enregistrée » étant décochée, les statistiques de cette session ne sont pas prises en compte.'
+        );
+      }
+    }
+  }, [elapsedSec, durationSec, examSubmitted, activeSessionId, setExamenBlancSessionIncluded]);
+
+  // Flush elapsed time on unmount if sessionRecorded is active
+  useEffect(() => {
+    return () => {
+      if (sessionRecordedRef.current) {
+        syncLatestRef.current({ included: true });
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const targetMode: ExamenBlancRunMode =
+      settings.resultModeExamenBlanc === 'immediatement' ? 'entrainement' : 'examen';
+    setRunMode(targetMode);
+  }, [settings.resultModeExamenBlanc]);
 
   const handleSelectOption = (questionId: string, key: CiaMockChoiceKey) => {
-    if (settings.recordChronometre && !timerRunning && !examSubmitted && elapsedSec === 0) {
-      setTimerRunning(true);
+    const nextAnswers = { ...selectedAnswers, [questionId]: key };
+    setSelectedAnswers(nextAnswers);
+    if (runMode === 'entrainement' || settings.resultModeExamenBlanc === 'immediatement') {
+      setCorrectedQuestions((prev) => ({ ...prev, [questionId]: true }));
     }
-    setSelectedAnswers((prev) => ({ ...prev, [questionId]: key }));
+    if (sessionRecorded) {
+      syncSessionToToolbox({ answers: nextAnswers, included: true });
+    }
+  };
+
+  const handleChangeRunMode = (mode: ExamenBlancRunMode) => {
+    setRunMode(mode);
+    setResultModeExamenBlanc(mode === 'entrainement' ? 'immediatement' : 'plus_tard');
+    if (sessionRecorded) {
+      syncSessionToToolbox({ mode, included: true });
+    }
+  };
+
+  const handleChangeSectionFilter = (nextFilter: 'all' | CiaMockSectionCode) => {
+    setSectionFilter(nextFilter);
+    setCurrentPage(1);
+    if (sessionRecorded) {
+      syncSessionToToolbox({ secFilter: nextFilter, included: true });
+    }
   };
 
   const handleCorrectQuestion = (questionId: string) => {
@@ -175,15 +411,40 @@ export function ExamenBlancCiaView({
     setTimerRunning(false);
     setExamSubmitted(true);
     setActiveTab('corrige');
-    commitSessionToToolbox(elapsedSec);
+
+    if (sessionRecorded) {
+      const nowIso = startedAt ?? new Date().toISOString();
+      if (!startedAt) setStartedAt(nowIso);
+      setSessionStarted(true);
+      const saved = syncSessionToToolbox({
+        status: 'terminee',
+        included: true,
+        startedAtOverride: nowIso,
+      });
+      const chronoSummary = settings.recordChronometre
+        ? ` · ${formatChrono(saved.sessionTimeSec)}`
+        : ' · Chrono désactivé';
+      setSavedNotice(
+        `Session #${saved.sessionNumber ?? ''} enregistrée dans Dashboard CIA (${saved.correctCount}/${saved.answeredCount} · ${saved.correctRate} %${chronoSummary}).`
+      );
+    } else {
+      setExamenBlancSessionIncluded(activeSessionId, false);
+      setSavedNotice(
+        'Session terminée. La coche « Session enregistrée » est décochée : les statistiques de cette session ne sont pas prises en compte.'
+      );
+    }
   };
 
   const handleResetExam = () => {
+    setActiveSessionId(createSessionId());
     setSelectedAnswers({});
     setCorrectedQuestions({});
     setTimerRunning(false);
     setElapsedSec(0);
     setExamSubmitted(false);
+    setSessionRecorded(false);
+    setSessionStarted(false);
+    setStartedAt(null);
     setActiveTab('questionnaire');
     setSavedNotice(null);
     setCurrentPage(1);
@@ -191,7 +452,51 @@ export function ExamenBlancCiaView({
 
   const handleToggleTimer = () => {
     if (examSubmitted || elapsedSec >= durationSec) return;
-    setTimerRunning((prev) => !prev);
+    if (!timerRunning) {
+      if (!sessionStarted) {
+        const nowIso = startedAt ?? new Date().toISOString();
+        setSessionStarted(true);
+        setStartedAt(nowIso);
+        setSessionRecorded(true);
+        setTimerRunning(true);
+        syncSessionToToolbox({
+          included: true,
+          startedAtOverride: nowIso,
+          status: 'en_cours',
+        });
+        return;
+      }
+      setTimerRunning(true);
+    } else {
+      setTimerRunning(false);
+      if (sessionRecorded) {
+        syncSessionToToolbox({ included: true });
+      }
+    }
+  };
+
+  const handleToggleSessionRecorded = (checked: boolean) => {
+    setSessionRecorded(checked);
+    if (checked) {
+      const nowIso = startedAt ?? new Date().toISOString();
+      if (!sessionStarted) setSessionStarted(true);
+      if (!startedAt) setStartedAt(nowIso);
+      const saved = syncSessionToToolbox({
+        included: true,
+        startedAtOverride: nowIso,
+        status: examSubmitted ? 'terminee' : 'en_cours',
+      });
+      if (examSubmitted) {
+        setSavedNotice(
+          `Session #${saved.sessionNumber ?? ''} prise en compte dans le Dashboard CIA.`
+        );
+      }
+    } else {
+      setExamenBlancSessionIncluded(activeSessionId, false);
+      setSavedNotice(
+        'Coche « Session enregistrée » décochée : les statistiques de cette session ne sont pas prises en compte.'
+      );
+    }
   };
 
   const stats = useMemo(() => {
@@ -224,7 +529,8 @@ export function ExamenBlancCiaView({
       const itemRevealed =
         activeTab === 'corrige' ||
         examSubmitted ||
-        (runMode === 'entrainement' && Boolean(correctedQuestions[item.id]));
+        (runMode === 'entrainement' &&
+          (Boolean(correctedQuestions[item.id]) || chosen !== undefined));
 
       if (statusFilter === 'unanswered' && chosen !== undefined) return false;
       if (statusFilter === 'answered' && chosen === undefined) return false;
@@ -275,9 +581,11 @@ export function ExamenBlancCiaView({
     const isRevealed =
       activeTab === 'corrige' ||
       examSubmitted ||
-      (runMode === 'entrainement' && Boolean(correctedQuestions[q.id]));
+      (runMode === 'entrainement' &&
+        (Boolean(correctedQuestions[q.id]) || chosen !== undefined));
     const isCorrect = chosen === q.correctKey;
     const hasAnswered = chosen !== undefined;
+    const itemNotesCount = notes.filter((n) => n.itemId === q.id).length;
 
     return (
       <article key={q.id} className="p-5 sm:p-6">
@@ -319,18 +627,40 @@ export function ExamenBlancCiaView({
             </h3>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setOverlayStartIdx(q.numero - 1);
-              onOpenSlide();
-            }}
-            title="Ouvrir cette question en mode plein écran"
-            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] shrink-0 cursor-pointer"
-          >
-            <Maximize2 className="h-3 w-3" />
-            <span>Focus</span>
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() =>
+                openNoteComposer({
+                  sourceType: 'examen-blanc',
+                  itemId: q.id,
+                  itemCode: q.code,
+                  partie: q.partie,
+                  section: q.section,
+                  chapitre: q.chapitre,
+                  titre: q.title,
+                })
+              }
+              title={`Prendre une note sur ${q.code}`}
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-[#8B0000] hover:bg-rose-50 hover:text-[#8B0000] shrink-0 cursor-pointer"
+            >
+              <StickyNote className="h-3 w-3 text-[#8B0000]" />
+              <span>Note{itemNotesCount > 0 ? ` (${itemNotesCount})` : ''}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setOverlayStartIdx(q.numero - 1);
+                onOpenSlide();
+              }}
+              title="Ouvrir cette question en mode plein écran"
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] shrink-0 cursor-pointer"
+            >
+              <Maximize2 className="h-3 w-3" />
+              <span>Focus</span>
+            </button>
+          </div>
         </div>
 
         <div className="mt-4 space-y-2">
@@ -420,8 +750,8 @@ export function ExamenBlancCiaView({
     <div className="space-y-5">
       {/* Header Overview + Official Context + Chronometer */}
       <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
-          <div className="min-w-0 flex-1">
+        <div className="flex flex-col gap-4">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#8B0000] tabular-nums">
               <span>E-CIA EXAM · Examen Blanc Officiel</span>
               <span aria-hidden="true">·</span>
@@ -441,43 +771,66 @@ export function ExamenBlancCiaView({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setOverlayStartIdx(0);
-                onOpenSlide();
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Maximize2 className="h-3.5 w-3.5" />
-              <span>Mode plein écran</span>
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {!embeddedInStaticMode && nav && (
+                <button
+                  type="button"
+                  onClick={() => nav.goToChapter('sommaire')}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Retour au manuel</span>
+                </button>
+              )}
 
-            {nav && (
               <button
                 type="button"
-                onClick={() => nav.goToDashboardCia()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                onClick={() => {
+                  setOverlayStartIdx(0);
+                  onOpenSlide();
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <BarChart3 className="h-3.5 w-3.5 text-[#8B0000]" />
-                <span>Dashboard CIA</span>
+                <Maximize2 className="h-3.5 w-3.5" />
+                <span>Passer le test (Simulateur plein écran)</span>
               </button>
-            )}
 
-            <button
-              type="button"
-              onClick={() => setShowOfficialSpecs((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Info className="h-3.5 w-3.5 text-[#8B0000]" />
-              <span>{showOfficialSpecs ? 'Masquer barème CIA' : 'Barème Parties 1–3'}</span>
-            </button>
+              {nav && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => nav.goToDashboardCia()}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <BarChart3 className="h-3.5 w-3.5 text-[#8B0000]" />
+                    <span>Dashboard CIA</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => nav.goToNotes()}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <StickyNote className="h-3.5 w-3.5 text-[#8B0000]" />
+                    <span>Notes ({notes.length})</span>
+                  </button>
+                </>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setShowOfficialSpecs((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Info className="h-3.5 w-3.5 text-[#8B0000]" />
+                <span>{showOfficialSpecs ? 'Masquer barème CIA' : 'Barème Parties 1–3'}</span>
+              </button>
+            </div>
 
             {embeddedInStaticMode && nav ? (
               <button
                 type="button"
-                onClick={() => nav.goToExamenBlancCia(false)}
+                onClick={() => nav.goToExamenBlancCia(true)}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#8B0000]/30 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-[#8B0000] transition-colors hover:bg-rose-100 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Timer className="h-3.5 w-3.5" />
@@ -611,25 +964,39 @@ export function ExamenBlancCiaView({
 
           <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">
-                <span>Toolbox · Enreg. Examen</span>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={settings.recordExamenBlanc}
-                  onClick={() => toggleSetting('recordExamenBlanc')}
-                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
-                    settings.recordExamenBlanc ? 'bg-[#8B0000]' : 'bg-slate-300'
-                  }`}
-                  title="Activer ou désactiver l'enregistrement automatique des sessions d'examen blanc"
-                >
-                  <span
-                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                      settings.recordExamenBlanc ? 'translate-x-3.5' : 'translate-x-0.5'
-                    }`}
+              <label className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-700 cursor-pointer select-none">
+                <span className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={sessionRecorded}
+                    onChange={(e) => handleToggleSessionRecorded(e.target.checked)}
+                    className="sr-only"
                   />
-                </button>
-              </div>
+                  <span
+                    aria-hidden="true"
+                    className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                      sessionRecorded
+                        ? 'border-emerald-600 bg-emerald-600 text-white'
+                        : 'border-slate-300 bg-white text-transparent'
+                    }`}
+                  >
+                    <Check className="h-3 w-3 stroke-[3]" />
+                  </span>
+                  <span>Session enregistrée</span>
+                </span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    sessionRecorded ? 'text-emerald-700' : 'text-slate-400'
+                  }`}
+                >
+                  {sessionRecorded
+                    ? activeSessionNumber
+                      ? `#${activeSessionNumber}`
+                      : 'Active'
+                    : 'Exclue'}
+                </span>
+              </label>
+
               <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">
                 <span>Toolbox · Chronomètre</span>
                 <button
@@ -640,7 +1007,7 @@ export function ExamenBlancCiaView({
                   className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
                     settings.recordChronometre ? 'bg-[#8B0000]' : 'bg-slate-300'
                   }`}
-                  title="Activer ou désactiver le chronomètre et la collecte de la durée de session"
+                  title="Activer ou désactiver la collecte du temps dans les métriques"
                 >
                   <span
                     className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
@@ -654,11 +1021,11 @@ export function ExamenBlancCiaView({
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                disabled={examSubmitted || isTimeUp || !settings.recordChronometre}
+                disabled={examSubmitted || isTimeUp}
                 onClick={handleToggleTimer}
                 className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] disabled:opacity-40 cursor-pointer"
               >
-                {timerRunning && settings.recordChronometre ? (
+                {timerRunning ? (
                   <>
                     <Pause className="h-3.5 w-3.5 text-[#8B0000]" />
                     <span>Pause</span>
@@ -666,7 +1033,7 @@ export function ExamenBlancCiaView({
                 ) : (
                   <>
                     <Play className="h-3.5 w-3.5 text-[#8B0000]" />
-                    <span>{elapsedSec > 0 ? 'Reprendre' : 'Démarrer'}</span>
+                    <span>{sessionStarted || elapsedSec > 0 ? 'Reprendre' : 'Démarrer'}</span>
                   </>
                 )}
               </button>
@@ -741,25 +1108,25 @@ export function ExamenBlancCiaView({
             <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
               <button
                 type="button"
-                onClick={() => setRunMode('examen')}
+                onClick={() => handleChangeRunMode('examen')}
                 className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   runMode === 'examen'
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Mode Examen réel
+                Plus tard (Examen réel)
               </button>
               <button
                 type="button"
-                onClick={() => setRunMode('entrainement')}
+                onClick={() => handleChangeRunMode('entrainement')}
                 className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   runMode === 'entrainement'
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Mode Entraînement
+                Immédiat (Entraînement)
               </button>
             </div>
           </div>
@@ -815,7 +1182,8 @@ export function ExamenBlancCiaView({
                 const isRevealed =
                   activeTab === 'corrige' ||
                   examSubmitted ||
-                  (runMode === 'entrainement' && Boolean(correctedQuestions[q.id]));
+                  (runMode === 'entrainement' &&
+                    (Boolean(correctedQuestions[q.id]) || ans !== undefined));
                 const ok = ans === q.correctKey;
 
                 let cellCls = 'border-slate-200 bg-white text-slate-600 hover:border-[#8B0000]';
@@ -916,10 +1284,7 @@ export function ExamenBlancCiaView({
           <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-100 p-1">
             <button
               type="button"
-              onClick={() => {
-                setSectionFilter('all');
-                setCurrentPage(1);
-              }}
+              onClick={() => handleChangeSectionFilter('all')}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 sectionFilter === 'all'
                   ? 'bg-white font-semibold text-slate-900 shadow-xs'
@@ -934,10 +1299,7 @@ export function ExamenBlancCiaView({
                 <button
                   key={sec.section}
                   type="button"
-                  onClick={() => {
-                    setSectionFilter(sec.section);
-                    setCurrentPage(1);
-                  }}
+                  onClick={() => handleChangeSectionFilter(sec.section)}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? 'bg-white font-semibold text-[#8B0000] shadow-xs'
@@ -1020,19 +1382,24 @@ export function ExamenBlancCiaView({
           questions={questions}
           activeTab={activeTab}
           runMode={runMode}
+          sectionFilter={sectionFilter}
           selectedAnswers={selectedAnswers}
           correctedQuestions={correctedQuestions}
           elapsedSec={elapsedSec}
           durationSec={durationSec}
           timerRunning={timerRunning}
           examSubmitted={examSubmitted}
-          toolboxRecordEnabled={settings.recordExamenBlanc}
+          sessionRecorded={sessionRecorded}
+          sessionStarted={sessionStarted}
+          sessionNumber={activeSessionNumber}
           initialQuestionIndex={overlayStartIdx}
           onChangeTab={setActiveTab}
-          onChangeRunMode={setRunMode}
+          onChangeRunMode={handleChangeRunMode}
+          onChangeSectionFilter={handleChangeSectionFilter}
           onSelectOption={handleSelectOption}
           onCorrectQuestion={handleCorrectQuestion}
           onToggleTimer={handleToggleTimer}
+          onToggleSessionRecorded={handleToggleSessionRecorded}
           onResetExam={handleResetExam}
           onSubmitAndSave={handleSubmitAndSave}
           theme={theme}

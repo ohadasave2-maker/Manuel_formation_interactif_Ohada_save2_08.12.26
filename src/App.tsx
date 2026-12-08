@@ -19,6 +19,7 @@ import {
   Presentation,
   Radio,
   RotateCcw,
+  StickyNote,
   Table2,
   Terminal,
   Timer,
@@ -27,6 +28,7 @@ import {
 } from 'lucide-react';
 import { AllerPlusLoinView } from './components/AllerPlusLoinView';
 import { AtelierView } from './components/AtelierView';
+import { CiaNoteModal } from './components/CiaNoteModal';
 import { CommandesView } from './components/CommandesView';
 import { DashboardCiaView } from './components/DashboardCiaView';
 import { DemarrerView } from './components/DemarrerView';
@@ -37,6 +39,7 @@ import { FaqView } from './components/FaqView';
 import { GeminiLiveDock } from './components/GeminiLiveDock';
 import { InterfaceView } from './components/InterfaceView';
 import { KeyInfoSidebar } from './components/KeyInfoSidebar';
+import { NotesView } from './components/NotesView';
 import { HeroNavigationRequest, HeroTab, PageHeroOverlay } from './components/PageHeroOverlay';
 import { PageNavigationTabs } from './components/PageNavigationTabs';
 import { ParcoursView } from './components/ParcoursView';
@@ -55,6 +58,7 @@ import {
   AppNavigationContext,
   AppNavigationContextValue,
 } from './contexts/AppNavigationContext';
+import { useCiaToolbox } from './contexts/CiaToolboxContext';
 import { useProductDemo } from './contexts/ProductDemoContext';
 import { useScreenRecorder } from './contexts/ScreenRecorderContext';
 import { useTheme } from './contexts/ThemeContext';
@@ -86,6 +90,7 @@ export default function App() {
   const [etudeCasMode, setEtudeCasMode] = useState(false);
   const [faqMode, setFaqMode] = useState(false);
   const [qcmMode, setQcmMode] = useState(false);
+  const [notesMode, setNotesMode] = useState(false);
   const [activeQcmModuleIndex, setActiveQcmModuleIndex] = useState(0);
   const [ciaSubMode, setCiaSubMode] = useState<CiaSubMode>('statique');
   const [ciaStaticSection, setCiaStaticSection] = useState<CiaStaticSection>('cours-qcm');
@@ -125,6 +130,7 @@ export default function App() {
   const [heroNavRequest, setHeroNavRequest] = useState<HeroNavigationRequest | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { polarity: theme, togglePolarity: handleToggleTheme } = useTheme();
+  const { notes: ciaNotes } = useCiaToolbox();
   const {
     openDemo,
     isOpen: demoOpen,
@@ -179,6 +185,8 @@ export default function App() {
     } else if (qcmMode) {
       const mod = QCM_MODULES[activeQcmModuleIndex];
       updateRecordingContext('QCM & Évaluation', mod?.shortTitle ?? 'Évaluation');
+    } else if (notesMode) {
+      updateRecordingContext('Mes Notes CIA & Cours', 'Carnet filtré et prise de notes');
     } else {
       const chap = CHAPTERS.find((c) => c.id === activeChapter);
       updateRecordingContext(
@@ -203,6 +211,7 @@ export default function App() {
     faqMode,
     selectedFaqDomain,
     qcmMode,
+    notesMode,
     activeQcmModuleIndex,
     updateRecordingContext,
   ]);
@@ -219,6 +228,7 @@ export default function App() {
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
+    setNotesMode(false);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, interface: true }));
     setActiveSlideIndex(typeof initialSlideIndex === 'number' ? initialSlideIndex : 0);
@@ -242,15 +252,16 @@ export default function App() {
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
+    setNotesMode(false);
     setSelectedExamenCiaGroupId(groupId);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, examenCia: true }));
-    setSlideOpen(subMode === 'statique' && staticSection === 'cours-qcm' ? openSlides : false);
+    setSlideOpen(subMode === 'statique' ? openSlides : false);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectExamenBlancCia = (openSlides = false) => {
+  const handleSelectExamenBlancCia = (openSlides = true) => {
     setExamenBlancCiaMode(true);
     setDashboardCiaMode(false);
     setExamenCiaMode(false);
@@ -258,6 +269,7 @@ export default function App() {
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
+    setNotesMode(false);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, examenCia: true }));
     setSlideOpen(openSlides);
@@ -273,6 +285,7 @@ export default function App() {
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
+    setNotesMode(false);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, examenCia: true }));
     setSlideOpen(false);
@@ -288,6 +301,7 @@ export default function App() {
     setDashboardCiaMode(false);
     setFaqMode(false);
     setQcmMode(false);
+    setNotesMode(false);
     setSelectedEtudeCasSoftwareId(softwareId);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, etudesCas: true }));
@@ -304,6 +318,7 @@ export default function App() {
     setDashboardCiaMode(false);
     setEtudeCasMode(false);
     setQcmMode(false);
+    setNotesMode(false);
     setSelectedFaqDomain(domainNumber);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, faq: true }));
@@ -320,10 +335,27 @@ export default function App() {
     setDashboardCiaMode(false);
     setEtudeCasMode(false);
     setFaqMode(false);
+    setNotesMode(false);
     setActiveQcmModuleIndex(moduleIndex);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, qcm: true }));
     setSlideOpen(openSlides);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectNotes = () => {
+    setNotesMode(true);
+    setInterfaceMode(false);
+    setExamenCiaMode(false);
+    setExamenBlancCiaMode(false);
+    setDashboardCiaMode(false);
+    setEtudeCasMode(false);
+    setFaqMode(false);
+    setQcmMode(false);
+    setSelectedSoftwareId(null);
+    setOpenSidebarSections((prev) => ({ ...prev, examenCia: true }));
+    setSlideOpen(false);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -336,6 +368,7 @@ export default function App() {
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
+    setNotesMode(false);
     setActiveChapter(id);
     setSelectedSoftwareId(null);
     setOpenSidebarSections((prev) => ({ ...prev, sommaire: true }));
@@ -359,6 +392,7 @@ export default function App() {
     setEtudeCasMode(false);
     setFaqMode(false);
     setQcmMode(false);
+    setNotesMode(false);
     setActiveChapter('sommaire');
     setSelectedSoftwareId(id);
     setOpenSidebarSections((prev) => ({ ...prev, logiciels: true }));
@@ -459,6 +493,10 @@ export default function App() {
     currentPageId = 'qcm';
     currentPageLabel = 'QCM & Évaluation';
     currentPageIcon = <ClipboardCheck className="h-3.5 w-3.5" />;
+  } else if (notesMode) {
+    currentPageId = 'notes';
+    currentPageLabel = 'Mes Notes';
+    currentPageIcon = <StickyNote className="h-3.5 w-3.5" />;
   } else if (selectedSoftwareId) {
     currentPageId = `software:${selectedSoftwareId}`;
     currentPageLabel = activeSoftwareMeta?.shortName ?? 'Logiciel';
@@ -503,7 +541,7 @@ export default function App() {
       setHeroOpen(false);
       handleSelectExamenCia(null, openSlides, subMode);
     },
-    goToExamenBlancCia: (openSlides = false) => {
+    goToExamenBlancCia: (openSlides = true) => {
       setHeroOpen(false);
       handleSelectExamenBlancCia(openSlides);
     },
@@ -522,6 +560,10 @@ export default function App() {
     goToQcm: (moduleIndex = 0, openSlides = true) => {
       setHeroOpen(false);
       handleSelectQcm(moduleIndex, openSlides);
+    },
+    goToNotes: () => {
+      setHeroOpen(false);
+      handleSelectNotes();
     },
   };
 
@@ -712,6 +754,7 @@ export default function App() {
                 !etudeCasMode &&
                 !faqMode &&
                 !qcmMode &&
+                !notesMode &&
                 activeChapter === chap.id &&
                 !(chap.id === 'sommaire' && selectedSoftwareId !== null);
               const isDone = completedChapters.includes(chap.id);
@@ -755,6 +798,7 @@ export default function App() {
                   !etudeCasMode &&
                   !faqMode &&
                   !qcmMode &&
+                  !notesMode &&
                   activeChapter === 'sommaire' &&
                   selectedSoftwareId === sw.id;
                 return (
@@ -829,7 +873,7 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={() => handleSelectExamenCia(null, false, 'statique', 'examen-blanc')}
+                onClick={() => handleSelectExamenCia(null, true, 'statique', 'examen-blanc')}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
                   examenCiaMode &&
                   ciaSubMode === 'statique' &&
@@ -869,7 +913,7 @@ export default function App() {
               </p>
               <button
                 type="button"
-                onClick={() => handleSelectExamenBlancCia(false)}
+                onClick={() => handleSelectExamenBlancCia(true)}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
                   examenBlancCiaMode
                     ? 'bg-[#8B0000] text-white'
@@ -894,6 +938,23 @@ export default function App() {
                 <span className="flex min-w-0 items-center gap-2">
                   <BarChart3 className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">Dashboard CIA</span>
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectNotes()}
+                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                  notesMode
+                    ? 'bg-[#8B0000] text-white'
+                    : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <StickyNote className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Mes Notes</span>
+                </span>
+                <span className="font-mono text-[10px] tabular-nums opacity-80">
+                  {ciaNotes.length}
                 </span>
               </button>
             </div>
@@ -1033,7 +1094,8 @@ export default function App() {
           isFullscreen ? 'max-w-none' : 'max-w-[1440px]'
         }`}
       >
-        {/* Part 1: Left Sommaire Sidebar */}
+        {/* Part 1: Left Sommaire Sidebar (hidden on dedicated Examen Blanc CIA page) */}
+        {!(examenBlancCiaMode && !interfaceMode) && (
         <aside className="hidden w-56 shrink-0 xl:w-60 lg:block">
           <div className="sticky top-22 space-y-4">
             <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -1158,6 +1220,7 @@ export default function App() {
                         !etudeCasMode &&
                         !faqMode &&
                         !qcmMode &&
+                        !notesMode &&
                         activeChapter === chap.id &&
                         !(chap.id === 'sommaire' && selectedSoftwareId !== null);
                       const isDone = completedChapters.includes(chap.id);
@@ -1256,6 +1319,7 @@ export default function App() {
                         !etudeCasMode &&
                         !faqMode &&
                         !qcmMode &&
+                        !notesMode &&
                         activeChapter === 'sommaire' &&
                         selectedSoftwareId === sw.id;
                       return (
@@ -1379,7 +1443,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() =>
-                          handleSelectExamenCia(null, false, 'statique', 'examen-blanc')
+                          handleSelectExamenCia(null, true, 'statique', 'examen-blanc')
                         }
                         className={`mt-1 flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
                           examenCiaMode &&
@@ -1444,7 +1508,7 @@ export default function App() {
                       </p>
                       <button
                         type="button"
-                        onClick={() => handleSelectExamenBlancCia(false)}
+                        onClick={() => handleSelectExamenBlancCia(true)}
                         className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
                           examenBlancCiaMode
                             ? 'bg-rose-50 font-semibold text-[#8B0000]'
@@ -1479,6 +1543,27 @@ export default function App() {
                             }`}
                           />
                           <span className="truncate text-xs">Dashboard CIA</span>
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectNotes()}
+                        className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                          notesMode
+                            ? 'bg-rose-50 font-semibold text-[#8B0000]'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <StickyNote
+                            className={`h-3.5 w-3.5 shrink-0 ${
+                              notesMode ? 'text-[#8B0000]' : 'text-slate-400'
+                            }`}
+                          />
+                          <span className="truncate text-xs">Mes Notes</span>
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums">
+                          {ciaNotes.length}
                         </span>
                       </button>
                     </div>
@@ -1706,6 +1791,7 @@ export default function App() {
             </nav>
           </div>
         </aside>
+        )}
 
         {/* Part 2: Center Main Axis — Interface, FAQ, QCM, Sommaire, Cours ou Logiciel */}
         <main
@@ -1724,7 +1810,9 @@ export default function App() {
                         ? 'page-faq'
                         : qcmMode
                           ? 'page-qcm'
-                          : 'page-sommaire'
+                          : notesMode
+                            ? 'page-notes'
+                            : 'page-sommaire'
           }
           className="min-w-0 flex-1"
         >
@@ -1762,7 +1850,7 @@ export default function App() {
               staticSection={ciaStaticSection}
               onSelectStaticSection={(sec) => {
                 setCiaStaticSection(sec);
-                setSlideOpen(false);
+                setSlideOpen(sec === 'examen-blanc');
               }}
               selectedGroupId={selectedExamenCiaGroupId}
               onSelectGroupId={setSelectedExamenCiaGroupId}
@@ -1827,6 +1915,14 @@ export default function App() {
               onToggleTheme={handleToggleTheme}
             />
           )}
+          {notesMode &&
+            !interfaceMode &&
+            !examenCiaMode &&
+            !examenBlancCiaMode &&
+            !dashboardCiaMode &&
+            !etudeCasMode &&
+            !faqMode &&
+            !qcmMode && <NotesView />}
           {!interfaceMode &&
             !examenCiaMode &&
             !examenBlancCiaMode &&
@@ -1834,6 +1930,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'sommaire' &&
             selectedSoftwareId && (
               <SoftwareDetailView
@@ -1851,6 +1948,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'sommaire' &&
             !selectedSoftwareId && (
               <SommaireView
@@ -1873,6 +1971,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'suite' && (
             <SuiteView
               onSelectChapter={handleSelectChapter}
@@ -1894,6 +1993,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'demarrer' && (
               <DemarrerView
                 onSelectChapter={handleSelectChapter}
@@ -1915,6 +2015,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'commandes' && (
               <CommandesView
                 onSelectChapter={handleSelectChapter}
@@ -1935,6 +2036,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'parcours' && (
               <ParcoursView
                 onSelectChapter={handleSelectChapter}
@@ -1956,6 +2058,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'revision' && (
               <RevisionView
                 onSelectChapter={handleSelectChapter}
@@ -1977,6 +2080,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'perfectionnement' && (
               <AllerPlusLoinView
                 onSelectChapter={handleSelectChapter}
@@ -1998,6 +2102,7 @@ export default function App() {
             !etudeCasMode &&
             !faqMode &&
             !qcmMode &&
+            !notesMode &&
             activeChapter === 'atelier' && (
               <AtelierView
                 onMarkCompleted={handleMarkCompleted}
@@ -2014,13 +2119,15 @@ export default function App() {
             )}
         </main>
 
-        {/* Part 3: Right Lateral Axis — Informations clés (tous les cours) */}
+        {/* Part 3: Right Lateral Axis — Informations clés (hidden on dedicated Examen Blanc CIA page) */}
+        {!(examenBlancCiaMode && !interfaceMode) && (
         <div
           data-demo-id="comp-keyinfo-sidebar"
           className="w-full shrink-0 lg:sticky lg:top-22 lg:w-72 xl:w-80"
         >
           <KeyInfoSidebar />
         </div>
+        )}
       </div>
           </>
         )}
@@ -2051,6 +2158,9 @@ export default function App() {
 
       {/* Paramètres des switchs des menus coulissants */}
       <SwitchSettingsModal />
+
+      {/* Modale globale de prise de notes (Cours, QCM, Examen Blanc) */}
+      <CiaNoteModal />
 
       {/* Panneau de discussion en direct Gemini Live */}
       <GeminiLiveDock />

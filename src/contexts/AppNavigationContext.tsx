@@ -15,6 +15,7 @@ export type AppMainPageId =
   | 'etude-cas'
   | 'faq'
   | 'qcm'
+  | 'notes'
   | `chapter:${ChapterId}`
   | `software:${SoftwareId}`;
 
@@ -31,6 +32,7 @@ export interface AppNavigationContextValue {
   goToEtudeCas: (openSlides?: boolean) => void;
   goToFaq: (openSlides?: boolean) => void;
   goToQcm: (moduleIndex?: number, openSlides?: boolean) => void;
+  goToNotes: () => void;
 }
 
 export const AppNavigationContext = createContext<AppNavigationContextValue | null>(null);

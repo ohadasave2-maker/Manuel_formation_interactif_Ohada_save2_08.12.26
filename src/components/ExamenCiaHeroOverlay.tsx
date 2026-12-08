@@ -13,6 +13,7 @@ import {
   EyeOff,
   RotateCcw,
   Search,
+  StickyNote,
   Timer,
   X,
   XCircle,
@@ -83,6 +84,9 @@ export function ExamenCiaHeroOverlay({
   const nav = useAppNavigation();
   const {
     settings: toolboxSettings,
+    setResultModeQcm,
+    notes,
+    openNoteComposer,
     recordCoursView,
     addCoursTimeSec,
     recordQcmAttempt,
@@ -129,6 +133,7 @@ export function ExamenCiaHeroOverlay({
   const [kindFilter, setKindFilter] = useState<'all' | 'cours' | 'qcm'>('all');
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, CiaChoiceKey>>({});
   const [revealedComments, setRevealedComments] = useState<Record<string, boolean>>({});
+  const [qcmValidated, setQcmValidated] = useState(false);
   const [activeSlideModelIdx, setActiveSlideModelIdx] = useState<Record<string, number>>({});
   const [activeExplorerModelIdx, setActiveExplorerModelIdx] = useState<Record<string, number>>({});
   const [vizMode, setVizMode] = useState<CiaVizMode>(initialVizMode);
@@ -823,6 +828,20 @@ export function ExamenCiaHeroOverlay({
                     </button>
                   )}
 
+                  {nav && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        nav.goToNotes();
+                      }}
+                      className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <StickyNote className="h-3.5 w-3.5 text-[#ec4899]" />
+                      <span>Notes ({notes.length})</span>
+                    </button>
+                  )}
+
                   <PageNavigationTabs
                     variant="overlay"
                     compact
@@ -922,6 +941,36 @@ export function ExamenCiaHeroOverlay({
                         {flatFilteredItems.length} / {totalEntries}
                       </span>
                     </div>
+
+                    {totalQcm > 0 && (
+                      <div className="flex items-center justify-between gap-1.5 border-t border-[#2c2c2c] pt-2 text-[10.5px]">
+                        <span className="text-[#a8a8a8]">Résultat QCM :</span>
+                        <div className="flex items-center gap-1 rounded-md bg-[#1e1e1e] p-0.5 border border-[#2c2c2c]">
+                          <button
+                            type="button"
+                            onClick={() => setResultModeQcm('immediatement')}
+                            className={`rounded px-2 py-0.5 font-semibold transition-colors cursor-pointer ${
+                              toolboxSettings.resultModeQcm === 'immediatement'
+                                ? 'bg-[#ec4899] text-white'
+                                : 'text-[#a8a8a8] hover:text-white'
+                            }`}
+                          >
+                            Immédiat
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setResultModeQcm('plus_tard')}
+                            className={`rounded px-2 py-0.5 font-semibold transition-colors cursor-pointer ${
+                              toolboxSettings.resultModeQcm === 'plus_tard'
+                                ? 'bg-[#ec4899] text-white'
+                                : 'text-[#a8a8a8] hover:text-white'
+                            }`}
+                          >
+                            Plus tard
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
@@ -1033,24 +1082,55 @@ export function ExamenCiaHeroOverlay({
                       >
                         <div className="space-y-5">
                           <div>
-                            <div className="flex flex-wrap items-center gap-2 text-xs text-[#a8a8a8]">
-                          <span className="font-mono font-bold text-[#ec4899] tabular-nums">
-                            {currentEntry.entry.code}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>
-                            {currentEntry.group.code} — {currentEntry.group.shortTitle}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-semibold text-[#ec4899]">
-                            {getExamenCiaRubriqueLabel(currentEntry.entry.rubrique)}
-                          </span>
-                        </div>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex flex-wrap items-center gap-2 text-xs text-[#a8a8a8]">
+                                <span className="font-mono font-bold text-[#ec4899] tabular-nums">
+                                  {currentEntry.entry.code}
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span>
+                                  {currentEntry.group.code} — {currentEntry.group.shortTitle}
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-semibold text-[#ec4899]">
+                                  {getExamenCiaRubriqueLabel(currentEntry.entry.rubrique)}
+                                </span>
+                              </div>
 
-                        <h4 className="mt-2 text-lg leading-snug font-bold text-[#f5f5f5] sm:text-xl">
-                          {currentEntry.entry.title}
-                        </h4>
-                      </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openNoteComposer({
+                                    sourceType: currentEntry.entry.kind === 'qcm' ? 'qcm' : 'cours',
+                                    itemId: currentEntry.entry.id,
+                                    itemCode: currentEntry.entry.code,
+                                    partie: 'Partie 1',
+                                    section: groupsOverride
+                                      ? 'Mode dynamique'
+                                      : currentEntry.group.sectionLabel,
+                                    chapitre: `${currentEntry.group.code} — ${currentEntry.group.title}`,
+                                    titre: currentEntry.entry.title,
+                                  })
+                                }
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
+                              >
+                                <StickyNote className="h-3.5 w-3.5 text-[#ec4899]" />
+                                <span>
+                                  Note
+                                  {(() => {
+                                    const cnt = notes.filter(
+                                      (n) => n.itemId === currentEntry.entry.id
+                                    ).length;
+                                    return cnt > 0 ? ` (${cnt})` : '';
+                                  })()}
+                                </span>
+                              </button>
+                            </div>
+
+                            <h4 className="mt-2 text-lg leading-snug font-bold text-[#f5f5f5] sm:text-xl">
+                              {currentEntry.entry.title}
+                            </h4>
+                          </div>
 
                       {currentEntry.entry.kind === 'cours' ? (
                         (() => {
@@ -1125,7 +1205,11 @@ export function ExamenCiaHeroOverlay({
                         (() => {
                           const entry = currentEntry.entry;
                           const chosen = selectedAnswers[entry.id];
-                          const isRevealed = Boolean(chosen || revealedComments[entry.id]);
+                          const isRevealed = Boolean(
+                            (toolboxSettings.resultModeQcm === 'immediatement' && chosen) ||
+                              revealedComments[entry.id] ||
+                              qcmValidated
+                          );
                           const qcmModel = !groupsOverride
                             ? getQcmModelisationForEntry(entry.id)
                             : undefined;
@@ -1141,13 +1225,21 @@ export function ExamenCiaHeroOverlay({
 
                                   let cardClass =
                                     'border-[#2c2c2c] bg-[#141414] text-[#e5e5e5] hover:border-[#ec4899]';
-                                  if (isRevealed) {
+                                  let keyClass = 'border-current/25';
+                                  if (!isRevealed) {
+                                    if (isChosen) {
+                                      cardClass = 'border-[#ec4899] bg-[#ec4899]/15 text-white';
+                                      keyClass = 'border-[#ec4899] bg-[#ec4899] text-white';
+                                    }
+                                  } else {
                                     if (isRightChoice) {
                                       cardClass =
                                         'border-emerald-500/70 bg-emerald-950/60 text-emerald-100';
+                                      keyClass = 'border-emerald-500 bg-emerald-600 text-white';
                                     } else if (isChosen && !isRightChoice) {
                                       cardClass =
                                         'border-rose-500/70 bg-rose-950/60 text-rose-100';
+                                      keyClass = 'border-rose-500 bg-rose-600 text-white';
                                     } else {
                                       cardClass =
                                         'border-[#2c2c2c] bg-[#141414]/60 text-[#a8a8a8]';
@@ -1184,9 +1276,11 @@ export function ExamenCiaHeroOverlay({
                                           sessionTimeSec: elapsedQcmSec,
                                         });
                                       }}
-                                      className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${cardClass}`}
+                                      className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors cursor-pointer ${cardClass}`}
                                     >
-                                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current/25 font-mono text-xs font-bold">
+                                      <span
+                                        className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold ${keyClass}`}
+                                      >
                                         {key}
                                       </span>
                                       <span className="flex-1 leading-snug">{optionText}</span>
@@ -1210,7 +1304,7 @@ export function ExamenCiaHeroOverlay({
                                       [entry.id]: !prev[entry.id],
                                     }))
                                   }
-                                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899]"
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] cursor-pointer"
                                 >
                                   {isRevealed ? (
                                     <>
@@ -1220,10 +1314,21 @@ export function ExamenCiaHeroOverlay({
                                   ) : (
                                     <>
                                       <Eye className="h-3.5 w-3.5 text-[#ec4899]" />
-                                      <span>Afficher le corrigé</span>
+                                      <span>Corriger cette question</span>
                                     </>
                                   )}
                                 </button>
+
+                                {toolboxSettings.resultModeQcm === 'plus_tard' && !qcmValidated && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setQcmValidated(true)}
+                                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#db2777] cursor-pointer"
+                                  >
+                                    <CheckCircle2 className="h-3.5 w-3.5" />
+                                    <span>Valider toute la série QCM</span>
+                                  </button>
+                                )}
 
                                 {chosen && (
                                   <button
@@ -1240,7 +1345,7 @@ export function ExamenCiaHeroOverlay({
                                         return next;
                                       });
                                     }}
-                                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#a8a8a8] transition-colors hover:border-[#ec4899] hover:text-white"
+                                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#a8a8a8] transition-colors hover:border-[#ec4899] hover:text-white cursor-pointer"
                                   >
                                     <RotateCcw className="h-3.5 w-3.5" />
                                     <span>Rejouer</span>

@@ -1,4 +1,5 @@
-import { ArrowRight, CheckCircle2, Circle, Compass, ListTree, Play } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Circle, Compass, ListTree, Play, StickyNote } from 'lucide-react';
+import { useCiaToolbox } from '../contexts/CiaToolboxContext';
 import { CHAPTERS, ChapterId } from '../data/suiteData';
 
 interface CourseOverviewCardProps {
@@ -21,6 +22,7 @@ export function CourseOverviewCard({
   onToggleComplete,
   onOpenCourse,
 }: CourseOverviewCardProps) {
+  const { openNoteComposer } = useCiaToolbox();
   const current = CHAPTERS.find((c) => c.id === chapterId) ?? CHAPTERS[0];
 
   return (
@@ -71,6 +73,25 @@ export function CourseOverviewCard({
               >
                 <Play className="h-3.5 w-3.5" />
                 <span>Ouvrir le cours ({current.sections.length} sections)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  openNoteComposer({
+                    sourceType: 'cours',
+                    itemId: `chapitre:${current.id}`,
+                    itemCode: `Cours ${current.number}`,
+                    partie: 'Manuel E-audit',
+                    section: current.manualRef,
+                    chapitre: `Cours ${current.number} — ${current.shortTitle}`,
+                    titre: current.title,
+                  })
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <StickyNote className="h-3.5 w-3.5 text-[#8B0000]" />
+                <span>Note</span>
               </button>
 
               {onToggleComplete && (
@@ -126,25 +147,52 @@ export function CourseOverviewCard({
 
           <div className="divide-y divide-slate-100">
             {current.sections.map((sec) => (
-              <button
+              <div
                 key={`${sec.code}-${sec.slideIndex}`}
-                type="button"
-                onClick={() => onOpenCourse(sec.slideIndex)}
-                className="flex w-full items-center justify-between gap-4 px-6 py-3 text-left transition-colors hover:bg-rose-50/50"
+                className="flex w-full items-center justify-between gap-3 px-6 py-3 transition-colors hover:bg-rose-50/50"
               >
-                <div className="flex min-w-0 items-baseline gap-3">
+                <button
+                  type="button"
+                  onClick={() => onOpenCourse(sec.slideIndex)}
+                  className="flex min-w-0 flex-1 items-baseline gap-3 text-left cursor-pointer"
+                >
                   <span className="shrink-0 font-mono text-xs font-bold text-[#8B0000] tabular-nums">
                     {sec.code}
                   </span>
                   <span className="text-xs font-medium text-slate-800 sm:text-sm">
                     {sec.title}
                   </span>
+                </button>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openNoteComposer({
+                        sourceType: 'cours',
+                        itemId: `cours:${current.id}:${sec.code}`,
+                        itemCode: sec.code,
+                        partie: 'Manuel E-audit',
+                        section: current.manualRef,
+                        chapitre: `Cours ${current.number} — ${current.shortTitle}`,
+                        titre: sec.title,
+                      })
+                    }
+                    title="Prendre une note sur cette section"
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:border-[#8B0000]/40 hover:bg-rose-50 hover:text-[#8B0000] whitespace-nowrap cursor-pointer"
+                  >
+                    <StickyNote className="h-3 w-3 text-[#8B0000]" />
+                    <span>Note</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCourse(sec.slideIndex)}
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#8B0000] whitespace-nowrap cursor-pointer"
+                  >
+                    <span>Lire</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#8B0000] whitespace-nowrap">
-                  <span>Lire</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </button>
+              </div>
             ))}
           </div>
         </section>

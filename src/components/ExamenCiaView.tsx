@@ -18,6 +18,7 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
+  StickyNote,
   Timer,
   Webhook,
   X,
@@ -88,8 +89,15 @@ export function ExamenCiaView({
   onToggleTheme,
 }: ExamenCiaViewProps) {
   const nav = useAppNavigation();
-  const { settings: toolboxSettings, recordCoursView, addCoursTimeSec, recordQcmAttempt } =
-    useCiaToolbox();
+  const {
+    settings: toolboxSettings,
+    setResultModeQcm,
+    notes,
+    openNoteComposer,
+    recordCoursView,
+    addCoursTimeSec,
+    recordQcmAttempt,
+  } = useCiaToolbox();
   const qcmOpenedAtRef = useRef<Record<string, number>>({});
   const lastActiveCoursRef = useRef<{
     id: string;
@@ -113,6 +121,7 @@ export function ExamenCiaView({
   const [showMetaDetails, setShowMetaDetails] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, CiaChoiceKey>>({});
   const [revealedComments, setRevealedComments] = useState<Record<string, boolean>>({});
+  const [qcmValidated, setQcmValidated] = useState(false);
   const [overlayLaunchOpts, setOverlayLaunchOpts] = useState<{
     openExplorer: boolean;
     entryId?: string;
@@ -268,15 +277,64 @@ export function ExamenCiaView({
     handleChangeSelectedGroup(null);
   };
 
+  const qcmStats = useMemo(() => {
+    const qcms = sourceGroups.flatMap((g) => g.entries.filter((e) => e.kind === 'qcm'));
+    const answered = qcms.filter((q) => selectedAnswers[q.id] !== undefined).length;
+    const correct = qcms.filter(
+      (q) => q.correctKey && selectedAnswers[q.id] === q.correctKey
+    ).length;
+    return { total: qcms.length, answered, correct };
+  }, [sourceGroups, selectedAnswers]);
+
+  const handleExpandAllQcms = () => {
+    const next: Record<string, boolean> = {};
+    sourceGroups.forEach((grp) => {
+      grp.entries.forEach((entry) => {
+        if (entry.kind === 'qcm') {
+          next[entry.id] = true;
+        }
+      });
+    });
+    setOpenEntries((prev) => ({ ...prev, ...next }));
+  };
+
   const handleJumpToQcmSection = () => {
-    setKindFilter('all');
+    setKindFilter('qcm');
     const qcmGroup = sourceGroups.find((g) => g.kind === 'qcm');
-    if (!qcmGroup) return;
-    handleChangeSelectedGroup(qcmGroup.id);
-    const firstQcm = qcmGroup.entries[0];
-    if (firstQcm) {
-      setOpenEntries((prev) => ({ ...prev, [firstQcm.id]: true }));
+    if (qcmGroup) {
+      handleChangeSelectedGroup(qcmGroup.id);
     }
+    handleExpandAllQcms();
+  };
+
+  const handleValidateAllQcms = () => {
+    setQcmValidated(true);
+    const nextRev: Record<string, boolean> = {};
+    sourceGroups.forEach((grp) => {
+      grp.entries.forEach((entry) => {
+        if (entry.kind === 'qcm') {
+          nextRev[entry.id] = true;
+        }
+      });
+    });
+    setRevealedComments((prev) => ({ ...prev, ...nextRev }));
+  };
+
+  const handleResetAllQcms = () => {
+    const qcmIds = new Set(
+      sourceGroups.flatMap((g) => g.entries.filter((e) => e.kind === 'qcm').map((e) => e.id))
+    );
+    setSelectedAnswers((prev) => {
+      const next = { ...prev };
+      qcmIds.forEach((id) => delete next[id]);
+      return next;
+    });
+    setRevealedComments((prev) => {
+      const next = { ...prev };
+      qcmIds.forEach((id) => delete next[id]);
+      return next;
+    });
+    setQcmValidated(false);
   };
 
   const handleSaveN8nUrl = (value: string) => {
@@ -331,17 +389,37 @@ export function ExamenCiaView({
     const isExpanded = Boolean(openEntries[entry.id]);
     const chosen = selectedAnswers[entry.id];
     const isCorrectAnswer = Boolean(chosen && entry.correctKey && chosen === entry.correctKey);
-    const isRevealed = Boolean(chosen || revealedComments[entry.id]);
+    const isRevealed =
+      entry.kind === 'qcm'
+        ? Boolean(
+            (toolboxSettings.resultModeQcm === 'immediatement' && chosen) ||
+              revealedComments[entry.id] ||
+              qcmValidated
+          )
+        : false;
+    const itemNotesCount = notes.filter((n) => n.itemId === entry.id).length;
+
+    const handleOpenEntryNote = () => {
+      openNoteComposer({
+        sourceType: entry.kind === 'qcm' ? 'qcm' : 'cours',
+        itemId: entry.id,
+        itemCode: entry.code,
+        partie: 'Partie 1',
+        section: isDynamicMode ? 'Mode dynamique' : grp.sectionLabel,
+        chapitre: `${grp.code} — ${grp.title}`,
+        titre: entry.title,
+      });
+    };
 
     return (
       <div key={entry.id} className="bg-white transition-colors">
-        <button
-          type="button"
-          onClick={() => toggleEntry(entry.id)}
-          aria-expanded={isExpanded}
-          className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50/80 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#8B0000]"
-        >
-          <div className="min-w-0 flex-1">
+        <div className="flex w-full items-start justify-between gap-3 px-5 py-4 transition-colors hover:bg-slate-50/80">
+          <button
+            type="button"
+            onClick={() => toggleEntry(entry.id)}
+            aria-expanded={isExpanded}
+            className="min-w-0 flex-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0000] cursor-pointer"
+          >
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span className="font-mono font-bold text-[#8B0000] tabular-nums">{entry.code}</span>
               <span aria-hidden="true">·</span>
@@ -352,7 +430,7 @@ export function ExamenCiaView({
               <span className="font-medium text-slate-700">
                 {getExamenCiaRubriqueLabel(entry.rubrique)}
               </span>
-              {entry.kind === 'qcm' && chosen && (
+              {entry.kind === 'qcm' && chosen && isRevealed && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span
@@ -364,16 +442,42 @@ export function ExamenCiaView({
                   </span>
                 </>
               )}
+              {entry.kind === 'qcm' && chosen && !isRevealed && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono font-semibold text-slate-700">
+                    Réponse : {chosen}
+                  </span>
+                </>
+              )}
             </div>
             <h3 className="mt-1 text-sm font-semibold leading-snug text-slate-900">
               {entry.title}
             </h3>
-          </div>
+          </button>
 
-          <span className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-500">
-            {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-          </span>
-        </button>
+          <div className="mt-0.5 flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleOpenEntryNote}
+              title={`Prendre une note sur ${entry.code}`}
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:border-[#8B0000] hover:bg-rose-50 hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <StickyNote className="h-3 w-3 text-[#8B0000]" />
+              <span>Note{itemNotesCount > 0 ? ` (${itemNotesCount})` : ''}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => toggleEntry(entry.id)}
+              aria-label={isExpanded ? 'Replier' : 'Déplier'}
+              aria-expanded={isExpanded}
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-200/60 cursor-pointer"
+            >
+              {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
 
         {isExpanded && (
           <div className="space-y-3 border-t border-slate-100 bg-slate-50/50 px-5 py-4">
@@ -416,11 +520,19 @@ export function ExamenCiaView({
 
                     let optionStyle =
                       'border-slate-200 bg-white text-slate-800 hover:border-[#8B0000]/40 hover:bg-rose-50/40';
-                    if (isRevealed) {
+                    let badgeStyle = 'border-current/25';
+                    if (!isRevealed) {
+                      if (isChosen) {
+                        optionStyle = 'border-[#8B0000] bg-rose-50/70 text-slate-900';
+                        badgeStyle = 'border-[#8B0000] bg-[#8B0000] text-white';
+                      }
+                    } else {
                       if (isRight) {
                         optionStyle = 'border-emerald-300 bg-emerald-50 text-emerald-950';
+                        badgeStyle = 'border-emerald-700 bg-emerald-700 text-white';
                       } else if (isChosen && !isRight) {
                         optionStyle = 'border-rose-300 bg-rose-50 text-rose-800';
+                        badgeStyle = 'border-[#8B0000] bg-[#8B0000] text-white';
                       } else {
                         optionStyle = 'border-slate-200 bg-white text-slate-500';
                       }
@@ -449,9 +561,11 @@ export function ExamenCiaView({
                             sessionTimeSec: elapsedQcmSec,
                           });
                         }}
-                        className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-[13px] transition-colors ${optionStyle}`}
+                        className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-[13px] transition-colors cursor-pointer ${optionStyle}`}
                       >
-                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-current/25 font-mono text-[11px] font-bold">
+                        <span
+                          className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border font-mono text-[11px] font-bold ${badgeStyle}`}
+                        >
                           {key}
                         </span>
                         <span className="flex-1 leading-snug">{optionText}</span>
@@ -639,7 +753,7 @@ export function ExamenCiaView({
               <>
                 <button
                   type="button"
-                  onClick={() => nav.goToExamenBlancCia(false)}
+                  onClick={() => nav.goToExamenBlancCia(true)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Timer className="h-3.5 w-3.5 text-[#8B0000]" />
@@ -652,6 +766,14 @@ export function ExamenCiaView({
                 >
                   <BarChart3 className="h-3.5 w-3.5 text-[#8B0000]" />
                   <span>Dashboard CIA</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => nav.goToNotes()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <StickyNote className="h-3.5 w-3.5 text-[#8B0000]" />
+                  <span>Notes ({notes.length})</span>
                 </button>
               </>
             )}
@@ -888,7 +1010,13 @@ export function ExamenCiaView({
 
                 <button
                   type="button"
-                  onClick={() => setKindFilter((prev) => (prev === 'qcm' ? 'all' : 'qcm'))}
+                  onClick={() => {
+                    const next = kindFilter === 'qcm' ? 'all' : 'qcm';
+                    setKindFilter(next);
+                    if (next === 'qcm') {
+                      handleExpandAllQcms();
+                    }
+                  }}
                   className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     kindFilter === 'qcm'
                       ? 'border-[#8B0000] bg-rose-50 text-[#8B0000]'
@@ -972,6 +1100,70 @@ export function ExamenCiaView({
                 </button>
               )}
             </div>
+
+            {totalSourceQcm > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-semibold text-slate-600">
+                    Mode résultat QCM :
+                  </span>
+                  <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+                    <button
+                      type="button"
+                      onClick={() => setResultModeQcm('immediatement')}
+                      className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        toolboxSettings.resultModeQcm === 'immediatement'
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      Immédiatement
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setResultModeQcm('plus_tard')}
+                      className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        toolboxSettings.resultModeQcm === 'plus_tard'
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      Plus tard (fin)
+                    </button>
+                  </div>
+                  <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                    {qcmStats.answered}/{qcmStats.total} répondues
+                    {(toolboxSettings.resultModeQcm === 'immediatement' || qcmValidated) &&
+                    qcmStats.answered > 0
+                      ? ` · Score ${qcmStats.correct}/${qcmStats.total}`
+                      : ''}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {toolboxSettings.resultModeQcm === 'plus_tard' && !qcmValidated && (
+                    <button
+                      type="button"
+                      onClick={handleValidateAllQcms}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>Valider la série QCM</span>
+                    </button>
+                  )}
+                  {(qcmStats.answered > 0 || qcmValidated) && (
+                    <button
+                      type="button"
+                      onClick={handleResetAllQcms}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      <span>Réinitialiser QCM</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
           </section>
 
           {/* Entries List Grouped by Theme */}

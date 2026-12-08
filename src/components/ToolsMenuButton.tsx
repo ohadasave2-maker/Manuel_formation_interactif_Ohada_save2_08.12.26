@@ -19,6 +19,7 @@ import {
   Save,
   Settings,
   SlidersHorizontal,
+  StickyNote,
   Timer,
 } from 'lucide-react';
 import { useAppNavigation } from '../contexts/AppNavigationContext';
@@ -92,6 +93,10 @@ export function ToolsMenuButton({
   const {
     settings: ciaSettings,
     toggleSetting: toggleCiaSetting,
+    setResultModeQcm,
+    setResultModeExamenBlanc,
+    notes: ciaNotes,
+    openNoteComposer,
     chronoRunning,
     chronoElapsedSec,
     toggleChrono,
@@ -791,13 +796,178 @@ export function ToolsMenuButton({
                     </div>
                   )}
 
+                  {/* Mode résultat : QCM vs Examen Blanc */}
+                  <div
+                    className={`mt-1.5 space-y-1.5 rounded-lg border px-2.5 py-2 ${
+                      isOverlay
+                        ? 'border-[#2c2c2c] bg-[#1e1e1e]'
+                        : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    <p
+                      className={`text-[10px] font-bold uppercase tracking-wide ${
+                        isOverlay ? 'text-[#a8a8a8]' : 'text-slate-500'
+                      }`}
+                    >
+                      Mode résultat
+                    </p>
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-medium">QCM</span>
+                        <div
+                          className={`inline-flex rounded-md p-0.5 text-[10px] font-semibold ${
+                            isOverlay ? 'bg-[#141414]' : 'bg-slate-100'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setResultModeQcm('immediatement')}
+                            className={`rounded px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                              ciaSettings.resultModeQcm === 'immediatement'
+                                ? isOverlay
+                                  ? 'bg-[#ec4899] text-white'
+                                  : 'bg-[#8B0000] text-white'
+                                : isOverlay
+                                  ? 'text-[#a8a8a8] hover:text-white'
+                                  : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            Immédiat
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setResultModeQcm('plus_tard')}
+                            className={`rounded px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                              ciaSettings.resultModeQcm === 'plus_tard'
+                                ? isOverlay
+                                  ? 'bg-[#ec4899] text-white'
+                                  : 'bg-[#8B0000] text-white'
+                                : isOverlay
+                                  ? 'text-[#a8a8a8] hover:text-white'
+                                  : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            Plus tard
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-medium">Examen Blanc</span>
+                        <div
+                          className={`inline-flex rounded-md p-0.5 text-[10px] font-semibold ${
+                            isOverlay ? 'bg-[#141414]' : 'bg-slate-100'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setResultModeExamenBlanc('plus_tard')}
+                            className={`rounded px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                              ciaSettings.resultModeExamenBlanc === 'plus_tard'
+                                ? isOverlay
+                                  ? 'bg-[#ec4899] text-white'
+                                  : 'bg-[#8B0000] text-white'
+                                : isOverlay
+                                  ? 'text-[#a8a8a8] hover:text-white'
+                                  : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            Plus tard
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setResultModeExamenBlanc('immediatement')}
+                            className={`rounded px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                              ciaSettings.resultModeExamenBlanc === 'immediatement'
+                                ? isOverlay
+                                  ? 'bg-[#ec4899] text-white'
+                                  : 'bg-[#8B0000] text-white'
+                                : isOverlay
+                                  ? 'text-[#a8a8a8] hover:text-white'
+                                  : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            Immédiat
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bouton Note + Mes Notes */}
+                  <div className={`space-y-0.5 pt-1 ${dividerCls}`}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const pageId = nav?.currentPageId ?? 'sommaire';
+                        const inferredSource =
+                          pageId === 'examen-blanc-cia'
+                            ? 'examen-blanc'
+                            : pageId === 'qcm'
+                              ? 'qcm'
+                              : pageId.startsWith('chapter:') ||
+                                  pageId === 'examen-cia-statique' ||
+                                  pageId === 'examen-cia-dynamique'
+                                ? 'cours'
+                                : 'libre';
+                        setOpen(false);
+                        openNoteComposer({
+                          sourceType: inferredSource,
+                          partie:
+                            inferredSource === 'examen-blanc'
+                              ? 'Partie 1 — Fondamentaux'
+                              : inferredSource === 'qcm'
+                                ? 'QCM & Évaluation'
+                                : 'Formation E-audit / CIA',
+                          section: nav?.currentPageLabel ?? 'E-audit learning',
+                          titre: nav?.currentPageLabel ?? '',
+                        });
+                      }}
+                      className={rowClassName}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px]">
+                        <StickyNote className={`h-3 w-3 ${accentIconColor}`} />
+                        <span>Note (prise de notes)</span>
+                      </span>
+                      <span
+                        className={`text-[10px] font-semibold ${
+                          isOverlay ? 'text-[#ec4899]' : 'text-[#8B0000]'
+                        }`}
+                      >
+                        + Ajouter
+                      </span>
+                    </button>
+
+                    {nav && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          nav.goToNotes();
+                        }}
+                        className={rowClassName}
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px]">
+                          <StickyNote className={`h-3 w-3 ${accentIconColor}`} />
+                          <span>Mes Notes</span>
+                        </span>
+                        <span
+                          className={`rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                            isOverlay ? 'bg-[#2c2c2c] text-[#d4d4d4]' : 'bg-slate-100 text-slate-600'
+                          }`}
+                        >
+                          {ciaNotes.length}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
                   {nav && (
                     <div className={`space-y-0.5 pt-1 ${dividerCls}`}>
                       <button
                         type="button"
                         onClick={() => {
                           setOpen(false);
-                          nav.goToExamenBlancCia(false);
+                          nav.goToExamenBlancCia(true);
                         }}
                         className={rowClassName}
                       >

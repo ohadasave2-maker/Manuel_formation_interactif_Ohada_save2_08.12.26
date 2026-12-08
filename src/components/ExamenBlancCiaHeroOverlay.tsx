@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BarChart3,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
@@ -15,11 +16,13 @@ import {
   RotateCcw,
   Save,
   Search,
+  StickyNote,
   Timer,
   X,
   XCircle,
 } from 'lucide-react';
 import { useAppNavigation } from '../contexts/AppNavigationContext';
+import { useCiaToolbox } from '../contexts/CiaToolboxContext';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
 import {
   CiaMockChoiceKey,
@@ -48,19 +51,24 @@ interface ExamenBlancCiaHeroOverlayProps {
   questions: ExamenBlancQuestion[];
   activeTab: ExamenBlancTab;
   runMode: ExamenBlancRunMode;
+  sectionFilter: 'all' | CiaMockSectionCode;
   selectedAnswers: Record<string, CiaMockChoiceKey>;
   correctedQuestions: Record<string, boolean>;
   elapsedSec: number;
   durationSec: number;
   timerRunning: boolean;
   examSubmitted: boolean;
-  toolboxRecordEnabled: boolean;
+  sessionRecorded: boolean;
+  sessionStarted: boolean;
+  sessionNumber?: number;
   initialQuestionIndex?: number;
   onChangeTab: (tab: ExamenBlancTab) => void;
   onChangeRunMode: (mode: ExamenBlancRunMode) => void;
+  onChangeSectionFilter: (filter: 'all' | CiaMockSectionCode) => void;
   onSelectOption: (questionId: string, optionKey: CiaMockChoiceKey) => void;
   onCorrectQuestion: (questionId: string) => void;
   onToggleTimer: () => void;
+  onToggleSessionRecorded: (checked: boolean) => void;
   onResetExam: () => void;
   onSubmitAndSave: () => void;
   theme?: 'light' | 'dark';
@@ -72,25 +80,31 @@ export function ExamenBlancCiaHeroOverlay({
   questions,
   activeTab,
   runMode,
+  sectionFilter,
   selectedAnswers,
   correctedQuestions,
   elapsedSec,
   durationSec,
   timerRunning,
   examSubmitted,
-  toolboxRecordEnabled,
+  sessionRecorded,
+  sessionStarted,
+  sessionNumber,
   initialQuestionIndex = 0,
   onChangeTab,
   onChangeRunMode,
+  onChangeSectionFilter,
   onSelectOption,
   onCorrectQuestion,
   onToggleTimer,
+  onToggleSessionRecorded,
   onResetExam,
   onSubmitAndSave,
   theme = 'dark',
   onClose,
 }: ExamenBlancCiaHeroOverlayProps) {
   const nav = useAppNavigation();
+  const { notes, openNoteComposer } = useCiaToolbox();
   const {
     isFullscreen,
     applyAutoFullscreenForView,
@@ -100,7 +114,6 @@ export function ExamenBlancCiaHeroOverlay({
 
   const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
   const [searchQuery, setSearchQuery] = useState('');
-  const [sectionFilter, setSectionFilter] = useState<'all' | CiaMockSectionCode>('all');
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
     'Section A': true,
     'Section B': false,
@@ -194,7 +207,8 @@ export function ExamenBlancCiaHeroOverlay({
   const isRevealed = currentQuestion
     ? activeTab === 'corrige' ||
       examSubmitted ||
-      (runMode === 'entrainement' && Boolean(correctedQuestions[currentQuestion.id]))
+      (runMode === 'entrainement' &&
+        (Boolean(correctedQuestions[currentQuestion.id]) || chosen !== undefined))
     : false;
   const isCorrect = currentQuestion ? chosen === currentQuestion.correctKey : false;
 
@@ -281,10 +295,41 @@ export function ExamenBlancCiaHeroOverlay({
                 ) : (
                   <>
                     <Play className="h-3.5 w-3.5 text-[#ec4899]" />
-                    <span>{elapsedSec > 0 ? 'Reprendre' : 'Démarrer'}</span>
+                    <span>{sessionStarted || elapsedSec > 0 ? 'Reprendre' : 'Démarrer'}</span>
                   </>
                 )}
               </button>
+
+              <label
+                title={
+                  sessionRecorded
+                    ? 'Session enregistrée : ses paramètres et statistiques sont pris en compte dans le Dashboard CIA. Décochez pour ignorer les statistiques de cette session.'
+                    : 'Cochez pour enregistrer cette session et prendre en compte ses statistiques (activée automatiquement au clic sur Démarrer).'
+                }
+                className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer select-none ${
+                  sessionRecorded
+                    ? 'border-emerald-500/60 bg-emerald-950/45 text-emerald-200 hover:border-emerald-400'
+                    : 'border-[#2c2c2c] bg-[#141414] text-[#a8a8a8] hover:border-[#ec4899] hover:text-white'
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={sessionRecorded}
+                  onChange={(e) => onToggleSessionRecorded(e.target.checked)}
+                  className="sr-only"
+                />
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                    sessionRecorded
+                      ? 'border-emerald-400 bg-emerald-500 text-white'
+                      : 'border-[#525252] bg-[#1e1e1e] text-transparent'
+                  }`}
+                >
+                  <Check className="h-3 w-3 stroke-[3]" />
+                </span>
+                <span>Session enregistrée</span>
+              </label>
 
               <div
                 role="tablist"
@@ -321,17 +366,30 @@ export function ExamenBlancCiaHeroOverlay({
               </div>
 
               {nav && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    nav.goToDashboardCia();
-                  }}
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <BarChart3 className="h-3.5 w-3.5 text-[#ec4899]" />
-                  <span>Dashboard CIA</span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      nav.goToDashboardCia();
+                    }}
+                    className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <BarChart3 className="h-3.5 w-3.5 text-[#ec4899]" />
+                    <span>Dashboard CIA</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      nav.goToNotes();
+                    }}
+                    className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <StickyNote className="h-3.5 w-3.5 text-[#ec4899]" />
+                    <span>Notes ({notes.length})</span>
+                  </button>
+                </>
               )}
 
               <ToolsMenuButton variant="overlay" compact />
@@ -381,7 +439,7 @@ export function ExamenBlancCiaHeroOverlay({
                   <button
                     type="button"
                     onClick={() => {
-                      setSectionFilter('all');
+                      onChangeSectionFilter('all');
                       setQuestionIndex(0);
                     }}
                     className={`rounded border px-2 py-1 text-[10.5px] font-semibold transition-colors cursor-pointer ${
@@ -397,7 +455,7 @@ export function ExamenBlancCiaHeroOverlay({
                       key={sec.section}
                       type="button"
                       onClick={() => {
-                        setSectionFilter(sec.section);
+                        onChangeSectionFilter(sec.section);
                         setQuestionIndex(0);
                       }}
                       className={`rounded border px-2 py-1 text-[10.5px] font-semibold transition-colors cursor-pointer ${
@@ -456,7 +514,7 @@ export function ExamenBlancCiaHeroOverlay({
                               activeTab === 'corrige' ||
                               examSubmitted ||
                               (runMode === 'entrainement' &&
-                                Boolean(correctedQuestions[item.id]));
+                                (Boolean(correctedQuestions[item.id]) || ans !== undefined));
                             const itemOk = ans === item.correctKey;
 
                             return (
@@ -503,7 +561,7 @@ export function ExamenBlancCiaHeroOverlay({
 
               <div className="shrink-0 border-t border-[#2c2c2c] bg-[#1b1b1b] px-3 py-2.5 text-[11px] text-[#a8a8a8] space-y-1.5">
                 <div className="flex items-center justify-between tabular-nums">
-                  <span>Mode actif :</span>
+                  <span>Mode résultat :</span>
                   <button
                     type="button"
                     onClick={() =>
@@ -511,13 +569,33 @@ export function ExamenBlancCiaHeroOverlay({
                     }
                     className="font-semibold text-[#ec4899] hover:underline cursor-pointer"
                   >
-                    {runMode === 'examen' ? 'Examen réel' : 'Entraînement'}
+                    {runMode === 'examen' ? 'Plus tard (Examen réel)' : 'Immédiat (Entraînement)'}
                   </button>
+                </div>
+                <div className="flex items-center justify-between tabular-nums">
+                  <span>Périmètre :</span>
+                  <span className="font-mono text-[#f5f5f5]">
+                    {sectionFilter === 'all' ? 'Toutes sections' : sectionFilter}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between tabular-nums">
                   <span>Cadence moyenne :</span>
                   <span className="font-mono text-[#f5f5f5]">
                     {avgPaceSec > 0 ? `${avgPaceSec} s / q` : '1 min 12 s cible'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between tabular-nums">
+                  <span>Statistiques :</span>
+                  <span
+                    className={`font-semibold ${
+                      sessionRecorded ? 'text-emerald-400' : 'text-amber-300'
+                    }`}
+                  >
+                    {sessionRecorded
+                      ? sessionNumber
+                        ? `Session #${sessionNumber} suivie`
+                        : 'Session enregistrée'
+                      : 'Non prise en compte'}
                   </span>
                 </div>
               </div>
@@ -548,20 +626,49 @@ export function ExamenBlancCiaHeroOverlay({
                           </span>
                         </div>
 
-                        {isRevealed && chosen && (
-                          <span
-                            className={`inline-flex items-center gap-1 text-xs font-semibold ${
-                              isCorrect ? 'text-emerald-400' : 'text-rose-400'
-                            }`}
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openNoteComposer({
+                                sourceType: 'examen-blanc',
+                                itemId: currentQuestion.id,
+                                itemCode: currentQuestion.code,
+                                partie: currentQuestion.partie,
+                                section: currentQuestion.section,
+                                chapitre: currentQuestion.chapitre,
+                                titre: currentQuestion.title,
+                              })
+                            }
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-2.5 py-1 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
                           >
-                            {isCorrect ? (
-                              <CheckCircle2 className="h-4 w-4" />
-                            ) : (
-                              <XCircle className="h-4 w-4" />
-                            )}
-                            <span>{isCorrect ? 'Bonne réponse' : 'À revoir'}</span>
-                          </span>
-                        )}
+                            <StickyNote className="h-3.5 w-3.5 text-[#ec4899]" />
+                            <span>
+                              Note
+                              {(() => {
+                                const cnt = notes.filter(
+                                  (n) => n.itemId === currentQuestion.id
+                                ).length;
+                                return cnt > 0 ? ` (${cnt})` : '';
+                              })()}
+                            </span>
+                          </button>
+
+                          {isRevealed && chosen && (
+                            <span
+                              className={`inline-flex items-center gap-1 text-xs font-semibold ${
+                                isCorrect ? 'text-emerald-400' : 'text-rose-400'
+                              }`}
+                            >
+                              {isCorrect ? (
+                                <CheckCircle2 className="h-4 w-4" />
+                              ) : (
+                                <XCircle className="h-4 w-4" />
+                              )}
+                              <span>{isCorrect ? 'Bonne réponse' : 'À revoir'}</span>
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <h2 className="text-lg font-bold leading-snug text-[#f5f5f5] sm:text-xl">
@@ -661,9 +768,13 @@ export function ExamenBlancCiaHeroOverlay({
                         </div>
                       </div>
 
-                      {!toolboxRecordEnabled && (
+                      {!sessionRecorded ? (
                         <p className="text-[11px] text-amber-300">
-                          Remarque : l’enregistrement automatique « Examen Blanc » est désactivé dans Toolbox CIA.
+                          Session non enregistrée : la coche « Session enregistrée » est décochée, les statistiques de cette session ne sont pas prises en compte dans le Dashboard CIA.
+                        </p>
+                      ) : (
+                        <p className="text-[11px] text-emerald-300">
+                          Session enregistrée{sessionNumber ? ` (#${sessionNumber})` : ''} — Paramètres ({runMode === 'examen' ? 'Examen réel' : 'Entraînement'}, {sectionFilter === 'all' ? 'Toutes sections' : sectionFilter}, cible 02:30:00) suivis dans le Dashboard CIA.
                         </p>
                       )}
 

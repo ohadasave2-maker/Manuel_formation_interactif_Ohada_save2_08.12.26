@@ -7,8 +7,10 @@ import {
   ChevronRight,
   PanelLeftClose,
   PanelLeftOpen,
+  StickyNote,
   X,
 } from 'lucide-react';
+import { useCiaToolbox } from '../contexts/CiaToolboxContext';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
 import { ChapterId } from '../data/suiteData';
 import { PageNavigationTabs } from './PageNavigationTabs';
@@ -74,6 +76,7 @@ export function CourseSlideWindow({
     applyAutoFullscreenForView,
     registerFullscreenHost,
   } = useScreenRecorder();
+  const { openNoteComposer } = useCiaToolbox();
   const modalHostRef = useRef<HTMLDivElement | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     try {
@@ -266,6 +269,28 @@ export function CourseSlideWindow({
                 },
               ]}
             />
+
+            <button
+              type="button"
+              onClick={() =>
+                openNoteComposer({
+                  sourceType: 'cours',
+                  itemId: `slide:${chapterId}:${currentSlide.id}`,
+                  itemCode: badgeText ?? `Chapitre ${chapterNumber}`,
+                  partie: 'Manuel E-audit',
+                  section: chapterTitle,
+                  chapitre: `Slide ${safeIndex + 1}/${slides.length}`,
+                  titre: currentSlide.title,
+                })
+              }
+              title="Prendre une note sur cette fiche de cours"
+              className={`inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:border-[#8B0000]/40 hover:bg-rose-50/50 hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer ${
+                isCompactChrome ? 'px-2.5 py-1.5' : 'px-3 py-2'
+              }`}
+            >
+              <StickyNote className={`${isCompactChrome ? 'h-3.5 w-3.5' : 'h-4 w-4'} text-[#8B0000]`} />
+              <span>Note</span>
+            </button>
 
             <ToolsMenuButton
               variant="default"

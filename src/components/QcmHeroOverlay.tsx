@@ -1,38 +1,87 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
+  Award,
+  BarChart3,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
   ClipboardCheck,
+  Clock,
   Eye,
+  EyeOff,
   RotateCcw,
+  Search,
+  StickyNote,
+  Timer,
   X,
   XCircle,
 } from 'lucide-react';
+import { useAppNavigation } from '../contexts/AppNavigationContext';
+import { QcmResultMode, useCiaToolbox } from '../contexts/CiaToolboxContext';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
+import { QCM_MODULES, QcmQuestion } from '../data/qcmData';
 import { PageNavigationTabs } from './PageNavigationTabs';
 import { ToolsMenuButton } from './ToolsMenuButton';
-import { QCM_MODULES, QcmModule, TOTAL_QCM_QUESTIONS } from '../data/qcmData';
 
 export type QcmTab = 'questionnaire' | 'corrige';
 
+export interface FlatQcmQuestion extends QcmQuestion {
+  globalNumero: number;
+  globalCode: string;
+  moduleId: string;
+  moduleNumero: string;
+  moduleShortTitle: string;
+  moduleTitle: string;
+}
+
+export const ALL_QCM_QUESTIONS: FlatQcmQuestion[] = (() => {
+  const list: FlatQcmQuestion[] = [];
+  let counter = 1;
+  QCM_MODULES.forEach((mod) => {
+    mod.questions.forEach((q) => {
+      list.push({
+        ...q,
+        globalNumero: counter,
+        globalCode: `QCM-${String(counter).padStart(2, '0')}`,
+        moduleId: mod.id,
+        moduleNumero: mod.numero,
+        moduleShortTitle: mod.shortTitle,
+        moduleTitle: mod.title,
+      });
+      counter += 1;
+    });
+  });
+  return list;
+})();
+
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+
+function formatClock(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
 
 interface QcmHeroOverlayProps {
   isOpen: boolean;
-  activeModuleIndex: number;
+  questions: FlatQcmQuestion[];
   activeTab: QcmTab;
+  resultMode: QcmResultMode;
+  moduleFilter: 'all' | string;
   selectedAnswers: Record<string, number>;
   correctedQuestions: Record<string, boolean>;
-  onChangeModule: (index: number) => void;
+  qcmSubmitted: boolean;
+  initialQuestionIndex?: number;
   onChangeTab: (tab: QcmTab) => void;
-  onSelectOption: (questionId: string, optionIndex: number) => void;
+  onChangeResultMode: (mode: QcmResultMode) => void;
+  onChangeModuleFilter: (filter: 'all' | string) => void;
+  onSelectOption: (question: FlatQcmQuestion, optionIndex: number) => void;
   onCorrectQuestion: (questionId: string) => void;
-  onCorrectModule: (mod: QcmModule) => void;
-  onResetModule: (mod: QcmModule) => void;
+  onValidateAll: () => void;
+  onResetAll: () => void;
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
   onClose: () => void;
@@ -40,33 +89,56 @@ interface QcmHeroOverlayProps {
 
 export function QcmHeroOverlay({
   isOpen,
-  activeModuleIndex,
+  questions,
   activeTab,
+  resultMode,
+  moduleFilter,
   selectedAnswers,
   correctedQuestions,
-  onChangeModule,
+  qcmSubmitted,
+  initialQuestionIndex = 0,
   onChangeTab,
+  onChangeResultMode,
+  onChangeModuleFilter,
   onSelectOption,
   onCorrectQuestion,
-  onCorrectModule,
-  onResetModule,
+  onValidateAll,
+  onResetAll,
   theme = 'dark',
   onClose,
 }: QcmHeroOverlayProps) {
+  const nav = useAppNavigation();
+  const {
+    settings: toolboxSettings,
+    chronoRunning,
+    chronoElapsedSec,
+    toggleChrono,
+    notes,
+    openNoteComposer,
+  } = useCiaToolbox();
   const {
     isFullscreen,
     applyAutoFullscreenForView,
     registerFullscreenHost,
     updateRecordingContext,
   } = useScreenRecorder();
-  const [runnerOpen, setRunnerOpen] = useState(false);
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [expandedSidebarModuleId, setExpandedSidebarModuleId] = useState<string>(
-    QCM_MODULES[activeModuleIndex]?.id ?? QCM_MODULES[0].id
-  );
-  const touchStartX = useRef<number | null>(null);
-  const questionScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {};
+    QCM_MODULES.forEach((m, i) => {
+      initial[m.id] = i === 0;
+    });
+    return initial;
+  });
+
   const overlayRef = useRef<HTMLDivElement | null>(null);
+  const contentScrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setQuestionIndex(initialQuestionIndex);
+  }, [initialQuestionIndex]);
 
   useEffect(() => {
     if (isOpen) {
@@ -83,860 +155,668 @@ export function QcmHeroOverlay({
     };
   }, [isOpen, applyAutoFullscreenForView, registerFullscreenHost]);
 
-  const totalModules = QCM_MODULES.length;
-  const safeModIndex = Math.max(0, Math.min(totalModules - 1, activeModuleIndex));
-  const activeModule = QCM_MODULES[safeModIndex] ?? QCM_MODULES[0];
-  const safeQuestionIndex = Math.max(
+  const filteredQuestions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return questions.filter((item) => {
+      if (moduleFilter !== 'all' && item.moduleId !== moduleFilter) return false;
+      if (!q) return true;
+      const hay =
+        `${item.globalCode} ${item.moduleNumero} ${item.moduleShortTitle} ${item.reference} ${item.question} ${item.options.join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [questions, moduleFilter, searchQuery]);
+
+  const safeIdx = Math.max(
     0,
-    Math.min(activeModule.questions.length - 1, questionIndex)
+    Math.min(Math.max(filteredQuestions.length - 1, 0), questionIndex)
   );
-  const activeQuestion = activeModule.questions[safeQuestionIndex];
+  const currentQuestion = filteredQuestions[safeIdx] ?? questions[0];
 
   useEffect(() => {
-    if (!isOpen) return;
-    if (runnerOpen && activeQuestion) {
-      updateRecordingContext(
-        'QCM & Évaluation · Questionnaire',
-        `Q${activeModule.numero}.${activeQuestion.numero} — ${activeModule.shortTitle}`
-      );
-    } else if (activeModule) {
-      updateRecordingContext(
-        'QCM & Évaluation',
-        `Module ${activeModule.numero} — ${activeModule.shortTitle}`
-      );
-    }
-  }, [isOpen, runnerOpen, activeModule, activeQuestion, updateRecordingContext]);
-
-  const getModuleStats = (mod: QcmModule) => {
-    const answered = mod.questions.filter((q) => selectedAnswers[q.id] !== undefined).length;
-    const corrected = mod.questions.filter(
-      (q) => activeTab === 'corrige' || Boolean(correctedQuestions[q.id])
-    ).length;
-    const score = mod.questions.filter(
-      (q) =>
-        (activeTab === 'corrige' || Boolean(correctedQuestions[q.id])) &&
-        selectedAnswers[q.id] === q.correctIndex
-    ).length;
-    return { answered, corrected, score, total: mod.questions.length };
-  };
-
-  const globalAnswered = QCM_MODULES.reduce(
-    (acc, mod) =>
-      acc + mod.questions.filter((q) => selectedAnswers[q.id] !== undefined).length,
-    0
-  );
-
-  const goToModuleSlide = (target: number) => {
-    const clamped = Math.max(0, Math.min(totalModules - 1, target));
-    onChangeModule(clamped);
-    setQuestionIndex(0);
-    setExpandedSidebarModuleId(QCM_MODULES[clamped].id);
-  };
-
-  const openModuleRunner = (modIdx: number, qIdx = 0, targetTab?: QcmTab) => {
-    onChangeModule(modIdx);
-    setQuestionIndex(qIdx);
-    setExpandedSidebarModuleId(QCM_MODULES[modIdx].id);
-    if (targetTab) {
-      onChangeTab(targetTab);
-    }
-    setRunnerOpen(true);
-  };
+    if (!isOpen || !currentQuestion) return;
+    updateRecordingContext(
+      'QCM & Évaluation · Liste unique',
+      `${currentQuestion.globalCode} — ${currentQuestion.moduleShortTitle}`
+    );
+  }, [isOpen, currentQuestion, updateRecordingContext]);
 
   useEffect(() => {
-    if (questionScrollRef.current) {
-      questionScrollRef.current.scrollTop = 0;
+    if (contentScrollRef.current) {
+      contentScrollRef.current.scrollTop = 0;
     }
-  }, [runnerOpen, safeModIndex, safeQuestionIndex]);
+  }, [safeIdx]);
 
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (runnerOpen) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          setRunnerOpen(false);
-        } else if (
-          e.key === 'ArrowRight' &&
-          safeQuestionIndex < activeModule.questions.length - 1
-        ) {
-          e.preventDefault();
-          setQuestionIndex((prev) => prev + 1);
-        } else if (e.key === 'ArrowLeft' && safeQuestionIndex > 0) {
-          e.preventDefault();
-          setQuestionIndex((prev) => prev - 1);
-        }
-        return;
-      }
-
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key === 'ArrowRight' && safeIdx < filteredQuestions.length - 1) {
         e.preventDefault();
-        onChangeModule(Math.min(totalModules - 1, safeModIndex + 1));
-      } else if (e.key === 'ArrowLeft') {
+        setQuestionIndex(safeIdx + 1);
+      } else if (e.key === 'ArrowLeft' && safeIdx > 0) {
         e.preventDefault();
-        onChangeModule(Math.max(0, safeModIndex - 1));
+        setQuestionIndex(safeIdx - 1);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [
-    isOpen,
-    runnerOpen,
-    safeQuestionIndex,
-    activeModule.questions.length,
-    safeModIndex,
-    totalModules,
-    onChangeModule,
-    onClose,
-  ]);
+  }, [isOpen, safeIdx, filteredQuestions.length, onClose]);
 
   if (!isOpen) return null;
 
-  const activeModStats = getModuleStats(activeModule);
-  const chosenOption = activeQuestion ? selectedAnswers[activeQuestion.id] : undefined;
-  const hasAnswered = chosenOption !== undefined;
-  const isRevealed = activeQuestion
-    ? activeTab === 'corrige' || Boolean(correctedQuestions[activeQuestion.id])
+  const answeredCount = questions.filter((q) => selectedAnswers[q.id] !== undefined).length;
+  const correctCount = questions.filter(
+    (q) => selectedAnswers[q.id] === q.correctIndex
+  ).length;
+  const revealedCount = questions.filter(
+    (q) =>
+      activeTab === 'corrige' ||
+      qcmSubmitted ||
+      (resultMode === 'immediatement' && selectedAnswers[q.id] !== undefined) ||
+      Boolean(correctedQuestions[q.id])
+  ).length;
+
+  const chosen = currentQuestion ? selectedAnswers[currentQuestion.id] : undefined;
+  const isRevealed = currentQuestion
+    ? activeTab === 'corrige' ||
+      qcmSubmitted ||
+      (resultMode === 'immediatement' && chosen !== undefined) ||
+      Boolean(correctedQuestions[currentQuestion.id])
     : false;
-  const isCorrect = activeQuestion ? chosenOption === activeQuestion.correctIndex : false;
+  const isCorrect = currentQuestion ? chosen === currentQuestion.correctIndex : false;
+  const currentNotesCount = currentQuestion
+    ? notes.filter(
+        (n) => n.itemId === currentQuestion.id || n.itemCode === currentQuestion.globalCode
+      ).length
+    : 0;
 
   return (
     <div
       ref={overlayRef}
-      className={`fixed inset-0 z-50 bg-[#141414] text-[#f5f5f5] ${
-        runnerOpen ? 'overflow-hidden' : 'overflow-y-auto'
-      } ${theme === 'light' ? 'theme-light-overlay' : ''}`}
+      className={`fixed inset-0 z-50 bg-[#141414] text-[#f5f5f5] overflow-hidden ${
+        theme === 'light' ? 'theme-light-overlay' : ''
+      }`}
       role="dialog"
       aria-modal="true"
-      aria-label="QCM & Évaluation — Mode plein écran"
+      aria-label="QCM & Évaluation — Liste unique (Mode plein écran)"
     >
       <div
-        className={`mx-auto flex flex-col items-center transition-all ${
-          isFullscreen
-            ? 'min-h-dvh w-full max-w-none justify-between px-3 pt-3 pb-4 sm:px-6 sm:pt-4 sm:pb-5'
-            : 'min-h-screen max-w-[1320px] px-4 pt-6 pb-10 sm:px-8 sm:pt-7'
+        className={`mx-auto flex h-full flex-col overflow-hidden transition-all ${
+          isFullscreen ? 'w-full max-w-none' : 'max-w-[1520px] p-1.5 sm:p-3'
         }`}
       >
-        {/* Top Row: Active Page Tab + Navigation + Brand + Tools + Close */}
-        <div className="flex w-full flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <PageNavigationTabs
-              variant="overlay"
-              tabs={[
-                {
-                  id: 'qcm',
-                  label: 'QCM & Évaluation',
-                  icon: <ClipboardCheck className="h-3.5 w-3.5" />,
-                  active: true,
-                },
-              ]}
-            />
-            <span className="hidden text-xs text-[#a8a8a8] tabular-nums xl:inline">
-              {globalAnswered} / {TOTAL_QCM_QUESTIONS} répondues
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#f5f5f5]">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#8B0000] to-[#ec4899] text-base font-bold text-white">
-              Q
-            </span>
-            <span className="whitespace-nowrap">QCM &amp; Évaluation</span>
-          </div>
-
-          <div className="flex items-center justify-end gap-2 shrink-0">
-            <ToolsMenuButton variant="overlay" />
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] hover:text-white whitespace-nowrap shrink-0"
-            >
-              <X className="h-3.5 w-3.5" />
-              <span>Fermer</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 5 Module Progress Bars */}
         <div
-          className={`mt-6 flex w-full max-w-[520px] gap-2 transition-opacity ${
-            runnerOpen ? 'pointer-events-none opacity-30' : ''
-          }`}
-          role="tablist"
-          aria-label="Modules QCM"
-        >
-          {QCM_MODULES.map((mod, idx) => (
-            <button
-              key={mod.id}
-              type="button"
-              role="tab"
-              aria-selected={idx === safeModIndex}
-              aria-label={`QCM ${mod.numero} — ${mod.shortTitle}`}
-              onClick={() => goToModuleSlide(idx)}
-              className={`h-1.5 flex-1 cursor-pointer rounded-sm transition-colors ${
-                idx === safeModIndex ? 'bg-[#f5f5f5]' : 'bg-[#3a3a3a] hover:bg-[#525252]'
-              }`}
-            />
-          ))}
-        </div>
-
-        <p
-          className={`mt-3 text-xs font-medium text-[#a8a8a8] tabular-nums transition-opacity ${
-            runnerOpen ? 'pointer-events-none opacity-30' : ''
+          className={`flex min-h-0 flex-1 flex-col overflow-hidden bg-[#1e1e1e] ${
+            isFullscreen
+              ? 'rounded-none border-0'
+              : 'rounded-2xl border border-[#2c2c2c] shadow-[0_0_0_100vmax_rgba(0,0,0,0.78)]'
           }`}
         >
-          Module {safeModIndex + 1} sur {totalModules}
-        </p>
+          {/* Top Header */}
+          <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-4 py-3 sm:px-6">
+            <div className="flex flex-wrap items-center gap-3 min-w-0">
+              <PageNavigationTabs
+                variant="overlay"
+                compact
+                tabs={[
+                  {
+                    id: 'qcm',
+                    label: 'QCM & Évaluation',
+                    icon: <ClipboardCheck className="h-3 w-3" />,
+                    active: true,
+                  },
+                ]}
+              />
 
-        {/* Main Sliding Carousel Stage */}
-        <div
-          className={`relative mt-4 flex w-full flex-1 min-h-0 flex-col ${
-            isFullscreen ? 'max-w-none' : 'max-w-[1160px] justify-center'
-          }`}
-        >
-          <button
-            type="button"
-            disabled={safeModIndex === 0}
-            onClick={() => goToModuleSlide(safeModIndex - 1)}
-            aria-label="Module QCM précédent"
-            className={`absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] shadow-lg transition-colors md:inline-flex ${
-              isFullscreen ? 'left-3 md:left-4' : '-left-2 md:-left-5'
-            } ${
-              safeModIndex === 0
-                ? 'cursor-not-allowed opacity-35'
-                : 'hover:border-[#ec4899] hover:bg-[#ec4899] hover:text-white'
-            } ${runnerOpen ? 'pointer-events-none opacity-30' : ''}`}
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
+              <div className="hidden items-center gap-2 text-xs text-[#a8a8a8] tabular-nums lg:flex">
+                <span>Liste unique · {questions.length} questions</span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {answeredCount} / {questions.length} répondues
+                </span>
+              </div>
+            </div>
 
-          <div
-            className={`flex flex-col overflow-hidden rounded-2xl border border-[#2c2c2c] bg-[#1e1e1e] ${
-              isFullscreen ? 'flex-1 min-h-0' : ''
-            }`}
-            onTouchStart={(e) => {
-              touchStartX.current = e.touches[0].clientX;
-            }}
-            onTouchEnd={(e) => {
-              if (touchStartX.current === null) return;
-              const diff = e.changedTouches[0].clientX - touchStartX.current;
-              if (Math.abs(diff) > 50) {
-                goToModuleSlide(safeModIndex + (diff < 0 ? 1 : -1));
-              }
-              touchStartX.current = null;
-            }}
-          >
-            <div
-              className={`flex transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-                isFullscreen ? 'flex-1 min-h-0 items-stretch' : ''
-              }`}
-              style={{ transform: `translateX(-${safeModIndex * 100}%)` }}
-            >
-              {QCM_MODULES.map((mod, modIdx) => {
-                const stats = getModuleStats(mod);
-                const modPercent = Math.round((stats.answered / stats.total) * 100);
+            <div className="flex flex-wrap items-center gap-2">
+              {toolboxSettings.recordChronometre && (
+                <button
+                  type="button"
+                  onClick={toggleChrono}
+                  title={chronoRunning ? 'Mettre le chrono en pause' : 'Démarrer le chrono'}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-2.5 py-1.5 font-mono text-xs font-bold text-[#f5f5f5] hover:border-[#ec4899] tabular-nums cursor-pointer"
+                >
+                  <Clock className="h-3.5 w-3.5 text-[#ec4899]" />
+                  <span>{formatClock(chronoElapsedSec)}</span>
+                </button>
+              )}
 
-                return (
-                  <section
-                    key={mod.id}
-                    className={`grid w-full shrink-0 grid-cols-1 md:grid-cols-2 ${
-                      isFullscreen
-                        ? 'min-h-full md:min-h-[540px]'
-                        : 'min-h-[480px] md:min-h-[520px]'
+              {/* Switch Mode Résultat */}
+              <div
+                role="group"
+                aria-label="Mode résultat QCM"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#2c2c2c] bg-[#141414] p-0.5 text-[11px] font-semibold"
+              >
+                <button
+                  type="button"
+                  onClick={() => onChangeResultMode('immediatement')}
+                  className={`rounded-md px-2.5 py-1 transition-colors whitespace-nowrap cursor-pointer ${
+                    resultMode === 'immediatement'
+                      ? 'bg-[#ec4899] text-white'
+                      : 'text-[#a8a8a8] hover:text-white'
+                  }`}
+                >
+                  Résultat immédiat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeResultMode('plus_tard')}
+                  className={`rounded-md px-2.5 py-1 transition-colors whitespace-nowrap cursor-pointer ${
+                    resultMode === 'plus_tard'
+                      ? 'bg-[#ec4899] text-white'
+                      : 'text-[#a8a8a8] hover:text-white'
+                  }`}
+                >
+                  Plus tard
+                </button>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Affichage QCM"
+                className="flex items-center gap-1 rounded-lg border border-[#2c2c2c] bg-[#141414] p-0.5"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'questionnaire'}
+                  onClick={() => onChangeTab('questionnaire')}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeTab === 'questionnaire'
+                      ? 'bg-[#2c2c2c] text-white'
+                      : 'text-[#a8a8a8] hover:text-white'
+                  }`}
+                >
+                  Questionnaire
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'corrige'}
+                  onClick={() => onChangeTab('corrige')}
+                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeTab === 'corrige'
+                      ? 'bg-[#ec4899] text-white'
+                      : 'text-[#d4d4d4] hover:text-white'
+                  }`}
+                >
+                  <ClipboardCheck className="h-3 w-3" />
+                  <span>Corrigé</span>
+                </button>
+              </div>
+
+              {nav && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    nav.goToNotes();
+                  }}
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-2.5 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <StickyNote className="h-3.5 w-3.5 text-[#ec4899]" />
+                  <span>Notes ({notes.length})</span>
+                </button>
+              )}
+
+              {nav && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    nav.goToDashboardCia();
+                  }}
+                  className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-2.5 py-1.5 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <BarChart3 className="h-3.5 w-3.5 text-[#ec4899]" />
+                  <span>Dashboard CIA</span>
+                </button>
+              )}
+
+              <ToolsMenuButton variant="overlay" compact />
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+                <span>Fermer</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Body: Left Liste-Unique Navigator + Right Focused Question Stage */}
+          <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+            {/* Left Sidebar */}
+            <aside className="flex min-h-0 max-h-56 flex-col overflow-hidden border-b border-[#2c2c2c] bg-[#141414]/65 md:h-full md:max-h-none md:border-r md:border-b-0">
+              <div className="shrink-0 space-y-2 border-b border-[#2c2c2c] p-3">
+                <div className="relative">
+                  <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#a8a8a8]" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setQuestionIndex(0);
+                    }}
+                    placeholder="Rechercher (QCM-04, balance, FRAP...)"
+                    aria-label="Rechercher une question QCM"
+                    className="h-8 w-full rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] pr-8 pl-8 text-xs text-[#f5f5f5] placeholder:text-[#737373] focus:border-[#ec4899] focus:outline-none"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Effacer"
+                      className="absolute top-1/2 right-2 -translate-y-1/2 text-[#a8a8a8] hover:text-white"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChangeModuleFilter('all');
+                      setQuestionIndex(0);
+                    }}
+                    className={`rounded border px-2 py-1 text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                      moduleFilter === 'all'
+                        ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#ec4899]'
+                        : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#a8a8a8] hover:text-white'
                     }`}
                   >
-                    {/* Left Panel: Interactive Question Overview Menu */}
-                    <div className="flex flex-col justify-between border-b border-[#2c2c2c] bg-[#141414]/85 p-6 sm:p-8 md:border-r md:border-b-0">
-                      <div>
-                        <div className="flex items-center justify-between gap-2 text-xs text-[#a8a8a8] tabular-nums">
-                          <span className="font-mono font-bold tracking-wider text-[#ec4899] uppercase">
-                            Module {mod.numero}
+                    Toutes ({questions.length})
+                  </button>
+                  {QCM_MODULES.map((mod) => (
+                    <button
+                      key={mod.id}
+                      type="button"
+                      onClick={() => {
+                        onChangeModuleFilter(mod.id);
+                        setQuestionIndex(0);
+                      }}
+                      className={`rounded border px-2 py-1 text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                        moduleFilter === mod.id
+                          ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#ec4899]'
+                          : 'border-[#2c2c2c] bg-[#1e1e1e] text-[#a8a8a8] hover:text-white'
+                      }`}
+                    >
+                      Mod. {mod.numero}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5 space-y-1.5">
+                {QCM_MODULES.filter(
+                  (m) => moduleFilter === 'all' || m.id === moduleFilter
+                ).map((mod) => {
+                  const modItems = filteredQuestions.filter((q) => q.moduleId === mod.id);
+                  if (modItems.length === 0) return null;
+                  const isOpenMod =
+                    Boolean(searchQuery.trim()) ||
+                    moduleFilter !== 'all' ||
+                    expandedModules[mod.id] !== false;
+
+                  return (
+                    <div key={mod.id}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedModules((prev) => ({
+                            ...prev,
+                            [mod.id]: !isOpenMod,
+                          }))
+                        }
+                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-[#e5e5e5] hover:bg-[#242424] cursor-pointer"
+                      >
+                        <span className="truncate">
+                          <span className="mr-1.5 font-mono text-[11px] text-[#ec4899] tabular-nums">
+                            {mod.numero}
                           </span>
-                          <span>{mod.questions.length} questions</span>
-                        </div>
+                          <span>{mod.shortTitle}</span>
+                        </span>
+                        <span className="flex items-center gap-1.5 font-mono text-[10px] text-[#a8a8a8] tabular-nums">
+                          <span>{modItems.length}</span>
+                          {isOpenMod ? (
+                            <ChevronDown className="h-3.5 w-3.5" />
+                          ) : (
+                            <ChevronRight className="h-3.5 w-3.5" />
+                          )}
+                        </span>
+                      </button>
 
-                        <p className="mt-2 text-xs font-medium text-[#d4d4d4]">
-                          Accès direct aux questions du module :
-                        </p>
-
-                        <div className="mt-3 space-y-2">
-                          {mod.questions.map((q, qIdx) => {
-                            const qChosen = selectedAnswers[q.id];
-                            const qRevealed =
-                              activeTab === 'corrige' || Boolean(correctedQuestions[q.id]);
-                            const qIsCorrect = qChosen === q.correctIndex;
+                      {isOpenMod && (
+                        <div className="mt-1 ml-2 space-y-0.5 border-l border-[#2c2c2c] pl-2">
+                          {modItems.map((item) => {
+                            const fIdx = filteredQuestions.findIndex((x) => x.id === item.id);
+                            const isCurrent = fIdx === safeIdx;
+                            const ansIdx = selectedAnswers[item.id];
+                            const itemRevealed =
+                              activeTab === 'corrige' ||
+                              qcmSubmitted ||
+                              (resultMode === 'immediatement' && ansIdx !== undefined) ||
+                              Boolean(correctedQuestions[item.id]);
+                            const itemOk = ansIdx === item.correctIndex;
 
                             return (
                               <button
-                                key={q.id}
+                                key={item.id}
                                 type="button"
-                                onClick={() => openModuleRunner(modIdx, qIdx)}
-                                className="group flex w-full items-center gap-3 rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2.5 text-left transition-colors hover:border-[#ec4899]"
+                                onClick={() => setQuestionIndex(fIdx)}
+                                className={`flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-[11px] transition-colors cursor-pointer ${
+                                  isCurrent
+                                    ? 'bg-[#ec4899] font-bold text-white'
+                                    : 'text-[#d4d4d4] hover:bg-[#262626]'
+                                }`}
                               >
-                                <span
-                                  className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold tabular-nums ${
-                                    qRevealed && qChosen !== undefined
-                                      ? qIsCorrect
-                                        ? 'bg-emerald-950 text-emerald-400'
-                                        : 'bg-rose-950 text-rose-400'
-                                      : qChosen !== undefined
-                                      ? 'bg-[#ec4899] text-white'
-                                      : 'bg-[#2c2c2c] text-[#d4d4d4]'
-                                  }`}
-                                >
-                                  {mod.numero}.{q.numero}
+                                <span className="truncate">
+                                  <span className="mr-1.5 font-mono text-[10px] tabular-nums opacity-85">
+                                    {item.globalCode}
+                                  </span>
+                                  <span>{item.question}</span>
                                 </span>
-                                <span className="min-w-0 flex-1 truncate text-xs font-medium text-[#e5e5e5] group-hover:text-white">
-                                  {q.question}
-                                </span>
-                                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#737373] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ec4899]" />
+                                {ansIdx !== undefined && (
+                                  <span
+                                    className={`shrink-0 font-mono text-[10px] font-bold ${
+                                      isCurrent
+                                        ? 'text-white'
+                                        : itemRevealed
+                                          ? itemOk
+                                            ? 'text-emerald-400'
+                                            : 'text-rose-400'
+                                          : 'text-[#ec4899]'
+                                    }`}
+                                  >
+                                    {itemRevealed
+                                      ? itemOk
+                                        ? 'OK'
+                                        : 'Rev.'
+                                      : OPTION_LETTERS[ansIdx]}
+                                  </span>
+                                )}
                               </button>
                             );
                           })}
                         </div>
-                      </div>
-
-                      <div className="mt-5 rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] px-4 py-3">
-                        <div className="flex items-center justify-between text-xs tabular-nums">
-                          <span className="text-[#a8a8a8]">
-                            Avancement :{' '}
-                            <strong className="text-[#f5f5f5]">
-                              {stats.answered} / {stats.total}
-                            </strong>
-                          </span>
-                          {stats.corrected > 0 ? (
-                            <span className="font-semibold text-[#ec4899]">
-                              Score : {stats.score} / {stats.total}
-                            </span>
-                          ) : (
-                            <span className="text-[#a8a8a8]">Corrigé masqué</span>
-                          )}
-                        </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#2c2c2c]">
-                          <div
-                            className="h-full rounded-full bg-[#ec4899] transition-all duration-300"
-                            style={{ width: `${modPercent}%` }}
-                          />
-                        </div>
-                      </div>
+                      )}
                     </div>
-
-                    {/* Right Panel: Module Presentation & Actions */}
-                    <div className="flex flex-col justify-center gap-4 p-7 sm:p-10 lg:px-12">
-                      <span className="text-xs font-bold tracking-wider text-[#ec4899] uppercase">
-                        QCM {mod.numero} · {mod.shortTitle}
-                      </span>
-
-                      <h2 className="text-balance text-2xl leading-tight font-bold text-[#f5f5f5] sm:text-[28px]">
-                        {mod.title}
-                      </h2>
-
-                      <p className="text-sm leading-relaxed text-[#a8a8a8] sm:text-base">
-                        {mod.subtitle}
-                      </p>
-
-                      <ul className="space-y-2">
-                        <li className="flex items-start gap-2.5 text-sm leading-snug text-[#e5e5e5]">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#ec4899]" />
-                          <span>Références couvertes : {mod.targetChapters}</span>
-                        </li>
-                        <li className="flex items-start gap-2.5 text-sm leading-snug text-[#e5e5e5]">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#ec4899]" />
-                          <span>
-                            Réponses masquées jusqu’au clic sur « Corriger » ou « Corrigé »
-                          </span>
-                        </li>
-                        <li className="flex items-start gap-2.5 text-sm leading-snug text-[#e5e5e5]">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#ec4899]" />
-                          <span>Explication détaillée avec référence exacte du manuel</span>
-                        </li>
-                      </ul>
-
-                      <div className="inline-flex items-baseline gap-2.5 self-start rounded-xl border border-[#2c2c2c] bg-[#141414]/60 px-3.5 py-2 text-xs text-[#a8a8a8]">
-                        <strong className="text-xl font-bold text-[#f5f5f5] tabular-nums">
-                          {stats.answered} / {stats.total}
-                        </strong>
-                        <span>questions répondues dans ce module</span>
-                      </div>
-
-                      <div className="mt-1 flex flex-wrap items-center gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() => openModuleRunner(modIdx, 0, 'questionnaire')}
-                          className="inline-flex items-center gap-2 rounded-lg bg-[#ec4899] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
-                        >
-                          <span>
-                            {stats.answered > 0 ? 'Continuer ce QCM' : 'Démarrer ce QCM'}
-                          </span>
-                          <ArrowRight className="h-4 w-4" />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => openModuleRunner(modIdx, 0, 'corrige')}
-                          className="inline-flex items-center gap-2 rounded-lg border border-[#ec4899] px-4 py-2.5 text-xs font-bold text-[#f5f5f5] transition-colors hover:bg-[#ec4899] hover:text-white whitespace-nowrap shrink-0"
-                        >
-                          <ClipboardCheck className="h-3.5 w-3.5" />
-                          <span>Ouvrir le corrigé</span>
-                        </button>
-                      </div>
-                    </div>
-                  </section>
-                );
-              })}
-            </div>
-          </div>
-
-          <button
-            type="button"
-            disabled={safeModIndex === totalModules - 1}
-            onClick={() => goToModuleSlide(safeModIndex + 1)}
-            aria-label="Module QCM suivant"
-            className={`absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2c2c2c] bg-[#1e1e1e] text-[#f5f5f5] shadow-lg transition-colors md:inline-flex ${
-              isFullscreen ? 'right-3 md:right-4' : '-right-2 md:-right-5'
-            } ${
-              safeModIndex === totalModules - 1
-                ? 'cursor-not-allowed opacity-35'
-                : 'hover:border-[#ec4899] hover:bg-[#ec4899] hover:text-white'
-            } ${runnerOpen ? 'pointer-events-none opacity-30' : ''}`}
-          >
-            <ArrowRight className="h-5 w-5" />
-          </button>
-
-          {/* Full-Screen QCM Runner / Explorer Panel */}
-          {runnerOpen && activeQuestion && (
-            <div
-              className={`fixed z-50 mx-auto flex flex-col overflow-hidden bg-[#1e1e1e] ${
-                isFullscreen
-                  ? 'inset-0 max-w-none rounded-none border-0'
-                  : 'inset-1.5 max-w-[1520px] rounded-2xl border border-[#2c2c2c] shadow-[0_0_0_100vmax_rgba(0,0,0,0.78)] sm:inset-3'
-              }`}
-              role="dialog"
-              aria-modal="true"
-              aria-label={`${activeModule.title} — Questionnaire interactif`}
-            >
-              {/* Runner Header */}
-              <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5 sm:px-6">
-                <div className="min-w-0">
-                  <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase tabular-nums">
-                    Module {activeModule.numero} · {activeModStats.answered} /{' '}
-                    {activeModStats.total} répondues
-                    {activeModStats.corrected > 0
-                      ? ` · Score : ${activeModStats.score} / ${activeModStats.total}`
-                      : ''}
-                  </span>
-                  <h3 className="truncate text-base font-bold text-[#f5f5f5] sm:text-lg">
-                    {activeModule.title}
-                  </h3>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <PageNavigationTabs
-                    variant="overlay"
-                    compact
-                    alignMenu="right"
-                    tabs={[
-                      {
-                        id: 'questionnaire',
-                        label: 'Questionnaire',
-                        active: activeTab === 'questionnaire',
-                        onClick: () => onChangeTab('questionnaire'),
-                      },
-                      {
-                        id: 'corrige',
-                        label: 'Corrigé',
-                        icon: <ClipboardCheck className="h-3 w-3" />,
-                        active: activeTab === 'corrige',
-                        onClick: () => onChangeTab('corrige'),
-                      },
-                    ]}
-                  />
-
-                  {activeTab === 'questionnaire' &&
-                    activeModStats.corrected < activeModStats.total && (
-                      <button
-                        type="button"
-                        onClick={() => onCorrectModule(activeModule)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
-                      >
-                        <ClipboardCheck className="h-3.5 w-3.5" />
-                        <span>Corriger tout</span>
-                      </button>
-                    )}
-
-                  <ToolsMenuButton variant="overlay" />
-
-                  <button
-                    type="button"
-                    onClick={() => setRunnerOpen(false)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                    <span>Modules</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                    <span>Fermer</span>
-                  </button>
-                </div>
+                  );
+                })}
               </div>
 
-              {/* Runner Body: Collapsible Sliding Menu Sidebar + Question Workspace */}
-              <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[290px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
-                {/* Collapsible Menu Sidebar across all 5 QCM Modules */}
-                <aside className="min-h-0 max-h-48 overflow-y-auto overscroll-contain border-b border-[#2c2c2c] bg-[#141414]/60 p-3 md:h-full md:max-h-none md:border-r md:border-b-0">
-                  {QCM_MODULES.map((mod, mIdx) => {
-                    const isExpanded = expandedSidebarModuleId === mod.id;
-                    const isCurrentModule = mIdx === safeModIndex;
-                    const modStats = getModuleStats(mod);
-
-                    return (
-                      <div key={mod.id} className="mb-2 last:mb-0">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (isExpanded) {
-                              setExpandedSidebarModuleId('');
-                            } else {
-                              setExpandedSidebarModuleId(mod.id);
-                              if (!isCurrentModule) {
-                                onChangeModule(mIdx);
-                                setQuestionIndex(0);
-                              }
-                            }
-                          }}
-                          aria-expanded={isExpanded}
-                          className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition-colors ${
-                            isCurrentModule
-                              ? 'bg-[#262626] text-white'
-                              : 'text-[#d4d4d4] hover:bg-[#242424] hover:text-white'
-                          }`}
-                        >
-                          <span className="truncate">
-                            <span className="mr-1.5 font-mono text-[11px] text-[#ec4899] tabular-nums">
-                              {mod.numero}
-                            </span>
-                            <span>{mod.shortTitle}</span>
-                          </span>
-                          <span className="flex shrink-0 items-center gap-1.5">
-                            <span className="font-mono text-[10px] text-[#a8a8a8] tabular-nums">
-                              {modStats.answered}/{modStats.total}
-                            </span>
-                            {isExpanded ? (
-                              <ChevronDown className="h-3.5 w-3.5 text-[#a8a8a8]" />
-                            ) : (
-                              <ChevronRight className="h-3.5 w-3.5 text-[#a8a8a8]" />
-                            )}
-                          </span>
-                        </button>
-
-                        {isExpanded && (
-                          <div className="mt-1 ml-2 space-y-1 border-l border-[#2c2c2c] pl-2">
-                            {mod.questions.map((q, qIdx) => {
-                              const isSelectedQ =
-                                isCurrentModule && qIdx === safeQuestionIndex;
-                              const qChosen = selectedAnswers[q.id];
-                              const qRevealed =
-                                activeTab === 'corrige' || Boolean(correctedQuestions[q.id]);
-                              const qCorrect = qChosen === q.correctIndex;
-
-                              return (
-                                <button
-                                  key={q.id}
-                                  type="button"
-                                  onClick={() => {
-                                    if (!isCurrentModule) {
-                                      onChangeModule(mIdx);
-                                    }
-                                    setQuestionIndex(qIdx);
-                                  }}
-                                  className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
-                                    isSelectedQ
-                                      ? 'bg-[#ec4899] font-bold text-white'
-                                      : 'text-[#d4d4d4] hover:bg-[#2c2c2c]'
-                                  }`}
-                                >
-                                  <span className="truncate">
-                                    Q{mod.numero}.{q.numero} · {q.question}
-                                  </span>
-                                  {qRevealed && qChosen !== undefined ? (
-                                    qCorrect ? (
-                                      <CheckCircle2
-                                        className={`h-3.5 w-3.5 shrink-0 ${
-                                          isSelectedQ ? 'text-white' : 'text-emerald-400'
-                                        }`}
-                                      />
-                                    ) : (
-                                      <XCircle
-                                        className={`h-3.5 w-3.5 shrink-0 ${
-                                          isSelectedQ ? 'text-white' : 'text-rose-400'
-                                        }`}
-                                      />
-                                    )
-                                  ) : qChosen !== undefined ? (
-                                    <span
-                                      className={`h-2 w-2 shrink-0 rounded-full ${
-                                        isSelectedQ ? 'bg-white' : 'bg-[#ec4899]'
-                                      }`}
-                                    />
-                                  ) : null}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </aside>
-
-                {/* Active Question Stage */}
-                <div className="flex min-h-0 h-full flex-col overflow-hidden">
-                  <div
-                    ref={questionScrollRef}
-                    className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 pb-8 sm:p-8 sm:pb-10"
+              <div className="shrink-0 border-t border-[#2c2c2c] bg-[#1b1b1b] px-3 py-2.5 text-[11px] text-[#a8a8a8] space-y-1.5">
+                <div className="flex items-center justify-between tabular-nums">
+                  <span>Mode résultat :</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeResultMode(
+                        resultMode === 'immediatement' ? 'plus_tard' : 'immediatement'
+                      )
+                    }
+                    className="font-semibold text-[#ec4899] hover:underline cursor-pointer"
                   >
-                    <div className="space-y-5">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#a8a8a8]">
-                      <span className="font-mono font-bold text-[#ec4899] tabular-nums">
-                        Question {activeModule.numero}.{activeQuestion.numero}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{activeQuestion.reference}</span>
-                      {isRevealed && (
-                        <>
+                    {resultMode === 'immediatement' ? 'Immédiatement' : 'Plus tard'}
+                  </button>
+                </div>
+                <div className="flex items-center justify-between tabular-nums">
+                  <span>Périmètre :</span>
+                  <span className="font-mono text-[#f5f5f5]">
+                    {moduleFilter === 'all'
+                      ? 'Liste unique (25)'
+                      : `Mod. ${QCM_MODULES.find((m) => m.id === moduleFilter)?.numero ?? ''}`}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between tabular-nums">
+                  <span>Score visible :</span>
+                  <span className="font-mono text-[#f5f5f5]">
+                    {revealedCount > 0 ? `${correctCount} / ${questions.length}` : 'Masqué'}
+                  </span>
+                </div>
+              </div>
+            </aside>
+
+            {/* Right Focused Question Stage */}
+            <div className="flex min-h-0 flex-col overflow-hidden">
+              {currentQuestion ? (
+                <>
+                  <div
+                    ref={contentScrollRef}
+                    className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 pb-8 sm:p-8"
+                  >
+                    <div className="mx-auto max-w-4xl space-y-5">
+                      {/* Metadata Line + Note Button (Zero Pill) */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2c2c2c] pb-3">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#a8a8a8]">
+                          <span className="font-mono font-bold text-[#ec4899] tabular-nums">
+                            {currentQuestion.globalCode}
+                          </span>
                           <span aria-hidden="true">·</span>
-                          {hasAnswered ? (
+                          <span>
+                            Module {currentQuestion.moduleNumero} — {currentQuestion.moduleShortTitle}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-[#f5f5f5] font-medium">
+                            {currentQuestion.reference}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          {isRevealed && chosen !== undefined && (
                             <span
-                              className={`inline-flex items-center gap-1 font-semibold ${
+                              className={`inline-flex items-center gap-1 text-xs font-semibold ${
                                 isCorrect ? 'text-emerald-400' : 'text-rose-400'
                               }`}
                             >
                               {isCorrect ? (
-                                <CheckCircle2 className="h-3.5 w-3.5" />
+                                <CheckCircle2 className="h-4 w-4" />
                               ) : (
-                                <XCircle className="h-3.5 w-3.5" />
+                                <XCircle className="h-4 w-4" />
                               )}
                               <span>{isCorrect ? 'Bonne réponse' : 'À revoir'}</span>
                             </span>
-                          ) : (
-                            <span className="font-medium text-[#d4d4d4]">Corrigé affiché</span>
                           )}
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openNoteComposer({
+                                sourceType: 'qcm',
+                                itemId: currentQuestion.id,
+                                itemCode: currentQuestion.globalCode,
+                                partie: 'Suite E-audit · QCM',
+                                section: `Module ${currentQuestion.moduleNumero} · ${currentQuestion.moduleShortTitle}`,
+                                chapitre: currentQuestion.reference,
+                                titre: currentQuestion.question,
+                              })
+                            }
+                            className="inline-flex items-center gap-1 rounded-md border border-[#2c2c2c] bg-[#141414] px-2.5 py-1 text-[11px] font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] cursor-pointer"
+                          >
+                            <StickyNote className="h-3 w-3 text-[#ec4899]" />
+                            <span>
+                              Note{currentNotesCount > 0 ? ` (${currentNotesCount})` : ''}
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <h2 className="text-lg font-bold leading-snug text-[#f5f5f5] sm:text-xl">
+                        {currentQuestion.question}
+                      </h2>
+
+                      <div className="space-y-2.5">
+                        {currentQuestion.options.map((optText, idx) => {
+                          const isSelected = chosen === idx;
+                          const isRight = currentQuestion.correctIndex === idx;
+
+                          let btnCls =
+                            'border-[#2c2c2c] bg-[#141414] text-[#e5e5e5] hover:border-[#ec4899]';
+                          if (!isRevealed) {
+                            if (isSelected) {
+                              btnCls = 'border-[#ec4899] bg-[#ec4899]/15 text-white';
+                            }
+                          } else if (isRight) {
+                            btnCls = 'border-emerald-500/70 bg-emerald-950/60 text-emerald-100';
+                          } else if (isSelected && !isRight) {
+                            btnCls = 'border-rose-500/70 bg-rose-950/60 text-rose-100';
+                          } else {
+                            btnCls = 'border-[#2c2c2c] bg-[#141414]/60 text-[#a8a8a8]';
+                          }
+
+                          return (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => onSelectOption(currentQuestion, idx)}
+                              aria-pressed={isSelected}
+                              className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors cursor-pointer ${btnCls}`}
+                            >
+                              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current/30 font-mono text-xs font-bold">
+                                {OPTION_LETTERS[idx]}
+                              </span>
+                              <span className="flex-1 leading-snug">{optText}</span>
+                              {isRevealed && isRight && (
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                              )}
+                              {isRevealed && isSelected && !isRight && (
+                                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {resultMode === 'plus_tard' && !isRevealed && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => onCorrectQuestion(currentQuestion.id)}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] hover:border-[#ec4899] cursor-pointer"
+                              >
+                                <Eye className="h-3.5 w-3.5 text-[#ec4899]" />
+                                <span>Corriger cette question</span>
+                              </button>
+                              <span className="inline-flex items-center gap-1.5 text-xs text-[#a8a8a8]">
+                                <EyeOff className="h-3.5 w-3.5 text-[#ec4899]" />
+                                <span>Mode Plus tard : correction masquée jusqu’à validation.</span>
+                              </span>
+                            </>
+                          )}
+                          {resultMode === 'immediatement' && !isRevealed && (
+                            <span className="inline-flex items-center gap-1.5 text-xs text-[#a8a8a8]">
+                              <Timer className="h-3.5 w-3.5 text-[#ec4899]" />
+                              <span>
+                                Mode Immédiat : cliquez sur une réponse pour afficher la correction.
+                              </span>
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={onValidateAll}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#db2777] cursor-pointer"
+                          >
+                            <Award className="h-3.5 w-3.5" />
+                            <span>
+                              {qcmSubmitted
+                                ? 'Corrigé complet affiché'
+                                : 'Terminer & valider la série'}
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={onResetAll}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#141414] px-3 py-2 text-xs font-medium text-[#d4d4d4] hover:border-[#ec4899] hover:text-white cursor-pointer"
+                          >
+                            <RotateCcw className="h-3.5 w-3.5" />
+                            <span>Réinitialiser</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {isRevealed && (
+                        <div className="space-y-2 rounded-xl border border-emerald-500/60 bg-emerald-950/50 p-4 text-emerald-100">
+                          <p className="text-xs font-bold text-emerald-300">
+                            Bonne réponse ({OPTION_LETTERS[currentQuestion.correctIndex]}) :{' '}
+                            {currentQuestion.options[currentQuestion.correctIndex]}
+                          </p>
+                          <p className="text-sm leading-relaxed whitespace-pre-line">
+                            {currentQuestion.explanation}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Bottom Step Footer */}
+                  <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#2c2c2c] bg-[#1e1e1e] px-5 py-3.5 sm:px-8">
+                    <button
+                      type="button"
+                      disabled={safeIdx === 0}
+                      onClick={() => setQuestionIndex(Math.max(0, safeIdx - 1))}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] disabled:opacity-35 cursor-pointer"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>Précédente</span>
+                    </button>
+
+                    <div className="flex items-center gap-3 font-mono text-xs text-[#a8a8a8] tabular-nums">
+                      <span>
+                        Question {safeIdx + 1} / {filteredQuestions.length}
+                      </span>
+                      {(qcmSubmitted || activeTab === 'corrige' || revealedCount > 0) && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-bold text-emerald-400">
+                            Score : {correctCount} / {questions.length} (
+                            {Math.round((correctCount / Math.max(questions.length, 1)) * 100)} %)
+                          </span>
                         </>
                       )}
                     </div>
 
-                    <h4 className="mt-2 text-lg leading-snug font-bold text-[#f5f5f5] sm:text-xl">
-                      {activeQuestion.question}
-                    </h4>
-                  </div>
-
-                  {/* 4 Options */}
-                  <div className="space-y-2.5">
-                    {activeQuestion.options.map((opt, optIdx) => {
-                      const isOptSelected = chosenOption === optIdx;
-                      const isRightOpt = activeQuestion.correctIndex === optIdx;
-
-                      let optionClasses =
-                        'border-[#2c2c2c] bg-[#141414]/80 text-[#e5e5e5] hover:border-[#525252] hover:bg-[#262626]';
-                      let letterClasses = 'border-[#3a3a3a] bg-[#262626] text-[#d4d4d4]';
-
-                      if (!isRevealed) {
-                        if (isOptSelected) {
-                          optionClasses = 'border-[#ec4899] bg-[#ec4899]/15 text-white';
-                          letterClasses = 'border-[#ec4899] bg-[#ec4899] text-white';
-                        }
-                      } else if (isRightOpt) {
-                        optionClasses =
-                          'border-emerald-500/70 bg-emerald-950/60 text-emerald-100';
-                        letterClasses = 'border-emerald-500 bg-emerald-600 text-white';
-                      } else if (isOptSelected && !isRightOpt) {
-                        optionClasses = 'border-rose-500/70 bg-rose-950/60 text-rose-100';
-                        letterClasses = 'border-rose-500 bg-rose-600 text-white';
-                      } else {
-                        optionClasses = 'border-[#262626] bg-[#141414]/40 text-[#8a8a8a]';
-                        letterClasses = 'border-[#2c2c2c] bg-[#1e1e1e] text-[#737373]';
+                    <button
+                      type="button"
+                      disabled={safeIdx >= filteredQuestions.length - 1}
+                      onClick={() =>
+                        setQuestionIndex(Math.min(filteredQuestions.length - 1, safeIdx + 1))
                       }
-
-                      return (
-                        <button
-                          key={optIdx}
-                          type="button"
-                          onClick={() => onSelectOption(activeQuestion.id, optIdx)}
-                          aria-pressed={isOptSelected}
-                          className={`flex w-full items-start gap-3.5 rounded-xl border px-4 py-3.5 text-left text-sm leading-relaxed transition-colors ${optionClasses}`}
-                        >
-                          <span
-                            className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold ${letterClasses}`}
-                          >
-                            {OPTION_LETTERS[optIdx]}
-                          </span>
-                          <span className="flex-1">{opt}</span>
-                          {isRevealed && isRightOpt && (
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                          )}
-                          {isRevealed && isOptSelected && !isRightOpt && (
-                            <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-                          )}
-                        </button>
-                      );
-                    })}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] px-3.5 py-2 text-xs font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] disabled:opacity-35 cursor-pointer"
+                    >
+                      <span>Suivante</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
                   </div>
-
-                  {/* Correction Action OR Revealed Answer (strictly hidden until Corriger / Corrigé) */}
-                  {!isRevealed ? (
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#2c2c2c] bg-[#141414] px-4 py-3">
-                      <span className="text-xs text-[#a8a8a8]">
-                        {hasAnswered
-                          ? `Choix sélectionné : ${OPTION_LETTERS[chosenOption]} — Cliquez sur « Corriger » pour révéler la réponse.`
-                          : 'Sélectionnez une option puis cliquez sur « Corriger » pour afficher la réponse.'}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onCorrectQuestion(activeQuestion.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>Corriger</span>
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="rounded-xl border border-[#2c2c2c] bg-[#141414] px-5 py-4 text-sm leading-relaxed text-[#e5e5e5]">
-                      <p className="font-bold text-[#ec4899]">
-                        Réponse attendue : {OPTION_LETTERS[activeQuestion.correctIndex]}
-                      </p>
-                      <p className="mt-1.5 text-[#d4d4d4]">{activeQuestion.explanation}</p>
-                    </div>
-                  )}
-
-                    </div>
-                  </div>
-
-                  {/* Bottom Question Navigation Footer */}
-                  <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#2c2c2c] bg-[#1e1e1e] px-5 py-3.5 sm:px-8">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        disabled={safeQuestionIndex === 0}
-                        onClick={() => setQuestionIndex((prev) => Math.max(0, prev - 1))}
-                        className={`inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] px-3.5 py-2 text-xs font-medium text-[#f5f5f5] transition-colors whitespace-nowrap shrink-0 ${
-                          safeQuestionIndex === 0
-                            ? 'cursor-not-allowed opacity-35'
-                            : 'hover:border-[#ec4899]'
-                        }`}
-                      >
-                        <ArrowLeft className="h-3.5 w-3.5" />
-                        <span>Question précédente</span>
-                      </button>
-
-                      {(activeModStats.answered > 0 || activeModStats.corrected > 0) && (
-                        <button
-                          type="button"
-                          onClick={() => onResetModule(activeModule)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] px-3 py-2 text-xs font-medium text-[#a8a8a8] transition-colors hover:border-[#525252] hover:text-white whitespace-nowrap shrink-0"
-                        >
-                          <RotateCcw className="h-3.5 w-3.5" />
-                          <span>Réinitialiser</span>
-                        </button>
-                      )}
-                    </div>
-
-                    <span className="font-mono text-xs text-[#a8a8a8] tabular-nums">
-                      {safeQuestionIndex + 1} / {activeModule.questions.length}
-                    </span>
-
-                    {safeQuestionIndex < activeModule.questions.length - 1 ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setQuestionIndex((prev) =>
-                            Math.min(activeModule.questions.length - 1, prev + 1)
-                          )
-                        }
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] px-3.5 py-2 text-xs font-medium text-[#f5f5f5] transition-colors hover:border-[#ec4899] whitespace-nowrap shrink-0"
-                      >
-                        <span>Question suivante</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    ) : safeModIndex < totalModules - 1 ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const nextMod = safeModIndex + 1;
-                          onChangeModule(nextMod);
-                          setQuestionIndex(0);
-                          setExpandedSidebarModuleId(QCM_MODULES[nextMod].id);
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
-                      >
-                        <span>Module suivant</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setRunnerOpen(false)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
-                      >
-                        <span>Terminer la série</span>
-                        <Check className="h-3.5 w-3.5" />
-                      </button>
-                    )}
-                  </div>
+                </>
+              ) : (
+                <div className="m-auto p-6 text-center text-sm text-[#a8a8a8]">
+                  Aucune question ne correspond à votre filtre.
                 </div>
-              </div>
+              )}
             </div>
-          )}
-        </div>
-
-        {/* Bottom Footer Controls */}
-        <div
-          className={`mt-4 flex w-full flex-wrap items-center justify-between gap-3 transition-opacity ${
-            isFullscreen ? 'max-w-none' : 'max-w-[1160px]'
-          } ${runnerOpen ? 'pointer-events-none opacity-30' : ''}`}
-        >
-          <button
-            type="button"
-            disabled={safeModIndex === 0}
-            onClick={() => goToModuleSlide(safeModIndex - 1)}
-            className={`rounded-lg border border-[#2c2c2c] px-5 py-2.5 text-sm font-medium text-[#f5f5f5] transition-colors whitespace-nowrap shrink-0 ${
-              safeModIndex === 0 ? 'cursor-not-allowed opacity-35' : 'hover:border-[#ec4899]'
-            }`}
-          >
-            Retour
-          </button>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-lg border border-[#2c2c2c] px-4 py-2.5 text-sm font-medium text-[#d4d4d4] transition-colors hover:border-[#f5f5f5] hover:text-white whitespace-nowrap shrink-0"
-            >
-              Vue synthèse QCM
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                if (safeModIndex === totalModules - 1) {
-                  onClose();
-                } else {
-                  goToModuleSlide(safeModIndex + 1);
-                }
-              }}
-              className="rounded-lg bg-[#ec4899] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0"
-            >
-              {safeModIndex === totalModules - 1 ? 'Terminer' : 'Suivant'}
-            </button>
           </div>
         </div>
       </div>

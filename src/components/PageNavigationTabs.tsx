@@ -12,6 +12,7 @@ import {
   Monitor,
   Presentation,
   Radio,
+  StickyNote,
   Table2,
   Terminal,
   Timer,
@@ -131,7 +132,7 @@ export function PageNavigationTabs({
           label: 'Examen Blanc CIA',
           hint: 'Partie 1 · 125 Q · 2 h 30',
           icon: <Timer className="h-3.5 w-3.5 shrink-0" />,
-          action: () => nav.goToExamenBlancCia(false),
+          action: () => nav.goToExamenBlancCia(true),
         },
         {
           id: 'dashboard-cia',
@@ -157,9 +158,16 @@ export function PageNavigationTabs({
         {
           id: 'qcm',
           label: 'QCM & Évaluation',
-          hint: 'Modules interactifs',
+          hint: 'Modules en liste unique',
           icon: <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />,
           action: () => nav.goToQcm(0, true),
+        },
+        {
+          id: 'notes',
+          label: 'Mes Notes',
+          hint: 'Notes de cours, QCM & filtres',
+          icon: <StickyNote className="h-3.5 w-3.5 shrink-0" />,
+          action: () => nav.goToNotes(),
         },
       ]
     : [];

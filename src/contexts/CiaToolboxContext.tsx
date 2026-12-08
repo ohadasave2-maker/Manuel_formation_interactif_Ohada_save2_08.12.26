@@ -14,16 +14,56 @@ export type ToolboxCiaSwitchKey =
   | 'recordExamenBlanc'
   | 'recordChronometre';
 
-export type ToolboxCiaSettings = Record<ToolboxCiaSwitchKey, boolean>;
+export type QcmResultMode = 'immediatement' | 'plus_tard';
+
+export interface ToolboxCiaSettings {
+  recordCours: boolean;
+  recordQcm: boolean;
+  recordExamenBlanc: boolean;
+  recordChronometre: boolean;
+  resultModeQcm: QcmResultMode;
+  resultModeExamenBlanc: QcmResultMode;
+}
 
 export const DEFAULT_TOOLBOX_CIA_SETTINGS: ToolboxCiaSettings = {
   recordCours: true,
   recordQcm: true,
   recordExamenBlanc: true,
   recordChronometre: true,
+  resultModeQcm: 'immediatement',
+  resultModeExamenBlanc: 'plus_tard',
 };
 
 export type CiaChronoActivity = 'cours' | 'qcm' | 'examen-blanc' | 'libre';
+
+export type CiaNoteSourceType = 'cours' | 'qcm' | 'examen-blanc' | 'libre';
+export type CiaNoteTag = 'important' | 'a_revoir' | 'astuce' | 'synthese';
+
+export interface CiaUserNote {
+  id: string;
+  sourceType: CiaNoteSourceType;
+  itemId?: string;
+  itemCode?: string;
+  partie: string;
+  section: string;
+  chapitre: string;
+  titre: string;
+  content: string;
+  tag: CiaNoteTag;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CiaNoteComposerContext {
+  sourceType: CiaNoteSourceType;
+  itemId?: string;
+  itemCode?: string;
+  partie: string;
+  section: string;
+  chapitre: string;
+  titre: string;
+  editingNoteId?: string;
+}
 
 export interface CiaCoursSessionLog {
   id: string;
@@ -66,11 +106,18 @@ export interface CiaExamenBlancQuestionResult {
 
 export interface CiaExamenBlancSessionLog {
   id: string;
+  sessionNumber?: number;
   partie: string;
   section: string;
   chapitre: string;
   titre: string;
   mode: 'examen' | 'entrainement';
+  sectionFilter?: string;
+  durationTargetSec?: number;
+  chronometreActif?: boolean;
+  startedAt?: string;
+  status?: 'en_cours' | 'terminee';
+  includedInStats?: boolean;
   totalQuestions: number;
   answeredCount: number;
   correctCount: number;
@@ -109,6 +156,7 @@ const EMPTY_TELEMETRY: CiaToolboxTelemetryState = {
 
 const SETTINGS_STORAGE_KEY = 'eaudit_toolbox_cia_settings_v1';
 const TELEMETRY_STORAGE_KEY = 'eaudit_toolbox_cia_telemetry_v1';
+const NOTES_STORAGE_KEY = 'eaudit_toolbox_cia_notes_v1';
 
 function loadSettings(): ToolboxCiaSettings {
   try {
@@ -132,6 +180,15 @@ function loadSettings(): ToolboxCiaSettings {
         typeof parsed.recordChronometre === 'boolean'
           ? parsed.recordChronometre
           : DEFAULT_TOOLBOX_CIA_SETTINGS.recordChronometre,
+      resultModeQcm:
+        parsed.resultModeQcm === 'plus_tard' || parsed.resultModeQcm === 'immediatement'
+          ? parsed.resultModeQcm
+          : DEFAULT_TOOLBOX_CIA_SETTINGS.resultModeQcm,
+      resultModeExamenBlanc:
+        parsed.resultModeExamenBlanc === 'plus_tard' ||
+        parsed.resultModeExamenBlanc === 'immediatement'
+          ? parsed.resultModeExamenBlanc
+          : DEFAULT_TOOLBOX_CIA_SETTINGS.resultModeExamenBlanc,
     };
   } catch {
     return DEFAULT_TOOLBOX_CIA_SETTINGS;
@@ -151,6 +208,21 @@ function loadTelemetry(): CiaToolboxTelemetryState {
     };
   } catch {
     return EMPTY_TELEMETRY;
+  }
+}
+
+function loadNotes(): CiaUserNote[] {
+  try {
+    const raw = window.localStorage.getItem(NOTES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (n): n is CiaUserNote =>
+        Boolean(n && typeof n.id === 'string' && typeof n.content === 'string')
+    );
+  } catch {
+    return [];
   }
 }
 
@@ -250,11 +322,18 @@ interface RecordQcmInput {
 }
 
 interface RecordExamenBlancInput {
+  id?: string;
   partie: string;
   section: string;
   chapitre: string;
   titre: string;
   mode: 'examen' | 'entrainement';
+  sectionFilter?: string;
+  durationTargetSec?: number;
+  chronometreActif?: boolean;
+  startedAt?: string;
+  status?: 'en_cours' | 'terminee';
+  includedInStats?: boolean;
   totalQuestions: number;
   answeredCount: number;
   correctCount: number;
@@ -268,6 +347,10 @@ interface CiaToolboxContextValue {
   toggleSetting: (key: ToolboxCiaSwitchKey) => void;
   setSetting: (key: ToolboxCiaSwitchKey, enabled: boolean) => void;
   setAllSettings: (enabled: boolean) => void;
+  setResultModeQcm: (mode: QcmResultMode) => void;
+  setResultModeExamenBlanc: (mode: QcmResultMode) => void;
+  toggleResultModeQcm: () => void;
+  toggleResultModeExamenBlanc: () => void;
   telemetry: CiaToolboxTelemetryState;
   aggregated: CiaAggregatedMetrics;
   partieRows: CiaPartieMetricRow[];
@@ -291,9 +374,29 @@ interface CiaToolboxContextValue {
   addCoursTimeSec: (entryId: string, deltaSec: number, meta?: Omit<RecordCoursInput, 'entryId' | 'sessionTimeSec'>) => void;
   recordQcmAttempt: (input: RecordQcmInput) => void;
   recordExamenBlancSession: (input: RecordExamenBlancInput) => CiaExamenBlancSessionLog | null;
+  upsertExamenBlancSession: (input: RecordExamenBlancInput) => CiaExamenBlancSessionLog;
+  setExamenBlancSessionIncluded: (sessionId: string, included: boolean) => void;
+  deleteExamenBlancSession: (sessionId: string) => void;
   clearTelemetry: () => void;
   exportTelemetryJson: () => void;
   exportTelemetryCsv: () => void;
+  // Notes CIA
+  notes: CiaUserNote[];
+  addNote: (input: Omit<CiaUserNote, 'id' | 'createdAt' | 'updatedAt'>) => CiaUserNote;
+  updateNote: (
+    id: string,
+    patch: Partial<
+      Pick<CiaUserNote, 'content' | 'tag' | 'titre' | 'partie' | 'section' | 'chapitre' | 'sourceType'>
+    >
+  ) => void;
+  deleteNote: (id: string) => void;
+  clearNotes: () => void;
+  exportNotesMarkdown: (subset?: CiaUserNote[]) => void;
+  exportNotesCsv: (subset?: CiaUserNote[]) => void;
+  noteComposerOpen: boolean;
+  noteComposerContext: CiaNoteComposerContext | null;
+  openNoteComposer: (ctx?: Partial<CiaNoteComposerContext>) => void;
+  closeNoteComposer: () => void;
 }
 
 const DEFAULT_CHRONO_CONTEXT: ChronoContextMeta = {
@@ -333,6 +436,11 @@ function escapeCsvCell(val: string | number | boolean): string {
 export function CiaToolboxProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<ToolboxCiaSettings>(() => loadSettings());
   const [telemetry, setTelemetry] = useState<CiaToolboxTelemetryState>(() => loadTelemetry());
+  const [notes, setNotes] = useState<CiaUserNote[]>(() => loadNotes());
+  const [noteComposerOpen, setNoteComposerOpen] = useState(false);
+  const [noteComposerContext, setNoteComposerContext] = useState<CiaNoteComposerContext | null>(
+    null
+  );
 
   const [chronoRunning, setChronoRunning] = useState(false);
   const [chronoElapsedSec, setChronoElapsedSec] = useState(0);
@@ -354,6 +462,14 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors
     }
   }, [telemetry]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [notes]);
 
   // If recordChronometre switch is disabled, stop live ticking immediately
   useEffect(() => {
@@ -380,12 +496,36 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setAllSettings = useCallback((enabled: boolean) => {
-    setSettings({
+    setSettings((prev) => ({
+      ...prev,
       recordCours: enabled,
       recordQcm: enabled,
       recordExamenBlanc: enabled,
       recordChronometre: enabled,
-    });
+    }));
+  }, []);
+
+  const setResultModeQcm = useCallback((mode: QcmResultMode) => {
+    setSettings((prev) => ({ ...prev, resultModeQcm: mode }));
+  }, []);
+
+  const setResultModeExamenBlanc = useCallback((mode: QcmResultMode) => {
+    setSettings((prev) => ({ ...prev, resultModeExamenBlanc: mode }));
+  }, []);
+
+  const toggleResultModeQcm = useCallback(() => {
+    setSettings((prev) => ({
+      ...prev,
+      resultModeQcm: prev.resultModeQcm === 'immediatement' ? 'plus_tard' : 'immediatement',
+    }));
+  }, []);
+
+  const toggleResultModeExamenBlanc = useCallback(() => {
+    setSettings((prev) => ({
+      ...prev,
+      resultModeExamenBlanc:
+        prev.resultModeExamenBlanc === 'immediatement' ? 'plus_tard' : 'immediatement',
+    }));
   }, []);
 
   const startChrono = useCallback(
@@ -568,21 +708,29 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
     [settings.recordQcm, settings.recordChronometre]
   );
 
-  const recordExamenBlancSession = useCallback(
-    (input: RecordExamenBlancInput): CiaExamenBlancSessionLog | null => {
-      if (!settings.recordExamenBlanc) return null;
+  const upsertExamenBlancSession = useCallback(
+    (input: RecordExamenBlancInput): CiaExamenBlancSessionLog => {
       const now = new Date().toISOString();
       const base = Math.max(input.answeredCount, 0);
       const collectedTimeSec = settings.recordChronometre
         ? Math.max(0, Math.round(input.sessionTimeSec))
         : 0;
-      const sessionLog: CiaExamenBlancSessionLog = {
-        id: `eb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      const targetId =
+        input.id ?? `eb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+      let resultEntry: CiaExamenBlancSessionLog = {
+        id: targetId,
         partie: input.partie,
         section: input.section,
         chapitre: input.chapitre,
         titre: input.titre,
         mode: input.mode,
+        sectionFilter: input.sectionFilter ?? 'all',
+        durationTargetSec: input.durationTargetSec ?? 9000,
+        chronometreActif: input.chronometreActif ?? settings.recordChronometre,
+        startedAt: input.startedAt ?? now,
+        status: input.status ?? 'en_cours',
+        includedInStats: input.includedInStats ?? true,
         totalQuestions: input.totalQuestions,
         answeredCount: input.answeredCount,
         correctCount: input.correctCount,
@@ -593,18 +741,83 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         recordedAt: now,
         questionResults: input.questionResults,
       };
-      setTelemetry((prev) => ({
-        ...prev,
-        examenBlancLogs: [sessionLog, ...prev.examenBlancLogs],
-      }));
-      return sessionLog;
+
+      setTelemetry((prev) => {
+        const idx = prev.examenBlancLogs.findIndex((e) => e.id === targetId);
+        if (idx >= 0) {
+          const existing = prev.examenBlancLogs[idx];
+          const nextEntry: CiaExamenBlancSessionLog = {
+            ...resultEntry,
+            sessionNumber: existing.sessionNumber ?? prev.examenBlancLogs.length - idx,
+            startedAt: existing.startedAt ?? resultEntry.startedAt,
+          };
+          resultEntry = nextEntry;
+          const nextLogs = [...prev.examenBlancLogs];
+          nextLogs[idx] = nextEntry;
+          return { ...prev, examenBlancLogs: nextLogs };
+        }
+        const maxNum = prev.examenBlancLogs.reduce(
+          (max, item, i) => Math.max(max, item.sessionNumber ?? prev.examenBlancLogs.length - i),
+          0
+        );
+        resultEntry = {
+          ...resultEntry,
+          sessionNumber: maxNum + 1,
+        };
+        return {
+          ...prev,
+          examenBlancLogs: [resultEntry, ...prev.examenBlancLogs],
+        };
+      });
+
+      return resultEntry;
     },
-    [settings.recordExamenBlanc, settings.recordChronometre]
+    [settings.recordChronometre]
+  );
+
+  const setExamenBlancSessionIncluded = useCallback(
+    (sessionId: string, included: boolean) => {
+      setTelemetry((prev) => {
+        const idx = prev.examenBlancLogs.findIndex((e) => e.id === sessionId);
+        if (idx < 0) return prev;
+        const nextLogs = [...prev.examenBlancLogs];
+        nextLogs[idx] = {
+          ...nextLogs[idx],
+          includedInStats: included,
+        };
+        return { ...prev, examenBlancLogs: nextLogs };
+      });
+    },
+    []
+  );
+
+  const deleteExamenBlancSession = useCallback((sessionId: string) => {
+    setTelemetry((prev) => ({
+      ...prev,
+      examenBlancLogs: prev.examenBlancLogs.filter((e) => e.id !== sessionId),
+    }));
+  }, []);
+
+  const recordExamenBlancSession = useCallback(
+    (input: RecordExamenBlancInput): CiaExamenBlancSessionLog | null => {
+      if (!settings.recordExamenBlanc && input.includedInStats !== true) return null;
+      return upsertExamenBlancSession({
+        ...input,
+        status: input.status ?? 'terminee',
+        includedInStats: input.includedInStats ?? true,
+      });
+    },
+    [settings.recordExamenBlanc, upsertExamenBlancSession]
   );
 
   const clearTelemetry = useCallback(() => {
     setTelemetry(EMPTY_TELEMETRY);
   }, []);
+
+  const includedExamLogs = useMemo(
+    () => telemetry.examenBlancLogs.filter((e) => e.includedInStats !== false),
+    [telemetry.examenBlancLogs]
+  );
 
   const aggregated = useMemo<CiaAggregatedMetrics>(() => {
     const coursViewsCount = telemetry.coursLogs.reduce((s, c) => s + c.viewCount, 0);
@@ -619,17 +832,17 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
     const qcmWrongCount = qcmAnsweredCount - qcmCorrectCount;
     const qcmTotalTimeSec = telemetry.qcmLogs.reduce((s, q) => s + (q.sessionTimeSec ?? 0), 0);
 
-    const examSessionsCount = telemetry.examenBlancLogs.length;
-    const examQuestionsAnswered = telemetry.examenBlancLogs.reduce(
+    const examSessionsCount = includedExamLogs.length;
+    const examQuestionsAnswered = includedExamLogs.reduce(
       (s, e) => s + e.answeredCount,
       0
     );
-    const examCorrectCount = telemetry.examenBlancLogs.reduce(
+    const examCorrectCount = includedExamLogs.reduce(
       (s, e) => s + e.correctCount,
       0
     );
-    const examWrongCount = telemetry.examenBlancLogs.reduce((s, e) => s + e.wrongCount, 0);
-    const examTotalTimeSec = telemetry.examenBlancLogs.reduce(
+    const examWrongCount = includedExamLogs.reduce((s, e) => s + e.wrongCount, 0);
+    const examTotalTimeSec = includedExamLogs.reduce(
       (s, e) => s + e.sessionTimeSec,
       0
     );
@@ -676,7 +889,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
     return parts.map((partie) => {
       const cours = telemetry.coursLogs.filter((c) => c.partie === partie);
       const qcms = telemetry.qcmLogs.filter((q) => q.partie === partie);
-      const exams = telemetry.examenBlancLogs.filter((e) => e.partie === partie);
+      const exams = includedExamLogs.filter((e) => e.partie === partie);
       const chronos = telemetry.chronoLogs.filter((c) => c.partie === partie);
 
       const coursTimeSec = cours.reduce((s, c) => s + (c.sessionTimeSec ?? 0), 0);
@@ -708,7 +921,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         totalTimeSec: coursTimeSec + qcmTimeSec + examTimeSec + chronoTimeSec,
       };
     });
-  }, [telemetry]);
+  }, [telemetry.coursLogs, telemetry.qcmLogs, telemetry.chronoLogs, includedExamLogs]);
 
   const chapterRows = useMemo<CiaChapterMetricRow[]>(() => {
     const map = new Map<string, CiaChapterMetricRow>();
@@ -770,7 +983,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       else row.qcmWrong += 1;
     });
 
-    telemetry.examenBlancLogs.forEach((ex) => {
+    includedExamLogs.forEach((ex) => {
       const perQuestionAvgSec =
         ex.answeredCount > 0 ? Math.round(ex.sessionTimeSec / ex.answeredCount) : 0;
       ex.questionResults.forEach((qr) => {
@@ -802,21 +1015,151 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
     return list.sort(
       (a, b) => a.section.localeCompare(b.section) || a.chapitre.localeCompare(b.chapitre)
     );
-  }, [telemetry]);
+  }, [telemetry.coursLogs, telemetry.qcmLogs, includedExamLogs]);
+
+  const addNote = useCallback(
+    (input: Omit<CiaUserNote, 'id' | 'createdAt' | 'updatedAt'>): CiaUserNote => {
+      const now = new Date().toISOString();
+      const created: CiaUserNote = {
+        ...input,
+        id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        createdAt: now,
+        updatedAt: now,
+      };
+      setNotes((prev) => [created, ...prev]);
+      return created;
+    },
+    []
+  );
+
+  const updateNote = useCallback(
+    (
+      id: string,
+      patch: Partial<
+        Pick<
+          CiaUserNote,
+          'content' | 'tag' | 'titre' | 'partie' | 'section' | 'chapitre' | 'sourceType'
+        >
+      >
+    ) => {
+      const now = new Date().toISOString();
+      setNotes((prev) =>
+        prev.map((n) => (n.id === id ? { ...n, ...patch, updatedAt: now } : n))
+      );
+    },
+    []
+  );
+
+  const deleteNote = useCallback((id: string) => {
+    setNotes((prev) => prev.filter((n) => n.id !== id));
+  }, []);
+
+  const clearNotes = useCallback(() => {
+    setNotes([]);
+  }, []);
+
+  const openNoteComposer = useCallback((ctx?: Partial<CiaNoteComposerContext>) => {
+    setNoteComposerContext({
+      sourceType: ctx?.sourceType ?? 'libre',
+      itemId: ctx?.itemId,
+      itemCode: ctx?.itemCode,
+      partie: ctx?.partie ?? 'Partie 1',
+      section: ctx?.section ?? 'Général',
+      chapitre: ctx?.chapitre ?? 'Notes personnelles',
+      titre: ctx?.titre ?? 'Note de révision',
+      editingNoteId: ctx?.editingNoteId,
+    });
+    setNoteComposerOpen(true);
+  }, []);
+
+  const closeNoteComposer = useCallback(() => {
+    setNoteComposerOpen(false);
+  }, []);
+
+  const exportNotesMarkdown = useCallback(
+    (subset?: CiaUserNote[]) => {
+      const list = subset ?? notes;
+      const lines: string[] = [
+        `# Mes Notes CIA & E-audit (${list.length})`,
+        `Exporté le ${new Date().toLocaleString('fr-FR')}`,
+        '',
+      ];
+      list.forEach((n, idx) => {
+        lines.push(`## ${idx + 1}. ${n.titre}${n.itemCode ? ` (${n.itemCode})` : ''}`);
+        lines.push(
+          `- **Nature** : ${n.sourceType} | **Partie** : ${n.partie} | **Section** : ${n.section} | **Chapitre** : ${n.chapitre} | **Tag** : ${n.tag}`
+        );
+        lines.push(`- **Mise à jour** : ${new Date(n.updatedAt).toLocaleString('fr-FR')}`);
+        lines.push('');
+        lines.push(n.content);
+        lines.push('');
+        lines.push('---');
+        lines.push('');
+      });
+      triggerDownload(
+        `mes_notes_cia_${new Date().toISOString().slice(0, 10)}.md`,
+        lines.join('\n'),
+        'text/markdown;charset=utf-8'
+      );
+    },
+    [notes]
+  );
+
+  const exportNotesCsv = useCallback(
+    (subset?: CiaUserNote[]) => {
+      const list = subset ?? notes;
+      const header = [
+        'Nature',
+        'Code',
+        'Partie',
+        'Section',
+        'Chapitre',
+        'Titre',
+        'Tag',
+        'Contenu',
+        'Date_MAJ',
+      ].join(';');
+      const rows = list.map((n) =>
+        [
+          n.sourceType,
+          n.itemCode ?? '',
+          n.partie,
+          n.section,
+          n.chapitre,
+          n.titre,
+          n.tag,
+          n.content,
+          n.updatedAt,
+        ]
+          .map(escapeCsvCell)
+          .join(';')
+      );
+      triggerDownload(
+        `mes_notes_cia_${new Date().toISOString().slice(0, 10)}.csv`,
+        '\uFEFF' + [header, ...rows].join('\n'),
+        'text/csv;charset=utf-8'
+      );
+    },
+    [notes]
+  );
 
   const exportTelemetryJson = useCallback(() => {
     const payload = {
       exportedAt: new Date().toISOString(),
       settings,
       aggregated,
-      telemetry,
+      telemetry: {
+        ...telemetry,
+        examenBlancLogs: includedExamLogs,
+      },
+      notes,
     };
     triggerDownload(
       `toolbox_cia_metrics_${new Date().toISOString().slice(0, 10)}.json`,
       JSON.stringify(payload, null, 2),
       'application/json;charset=utf-8'
     );
-  }, [settings, aggregated, telemetry]);
+  }, [settings, aggregated, telemetry, includedExamLogs, notes]);
 
   const exportTelemetryCsv = useCallback(() => {
     const header = [
@@ -878,7 +1221,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       );
     });
 
-    telemetry.examenBlancLogs.forEach((e) => {
+    includedExamLogs.forEach((e) => {
       lines.push(
         [
           'Examen Blanc',
@@ -925,7 +1268,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       '\uFEFF' + lines.join('\n'),
       'text/csv;charset=utf-8'
     );
-  }, [telemetry]);
+  }, [telemetry.coursLogs, telemetry.qcmLogs, telemetry.chronoLogs, includedExamLogs]);
 
   return (
     <CiaToolboxContext.Provider
@@ -934,6 +1277,10 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         toggleSetting,
         setSetting,
         setAllSettings,
+        setResultModeQcm,
+        setResultModeExamenBlanc,
+        toggleResultModeQcm,
+        toggleResultModeExamenBlanc,
         telemetry,
         aggregated,
         partieRows,
@@ -952,9 +1299,23 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         addCoursTimeSec,
         recordQcmAttempt,
         recordExamenBlancSession,
+        upsertExamenBlancSession,
+        setExamenBlancSessionIncluded,
+        deleteExamenBlancSession,
         clearTelemetry,
         exportTelemetryJson,
         exportTelemetryCsv,
+        notes,
+        addNote,
+        updateNote,
+        deleteNote,
+        clearNotes,
+        exportNotesMarkdown,
+        exportNotesCsv,
+        noteComposerOpen,
+        noteComposerContext,
+        openNoteComposer,
+        closeNoteComposer,
       }}
     >
       {children}
