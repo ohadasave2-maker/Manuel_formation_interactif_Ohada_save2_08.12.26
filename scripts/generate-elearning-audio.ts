@@ -72,6 +72,7 @@ function parseCliArgs(argv: string[]) {
   let dryRun = false;
   let exportN8n = false;
   let runAll = false;
+  let subitemFilter: string | undefined;
   let cliKeys: string[] = [];
 
   for (const arg of argv) {
@@ -85,6 +86,8 @@ function parseCliArgs(argv: string[]) {
         .map((s) => s.trim())
         .filter(Boolean)
         .forEach((s) => onlyIds.add(s));
+    } else if (arg.startsWith('--subitem=')) {
+      subitemFilter = arg.slice('--subitem='.length).trim().toUpperCase();
     } else if (arg.startsWith('--model=')) {
       modelOverride = arg.slice('--model='.length).trim();
     } else if (arg.startsWith('--voice=')) {
@@ -109,6 +112,7 @@ function parseCliArgs(argv: string[]) {
   return {
     scripts: scripts.length > 0 ? scripts : runAll ? DEFAULT_SCRIPT_PATHS : [DEFAULT_SCRIPT_PATHS[0]],
     onlyIds,
+    subitemFilter,
     modelOverride,
     voiceOverride,
     delayMs,
@@ -448,6 +452,80 @@ async function generateSlideWithRotation(params: {
   return null;
 }
 
+function normalizeToModuleJson(
+  raw: Record<string, unknown>,
+  relScriptPath: string
+): ElearningModuleJson {
+  if (Array.isArray(raw.slides)) {
+    return raw as unknown as ElearningModuleJson;
+  }
+
+  const sousSectionKey = Object.keys(raw).find((k) => /^Sous-section\b/i.test(k));
+  const titre =
+    (sousSectionKey ? String(raw[sousSectionKey] ?? '') : '') ||
+    'E-CIA EXAM — Section A : Le Modèle des Trois Lignes';
+  const subItems = Array.isArray(raw['Sub-items'])
+    ? (raw['Sub-items'] as Array<Record<string, unknown>>)
+    : [];
+
+  const slides: ElearningSlideScript[] = [];
+  let numero = 1;
+
+  for (const sub of subItems) {
+    const subKey = Object.keys(sub).find((k) => /^Sub-item\b/i.test(k));
+    const subCode = subKey ? subKey.replace(/^Sub-item\s+/i, '').trim() : '';
+    const subTitle = subKey ? String(sub[subKey] ?? '').trim() : '';
+    const items = Array.isArray(sub.Items)
+      ? (sub.Items as Array<Record<string, unknown>>)
+      : [];
+
+    for (const item of items) {
+      const itemKey = Object.keys(item).find((k) => /^Item\b/i.test(k));
+      if (!itemKey) continue;
+      const code = itemKey.replace(/^Item\s+/i, '').trim();
+      const pageTitre = String(item[itemKey] ?? '').trim();
+      const scriptAudio = String(item.Contenu ?? '').trim();
+      if (!code || !scriptAudio) continue;
+
+      const words = scriptAudio.split(/\s+/).filter(Boolean).length;
+      slides.push({
+        numero: numero++,
+        id: code,
+        code,
+        parent_slide_id: subCode,
+        parent_page_titre: subTitle,
+        phase: String(item.Rubrique ?? '').trim(),
+        page_titre: pageTitre,
+        duree_cible_secondes: Math.max(15, Math.round(words / 2.4)),
+        audio_nom_fichier: `${code}.wav`,
+        script_audio: scriptAudio,
+      });
+    }
+  }
+
+  return {
+    titre,
+    version: '1.0',
+    section: 'examen-cia-section-a',
+    section_label: 'Examen CIA · Section A',
+    dossier_scripts: path.dirname(relScriptPath),
+    dossier_audio: 'Ressources logiciel/Module vidéo E-learning/Examen CIA/audio',
+    dossier_public_web: '/audio/examen-cia/section-a',
+    audio_config: {
+      model_prefere: 'gemini-3.8-flash-tts',
+      model_fallback: ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'],
+      voice_name: 'Zephyr',
+      style:
+        'Formateur expert CIA présentant un cours audio clair, posé, pédagogique et chaleureux en français.',
+      format: 'wav',
+      sample_rate_hz: 24000,
+      channels: 1,
+      bits_per_sample: 16,
+    },
+    slides,
+  };
+}
+
 async function main() {
   const opts = parseCliArgs(process.argv.slice(2));
   const pool = loadApiKeyPool(opts.cliKeys);
@@ -474,7 +552,8 @@ async function main() {
       continue;
     }
 
-    const moduleData = JSON.parse(fs.readFileSync(absScriptPath, 'utf-8')) as ElearningModuleJson;
+    const rawJson = JSON.parse(fs.readFileSync(absScriptPath, 'utf-8')) as Record<string, unknown>;
+    const moduleData: ElearningModuleJson = normalizeToModuleJson(rawJson, relScriptPath);
     const cfg = moduleData.audio_config ?? {};
     const primaryModel = opts.modelOverride || cfg.model_prefere || 'gemini-3.8-flash-tts';
     const fallbackModels = cfg.model_fallback ?? ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
@@ -507,6 +586,10 @@ async function main() {
     }
 
     const slidesToProcess = moduleData.slides.filter((slide) => {
+      if (opts.subitemFilter) {
+        const prefix = `${opts.subitemFilter}.`;
+        if (!slide.id.toUpperCase().startsWith(prefix)) return false;
+      }
       if (opts.onlyIds.size === 0) return true;
       return (
         opts.onlyIds.has(slide.id) ||

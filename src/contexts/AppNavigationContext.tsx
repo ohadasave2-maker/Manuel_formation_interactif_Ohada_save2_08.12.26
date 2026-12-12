@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { ChapterId, SoftwareId } from '../data/suiteData';
-import type { CiaSubMode } from '../components/ExamenCiaView';
+import type { CiaStaticSection, CiaSubMode } from '../components/ExamenCiaView';
 
 export type AppMainPageId =
   | 'hero-presentation'
@@ -10,6 +10,7 @@ export type AppMainPageId =
   | 'interface'
   | 'examen-cia-statique'
   | 'examen-cia-dynamique'
+  | 'examen-cia-video-login'
   | 'examen-blanc-cia'
   | 'dashboard-cia'
   | 'etude-cas'
@@ -26,7 +27,11 @@ export interface AppNavigationContextValue {
   goToChapter: (id: ChapterId, initialSlideIndex?: number) => void;
   goToSoftware: (id: SoftwareId) => void;
   goToInterface: (initialSlideIndex?: number) => void;
-  goToExamenCia: (subMode?: CiaSubMode, openSlides?: boolean) => void;
+  goToExamenCia: (
+    subMode?: CiaSubMode,
+    openSlides?: boolean,
+    staticSection?: CiaStaticSection
+  ) => void;
   goToExamenBlancCia: (openSlides?: boolean) => void;
   goToDashboardCia: () => void;
   goToEtudeCas: (openSlides?: boolean) => void;

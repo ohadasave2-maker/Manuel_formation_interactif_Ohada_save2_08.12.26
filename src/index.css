@@ -977,3 +977,16 @@ html.theme-dark::-webkit-scrollbar-corner,
 .theme-light-overlay *::-webkit-scrollbar-thumb:hover {
   background-color: var(--theme-scroll-thumb-hover, #94a3b8);
 }
+
+@keyframes eaudit-comet-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eaudit-comet-orbit {
+  animation: eaudit-comet-orbit 3.6s linear infinite;
+}

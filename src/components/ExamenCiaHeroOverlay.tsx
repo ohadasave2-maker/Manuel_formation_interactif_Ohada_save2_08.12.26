@@ -11,10 +11,12 @@ import {
   ClipboardCheck,
   Eye,
   EyeOff,
+  Headphones,
   RotateCcw,
   Search,
   StickyNote,
   Timer,
+  Video,
   X,
   XCircle,
 } from 'lucide-react';
@@ -28,11 +30,14 @@ import {
   ExamenCiaGroup,
   getExamenCiaRubriqueLabel,
 } from '../data/examenCiaData';
+import { getCiaEntryElearningTrack } from '../data/examenCiaElearningData';
 import {
   getCourseModelisationsForGroup,
   getQcmModelisationForEntry,
 } from '../data/examenCiaModelisations';
+import { useSlideAudioPlayer } from '../hooks/useSlideAudioPlayer';
 import { CiaMotionPanel, CiaVizMode } from './cia-motion/CiaMotionPanel';
+import { ElearningAudioBar } from './ElearningAudioBar';
 import { PageNavigationTabs } from './PageNavigationTabs';
 import { ToolsMenuButton } from './ToolsMenuButton';
 
@@ -77,6 +82,7 @@ export function ExamenCiaHeroOverlay({
 }: ExamenCiaHeroOverlayProps) {
   const {
     isFullscreen,
+    toggleFullscreenManual,
     applyAutoFullscreenForView,
     registerFullscreenHost,
     updateRecordingContext,
@@ -84,6 +90,8 @@ export function ExamenCiaHeroOverlay({
   const nav = useAppNavigation();
   const {
     settings: toolboxSettings,
+    toggleSetting: toggleCiaSetting,
+    setElearningMediaModeCia,
     setResultModeQcm,
     notes,
     openNoteComposer,
@@ -200,6 +208,67 @@ export function ExamenCiaHeroOverlay({
   );
   const safeActiveItemIndex = activeItemIndex >= 0 ? activeItemIndex : 0;
   const currentEntry = flatFilteredItems[safeActiveItemIndex] ?? null;
+
+  const carouselTrack = useMemo(() => {
+    const leadEntry = activeGroup?.entries[0];
+    if (!activeGroup || !leadEntry) return null;
+    return getCiaEntryElearningTrack(leadEntry, activeGroup);
+  }, [activeGroup]);
+
+  const explorerTrack = useMemo(() => {
+    if (!currentEntry) return null;
+    return getCiaEntryElearningTrack(currentEntry.entry, currentEntry.group);
+  }, [currentEntry]);
+
+  const handleCarouselAudioEnded = useCallback(() => {
+    setGroupIndex((prev) => {
+      const nextIdx = prev < totalGroups - 1 ? prev + 1 : prev;
+      const targetGrp = groups[nextIdx];
+      if (targetGrp && nextIdx !== prev) {
+        onSelectGroupId(targetGrp.id);
+        setExpandedGroupId(targetGrp.id);
+        if (targetGrp.entries[0]) {
+          setActiveEntryId(targetGrp.entries[0].id);
+        }
+      }
+      return nextIdx;
+    });
+  }, [totalGroups, groups, onSelectGroupId]);
+
+  const handleExplorerAudioEnded = useCallback(() => {
+    const next = flatFilteredItems[safeActiveItemIndex + 1];
+    if (!next) return;
+    setActiveEntryId(next.entry.id);
+    setExpandedGroupId(next.group.id);
+    const gIdx = groups.findIndex((g) => g.id === next.group.id);
+    if (gIdx >= 0) {
+      setGroupIndex(gIdx);
+      onSelectGroupId(next.group.id);
+    }
+  }, [flatFilteredItems, safeActiveItemIndex, groups, onSelectGroupId]);
+
+  const carouselPlayer = useSlideAudioPlayer({
+    track: carouselTrack,
+    enabled: isOpen && !explorerOpen && toolboxSettings.elearningAudioCia,
+    autoAdvance: toolboxSettings.elearningAutoAdvanceCia,
+    onEnded: handleCarouselAudioEnded,
+  });
+
+  const explorerPlayer = useSlideAudioPlayer({
+    track: explorerTrack,
+    enabled: isOpen && explorerOpen && toolboxSettings.elearningAudioCia,
+    autoAdvance: toolboxSettings.elearningAutoAdvanceCia,
+    onEnded: handleExplorerAudioEnded,
+  });
+
+  const ciaElearningToolsConfig = {
+    enabled: toolboxSettings.elearningAudioCia,
+    onToggle: () => toggleCiaSetting('elearningAudioCia'),
+    autoAdvance: toolboxSettings.elearningAutoAdvanceCia,
+    onToggleAutoAdvance: () => toggleCiaSetting('elearningAutoAdvanceCia'),
+    showTranscript: toolboxSettings.elearningTranscriptCia,
+    onToggleTranscript: () => toggleCiaSetting('elearningTranscriptCia'),
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -445,7 +514,7 @@ export function ExamenCiaHeroOverlay({
                 <span className="sm:hidden">125 Q</span>
               </button>
             )}
-            <ToolsMenuButton variant="overlay" />
+            <ToolsMenuButton variant="overlay" elearning={ciaElearningToolsConfig} />
             <button
               type="button"
               data-demo-id="btn-fermer-fenetre"
@@ -489,6 +558,83 @@ export function ExamenCiaHeroOverlay({
           Thème {safeGroupIndex + 1} sur {totalGroups} · {activeGroup.code} ·{' '}
           {activeGroup.plageCodes}
         </p>
+
+        {/* E-learning Audio-Slide Controls Bar (Carousel View) */}
+        <div
+          className={`mt-2.5 w-full space-y-2 transition-opacity ${
+            isFullscreen ? 'max-w-none' : 'max-w-[1260px]'
+          } ${explorerOpen ? 'pointer-events-none opacity-30' : ''}`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#2c2c2c] bg-[#1e1e1e]/90 px-3.5 py-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#ec4899]">
+                <Headphones className="h-3.5 w-3.5" />
+                <span>E-learning CIA</span>
+              </span>
+              <div className="inline-flex rounded-lg border border-[#2c2c2c] bg-[#141414] p-0.5 text-[11px] font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setElearningMediaModeCia('audio')}
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                    toolboxSettings.elearningMediaModeCia === 'audio'
+                      ? 'bg-[#ec4899] text-white'
+                      : 'text-[#a8a8a8] hover:text-white'
+                  }`}
+                >
+                  <Headphones className="h-3 w-3" />
+                  <span>Audio</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setElearningMediaModeCia('video')}
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                    toolboxSettings.elearningMediaModeCia === 'video'
+                      ? 'bg-[#ec4899] text-white'
+                      : 'text-[#a8a8a8] hover:text-white'
+                  }`}
+                >
+                  <Video className="h-3 w-3" />
+                  <span>Vidéo (bientôt)</span>
+                </button>
+              </div>
+              {carouselTrack && (
+                <span className="hidden text-[11px] text-[#a8a8a8] sm:inline">
+                  Piste : <strong className="text-[#f5f5f5]">{carouselTrack.title}</strong>
+                </span>
+              )}
+            </div>
+            {toolboxSettings.elearningMediaModeCia === 'video' && (
+              <span className="text-[11px] text-[#d4d4d4]">
+                Capsules vidéo en préparation — narration audio &amp; schémas animés actifs
+              </span>
+            )}
+          </div>
+
+          <ElearningAudioBar
+            compact
+            elearningEnabled={toolboxSettings.elearningAudioCia}
+            onToggleElearning={() => toggleCiaSetting('elearningAudioCia')}
+            autoAdvance={toolboxSettings.elearningAutoAdvanceCia}
+            onToggleAutoAdvance={() => toggleCiaSetting('elearningAutoAdvanceCia')}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={toggleFullscreenManual}
+            player={carouselPlayer}
+            trackTitle={carouselTrack?.title ?? activeGroup.shortTitle}
+            showTranscript={toolboxSettings.elearningTranscriptCia}
+            onToggleTranscript={() => toggleCiaSetting('elearningTranscriptCia')}
+          />
+
+          {toolboxSettings.elearningAudioCia &&
+            toolboxSettings.elearningTranscriptCia &&
+            carouselTrack && (
+              <div className="rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] px-4 py-2.5 text-xs leading-relaxed text-[#d4d4d4]">
+                <span className="font-semibold text-[#ec4899]">
+                  Script formateur ({carouselTrack.title}) :
+                </span>{' '}
+                {carouselTrack.speechText}
+              </div>
+            )}
+        </div>
 
         {/* Main Sliding Carousel Stage */}
         <div
@@ -856,7 +1002,7 @@ export function ExamenCiaHeroOverlay({
                     ]}
                   />
 
-                  <ToolsMenuButton variant="overlay" />
+                  <ToolsMenuButton variant="overlay" elearning={ciaElearningToolsConfig} />
 
                   <button
                     type="button"
@@ -1076,6 +1222,79 @@ export function ExamenCiaHeroOverlay({
                 <div className="flex min-h-0 h-full flex-col overflow-hidden">
                   {currentEntry ? (
                     <>
+                      {/* Explorer E-learning Audio Bar (synchronized per fiche A1.1..A15.5) */}
+                      <div className="shrink-0 space-y-2 border-b border-[#2c2c2c] bg-[#141414]/60 px-5 py-2.5 sm:px-8">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-1.5 font-semibold text-[#ec4899]">
+                              <Headphones className="h-3.5 w-3.5" />
+                              <span>E-learning CIA</span>
+                            </span>
+                            <div className="inline-flex rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] p-0.5 text-[11px] font-semibold">
+                              <button
+                                type="button"
+                                onClick={() => setElearningMediaModeCia('audio')}
+                                className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                                  toolboxSettings.elearningMediaModeCia === 'audio'
+                                    ? 'bg-[#ec4899] text-white'
+                                    : 'text-[#a8a8a8] hover:text-white'
+                                }`}
+                              >
+                                <Headphones className="h-3 w-3" />
+                                <span>Audio</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setElearningMediaModeCia('video')}
+                                className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                                  toolboxSettings.elearningMediaModeCia === 'video'
+                                    ? 'bg-[#ec4899] text-white'
+                                    : 'text-[#a8a8a8] hover:text-white'
+                                }`}
+                              >
+                                <Video className="h-3 w-3" />
+                                <span>Vidéo (bientôt)</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          {explorerTrack && (
+                            <span className="text-[11px] text-[#a8a8a8] tabular-nums">
+                              <strong className="font-mono text-[#f5f5f5]">
+                                {explorerTrack.code}
+                              </strong>
+                              {explorerTrack.hasStudioWav
+                                ? ' · Audio HD Gemini'
+                                : ' · Synthèse vocale'}
+                            </span>
+                          )}
+                        </div>
+
+                        <ElearningAudioBar
+                          compact
+                          hideRecorderControls
+                          elearningEnabled={toolboxSettings.elearningAudioCia}
+                          onToggleElearning={() => toggleCiaSetting('elearningAudioCia')}
+                          autoAdvance={toolboxSettings.elearningAutoAdvanceCia}
+                          onToggleAutoAdvance={() => toggleCiaSetting('elearningAutoAdvanceCia')}
+                          player={explorerPlayer}
+                          trackTitle={explorerTrack?.title ?? currentEntry.entry.title}
+                          showTranscript={toolboxSettings.elearningTranscriptCia}
+                          onToggleTranscript={() => toggleCiaSetting('elearningTranscriptCia')}
+                        />
+
+                        {toolboxSettings.elearningAudioCia &&
+                          toolboxSettings.elearningTranscriptCia &&
+                          explorerTrack && (
+                            <div className="max-h-28 overflow-y-auto rounded-lg border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2 text-xs leading-relaxed text-[#d4d4d4]">
+                              <span className="font-semibold text-[#ec4899]">
+                                Script formateur ({explorerTrack.code}) :
+                              </span>{' '}
+                              {explorerTrack.speechText}
+                            </div>
+                          )}
+                      </div>
+
                       <div
                         ref={detailScrollRef}
                         className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 pb-8 sm:p-8 sm:pb-10"

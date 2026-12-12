@@ -95,6 +95,7 @@ export function ToolsMenuButton({
     toggleSetting: toggleCiaSetting,
     setResultModeQcm,
     setResultModeExamenBlanc,
+    setElearningMediaModeCia,
     notes: ciaNotes,
     openNoteComposer,
     chronoRunning,
@@ -891,6 +892,95 @@ export function ToolsMenuButton({
                         </div>
                       </div>
                     </div>
+                  </div>
+
+                  {/* Mode E-learning CIA (Audio / Vidéo & Défilement auto) */}
+                  <div
+                    className={`mt-1.5 space-y-1.5 rounded-lg border px-2.5 py-2 ${
+                      isOverlay
+                        ? 'border-[#2c2c2c] bg-[#1e1e1e]'
+                        : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p
+                        className={`text-[10px] font-bold uppercase tracking-wide ${
+                          isOverlay ? 'text-[#a8a8a8]' : 'text-slate-500'
+                        }`}
+                      >
+                        E-learning CIA
+                      </p>
+                      <div
+                        className={`inline-flex rounded-md p-0.5 text-[10px] font-semibold ${
+                          isOverlay ? 'bg-[#141414]' : 'bg-slate-100'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setElearningMediaModeCia('audio')}
+                          className={`rounded px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                            ciaSettings.elearningMediaModeCia === 'audio'
+                              ? isOverlay
+                                ? 'bg-[#ec4899] text-white'
+                                : 'bg-[#8B0000] text-white'
+                              : isOverlay
+                                ? 'text-[#a8a8a8] hover:text-white'
+                                : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          Audio
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setElearningMediaModeCia('video')}
+                          title="Mode Vidéo CIA (bientôt disponible — lecture audio + schémas animés en attendant)"
+                          className={`rounded px-2 py-0.5 transition-colors cursor-pointer whitespace-nowrap ${
+                            ciaSettings.elearningMediaModeCia === 'video'
+                              ? isOverlay
+                                ? 'bg-[#ec4899] text-white'
+                                : 'bg-[#8B0000] text-white'
+                              : isOverlay
+                                ? 'text-[#a8a8a8] hover:text-white'
+                                : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          Vidéo (bientôt)
+                        </button>
+                      </div>
+                    </div>
+
+                    {(
+                      [
+                        { key: 'elearningAudioCia', label: 'Audio guidé CIA' },
+                        { key: 'elearningAutoAdvanceCia', label: 'Défilement auto fiches' },
+                        { key: 'elearningTranscriptCia', label: 'Script audio CIA' },
+                      ] as const
+                    ).map((item) => {
+                      const active = ciaSettings[item.key];
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          role="switch"
+                          aria-checked={active}
+                          onClick={() => toggleCiaSetting(item.key)}
+                          className={rowClassName}
+                        >
+                          <span className="text-[11px]">{item.label}</span>
+                          <span
+                            className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                              active ? activeSwitchBg : inactiveSwitchBg
+                            }`}
+                          >
+                            <span
+                              className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                                active ? 'translate-x-3.5' : 'translate-x-0.5'
+                              }`}
+                            />
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
 
                   {/* Bouton Note + Mes Notes */}

@@ -168,6 +168,8 @@ export default function App() {
         updateRecordingContext('E-CIA EXAM · Mode dynamique', 'Cours dynamiques API n8n');
       } else if (ciaStaticSection === 'examen-blanc') {
         updateRecordingContext('E-CIA EXAM · Mode statique', 'Examen Blanc Partie 1 (125 Q · 2 h 30)');
+      } else if (ciaStaticSection === 'video-login') {
+        updateRecordingContext('E-CIA EXAM · Mode statique', 'Vidéos CIA (Page Login)');
       } else {
         const grp = EXAMEN_CIA_DATA.groups.find((g) => g.id === selectedExamenCiaGroupId);
         updateRecordingContext(
@@ -476,6 +478,10 @@ export default function App() {
       currentPageId = 'examen-cia-dynamique';
       currentPageLabel = 'E-CIA · Dynamique';
       currentPageIcon = <Radio className="h-3.5 w-3.5" />;
+    } else if (ciaStaticSection === 'video-login') {
+      currentPageId = 'examen-cia-video-login';
+      currentPageLabel = 'E-CIA · Vidéos (Login)';
+      currentPageIcon = <Video className="h-3.5 w-3.5" />;
     } else {
       currentPageId = 'examen-cia-statique';
       currentPageLabel = 'E-CIA · Statique';
@@ -537,9 +543,13 @@ export default function App() {
       setHeroOpen(false);
       handleSelectInterface(initialSlideIndex);
     },
-    goToExamenCia: (subMode = 'statique', openSlides = subMode === 'statique') => {
+    goToExamenCia: (
+      subMode = 'statique',
+      openSlides = subMode === 'statique',
+      staticSection = 'cours-qcm'
+    ) => {
       setHeroOpen(false);
-      handleSelectExamenCia(null, openSlides, subMode);
+      handleSelectExamenCia(null, openSlides, subMode, staticSection);
     },
     goToExamenBlancCia: (openSlides = true) => {
       setHeroOpen(false);
@@ -887,6 +897,22 @@ export default function App() {
                   <span className="truncate">Examen Blanc · Partie 1</span>
                 </span>
                 <span className="font-mono text-[10px] tabular-nums opacity-80">125</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectExamenCia(null, true, 'statique', 'video-login')}
+                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                  examenCiaMode &&
+                  ciaSubMode === 'statique' &&
+                  ciaStaticSection === 'video-login'
+                    ? 'bg-[#8B0000] text-white'
+                    : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Video className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Vidéos CIA (Page Login)</span>
+                </span>
               </button>
 
               <p className="px-3 pt-1.5 text-[10px] font-bold tracking-wide text-slate-400 uppercase">
@@ -1469,6 +1495,33 @@ export default function App() {
                           125
                         </span>
                       </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleSelectExamenCia(null, true, 'statique', 'video-login')
+                        }
+                        className={`mt-0.5 flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                          examenCiaMode &&
+                          ciaSubMode === 'statique' &&
+                          ciaStaticSection === 'video-login'
+                            ? 'bg-rose-50 font-semibold text-[#8B0000]'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Video
+                            className={`h-3.5 w-3.5 shrink-0 ${
+                              examenCiaMode &&
+                              ciaSubMode === 'statique' &&
+                              ciaStaticSection === 'video-login'
+                                ? 'text-[#8B0000]'
+                                : 'text-slate-400'
+                            }`}
+                          />
+                          <span className="truncate text-xs">Vidéos CIA (Page Login)</span>
+                        </span>
+                      </button>
                     </div>
 
                     {/* Section 2 : Mode dynamique (Endpoint API n8n) */}
@@ -1850,7 +1903,7 @@ export default function App() {
               staticSection={ciaStaticSection}
               onSelectStaticSection={(sec) => {
                 setCiaStaticSection(sec);
-                setSlideOpen(sec === 'examen-blanc');
+                setSlideOpen(sec === 'examen-blanc' || sec === 'video-login');
               }}
               selectedGroupId={selectedExamenCiaGroupId}
               onSelectGroupId={setSelectedExamenCiaGroupId}

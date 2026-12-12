@@ -156,6 +156,7 @@ export function DashboardCiaView() {
     setAllSettings,
     setResultModeQcm,
     setResultModeExamenBlanc,
+    setElearningMediaModeCia,
     notes,
     openNoteComposer,
     telemetry,
@@ -2958,6 +2959,95 @@ export function DashboardCiaView() {
                     </button>
                   )}
                 </div>
+              </div>
+            </div>
+
+            {/* Mode E-learning CIA (Audio auto-défilement & Option Vidéo) */}
+            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <div>
+                  <h3 className="text-xs font-bold text-slate-900 sm:text-sm">
+                    Mode E-learning CIA — Audio guidé &amp; Défilement automatique
+                  </h3>
+                  <p className="mt-1 text-[11px] text-slate-600">
+                    Lecture audio générée depuis le programme CIA (Section A — Trois Lignes) avec passage automatique d’une fiche à la suivante. Mode Vidéo en préparation.
+                  </p>
+                </div>
+
+                <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-semibold shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setElearningMediaModeCia('audio')}
+                    className={`rounded-md px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                      settings.elearningMediaModeCia === 'audio'
+                        ? 'bg-[#8B0000] text-white'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Mode Audio (Actif)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setElearningMediaModeCia('video')}
+                    className={`rounded-md px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                      settings.elearningMediaModeCia === 'video'
+                        ? 'bg-[#8B0000] text-white'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Mode Vidéo (à venir)
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {(
+                  [
+                    {
+                      key: 'elearningAudioCia' as ToolboxCiaSwitchKey,
+                      label: 'Audio E-learning CIA',
+                      desc: 'Active le lecteur audio en mode statique',
+                    },
+                    {
+                      key: 'elearningAutoAdvanceCia' as ToolboxCiaSwitchKey,
+                      label: 'Défilement auto des fiches',
+                      desc: 'Enchaîne A1.1 → A1.2 → A1.3… sans clic',
+                    },
+                    {
+                      key: 'elearningTranscriptCia' as ToolboxCiaSwitchKey,
+                      label: 'Afficher le script audio',
+                      desc: 'Affiche le texte formateur synchronisé',
+                    },
+                  ]
+                ).map((item) => {
+                  const enabled = settings[item.key];
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      role="switch"
+                      aria-checked={enabled}
+                      onClick={() => toggleSetting(item.key)}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left transition-colors hover:border-[#8B0000]/50 cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-900">{item.label}</p>
+                        <p className="truncate text-[11px] text-slate-500">{item.desc}</p>
+                      </div>
+                      <span
+                        className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                          enabled ? 'bg-[#8B0000]' : 'bg-slate-300'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                            enabled ? 'translate-x-3.5' : 'translate-x-0.5'
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </section>

@@ -265,6 +265,21 @@ export function SwitchSettingsModal() {
                     label: 'Chronomètre & collecte de temps',
                     desc: 'Active le chronomètre de révision et collecte la durée sur les fiches Cours, QCM et Examens Blancs.',
                   },
+                  {
+                    key: 'elearningAudioCia' as ToolboxCiaSwitchKey,
+                    label: 'E-learning Audio CIA (Section statique & Plein écran)',
+                    desc: 'Active la lecture audio synchronisée des fiches de cours CIA (scripts Gemini TTS).',
+                  },
+                  {
+                    key: 'elearningAutoAdvanceCia' as ToolboxCiaSwitchKey,
+                    label: 'Défilement auto des fiches CIA',
+                    desc: 'Passe automatiquement à la fiche de cours suivante dès la fin de la narration audio.',
+                  },
+                  {
+                    key: 'elearningTranscriptCia' as ToolboxCiaSwitchKey,
+                    label: 'Afficher le script audio CIA',
+                    desc: 'Affiche la transcription formateur synchronisée sous le lecteur audio CIA.',
+                  },
                 ]
               ).map((item) => {
                 const enabled = ciaSettings[item.key];

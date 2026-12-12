@@ -16,6 +16,7 @@ import {
   Table2,
   Terminal,
   Timer,
+  Video,
 } from 'lucide-react';
 import { AppMainPageId, useAppNavigation } from '../contexts/AppNavigationContext';
 
@@ -126,6 +127,13 @@ export function PageNavigationTabs({
           hint: 'Flux temps réel API n8n',
           icon: <Radio className="h-3.5 w-3.5 shrink-0" />,
           action: () => nav.goToExamenCia('dynamique', false),
+        },
+        {
+          id: 'examen-cia-video-login',
+          label: 'E-CIA EXAM · Vidéos (Page Login)',
+          hint: 'Ouvrir la page Login Vidéo CIA',
+          icon: <Video className="h-3.5 w-3.5 shrink-0" />,
+          action: () => nav.goToExamenCia('statique', true, 'video-login'),
         },
         {
           id: 'examen-blanc-cia',

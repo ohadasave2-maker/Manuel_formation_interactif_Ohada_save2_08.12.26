@@ -12,9 +12,13 @@ export type ToolboxCiaSwitchKey =
   | 'recordCours'
   | 'recordQcm'
   | 'recordExamenBlanc'
-  | 'recordChronometre';
+  | 'recordChronometre'
+  | 'elearningAudioCia'
+  | 'elearningAutoAdvanceCia'
+  | 'elearningTranscriptCia';
 
 export type QcmResultMode = 'immediatement' | 'plus_tard';
+export type CiaElearningMediaMode = 'audio' | 'video';
 
 export interface ToolboxCiaSettings {
   recordCours: boolean;
@@ -23,6 +27,10 @@ export interface ToolboxCiaSettings {
   recordChronometre: boolean;
   resultModeQcm: QcmResultMode;
   resultModeExamenBlanc: QcmResultMode;
+  elearningAudioCia: boolean;
+  elearningAutoAdvanceCia: boolean;
+  elearningTranscriptCia: boolean;
+  elearningMediaModeCia: CiaElearningMediaMode;
 }
 
 export const DEFAULT_TOOLBOX_CIA_SETTINGS: ToolboxCiaSettings = {
@@ -32,6 +40,10 @@ export const DEFAULT_TOOLBOX_CIA_SETTINGS: ToolboxCiaSettings = {
   recordChronometre: true,
   resultModeQcm: 'immediatement',
   resultModeExamenBlanc: 'plus_tard',
+  elearningAudioCia: false,
+  elearningAutoAdvanceCia: true,
+  elearningTranscriptCia: false,
+  elearningMediaModeCia: 'audio',
 };
 
 export type CiaChronoActivity = 'cours' | 'qcm' | 'examen-blanc' | 'libre';
@@ -189,6 +201,22 @@ function loadSettings(): ToolboxCiaSettings {
         parsed.resultModeExamenBlanc === 'immediatement'
           ? parsed.resultModeExamenBlanc
           : DEFAULT_TOOLBOX_CIA_SETTINGS.resultModeExamenBlanc,
+      elearningAudioCia:
+        typeof parsed.elearningAudioCia === 'boolean'
+          ? parsed.elearningAudioCia
+          : DEFAULT_TOOLBOX_CIA_SETTINGS.elearningAudioCia,
+      elearningAutoAdvanceCia:
+        typeof parsed.elearningAutoAdvanceCia === 'boolean'
+          ? parsed.elearningAutoAdvanceCia
+          : DEFAULT_TOOLBOX_CIA_SETTINGS.elearningAutoAdvanceCia,
+      elearningTranscriptCia:
+        typeof parsed.elearningTranscriptCia === 'boolean'
+          ? parsed.elearningTranscriptCia
+          : DEFAULT_TOOLBOX_CIA_SETTINGS.elearningTranscriptCia,
+      elearningMediaModeCia:
+        parsed.elearningMediaModeCia === 'video' || parsed.elearningMediaModeCia === 'audio'
+          ? parsed.elearningMediaModeCia
+          : DEFAULT_TOOLBOX_CIA_SETTINGS.elearningMediaModeCia,
     };
   } catch {
     return DEFAULT_TOOLBOX_CIA_SETTINGS;
@@ -351,6 +379,8 @@ interface CiaToolboxContextValue {
   setResultModeExamenBlanc: (mode: QcmResultMode) => void;
   toggleResultModeQcm: () => void;
   toggleResultModeExamenBlanc: () => void;
+  setElearningMediaModeCia: (mode: CiaElearningMediaMode) => void;
+  setElearningAudioCia: (enabled: boolean) => void;
   telemetry: CiaToolboxTelemetryState;
   aggregated: CiaAggregatedMetrics;
   partieRows: CiaPartieMetricRow[];
@@ -526,6 +556,14 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       resultModeExamenBlanc:
         prev.resultModeExamenBlanc === 'immediatement' ? 'plus_tard' : 'immediatement',
     }));
+  }, []);
+
+  const setElearningMediaModeCia = useCallback((mode: CiaElearningMediaMode) => {
+    setSettings((prev) => ({ ...prev, elearningMediaModeCia: mode }));
+  }, []);
+
+  const setElearningAudioCia = useCallback((enabled: boolean) => {
+    setSettings((prev) => ({ ...prev, elearningAudioCia: enabled }));
   }, []);
 
   const startChrono = useCallback(
@@ -1281,6 +1319,8 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         setResultModeExamenBlanc,
         toggleResultModeQcm,
         toggleResultModeExamenBlanc,
+        setElearningMediaModeCia,
+        setElearningAudioCia,
         telemetry,
         aggregated,
         partieRows,
