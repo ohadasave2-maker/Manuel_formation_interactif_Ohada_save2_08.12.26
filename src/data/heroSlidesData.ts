@@ -1,4 +1,5 @@
 import { MissionStepDataId } from './missionStepData';
+import type { SoftwareId } from './suiteData';
 
 export interface HeroExplorerStep {
   phase: string;
@@ -13,6 +14,8 @@ export interface HeroExplorerStep {
 
 export interface HeroSlide {
   id: string;
+  softwareId: SoftwareId;
+  secondarySoftwareId?: SoftwareId;
   tag: string;
   headline: string;
   description: string;
@@ -34,6 +37,7 @@ const PHASE_CONCL = 'Phase de conclusion';
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'hero-eaudit-pro',
+    softwareId: 'e-audit-pro',
     tag: 'E-audit pro',
     headline: 'Vos missions d’audit bouclées en 3 jours, pas en 2 semaines.',
     description:
@@ -167,6 +171,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'hero-ecartographie',
+    softwareId: 'e-cartographie',
+    secondarySoftwareId: 'e-audit-manager',
     tag: 'E-cartographie · E-audit plan',
     headline: 'Votre cartographie des risques et votre plan annuel en 1 minute.',
     description:
@@ -235,6 +241,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'hero-erevision',
+    softwareId: 'e-revision',
     tag: 'E-revision',
     headline: 'Trouvez les anomalies avant le commissaire aux comptes.',
     description:
@@ -298,6 +305,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'hero-econtrole',
+    softwareId: 'e-controle',
     tag: 'E-contrôle',
     headline: 'Toute l’équipe contrôle, et vous gardez la vue d’ensemble.',
     description:
@@ -342,6 +350,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'hero-ecia',
+    softwareId: 'e-cia-exam',
     tag: 'E-CIA exam',
     headline: 'Réussissez le CIA dès le premier essai.',
     description:
@@ -351,6 +360,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       '1000 questions-réponses par partie',
       'Préparation rapide, à votre rythme',
     ],
+    statValue: '3 000',
+    statLabel: 'Q&R commentées en français · réussite dès le 1er essai',
     showStartCta: true,
     imagePath: '/assets/hero/slide_5_ecia.jpg',
     imageAlt: 'Candidat souriant et confiant',

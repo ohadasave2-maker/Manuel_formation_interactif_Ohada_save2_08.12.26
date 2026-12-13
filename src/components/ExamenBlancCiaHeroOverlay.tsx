@@ -11,12 +11,16 @@ import {
   Clock,
   Eye,
   EyeOff,
+  Flag,
+  PanelLeftClose,
+  PanelLeftOpen,
   Pause,
   Play,
   RotateCcw,
   Save,
   Search,
   StickyNote,
+  Strikethrough,
   Timer,
   X,
   XCircle,
@@ -30,6 +34,7 @@ import {
   EXAMEN_BLANC_PARTIE_1_SECTIONS,
   ExamenBlancQuestion,
 } from '../data/examenBlancCiaData';
+import { CiaAiTutorPanel } from './cia-prep/CiaAiTutorPanel';
 import { PageNavigationTabs } from './PageNavigationTabs';
 import { ToolsMenuButton } from './ToolsMenuButton';
 
@@ -54,6 +59,8 @@ interface ExamenBlancCiaHeroOverlayProps {
   sectionFilter: 'all' | CiaMockSectionCode;
   selectedAnswers: Record<string, CiaMockChoiceKey>;
   correctedQuestions: Record<string, boolean>;
+  flaggedQuestions: Record<string, boolean>;
+  strikedChoices: Record<string, CiaMockChoiceKey[]>;
   elapsedSec: number;
   durationSec: number;
   timerRunning: boolean;
@@ -67,9 +74,12 @@ interface ExamenBlancCiaHeroOverlayProps {
   onChangeSectionFilter: (filter: 'all' | CiaMockSectionCode) => void;
   onSelectOption: (questionId: string, optionKey: CiaMockChoiceKey) => void;
   onCorrectQuestion: (questionId: string) => void;
+  onToggleFlag: (questionId: string) => void;
+  onToggleStrikeout: (questionId: string, optionKey: CiaMockChoiceKey) => void;
   onToggleTimer: () => void;
   onToggleSessionRecorded: (checked: boolean) => void;
   onResetExam: () => void;
+  onOpenPreSubmitReview: () => void;
   onSubmitAndSave: () => void;
   theme?: 'light' | 'dark';
   onClose: () => void;
@@ -83,6 +93,8 @@ export function ExamenBlancCiaHeroOverlay({
   sectionFilter,
   selectedAnswers,
   correctedQuestions,
+  flaggedQuestions,
+  strikedChoices,
   elapsedSec,
   durationSec,
   timerRunning,
@@ -96,9 +108,12 @@ export function ExamenBlancCiaHeroOverlay({
   onChangeSectionFilter,
   onSelectOption,
   onCorrectQuestion,
+  onToggleFlag,
+  onToggleStrikeout,
   onToggleTimer,
   onToggleSessionRecorded,
   onResetExam,
+  onOpenPreSubmitReview,
   onSubmitAndSave,
   theme = 'dark',
   onClose,
@@ -114,6 +129,7 @@ export function ExamenBlancCiaHeroOverlay({
 
   const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
   const [searchQuery, setSearchQuery] = useState('');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
     'Section A': true,
     'Section B': false,
@@ -252,6 +268,34 @@ export function ExamenBlancCiaHeroOverlay({
                   },
                 ]}
               />
+
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsed((prev) => !prev)}
+                aria-expanded={!sidebarCollapsed}
+                title={
+                  sidebarCollapsed
+                    ? 'Afficher le sommaire des questions'
+                    : 'Rétracter le sommaire des questions'
+                }
+                aria-label={
+                  sidebarCollapsed
+                    ? 'Afficher le sommaire des questions'
+                    : 'Rétracter le sommaire des questions'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  sidebarCollapsed
+                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                    : 'border-[#2c2c2c] bg-[#141414] text-[#d4d4d4] hover:border-[#ec4899] hover:text-white'
+                }`}
+              >
+                {sidebarCollapsed ? (
+                  <PanelLeftOpen className="h-3.5 w-3.5 text-[#ec4899]" />
+                ) : (
+                  <PanelLeftClose className="h-3.5 w-3.5 text-[#ec4899]" />
+                )}
+                <span>{sidebarCollapsed ? 'Sommaire' : 'Rétracter'}</span>
+              </button>
 
               <div className="hidden items-center gap-2 text-xs text-[#a8a8a8] tabular-nums lg:flex">
                 <span>Partie 1 · 125 questions</span>
@@ -406,10 +450,31 @@ export function ExamenBlancCiaHeroOverlay({
           </div>
 
           {/* Body: Left Section/Question Navigator + Right Question Stage */}
-          <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+          <div
+            className={`grid min-h-0 flex-1 overflow-hidden ${
+              sidebarCollapsed
+                ? 'grid-cols-1 grid-rows-[minmax(0,1fr)]'
+                : 'grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]'
+            }`}
+          >
             {/* Left Sidebar Navigator */}
+            {!sidebarCollapsed && (
             <aside className="flex min-h-0 max-h-56 flex-col overflow-hidden border-b border-[#2c2c2c] bg-[#141414]/65 md:h-full md:max-h-none md:border-r md:border-b-0">
               <div className="shrink-0 space-y-2 border-b border-[#2c2c2c] p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold tracking-wider text-[#a8a8a8] uppercase">
+                    Sommaire ({questions.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSidebarCollapsed(true)}
+                    title="Rétracter le sommaire"
+                    aria-label="Rétracter le sommaire"
+                    className="rounded p-1 text-[#a8a8a8] transition-colors hover:bg-[#262626] hover:text-white cursor-pointer"
+                  >
+                    <PanelLeftClose className="h-3.5 w-3.5" />
+                  </button>
+                </div>
                 <div className="relative">
                   <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#a8a8a8]" />
                   <input
@@ -534,21 +599,26 @@ export function ExamenBlancCiaHeroOverlay({
                                   </span>
                                   <span>{item.chapitre}</span>
                                 </span>
-                                {ans && (
-                                  <span
-                                    className={`shrink-0 font-mono text-[10px] font-bold ${
-                                      isCurrent
-                                        ? 'text-white'
-                                        : itemRevealed
-                                          ? itemOk
-                                            ? 'text-emerald-400'
-                                            : 'text-rose-400'
-                                          : 'text-[#ec4899]'
-                                    }`}
-                                  >
-                                    {itemRevealed ? (itemOk ? 'OK' : 'Rev.') : ans}
-                                  </span>
-                                )}
+                                <span className="flex shrink-0 items-center gap-1">
+                                  {flaggedQuestions[item.id] && (
+                                    <Flag className="h-2.5 w-2.5 text-amber-400" />
+                                  )}
+                                  {ans && (
+                                    <span
+                                      className={`font-mono text-[10px] font-bold ${
+                                        isCurrent
+                                          ? 'text-white'
+                                          : itemRevealed
+                                            ? itemOk
+                                              ? 'text-emerald-400'
+                                              : 'text-rose-400'
+                                            : 'text-[#ec4899]'
+                                      }`}
+                                    >
+                                      {itemRevealed ? (itemOk ? 'OK' : 'Rev.') : ans}
+                                    </span>
+                                  )}
+                                </span>
                               </button>
                             );
                           })}
@@ -600,6 +670,7 @@ export function ExamenBlancCiaHeroOverlay({
                 </div>
               </div>
             </aside>
+            )}
 
             {/* Right Focused Question Stage */}
             <div className="flex min-h-0 flex-col overflow-hidden">
@@ -627,6 +698,23 @@ export function ExamenBlancCiaHeroOverlay({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => onToggleFlag(currentQuestion.id)}
+                            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              flaggedQuestions[currentQuestion.id]
+                                ? 'border-amber-400/70 bg-amber-950/50 text-amber-200'
+                                : 'border-[#2c2c2c] bg-[#141414] text-[#d4d4d4] hover:border-amber-400'
+                            }`}
+                          >
+                            <Flag className="h-3.5 w-3.5 text-amber-400" />
+                            <span>
+                              {flaggedQuestions[currentQuestion.id]
+                                ? 'Marquée à revoir'
+                                : 'Marquer'}
+                            </span>
+                          </button>
+
                           <button
                             type="button"
                             onClick={() =>
@@ -680,6 +768,9 @@ export function ExamenBlancCiaHeroOverlay({
                           const optionText = currentQuestion.choices[key];
                           const isSelected = chosen === key;
                           const isRight = currentQuestion.correctKey === key;
+                          const isStriked = (strikedChoices[currentQuestion.id] ?? []).includes(
+                            key
+                          );
 
                           let btnCls =
                             'border-[#2c2c2c] bg-[#141414] text-[#e5e5e5] hover:border-[#ec4899]';
@@ -698,24 +789,50 @@ export function ExamenBlancCiaHeroOverlay({
                           }
 
                           return (
-                            <button
-                              key={key}
-                              type="button"
-                              onClick={() => onSelectOption(currentQuestion.id, key)}
-                              aria-pressed={isSelected}
-                              className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors cursor-pointer ${btnCls}`}
-                            >
-                              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current/30 font-mono text-xs font-bold">
-                                {key}
-                              </span>
-                              <span className="flex-1 leading-snug">{optionText}</span>
-                              {isRevealed && isRight && (
-                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                            <div key={key} className="flex items-stretch gap-2">
+                              <button
+                                type="button"
+                                onClick={() => onSelectOption(currentQuestion.id, key)}
+                                aria-pressed={isSelected}
+                                className={`flex flex-1 items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors cursor-pointer ${btnCls} ${
+                                  isStriked && !isRevealed ? 'opacity-45 line-through' : ''
+                                }`}
+                              >
+                                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current/30 font-mono text-xs font-bold">
+                                  {key}
+                                </span>
+                                <span className="flex-1 leading-snug">{optionText}</span>
+                                {isRevealed && isRight && (
+                                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                                )}
+                                {isRevealed && isSelected && !isRight && (
+                                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                                )}
+                              </button>
+                              {!isRevealed && (
+                                <button
+                                  type="button"
+                                  onClick={() => onToggleStrikeout(currentQuestion.id, key)}
+                                  title={
+                                    isStriked
+                                      ? 'Rétablir cette option'
+                                      : 'Barrer ce distracteur'
+                                  }
+                                  aria-label={
+                                    isStriked
+                                      ? 'Rétablir cette option'
+                                      : 'Barrer ce distracteur'
+                                  }
+                                  className={`inline-flex items-center justify-center rounded-xl border px-2.5 transition-colors cursor-pointer ${
+                                    isStriked
+                                      ? 'border-[#ec4899] bg-[#ec4899]/20 text-white'
+                                      : 'border-[#2c2c2c] bg-[#141414] text-[#737373] hover:text-white'
+                                  }`}
+                                >
+                                  <Strikethrough className="h-4 w-4" />
+                                </button>
                               )}
-                              {isRevealed && isSelected && !isRight && (
-                                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-                              )}
-                            </button>
+                            </div>
                           );
                         })}
                       </div>
@@ -746,14 +863,16 @@ export function ExamenBlancCiaHeroOverlay({
                         <div className="flex flex-wrap items-center gap-2">
                           <button
                             type="button"
-                            onClick={onSubmitAndSave}
+                            onClick={
+                              examSubmitted ? onSubmitAndSave : onOpenPreSubmitReview
+                            }
                             className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#db2777] cursor-pointer"
                           >
                             <Save className="h-3.5 w-3.5" />
                             <span>
                               {examSubmitted
                                 ? 'Mettre à jour la session Toolbox CIA'
-                                : 'Terminer & enregistrer l’examen'}
+                                : 'Réviser & déposer l’examen'}
                             </span>
                           </button>
 
@@ -779,14 +898,29 @@ export function ExamenBlancCiaHeroOverlay({
                       )}
 
                       {isRevealed && (
-                        <div className="space-y-2 rounded-xl border border-emerald-500/60 bg-emerald-950/50 p-4 text-emerald-100">
-                          <p className="text-xs font-bold text-emerald-300">
-                            Bonne réponse ({currentQuestion.correctKey}) :{' '}
-                            {currentQuestion.correctAnswerText}
-                          </p>
-                          <p className="text-sm leading-relaxed whitespace-pre-line">
-                            {currentQuestion.explanation}
-                          </p>
+                        <div className="space-y-3 rounded-xl border border-emerald-500/60 bg-emerald-950/50 p-4 text-emerald-100">
+                          <div className="space-y-2">
+                            <p className="text-xs font-bold text-emerald-300">
+                              Bonne réponse ({currentQuestion.correctKey}) :{' '}
+                              {currentQuestion.correctAnswerText}
+                            </p>
+                            <p className="text-sm leading-relaxed whitespace-pre-line">
+                              {currentQuestion.explanation}
+                            </p>
+                          </div>
+
+                          <CiaAiTutorPanel
+                            key={currentQuestion.id}
+                            questionCode={currentQuestion.code}
+                            questionTitle={currentQuestion.title}
+                            section={currentQuestion.section}
+                            chapitre={currentQuestion.chapitre}
+                            choices={currentQuestion.choices}
+                            chosenKey={chosen}
+                            correctKey={currentQuestion.correctKey}
+                            officialExplanation={currentQuestion.explanation}
+                            surface="overlay"
+                          />
                         </div>
                       )}
                     </div>

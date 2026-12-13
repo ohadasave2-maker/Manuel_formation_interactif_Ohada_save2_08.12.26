@@ -11,6 +11,8 @@ import {
   Clock,
   Eye,
   EyeOff,
+  PanelLeftClose,
+  PanelLeftOpen,
   RotateCcw,
   Search,
   StickyNote,
@@ -125,6 +127,7 @@ export function QcmHeroOverlay({
 
   const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
   const [searchQuery, setSearchQuery] = useState('');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     QCM_MODULES.forEach((m, i) => {
@@ -272,6 +275,34 @@ export function QcmHeroOverlay({
                 ]}
               />
 
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsed((prev) => !prev)}
+                aria-expanded={!sidebarCollapsed}
+                title={
+                  sidebarCollapsed
+                    ? 'Afficher le sommaire QCM'
+                    : 'Rétracter le sommaire QCM'
+                }
+                aria-label={
+                  sidebarCollapsed
+                    ? 'Afficher le sommaire QCM'
+                    : 'Rétracter le sommaire QCM'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  sidebarCollapsed
+                    ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                    : 'border-[#2c2c2c] bg-[#141414] text-[#d4d4d4] hover:border-[#ec4899] hover:text-white'
+                }`}
+              >
+                {sidebarCollapsed ? (
+                  <PanelLeftOpen className="h-3.5 w-3.5 text-[#ec4899]" />
+                ) : (
+                  <PanelLeftClose className="h-3.5 w-3.5 text-[#ec4899]" />
+                )}
+                <span>{sidebarCollapsed ? 'Sommaire' : 'Rétracter'}</span>
+              </button>
+
               <div className="hidden items-center gap-2 text-xs text-[#a8a8a8] tabular-nums lg:flex">
                 <span>Liste unique · {questions.length} questions</span>
                 <span aria-hidden="true">·</span>
@@ -400,8 +431,15 @@ export function QcmHeroOverlay({
           </div>
 
           {/* Body: Left Liste-Unique Navigator + Right Focused Question Stage */}
-          <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+          <div
+            className={`grid min-h-0 flex-1 overflow-hidden ${
+              sidebarCollapsed
+                ? 'grid-cols-1 grid-rows-[minmax(0,1fr)]'
+                : 'grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]'
+            }`}
+          >
             {/* Left Sidebar */}
+            {!sidebarCollapsed && (
             <aside className="flex min-h-0 max-h-56 flex-col overflow-hidden border-b border-[#2c2c2c] bg-[#141414]/65 md:h-full md:max-h-none md:border-r md:border-b-0">
               <div className="shrink-0 space-y-2 border-b border-[#2c2c2c] p-3">
                 <div className="relative">
@@ -593,6 +631,7 @@ export function QcmHeroOverlay({
                 </div>
               </div>
             </aside>
+            )}
 
             {/* Right Focused Question Stage */}
             <div className="flex min-h-0 flex-col overflow-hidden">

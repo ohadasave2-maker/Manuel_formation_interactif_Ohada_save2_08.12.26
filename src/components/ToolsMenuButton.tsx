@@ -1,12 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart3,
+  Brain,
+  CalendarClock,
+  Camera,
   Check,
   ChevronDown,
   ChevronRight,
+  ClipboardCheck,
   Compass,
   FileText,
   Film,
+  GitBranch,
   Headphones,
   Maximize2,
   Minimize2,
@@ -19,11 +24,19 @@ import {
   Save,
   Settings,
   SlidersHorizontal,
+  Sparkles,
   StickyNote,
+  Target,
   Timer,
 } from 'lucide-react';
 import { useAppNavigation } from '../contexts/AppNavigationContext';
 import { useCiaToolbox } from '../contexts/CiaToolboxContext';
+import { EXAMEN_CIA_DATA } from '../data/examenCiaData';
+import {
+  computeStudyPlannerMetrics,
+  getAllCiaFlashcards,
+  isCardDue,
+} from '../utils/ciaPrepEngine';
 import {
   GEMINI_LIVE_MODEL_OPTIONS,
   GeminiLiveModelProfile,
@@ -85,6 +98,8 @@ export function ToolsMenuButton({
     setLibraryOpen,
     switchSettings,
     setSettingsModalOpen,
+    takeScreenshot,
+    isCapturingScreenshot,
   } = useScreenRecorder();
   const { liveEnabled, toggleLiveEnabled, selectedModel, setSelectedModel } = useGeminiLive();
   const { themeId, themeDef, themes, setThemeId } = useTheme();
@@ -103,17 +118,45 @@ export function ToolsMenuButton({
     toggleChrono,
     resetChrono,
     commitChronoSession,
+    aggregated,
+    prepState,
+    readyScore,
+    activeErrorVaultEntries,
   } = useCiaToolbox();
+
+  const allFlashcards = useMemo(() => getAllCiaFlashcards(), []);
+  const dueFlashcardsCount = useMemo(
+    () => allFlashcards.filter((card) => isCardDue(prepState.sm2States[card.id])).length,
+    [allFlashcards, prepState.sm2States]
+  );
+  const plannerMetrics = useMemo(
+    () =>
+      computeStudyPlannerMetrics({
+        config: prepState.studyPlanner,
+        uniqueCoursDone: aggregated.uniqueCoursCount,
+        totalCoursAvailable: EXAMEN_CIA_DATA.total_cours,
+        totalQcmAnswered: readyScore.totalAnswered,
+        readyScore: readyScore.score,
+      }),
+    [
+      prepState.studyPlanner,
+      aggregated.uniqueCoursCount,
+      readyScore.totalAnswered,
+      readyScore.score,
+    ]
+  );
 
   const [open, setOpen] = useState(false);
   const [themesExpanded, setThemesExpanded] = useState(false);
   const [toolboxExpanded, setToolboxExpanded] = useState(false);
+  const [featuresExpanded, setFeaturesExpanded] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!open) {
       setThemesExpanded(false);
       setToolboxExpanded(false);
+      setFeaturesExpanded(false);
       return;
     }
     const handleMouseDown = (event: MouseEvent) => {
@@ -480,6 +523,31 @@ export function ToolsMenuButton({
                 </div>
               )}
             </div>
+
+            {/* Capture d'écran instantanée */}
+            <div className={dividerCls} />
+            <button
+              type="button"
+              disabled={isCapturingScreenshot}
+              onClick={() => {
+                setOpen(false);
+                void takeScreenshot();
+              }}
+              title="Prendre une capture d'écran PNG de la vue actuelle"
+              className={rowClassName}
+            >
+              <span className="inline-flex items-center gap-2">
+                <Camera className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                <span>{isCapturingScreenshot ? 'Capture en cours...' : "Capture d'écran"}</span>
+              </span>
+              <span
+                className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                  isOverlay ? 'bg-[#2c2c2c] text-[#d4d4d4]' : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                PNG
+              </span>
+            </button>
 
             {/* Screen Recorder & Vidéos YouTube */}
             {switchSettings.screenRecorder.visible && (
@@ -983,6 +1051,131 @@ export function ToolsMenuButton({
                     })}
                   </div>
 
+                  {/* Section Features CIA dans Toolbox CIA */}
+                  {nav && (
+                    <div
+                      className={`mt-1.5 space-y-0.5 rounded-lg border px-1.5 py-1.5 ${
+                        isOverlay
+                          ? 'border-[#2c2c2c] bg-[#1e1e1e]'
+                          : 'border-slate-200 bg-white'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between px-1.5 pb-1">
+                        <p
+                          className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide ${
+                            isOverlay ? 'text-[#ec4899]' : 'text-[#8B0000]'
+                          }`}
+                        >
+                          <Sparkles className="h-3 w-3" />
+                          <span>Section Feature CIA</span>
+                        </p>
+                        <span
+                          className={`font-mono text-[10px] font-semibold tabular-nums ${
+                            isOverlay ? 'text-[#d4d4d4]' : 'text-slate-600'
+                          }`}
+                        >
+                          {readyScore.score}/750
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          nav.goToExamenCia('statique', true, 'mind-maps');
+                        }}
+                        className={rowClassName}
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px]">
+                          <GitBranch className={`h-3 w-3 ${accentIconColor}`} />
+                          <span>Mind Maps (Sec. A–D)</span>
+                        </span>
+                        <span className="font-mono text-[10px] opacity-75">4</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          nav.goToExamenCia('statique', true, 'diagnostic-quiz');
+                        }}
+                        className={rowClassName}
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px]">
+                          <Target className={`h-3 w-3 ${accentIconColor}`} />
+                          <span>Diagnostic 30 Q &amp; Smart Quiz</span>
+                        </span>
+                        <span className="font-mono text-[10px] opacity-75">30Q</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          nav.goToExamenCia('statique', true, 'flashcards');
+                        }}
+                        className={rowClassName}
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px]">
+                          <Brain className={`h-3 w-3 ${accentIconColor}`} />
+                          <span>Flashcards SM-2 (Anki)</span>
+                        </span>
+                        <span className="font-mono text-[10px] tabular-nums opacity-75">
+                          {dueFlashcardsCount} dues
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          nav.goToExamenCia('statique', true, 'vault-planner');
+                        }}
+                        className={rowClassName}
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px]">
+                          <RotateCcw className={`h-3 w-3 ${accentIconColor}`} />
+                          <span>Carnet d&apos;erreurs &amp; Rejeu</span>
+                        </span>
+                        <span className="font-mono text-[10px] tabular-nums opacity-75">
+                          {activeErrorVaultEntries.length} act.
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          nav.goToExamenCia('statique', true, 'vault-planner');
+                        }}
+                        className={rowClassName}
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px]">
+                          <CalendarClock className={`h-3 w-3 ${accentIconColor}`} />
+                          <span>Planificateur &amp; ReadySCORE</span>
+                        </span>
+                        <span className="font-mono text-[10px] tabular-nums opacity-75">
+                          J-{plannerMetrics.daysRemaining}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          nav.goToExamenBlancCia(true);
+                        }}
+                        className={rowClassName}
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px]">
+                          <ClipboardCheck className={`h-3 w-3 ${accentIconColor}`} />
+                          <span>Révision finale &amp; Tuteur IA</span>
+                        </span>
+                        <span className="font-mono text-[10px] opacity-75">125 Q</span>
+                      </button>
+                    </div>
+                  )}
+
                   {/* Bouton Note + Mes Notes */}
                   <div className={`space-y-0.5 pt-1 ${dividerCls}`}>
                     <button
@@ -1084,6 +1277,154 @@ export function ToolsMenuButton({
                 </div>
               )}
             </div>
+
+            {/* Section Feature CIA directement dans le menu du bouton Outils */}
+            {nav && (
+              <div>
+                <button
+                  type="button"
+                  aria-expanded={featuresExpanded}
+                  onClick={() => setFeaturesExpanded((prev) => !prev)}
+                  className={rowClassName}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Sparkles className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                    <span>Features CIA</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums ${
+                        isOverlay
+                          ? 'bg-[#ec4899]/20 text-[#ec4899]'
+                          : 'bg-rose-50 text-[#8B0000]'
+                      }`}
+                    >
+                      {readyScore.score}/750
+                    </span>
+                    {featuresExpanded ? (
+                      <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+                    ) : (
+                      <ChevronRight className="h-3.5 w-3.5 opacity-60" />
+                    )}
+                  </span>
+                </button>
+
+                {featuresExpanded && (
+                  <div className={`${subSectionCls} space-y-0.5`}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        nav.goToExamenCia('statique', true, 'mind-maps');
+                      }}
+                      className={rowClassName}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px]">
+                        <GitBranch className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                        <span>Mind Maps par section (A–D)</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-75">4</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        nav.goToExamenCia('statique', true, 'diagnostic-quiz');
+                      }}
+                      className={rowClassName}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px]">
+                        <Target className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                        <span>Diagnostic rapide (30 Q)</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-75">30 Q</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        nav.goToExamenCia('statique', true, 'diagnostic-quiz');
+                      }}
+                      className={rowClassName}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px]">
+                        <SlidersHorizontal className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                        <span>Smart Quiz (faiblesses)</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-75">150 Q</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        nav.goToExamenCia('statique', true, 'flashcards');
+                      }}
+                      className={rowClassName}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px]">
+                        <Brain className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                        <span>Flashcards SM-2 (Anki)</span>
+                      </span>
+                      <span className="font-mono text-[10px] tabular-nums opacity-75">
+                        {dueFlashcardsCount} dues
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        nav.goToExamenCia('statique', true, 'vault-planner');
+                      }}
+                      className={rowClassName}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px]">
+                        <RotateCcw className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                        <span>Carnet d&apos;erreurs &amp; Rejeu</span>
+                      </span>
+                      <span className="font-mono text-[10px] tabular-nums opacity-75">
+                        {activeErrorVaultEntries.length} act.
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        nav.goToExamenCia('statique', true, 'vault-planner');
+                      }}
+                      className={rowClassName}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px]">
+                        <CalendarClock className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                        <span>Planificateur &amp; ReadySCORE</span>
+                      </span>
+                      <span className="font-mono text-[10px] tabular-nums opacity-75">
+                        J-{plannerMetrics.daysRemaining}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        nav.goToExamenBlancCia(true);
+                      }}
+                      className={rowClassName}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px]">
+                        <ClipboardCheck className={`h-3.5 w-3.5 ${accentIconColor}`} />
+                        <span>Révision finale &amp; Tuteur IA</span>
+                      </span>
+                      <span className="font-mono text-[10px] opacity-75">125 Q</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Product Demo Tour */}
             <button

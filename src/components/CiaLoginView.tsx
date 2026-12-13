@@ -5,6 +5,8 @@ import {
   ChevronRight,
   Film,
   Maximize2,
+  PanelRightClose,
+  PanelRightOpen,
   Pause,
   Play,
   Search,
@@ -109,6 +111,7 @@ export const CiaLoginView: React.FC<CiaLoginViewProps> = ({
 
   const [infoNote, setInfoNote] = useState<string | null>(null);
   const [exitedSite, setExitedSite] = useState(false);
+  const [summaryCollapsed, setSummaryCollapsed] = useState(false);
 
   const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const trainingVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -327,18 +330,32 @@ export const CiaLoginView: React.FC<CiaLoginViewProps> = ({
           </div>
         </div>
 
-        {onCloseModal && (
-          <button
-            type="button"
-            data-exit-site-btn="true"
-            onClick={() => void handleExitSite()}
-            className="p-1 rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
-            title="Fermer et revenir à Examen CIA"
-            aria-label="Fermer et revenir à Examen CIA"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {summaryCollapsed && (
+            <button
+              type="button"
+              onClick={() => setSummaryCollapsed(false)}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-white/25 bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              title="Afficher le sommaire CIA"
+              aria-label="Afficher le sommaire CIA"
+            >
+              <PanelRightOpen className="w-3.5 h-3.5" />
+              <span>Sommaire</span>
+            </button>
+          )}
+          {onCloseModal && (
+            <button
+              type="button"
+              data-exit-site-btn="true"
+              onClick={() => void handleExitSite()}
+              className="p-1 rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
+              title="Fermer et revenir à Examen CIA"
+              aria-label="Fermer et revenir à Examen CIA"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Zone vidéo pleine bande horizontale (+50% de hauteur) */}
@@ -509,9 +526,20 @@ export const CiaLoginView: React.FC<CiaLoginViewProps> = ({
             Sommaire · Cours intégral CIA
           </h2>
         </div>
-        <span className="text-[11px] font-mono tabular-nums text-white/85 shrink-0">
-          {ciaGroups.length} chap.
-        </span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="text-[11px] font-mono tabular-nums text-white/85">
+            {ciaGroups.length} chap.
+          </span>
+          <button
+            type="button"
+            onClick={() => setSummaryCollapsed(true)}
+            title="Rétracter le sommaire"
+            aria-label="Rétracter le sommaire"
+            className="p-1 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+          >
+            <PanelRightClose className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
       {/* Corps sombre défilant de même hauteur (+50%) */}
@@ -672,7 +700,7 @@ export const CiaLoginView: React.FC<CiaLoginViewProps> = ({
   const panelsContainer = (
     <div className="w-full max-w-[1380px] flex flex-col lg:flex-row items-stretch gap-4 lg:pr-6">
       {videoPanel}
-      {summaryPanel}
+      {!summaryCollapsed && summaryPanel}
     </div>
   );
 

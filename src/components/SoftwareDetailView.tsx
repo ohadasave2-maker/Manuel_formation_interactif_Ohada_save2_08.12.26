@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Check,
+  ChevronRight,
   Clock,
   ExternalLink,
   Layers,
@@ -9,6 +10,7 @@ import {
   Play,
   ShieldCheck,
   Terminal,
+  TrendingUp,
   Video,
 } from 'lucide-react';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
@@ -17,12 +19,14 @@ import {
   getElearningAudioUrl,
   getSoftwareElearning,
 } from '../data/elearningData';
+import { getSoftwareFeatureShowcase } from '../data/softwareFeaturesData';
 import { SoftwareId, SUITE_SOFTWARES } from '../data/suiteData';
 import { SlideAudioTrack, useSlideAudioPlayer } from '../hooks/useSlideAudioPlayer';
 import { CourseSlideItem, CourseSlideWindow } from './CourseSlideWindow';
 import { ElearningAudioBar } from './ElearningAudioBar';
 import { PageNavigationTabs } from './PageNavigationTabs';
 import type { LightboxAsset } from './ScreenshotViewerModal';
+import { SoftwareFeaturesModal } from './SoftwareFeaturesModal';
 import { ToolsMenuButton } from './ToolsMenuButton';
 
 interface SoftwareDetailViewProps {
@@ -47,7 +51,11 @@ export function SoftwareDetailView({
 
   const { updateRecordingContext, switchSettings } = useScreenRecorder();
 
+  const showcase = getSoftwareFeatureShowcase(sw.id);
+
   const [presentationOpen, setPresentationOpen] = useState(false);
+  const [featuresModalOpen, setFeaturesModalOpen] = useState(false);
+  const [featuresInitialSlide, setFeaturesInitialSlide] = useState(0);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [elearningEnabled, setElearningEnabled] = useState(
@@ -94,6 +102,8 @@ export function SoftwareDetailView({
 
   useEffect(() => {
     setPresentationOpen(false);
+    setFeaturesModalOpen(false);
+    setFeaturesInitialSlide(0);
     setActiveSlideIndex(0);
     setActiveVideoIndex(0);
     updateRecordingContext('Logiciels', sw.name);
@@ -450,6 +460,13 @@ export function SoftwareDetailView({
                 <p className="mt-1 text-xs italic text-slate-500">{sw.editionNote}</p>
               )}
               <p className="mt-1.5 text-sm font-medium text-[#8B0000]">{sw.tagline}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                <span className="font-semibold text-slate-800">{sw.keyMetric}</span>
+                <span aria-hidden="true">·</span>
+                <span>{sw.normes}</span>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono">{sw.menuDemarrerLabel}</span>
+              </div>
             </div>
 
             <div className="space-y-1.5 border-t border-slate-100 pt-4">
@@ -457,14 +474,26 @@ export function SoftwareDetailView({
               <p className="text-sm leading-relaxed text-slate-700">{sw.objet}</p>
             </div>
 
-            <div className="pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setFeaturesInitialSlide(0);
+                  setFeaturesModalOpen(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#8B0000] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Layers className="h-4 w-4" />
+                <span>Fonctionnalités ({showcase.slides.length})</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => {
                   setActiveSlideIndex(0);
                   setPresentationOpen(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#8B0000] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {sw.videos.length > 0 ? (
                   <Video className="h-4 w-4" />
@@ -487,6 +516,99 @@ export function SoftwareDetailView({
               referrerPolicy="no-referrer"
               className="h-56 w-full object-cover object-top"
             />
+          </div>
+        </div>
+
+        {/* Mise en avant Caractéristiques & Avantages sur la page d'accueil du logiciel */}
+        <div className="mt-7 border-t border-slate-100 pt-6">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Caractéristiques principales */}
+            <div className="space-y-3 lg:col-span-6">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold text-slate-900">
+                  Caractéristiques principales
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFeaturesInitialSlide(0);
+                    setFeaturesModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B0000] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Explorer en menu coulissant</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              <ul className="space-y-2">
+                {showcase.keyCharacteristicsSummary.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-xs leading-relaxed text-slate-700"
+                  >
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="pt-1 font-mono text-[11px] text-slate-500">
+                Commande de base : <span className="font-semibold text-slate-800">{sw.commandPrefix}</span>
+              </p>
+            </div>
+
+            {/* Avantages & Gain opérationnel */}
+            <div className="space-y-3 border-t border-slate-100 pt-5 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-[#8B0000]" />
+                <h2 className="text-sm font-bold text-slate-900">
+                  Avantages clés &amp; résultats
+                </h2>
+              </div>
+
+              <div className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                <p className="text-xs font-semibold leading-snug text-emerald-950">
+                  {sw.timeGain}
+                </p>
+              </div>
+
+              <ul className="space-y-2">
+                {showcase.keyAdvantagesSummary.map((adv) => (
+                  <li
+                    key={adv}
+                    className="flex items-start gap-2 text-xs leading-relaxed text-slate-700"
+                  >
+                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8B0000]" />
+                    <span>{adv}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Accès rapide par fonctionnalité dans la fenêtre coulissante */}
+          <div className="mt-5 border-t border-slate-100 pt-4">
+            <p className="mb-2.5 text-[11px] font-semibold text-slate-500">
+              Accès direct aux fonctionnalités (menu coulissant) :
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {showcase.slides.map((slideItem, idx) => (
+                <button
+                  key={slideItem.id}
+                  type="button"
+                  onClick={() => {
+                    setFeaturesInitialSlide(idx);
+                    setFeaturesModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-[#8B0000] hover:bg-rose-50 hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span className="font-mono text-[10px] text-slate-500 tabular-nums">
+                    {slideItem.badgeCode}
+                  </span>
+                  <span>{slideItem.stepTitle}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -515,6 +637,16 @@ export function SoftwareDetailView({
           </div>
         )}
       </section>
+
+      <SoftwareFeaturesModal
+        isOpen={featuresModalOpen}
+        onClose={() => setFeaturesModalOpen(false)}
+        software={sw}
+        initialSlideIndex={featuresInitialSlide}
+        onSelectSoftware={onSelectSoftware}
+        onOpenLightbox={onOpenLightbox}
+        onOpenAtelier={onOpenAtelier}
+      />
 
       <CourseSlideWindow
         isOpen={presentationOpen}

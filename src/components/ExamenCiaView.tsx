@@ -13,7 +13,9 @@ import {
   Database,
   Eye,
   EyeOff,
+  GitBranch,
   Headphones,
+  Layers,
   Loader2,
   LogIn,
   Maximize2,
@@ -21,6 +23,7 @@ import {
   RotateCcw,
   Search,
   StickyNote,
+  Target,
   Timer,
   Video,
   Webhook,
@@ -29,6 +32,7 @@ import {
 } from 'lucide-react';
 import { useAppNavigation } from '../contexts/AppNavigationContext';
 import { useCiaToolbox } from '../contexts/CiaToolboxContext';
+import { CiaMockSectionCode } from '../data/examenBlancCiaData';
 import {
   CiaChoiceKey,
   EXAMEN_CIA_DATA,
@@ -44,6 +48,12 @@ import {
 } from '../data/examenCiaModelisations';
 import { useSlideAudioPlayer } from '../hooks/useSlideAudioPlayer';
 import { CiaMotionPanel, CiaVizMode } from './cia-motion/CiaMotionPanel';
+import { CiaAiTutorPanel } from './cia-prep/CiaAiTutorPanel';
+import { CiaDiagnosticAndQuizView } from './cia-prep/CiaDiagnosticAndQuizView';
+import { CiaErrorVaultAndPlannerView } from './cia-prep/CiaErrorVaultAndPlannerView';
+import { CiaFlashcardsView } from './cia-prep/CiaFlashcardsView';
+import { CiaMindMapView } from './cia-prep/CiaMindMapView';
+import { CiaPrepFeatureId, CiaPrepHeroOverlay } from './cia-prep/CiaPrepHeroOverlay';
 import { CiaLoginView } from './CiaLoginView';
 import { ElearningAudioBar } from './ElearningAudioBar';
 import { ExamenBlancCiaView } from './ExamenBlancCiaView';
@@ -52,7 +62,14 @@ import { PageNavigationTabs } from './PageNavigationTabs';
 import type { ClientUser } from '../types/ciaLoginTypes';
 
 export type CiaSubMode = 'statique' | 'dynamique';
-export type CiaStaticSection = 'cours-qcm' | 'examen-blanc' | 'video-login';
+export type CiaStaticSection =
+  | 'cours-qcm'
+  | 'mind-maps'
+  | 'diagnostic-quiz'
+  | 'flashcards'
+  | 'vault-planner'
+  | 'examen-blanc'
+  | 'video-login';
 
 interface ExamenCiaViewProps {
   ciaSubMode: CiaSubMode;
@@ -108,10 +125,13 @@ export function ExamenCiaView({
     recordCoursView,
     addCoursTimeSec,
     recordQcmAttempt,
+    readyScore,
+    activeErrorVaultEntries,
   } = useCiaToolbox();
   const qcmOpenedAtRef = useRef<Record<string, number>>({});
   const entryRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [activeElearningEntryId, setActiveElearningEntryId] = useState<string>('A1.1');
+  const [quizSectionPreset, setQuizSectionPreset] = useState<CiaMockSectionCode | null>(null);
   const lastActiveCoursRef = useRef<{
     id: string;
     partie: string;
@@ -790,6 +810,18 @@ export function ExamenCiaView({
                       </p>
                     </div>
 
+                    <CiaAiTutorPanel
+                      questionCode={entry.code}
+                      questionTitle={entry.title}
+                      section={isDynamicMode ? 'Mode dynamique' : grp.sectionLabel}
+                      chapitre={`${grp.code} — ${grp.title}`}
+                      choices={entry.choices as Record<string, string> | undefined}
+                      chosenKey={chosen}
+                      correctKey={entry.correctKey}
+                      officialExplanation={entry.content}
+                      surface="card"
+                    />
+
                     {(() => {
                       const qcmModel = getQcmModelisationForEntry(entry.id);
                       if (!qcmModel) return null;
@@ -852,17 +884,19 @@ export function ExamenCiaView({
 
           <div className="flex flex-wrap items-center gap-2">
             {(!isDynamicMode || sourceGroups.length > 0) &&
-              !(
-                ciaSubMode === 'statique' &&
-                (activeStaticSection === 'examen-blanc' || activeStaticSection === 'video-login')
-              ) && (
+              (isDynamicMode ||
+                activeStaticSection === 'cours-qcm' ||
+                activeStaticSection === 'mind-maps' ||
+                activeStaticSection === 'diagnostic-quiz' ||
+                activeStaticSection === 'flashcards' ||
+                activeStaticSection === 'vault-planner') && (
                 <button
                   type="button"
                   onClick={() => {
                     setOverlayLaunchOpts({ openExplorer: false, vizMode: 'svg' });
                     onOpenSlide();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Maximize2 className="h-3.5 w-3.5" />
                   <span>Mode plein écran</span>
@@ -986,6 +1020,64 @@ export function ExamenCiaView({
               >
                 <Award className="h-3.5 w-3.5 text-[#8B0000]" />
                 <span>Cours &amp; QCM ({EXAMEN_CIA_DATA.total_entries})</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeStaticSection === 'mind-maps'}
+                onClick={() => handleChangeStaticSection('mind-maps')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeStaticSection === 'mind-maps'
+                    ? 'bg-white text-[#8B0000] shadow-xs'
+                    : 'text-slate-700 hover:text-[#8B0000]'
+                }`}
+              >
+                <GitBranch className="h-3.5 w-3.5 text-[#8B0000]" />
+                <span>Mind Maps A–D</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeStaticSection === 'diagnostic-quiz'}
+                onClick={() => handleChangeStaticSection('diagnostic-quiz')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeStaticSection === 'diagnostic-quiz'
+                    ? 'bg-white text-[#8B0000] shadow-xs'
+                    : 'text-slate-700 hover:text-[#8B0000]'
+                }`}
+              >
+                <Target className="h-3.5 w-3.5 text-[#8B0000]" />
+                <span>Diagnostic 30 Q &amp; Smart Quiz</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeStaticSection === 'flashcards'}
+                onClick={() => handleChangeStaticSection('flashcards')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeStaticSection === 'flashcards'
+                    ? 'bg-white text-[#8B0000] shadow-xs'
+                    : 'text-slate-700 hover:text-[#8B0000]'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5 text-[#8B0000]" />
+                <span>Flashcards SM-2</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeStaticSection === 'vault-planner'}
+                onClick={() => handleChangeStaticSection('vault-planner')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeStaticSection === 'vault-planner'
+                    ? 'bg-white text-[#8B0000] shadow-xs'
+                    : 'text-slate-700 hover:text-[#8B0000]'
+                }`}
+              >
+                <ClipboardCheck className="h-3.5 w-3.5 text-[#8B0000]" />
+                <span>
+                  Carnet d’erreurs ({activeErrorVaultEntries.length}) · ReadySCORE {readyScore.score}
+                </span>
               </button>
               <button
                 type="button"
@@ -1133,6 +1225,45 @@ export function ExamenCiaView({
             </div>
           )}
         </section>
+      )}
+
+      {/* Embedded Mind Maps par section (A-D) */}
+      {!isDynamicMode && activeStaticSection === 'mind-maps' && (
+        <CiaMindMapView
+          onJumpToEntry={(entryId, groupId) => {
+            handleChangeStaticSection('cours-qcm');
+            setSearchQuery('');
+            setKindFilter('all');
+            if (groupId) handleChangeSelectedGroup(groupId);
+            setOpenEntries((prev) => ({ ...prev, [entryId]: true }));
+            window.setTimeout(() => {
+              entryRefs.current[entryId]?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+              });
+            }, 120);
+          }}
+          onLaunchSectionQuiz={(sec) => {
+            setQuizSectionPreset(sec);
+            handleChangeStaticSection('diagnostic-quiz');
+          }}
+        />
+      )}
+
+      {/* Embedded Diagnostic 30 Q & Smart Quiz Builder */}
+      {!isDynamicMode && activeStaticSection === 'diagnostic-quiz' && (
+        <CiaDiagnosticAndQuizView
+          initialSectionPreset={quizSectionPreset}
+          onClearSectionPreset={() => setQuizSectionPreset(null)}
+        />
+      )}
+
+      {/* Embedded Spaced-Repetition Flashcards (SM-2) */}
+      {!isDynamicMode && activeStaticSection === 'flashcards' && <CiaFlashcardsView />}
+
+      {/* Embedded Error Vault, ReadySCORE & Dynamic Study Planner */}
+      {!isDynamicMode && activeStaticSection === 'vault-planner' && (
+        <CiaErrorVaultAndPlannerView />
       )}
 
       {/* Embedded Examen Blanc section inside Mode statique */}
@@ -1697,6 +1828,37 @@ export function ExamenCiaView({
           }}
         />
       )}
+
+      {slideOpen &&
+        !isDynamicMode &&
+        (activeStaticSection === 'mind-maps' ||
+          activeStaticSection === 'diagnostic-quiz' ||
+          activeStaticSection === 'flashcards' ||
+          activeStaticSection === 'vault-planner') && (
+          <CiaPrepHeroOverlay
+            isOpen={slideOpen}
+            activeFeature={activeStaticSection as CiaPrepFeatureId}
+            onChangeFeature={(feature) => handleChangeStaticSection(feature)}
+            diagnosticSectionPreset={quizSectionPreset}
+            onClearDiagnosticPreset={() => setQuizSectionPreset(null)}
+            onJumpToCourseSection={(groupId, entryId) => {
+              handleChangeStaticSection('cours-qcm');
+              handleChangeSelectedGroup(groupId);
+              setOverlayLaunchOpts({
+                openExplorer: Boolean(entryId),
+                entryId,
+                vizMode: 'svg',
+              });
+              onOpenSlide();
+            }}
+            onLaunchSectionQuiz={(sectionCode) => {
+              setQuizSectionPreset(sectionCode);
+              handleChangeStaticSection('diagnostic-quiz');
+            }}
+            theme={theme}
+            onClose={onCloseSlide}
+          />
+        )}
 
       {isLoginVideoOverlayOpen && (
         <CiaLoginView

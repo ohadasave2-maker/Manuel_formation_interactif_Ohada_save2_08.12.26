@@ -10,6 +10,7 @@ import {
   ClipboardCheck,
   Clock,
   Eye,
+  Flag,
   Grid3X3,
   Info,
   Maximize2,
@@ -19,6 +20,7 @@ import {
   Save,
   Search,
   StickyNote,
+  Strikethrough,
   Timer,
   X,
   XCircle,
@@ -35,6 +37,8 @@ import {
   EXAMEN_BLANC_PARTIE_1_SPEC,
   ExamenBlancQuestion,
 } from '../data/examenBlancCiaData';
+import { CiaAiTutorPanel } from './cia-prep/CiaAiTutorPanel';
+import { CiaPreSubmissionReviewModal } from './cia-prep/CiaPreSubmissionReviewModal';
 import {
   ExamenBlancCiaHeroOverlay,
   ExamenBlancRunMode,
@@ -57,6 +61,8 @@ interface ExamenBlancDraftState {
   sectionFilter: 'all' | CiaMockSectionCode;
   selectedAnswers: Record<string, CiaMockChoiceKey>;
   correctedQuestions: Record<string, boolean>;
+  flaggedQuestions: Record<string, boolean>;
+  strikedChoices: Record<string, CiaMockChoiceKey[]>;
   elapsedSec: number;
   examSubmitted: boolean;
   sessionRecorded: boolean;
@@ -73,6 +79,8 @@ function loadDraftState(): ExamenBlancDraftState {
     sectionFilter: 'all',
     selectedAnswers: {},
     correctedQuestions: {},
+    flaggedQuestions: {},
+    strikedChoices: {},
     elapsedSec: 0,
     examSubmitted: false,
     sessionRecorded: false,
@@ -100,6 +108,14 @@ function loadDraftState(): ExamenBlancDraftState {
       correctedQuestions:
         parsed.correctedQuestions && typeof parsed.correctedQuestions === 'object'
           ? parsed.correctedQuestions
+          : {},
+      flaggedQuestions:
+        parsed.flaggedQuestions && typeof parsed.flaggedQuestions === 'object'
+          ? parsed.flaggedQuestions
+          : {},
+      strikedChoices:
+        parsed.strikedChoices && typeof parsed.strikedChoices === 'object'
+          ? parsed.strikedChoices
           : {},
       elapsedSec:
         typeof parsed.elapsedSec === 'number' && parsed.elapsedSec >= 0
@@ -169,8 +185,16 @@ export function ExamenBlancCiaView({
   const [correctedQuestions, setCorrectedQuestions] = useState<Record<string, boolean>>(
     initialDraft.correctedQuestions
   );
+  const [flaggedQuestions, setFlaggedQuestions] = useState<Record<string, boolean>>(
+    initialDraft.flaggedQuestions
+  );
+  const [strikedChoices, setStrikedChoices] = useState<Record<string, CiaMockChoiceKey[]>>(
+    initialDraft.strikedChoices
+  );
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
+  const questionCardRefs = useRef<Record<string, HTMLElement | null>>({});
   const [statusFilter, setStatusFilter] = useState<
-    'all' | 'unanswered' | 'answered' | 'correct' | 'wrong'
+    'all' | 'unanswered' | 'answered' | 'flagged' | 'correct' | 'wrong'
   >('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [pageSize, setPageSize] = useState<25 | 50 | 125>(25);
@@ -209,6 +233,8 @@ export function ExamenBlancCiaView({
         sectionFilter,
         selectedAnswers,
         correctedQuestions,
+        flaggedQuestions,
+        strikedChoices,
         elapsedSec,
         examSubmitted,
         sessionRecorded,
@@ -227,6 +253,8 @@ export function ExamenBlancCiaView({
     sectionFilter,
     selectedAnswers,
     correctedQuestions,
+    flaggedQuestions,
+    strikedChoices,
     elapsedSec,
     examSubmitted,
     sessionRecorded,
@@ -407,6 +435,20 @@ export function ExamenBlancCiaView({
     setCorrectedQuestions((prev) => ({ ...prev, [questionId]: true }));
   };
 
+  const handleToggleFlag = (questionId: string) => {
+    setFlaggedQuestions((prev) => ({ ...prev, [questionId]: !prev[questionId] }));
+  };
+
+  const handleToggleStrikeout = (questionId: string, optionKey: CiaMockChoiceKey) => {
+    setStrikedChoices((prev) => {
+      const current = prev[questionId] ?? [];
+      const next = current.includes(optionKey)
+        ? current.filter((k) => k !== optionKey)
+        : [...current, optionKey];
+      return { ...prev, [questionId]: next };
+    });
+  };
+
   const handleSubmitAndSave = () => {
     setTimerRunning(false);
     setExamSubmitted(true);
@@ -439,6 +481,8 @@ export function ExamenBlancCiaView({
     setActiveSessionId(createSessionId());
     setSelectedAnswers({});
     setCorrectedQuestions({});
+    setFlaggedQuestions({});
+    setStrikedChoices({});
     setTimerRunning(false);
     setElapsedSec(0);
     setExamSubmitted(false);
@@ -534,6 +578,7 @@ export function ExamenBlancCiaView({
 
       if (statusFilter === 'unanswered' && chosen !== undefined) return false;
       if (statusFilter === 'answered' && chosen === undefined) return false;
+      if (statusFilter === 'flagged' && !flaggedQuestions[item.id]) return false;
       if (
         statusFilter === 'correct' &&
         (!itemRevealed || chosen !== item.correctKey)
@@ -561,6 +606,7 @@ export function ExamenBlancCiaView({
     examSubmitted,
     runMode,
     correctedQuestions,
+    flaggedQuestions,
   ]);
 
   const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / pageSize));
@@ -585,10 +631,18 @@ export function ExamenBlancCiaView({
         (Boolean(correctedQuestions[q.id]) || chosen !== undefined));
     const isCorrect = chosen === q.correctKey;
     const hasAnswered = chosen !== undefined;
+    const isFlagged = Boolean(flaggedQuestions[q.id]);
+    const strikedKeys = strikedChoices[q.id] ?? [];
     const itemNotesCount = notes.filter((n) => n.itemId === q.id).length;
 
     return (
-      <article key={q.id} className="p-5 sm:p-6">
+      <article
+        key={q.id}
+        ref={(el) => {
+          questionCardRefs.current[q.id] = el;
+        }}
+        className="p-5 sm:p-6"
+      >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -599,6 +653,15 @@ export function ExamenBlancCiaView({
               <span>{q.section}</span>
               <span aria-hidden="true">·</span>
               <span className="font-medium text-slate-700">{q.chapitre}</span>
+              {isFlagged && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
+                    <Flag className="h-3 w-3" />
+                    <span>À revoir</span>
+                  </span>
+                </>
+              )}
               {isRevealed && (
                 <>
                   <span aria-hidden="true">·</span>
@@ -628,6 +691,20 @@ export function ExamenBlancCiaView({
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => handleToggleFlag(q.id)}
+              title={isFlagged ? 'Retirer le drapeau' : 'Marquer cette question à revoir'}
+              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors shrink-0 cursor-pointer ${
+                isFlagged
+                  ? 'border-amber-400 bg-amber-50 text-amber-800'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-amber-400'
+              }`}
+            >
+              <Flag className="h-3 w-3 text-amber-600" />
+              <span>{isFlagged ? 'Marquée' : 'Marquer'}</span>
+            </button>
+
             <button
               type="button"
               onClick={() =>
@@ -668,6 +745,7 @@ export function ExamenBlancCiaView({
             const optionText = q.choices[key];
             const isSelected = chosen === key;
             const isRightAnswer = q.correctKey === key;
+            const isStriked = strikedKeys.includes(key);
 
             let optionClasses =
               'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50';
@@ -690,26 +768,44 @@ export function ExamenBlancCiaView({
             }
 
             return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => handleSelectOption(q.id, key)}
-                aria-pressed={isSelected}
-                className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-xs leading-relaxed transition-colors sm:text-[13px] cursor-pointer ${optionClasses}`}
-              >
-                <span
-                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border font-mono text-[11px] font-bold ${letterClasses}`}
+              <div key={key} className="flex items-stretch gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleSelectOption(q.id, key)}
+                  aria-pressed={isSelected}
+                  className={`flex flex-1 items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-xs leading-relaxed transition-colors sm:text-[13px] cursor-pointer ${optionClasses} ${
+                    isStriked && !isRevealed ? 'opacity-45 line-through' : ''
+                  }`}
                 >
-                  {key}
-                </span>
-                <span className="flex-1">{optionText}</span>
-                {isRevealed && isRightAnswer && (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                  <span
+                    className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border font-mono text-[11px] font-bold ${letterClasses}`}
+                  >
+                    {key}
+                  </span>
+                  <span className="flex-1">{optionText}</span>
+                  {isRevealed && isRightAnswer && (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                  )}
+                  {isRevealed && isSelected && !isRightAnswer && (
+                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8B0000]" />
+                  )}
+                </button>
+                {!isRevealed && (
+                  <button
+                    type="button"
+                    onClick={() => handleToggleStrikeout(q.id, key)}
+                    title={isStriked ? 'Rétablir cette option' : 'Barrer ce distracteur'}
+                    aria-label={isStriked ? 'Rétablir cette option' : 'Barrer ce distracteur'}
+                    className={`inline-flex items-center justify-center rounded-lg border px-2 transition-colors cursor-pointer ${
+                      isStriked
+                        ? 'border-slate-400 bg-slate-200 text-slate-900'
+                        : 'border-slate-200 bg-white text-slate-400 hover:text-slate-700'
+                    }`}
+                  >
+                    <Strikethrough className="h-3.5 w-3.5" />
+                  </button>
                 )}
-                {isRevealed && isSelected && !isRightAnswer && (
-                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8B0000]" />
-                )}
-              </button>
+              </div>
             );
           })}
         </div>
@@ -735,11 +831,24 @@ export function ExamenBlancCiaView({
             )}
           </div>
         ) : (
-          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700">
-            <p className="font-semibold text-slate-900">
-              Bonne réponse ({q.correctKey}) : {q.correctAnswerText}
-            </p>
-            <p className="mt-1.5 whitespace-pre-line">{q.explanation}</p>
+          <div className="mt-4 space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700">
+            <div>
+              <p className="font-semibold text-slate-900">
+                Bonne réponse ({q.correctKey}) : {q.correctAnswerText}
+              </p>
+              <p className="mt-1.5 whitespace-pre-line">{q.explanation}</p>
+            </div>
+            <CiaAiTutorPanel
+              questionCode={q.code}
+              questionTitle={q.title}
+              section={q.section}
+              chapitre={q.chapitre}
+              choices={q.choices}
+              chosenKey={chosen}
+              correctKey={q.correctKey}
+              officialExplanation={q.explanation}
+              surface="card"
+            />
           </div>
         )}
       </article>
@@ -1040,11 +1149,13 @@ export function ExamenBlancCiaView({
 
               <button
                 type="button"
-                onClick={handleSubmitAndSave}
+                onClick={() =>
+                  examSubmitted ? handleSubmitAndSave() : setReviewModalOpen(true)
+                }
                 className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-[#8B0000] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#700000] cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
-                <span>Valider</span>
+                <span>{examSubmitted ? 'Actualiser' : 'Réviser & déposer'}</span>
               </button>
             </div>
           </div>
@@ -1147,11 +1258,15 @@ export function ExamenBlancCiaView({
 
             <button
               type="button"
-              onClick={handleSubmitAndSave}
+              onClick={() =>
+                examSubmitted ? handleSubmitAndSave() : setReviewModalOpen(true)
+              }
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#700000] cursor-pointer"
             >
               <Award className="h-3.5 w-3.5" />
-              <span>Terminer &amp; enregistrer</span>
+              <span>
+                {examSubmitted ? 'Mettre à jour la session' : 'Réviser & déposer l’examen'}
+              </span>
             </button>
 
             {(stats.answered > 0 || elapsedSec > 0 || examSubmitted) && (
@@ -1251,7 +1366,13 @@ export function ExamenBlancCiaView({
                 value={statusFilter}
                 onChange={(e) => {
                   setStatusFilter(
-                    e.target.value as 'all' | 'unanswered' | 'answered' | 'correct' | 'wrong'
+                    e.target.value as
+                      | 'all'
+                      | 'unanswered'
+                      | 'answered'
+                      | 'flagged'
+                      | 'correct'
+                      | 'wrong'
                   );
                   setCurrentPage(1);
                 }}
@@ -1260,6 +1381,7 @@ export function ExamenBlancCiaView({
                 <option value="all">Statut : Toutes</option>
                 <option value="unanswered">Non répondues</option>
                 <option value="answered">Répondues</option>
+                <option value="flagged">Marquées à revoir</option>
                 <option value="correct">Bonnes réponses</option>
                 <option value="wrong">À revoir</option>
               </select>
@@ -1385,6 +1507,8 @@ export function ExamenBlancCiaView({
           sectionFilter={sectionFilter}
           selectedAnswers={selectedAnswers}
           correctedQuestions={correctedQuestions}
+          flaggedQuestions={flaggedQuestions}
+          strikedChoices={strikedChoices}
           elapsedSec={elapsedSec}
           durationSec={durationSec}
           timerRunning={timerRunning}
@@ -1398,14 +1522,48 @@ export function ExamenBlancCiaView({
           onChangeSectionFilter={handleChangeSectionFilter}
           onSelectOption={handleSelectOption}
           onCorrectQuestion={handleCorrectQuestion}
+          onToggleFlag={handleToggleFlag}
+          onToggleStrikeout={handleToggleStrikeout}
           onToggleTimer={handleToggleTimer}
           onToggleSessionRecorded={handleToggleSessionRecorded}
           onResetExam={handleResetExam}
+          onOpenPreSubmitReview={() => setReviewModalOpen(true)}
           onSubmitAndSave={handleSubmitAndSave}
           theme={theme}
           onClose={onCloseSlide}
         />
       )}
+
+      <CiaPreSubmissionReviewModal
+        isOpen={reviewModalOpen}
+        questions={questions}
+        selectedAnswers={selectedAnswers}
+        flaggedQuestions={flaggedQuestions}
+        surface={slideOpen ? 'overlay' : 'card'}
+        onJumpToQuestion={(idx) => {
+          if (slideOpen) {
+            setSectionFilter('all');
+            setOverlayStartIdx(idx);
+          } else {
+            const targetQ = questions[idx];
+            setSectionFilter('all');
+            setStatusFilter('all');
+            setSearchQuery('');
+            const targetPage = Math.floor(idx / pageSize) + 1;
+            setCurrentPage(targetPage);
+            if (targetQ) {
+              window.setTimeout(() => {
+                questionCardRefs.current[targetQ.id]?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'center',
+                });
+              }, 80);
+            }
+          }
+        }}
+        onConfirmSubmit={handleSubmitAndSave}
+        onClose={() => setReviewModalOpen(false)}
+      />
     </div>
   );
 }

@@ -5,8 +5,23 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
+import {
+  CiaDiagnosticResult,
+  CiaErrorVaultEntry,
+  CiaSmartQuizSessionLog,
+  CiaSm2CardState,
+  CiaStudyPlannerConfig,
+  computeNextSm2State,
+  computeReadyScoreSummary,
+  getAllCiaPrepQuestions,
+  getDefaultStudyPlannerConfig,
+  normalizeCiaSectionCode,
+  ReadyScoreSummary,
+  Sm2Quality,
+} from '../utils/ciaPrepEngine';
 
 export type ToolboxCiaSwitchKey =
   | 'recordCours'
@@ -169,6 +184,61 @@ const EMPTY_TELEMETRY: CiaToolboxTelemetryState = {
 const SETTINGS_STORAGE_KEY = 'eaudit_toolbox_cia_settings_v1';
 const TELEMETRY_STORAGE_KEY = 'eaudit_toolbox_cia_telemetry_v1';
 const NOTES_STORAGE_KEY = 'eaudit_toolbox_cia_notes_v1';
+const PREP_STORAGE_KEY = 'eaudit_toolbox_cia_prep_v1';
+
+export interface CiaPrepQuestionAttempt {
+  qcmId: string;
+  section: string;
+  isCorrect: boolean;
+  recordedAt: string;
+}
+
+export interface CiaPrepState {
+  sm2States: Record<string, CiaSm2CardState>;
+  studyPlanner: CiaStudyPlannerConfig;
+  errorVault: Record<string, CiaErrorVaultEntry>;
+  diagnosticLogs: CiaDiagnosticResult[];
+  smartQuizLogs: CiaSmartQuizSessionLog[];
+  prepQuestionAttempts: CiaPrepQuestionAttempt[];
+}
+
+function getDefaultPrepState(): CiaPrepState {
+  return {
+    sm2States: {},
+    studyPlanner: getDefaultStudyPlannerConfig(),
+    errorVault: {},
+    diagnosticLogs: [],
+    smartQuizLogs: [],
+    prepQuestionAttempts: [],
+  };
+}
+
+function loadPrepState(): CiaPrepState {
+  const fallback = getDefaultPrepState();
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(PREP_STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<CiaPrepState>;
+    return {
+      sm2States:
+        parsed.sm2States && typeof parsed.sm2States === 'object' ? parsed.sm2States : {},
+      studyPlanner:
+        parsed.studyPlanner && typeof parsed.studyPlanner === 'object'
+          ? { ...fallback.studyPlanner, ...parsed.studyPlanner }
+          : fallback.studyPlanner,
+      errorVault:
+        parsed.errorVault && typeof parsed.errorVault === 'object' ? parsed.errorVault : {},
+      diagnosticLogs: Array.isArray(parsed.diagnosticLogs) ? parsed.diagnosticLogs : [],
+      smartQuizLogs: Array.isArray(parsed.smartQuizLogs) ? parsed.smartQuizLogs : [],
+      prepQuestionAttempts: Array.isArray(parsed.prepQuestionAttempts)
+        ? parsed.prepQuestionAttempts
+        : [],
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 function loadSettings(): ToolboxCiaSettings {
   try {
@@ -427,6 +497,25 @@ interface CiaToolboxContextValue {
   noteComposerContext: CiaNoteComposerContext | null;
   openNoteComposer: (ctx?: Partial<CiaNoteComposerContext>) => void;
   closeNoteComposer: () => void;
+  // CIA Prep Suite (ReadySCORE, SM-2, Diagnostic, Smart Quiz, Study Planner, Error Vault)
+  prepState: CiaPrepState;
+  readyScore: ReadyScoreSummary;
+  activeErrorVaultEntries: CiaErrorVaultEntry[];
+  purgedErrorVaultEntries: CiaErrorVaultEntry[];
+  reviewFlashcard: (cardId: string, quality: Sm2Quality) => CiaSm2CardState;
+  resetFlashcards: () => void;
+  updateStudyPlanner: (patch: Partial<CiaStudyPlannerConfig>) => void;
+  recordVaultAttempt: (questionId: string, isCorrect: boolean, chosenKey?: string) => void;
+  purgeErrorVaultEntry: (questionId: string) => void;
+  clearErrorVault: () => void;
+  recordDiagnosticResult: (
+    result: CiaDiagnosticResult,
+    attempts: Array<{ questionId: string; isCorrect: boolean; chosenKey?: string }>
+  ) => void;
+  recordSmartQuizSession: (
+    log: CiaSmartQuizSessionLog,
+    attempts: Array<{ questionId: string; isCorrect: boolean; chosenKey?: string }>
+  ) => void;
 }
 
 const DEFAULT_CHRONO_CONTEXT: ChronoContextMeta = {
@@ -467,6 +556,7 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<ToolboxCiaSettings>(() => loadSettings());
   const [telemetry, setTelemetry] = useState<CiaToolboxTelemetryState>(() => loadTelemetry());
   const [notes, setNotes] = useState<CiaUserNote[]>(() => loadNotes());
+  const [prepState, setPrepState] = useState<CiaPrepState>(() => loadPrepState());
   const [noteComposerOpen, setNoteComposerOpen] = useState(false);
   const [noteComposerContext, setNoteComposerContext] = useState<CiaNoteComposerContext | null>(
     null
@@ -500,6 +590,14 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors
     }
   }, [notes]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(PREP_STORAGE_KEY, JSON.stringify(prepState));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [prepState]);
 
   // If recordChronometre switch is disabled, stop live ticking immediately
   useEffect(() => {
@@ -742,6 +840,40 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         const remaining = prev.qcmLogs.filter((q) => q.qcmId !== input.qcmId);
         return { ...prev, qcmLogs: [entry, ...remaining] };
       });
+
+      // Synchronise le Carnet d'erreurs (auto-alimentation & déblocage après 2 bonnes réponses)
+      setPrepState((prev) => {
+        const current = prev.errorVault[input.qcmId];
+        if (input.isCorrect) {
+          if (!current || current.purgedAt) return prev;
+          const nextStreak = current.consecutiveCorrect + 1;
+          const updated: CiaErrorVaultEntry = {
+            ...current,
+            consecutiveCorrect: nextStreak,
+            lastAttemptAt: now,
+            purgedAt: nextStreak >= 2 ? now : undefined,
+          };
+          return {
+            ...prev,
+            errorVault: { ...prev.errorVault, [input.qcmId]: updated },
+          };
+        }
+        const updated: CiaErrorVaultEntry = {
+          questionId: input.qcmId,
+          questionCode: input.qcmCode,
+          section: normalizeCiaSectionCode(input.section),
+          chapitre: input.chapitre,
+          title: input.titre,
+          wrongCount: (current?.wrongCount ?? 0) + 1,
+          consecutiveCorrect: 0,
+          lastAttemptAt: now,
+          purgedAt: undefined,
+        };
+        return {
+          ...prev,
+          errorVault: { ...prev.errorVault, [input.qcmId]: updated },
+        };
+      });
     },
     [settings.recordQcm, settings.recordChronometre]
   );
@@ -848,6 +980,181 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
     [settings.recordExamenBlanc, upsertExamenBlancSession]
   );
 
+  // Sync Exam Blanc results into Wrong Answer Vault when a session completes
+  const applyVaultBatch = useCallback(
+    (
+      prevVault: Record<string, CiaErrorVaultEntry>,
+      attempts: Array<{ questionId: string; isCorrect: boolean; chosenKey?: string }>,
+      nowIso: string
+    ): Record<string, CiaErrorVaultEntry> => {
+      const poolMap = new Map(getAllCiaPrepQuestions().map((q) => [q.id, q]));
+      const next = { ...prevVault };
+      attempts.forEach((att) => {
+        const meta = poolMap.get(att.questionId);
+        if (!meta) return;
+        const current = next[att.questionId];
+        if (att.isCorrect) {
+          if (current && !current.purgedAt) {
+            const streak = current.consecutiveCorrect + 1;
+            next[att.questionId] = {
+              ...current,
+              consecutiveCorrect: streak,
+              lastAttemptAt: nowIso,
+              purgedAt: streak >= 2 ? nowIso : undefined,
+            };
+          }
+        } else {
+          next[att.questionId] = {
+            questionId: meta.id,
+            questionCode: meta.code,
+            section: meta.section,
+            chapitre: meta.chapitre,
+            title: meta.title,
+            wrongCount: (current?.wrongCount ?? 0) + 1,
+            consecutiveCorrect: 0,
+            lastChosenKey: att.chosenKey ?? current?.lastChosenKey,
+            lastAttemptAt: nowIso,
+            purgedAt: undefined,
+          };
+        }
+      });
+      return next;
+    },
+    []
+  );
+
+  const reviewFlashcard = useCallback((cardId: string, quality: Sm2Quality): CiaSm2CardState => {
+    let nextState!: CiaSm2CardState;
+    setPrepState((prev) => {
+      nextState = computeNextSm2State(prev.sm2States[cardId], cardId, quality);
+      return {
+        ...prev,
+        sm2States: { ...prev.sm2States, [cardId]: nextState },
+      };
+    });
+    return nextState;
+  }, []);
+
+  const resetFlashcards = useCallback(() => {
+    setPrepState((prev) => ({ ...prev, sm2States: {} }));
+  }, []);
+
+  const updateStudyPlanner = useCallback((patch: Partial<CiaStudyPlannerConfig>) => {
+    setPrepState((prev) => ({
+      ...prev,
+      studyPlanner: { ...prev.studyPlanner, ...patch },
+    }));
+  }, []);
+
+  const recordVaultAttempt = useCallback(
+    (questionId: string, isCorrect: boolean, chosenKey?: string) => {
+      const nowIso = new Date().toISOString();
+      const poolMap = new Map(getAllCiaPrepQuestions().map((q) => [q.id, q]));
+      const meta = poolMap.get(questionId);
+      setPrepState((prev) => ({
+        ...prev,
+        errorVault: applyVaultBatch(prev.errorVault, [{ questionId, isCorrect, chosenKey }], nowIso),
+        prepQuestionAttempts: meta
+          ? [
+              {
+                qcmId: questionId,
+                section: meta.section,
+                isCorrect,
+                recordedAt: nowIso,
+              },
+              ...prev.prepQuestionAttempts.filter((a) => a.qcmId !== questionId),
+            ]
+          : prev.prepQuestionAttempts,
+      }));
+    },
+    [applyVaultBatch]
+  );
+
+  const purgeErrorVaultEntry = useCallback((questionId: string) => {
+    const nowIso = new Date().toISOString();
+    setPrepState((prev) => {
+      const target = prev.errorVault[questionId];
+      if (!target) return prev;
+      return {
+        ...prev,
+        errorVault: {
+          ...prev.errorVault,
+          [questionId]: {
+            ...target,
+            consecutiveCorrect: Math.max(2, target.consecutiveCorrect),
+            purgedAt: nowIso,
+          },
+        },
+      };
+    });
+  }, []);
+
+  const clearErrorVault = useCallback(() => {
+    setPrepState((prev) => ({ ...prev, errorVault: {} }));
+  }, []);
+
+  const recordDiagnosticResult = useCallback(
+    (
+      result: CiaDiagnosticResult,
+      attempts: Array<{ questionId: string; isCorrect: boolean; chosenKey?: string }>
+    ) => {
+      const nowIso = new Date().toISOString();
+      const poolMap = new Map(getAllCiaPrepQuestions().map((q) => [q.id, q]));
+      setPrepState((prev) => {
+        const nextAttemptsMap = new Map(prev.prepQuestionAttempts.map((a) => [a.qcmId, a]));
+        attempts.forEach((att) => {
+          const meta = poolMap.get(att.questionId);
+          if (meta) {
+            nextAttemptsMap.set(att.questionId, {
+              qcmId: att.questionId,
+              section: meta.section,
+              isCorrect: att.isCorrect,
+              recordedAt: nowIso,
+            });
+          }
+        });
+        return {
+          ...prev,
+          diagnosticLogs: [result, ...prev.diagnosticLogs].slice(0, 20),
+          errorVault: applyVaultBatch(prev.errorVault, attempts, nowIso),
+          prepQuestionAttempts: Array.from(nextAttemptsMap.values()),
+        };
+      });
+    },
+    [applyVaultBatch]
+  );
+
+  const recordSmartQuizSession = useCallback(
+    (
+      log: CiaSmartQuizSessionLog,
+      attempts: Array<{ questionId: string; isCorrect: boolean; chosenKey?: string }>
+    ) => {
+      const nowIso = new Date().toISOString();
+      const poolMap = new Map(getAllCiaPrepQuestions().map((q) => [q.id, q]));
+      setPrepState((prev) => {
+        const nextAttemptsMap = new Map(prev.prepQuestionAttempts.map((a) => [a.qcmId, a]));
+        attempts.forEach((att) => {
+          const meta = poolMap.get(att.questionId);
+          if (meta) {
+            nextAttemptsMap.set(att.questionId, {
+              qcmId: att.questionId,
+              section: meta.section,
+              isCorrect: att.isCorrect,
+              recordedAt: nowIso,
+            });
+          }
+        });
+        return {
+          ...prev,
+          smartQuizLogs: [log, ...prev.smartQuizLogs].slice(0, 30),
+          errorVault: applyVaultBatch(prev.errorVault, attempts, nowIso),
+          prepQuestionAttempts: Array.from(nextAttemptsMap.values()),
+        };
+      });
+    },
+    [applyVaultBatch]
+  );
+
   const clearTelemetry = useCallback(() => {
     setTelemetry(EMPTY_TELEMETRY);
   }, []);
@@ -855,6 +1162,91 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
   const includedExamLogs = useMemo(
     () => telemetry.examenBlancLogs.filter((e) => e.includedInStats !== false),
     [telemetry.examenBlancLogs]
+  );
+
+  const syncedExamFinalsRef = useRef<Record<string, string>>({});
+
+  // Sync newly finished Examen Blanc results into Wrong Answer Vault (errors + 2/2 streaks)
+  useEffect(() => {
+    const finished = includedExamLogs.filter(
+      (ex) => ex.status === 'terminee' && ex.questionResults.length > 0
+    );
+    if (finished.length === 0) return;
+
+    const toSync = finished.filter((ex) => {
+      const sig = `${ex.answeredCount}:${ex.correctCount}:${ex.wrongCount}:${ex.recordedAt}`;
+      return syncedExamFinalsRef.current[ex.id] !== sig;
+    });
+    if (toSync.length === 0) return;
+
+    toSync.forEach((ex) => {
+      syncedExamFinalsRef.current[ex.id] = `${ex.answeredCount}:${ex.correctCount}:${ex.wrongCount}:${ex.recordedAt}`;
+    });
+
+    setPrepState((prev) => {
+      let nextVault = prev.errorVault;
+      toSync.forEach((ex) => {
+        nextVault = applyVaultBatch(
+          nextVault,
+          ex.questionResults.map((qr) => ({
+            questionId: qr.qcmId,
+            isCorrect: qr.isCorrect,
+          })),
+          ex.recordedAt
+        );
+      });
+      return nextVault === prev.errorVault ? prev : { ...prev, errorVault: nextVault };
+    });
+  }, [includedExamLogs, applyVaultBatch]);
+
+  const readyScore = useMemo<ReadyScoreSummary>(() => {
+    const combinedStats: Array<{ qcmId: string; section: string; isCorrect: boolean }> = [];
+    const latestByQuestion = new Map<string, { qcmId: string; section: string; isCorrect: boolean }>();
+
+    telemetry.qcmLogs.forEach((q) => {
+      latestByQuestion.set(q.qcmId, {
+        qcmId: q.qcmId,
+        section: q.section,
+        isCorrect: q.isCorrect,
+      });
+    });
+
+    [...includedExamLogs].reverse().forEach((ex) => {
+      ex.questionResults.forEach((qr) => {
+        latestByQuestion.set(qr.qcmId, {
+          qcmId: qr.qcmId,
+          section: qr.section,
+          isCorrect: qr.isCorrect,
+        });
+      });
+    });
+
+    prepState.prepQuestionAttempts.forEach((pa) => {
+      latestByQuestion.set(pa.qcmId, {
+        qcmId: pa.qcmId,
+        section: pa.section,
+        isCorrect: pa.isCorrect,
+      });
+    });
+
+    latestByQuestion.forEach((val) => combinedStats.push(val));
+    return computeReadyScoreSummary({ questionStats: combinedStats });
+  }, [telemetry.qcmLogs, includedExamLogs, prepState.prepQuestionAttempts]);
+
+  const activeErrorVaultEntries = useMemo(
+    () =>
+      Object.values(prepState.errorVault)
+        .filter((e) => !e.purgedAt)
+        .sort((a, b) => b.wrongCount - a.wrongCount || b.lastAttemptAt.localeCompare(a.lastAttemptAt)),
+    [prepState.errorVault]
+  );
+
+  const purgedErrorVaultEntries = useMemo(
+    () =>
+      Object.values(prepState.errorVault)
+        .filter((e) => Boolean(e.purgedAt))
+        .sort((a, b) => (b.purgedAt ?? '').localeCompare(a.purgedAt ?? '')),
+    [prepState.errorVault]
   );
 
   const aggregated = useMemo<CiaAggregatedMetrics>(() => {
@@ -1356,6 +1748,18 @@ export function CiaToolboxProvider({ children }: { children: ReactNode }) {
         noteComposerContext,
         openNoteComposer,
         closeNoteComposer,
+        prepState,
+        readyScore,
+        activeErrorVaultEntries,
+        purgedErrorVaultEntries,
+        reviewFlashcard,
+        resetFlashcards,
+        updateStudyPlanner,
+        recordVaultAttempt,
+        purgeErrorVaultEntry,
+        clearErrorVault,
+        recordDiagnosticResult,
+        recordSmartQuizSession,
       }}
     >
       {children}

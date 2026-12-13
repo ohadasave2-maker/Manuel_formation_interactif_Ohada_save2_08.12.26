@@ -471,6 +471,106 @@ async function startServer() {
     }
   });
 
+  // === TUTEUR IA CONTEXTUEL CIA ("Explique-moi cette question" façon Becker Newt™) ===
+  app.post('/api/cia/ai-tutor', async (req, res) => {
+    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+    if (!apiKey) {
+      res.status(503).json({
+        ok: false,
+        error:
+          'Clé API Gemini manquante sur le serveur. Configurez GEMINI_API_KEY pour activer le Tuteur IA CIA.',
+      });
+      return;
+    }
+
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+    const questionTitle = String(body.questionTitle || '').trim();
+    if (!questionTitle) {
+      res.status(400).json({ ok: false, error: 'Énoncé de question requis.' });
+      return;
+    }
+
+    const questionCode = String(body.questionCode || 'QCM').trim();
+    const section = String(body.section || 'Partie 1').trim();
+    const chapitre = String(body.chapitre || '').trim();
+    const chosenKey = body.chosenKey ? String(body.chosenKey).trim() : '';
+    const correctKey = body.correctKey ? String(body.correctKey).trim() : '';
+    const officialExplanation = String(body.officialExplanation || '').trim();
+    const userFollowUp = String(body.userFollowUp || '').trim();
+    const choices = (body.choices && typeof body.choices === 'object'
+      ? body.choices
+      : {}) as Record<string, string>;
+
+    const choicesBlock = ['A', 'B', 'C', 'D']
+      .filter((k) => choices[k])
+      .map((k) => `${k}) ${choices[k]}`)
+      .join('\n');
+
+    const promptLines = [
+      'Tu es un tuteur pédagogique expert de la certification CIA (Certified Internal Auditor — IIA, Normes mondiales d’audit interne GIAS 2025).',
+      'Réponds en français clair, structuré, concret et orienté réussite à l’examen (style concis et analytique, sans blabla).',
+      '',
+      `Question [${questionCode}] — ${section}${chapitre ? ` · ${chapitre}` : ''}`,
+      `Énoncé : ${questionTitle}`,
+      ...(choicesBlock ? ['Options :', choicesBlock] : []),
+      ...(chosenKey
+        ? [`Réponse sélectionnée par le candidat : ${chosenKey}${choices[chosenKey] ? ` (${choices[chosenKey]})` : ''}`]
+        : ['Le candidat n’a pas encore sélectionné de réponse ou demande une explication conceptuelle.']),
+      ...(correctKey
+        ? [`Bonne réponse officielle : ${correctKey}${choices[correctKey] ? ` (${choices[correctKey]})` : ''}`]
+        : []),
+      ...(officialExplanation ? [`Corrigé de référence : ${officialExplanation}`] : []),
+      '',
+      userFollowUp
+        ? `Question spécifique du candidat : "${userFollowUp}"\nRéponds précisément à cette demande en restant ancré sur la question CIA et les Normes IIA 2025.`
+        : [
+            'Structure ta réponse en 4 brefs blocs markdown lisibles :',
+            '1. **Pourquoi la bonne réponse s’impose** (principe clé IIA / Norme GIAS 2025 applicable).',
+            ...(chosenKey && correctKey && chosenKey !== correctKey
+              ? [`2. **Analyse de votre choix (${chosenKey}) & des distracteurs** (quel piège d’énoncé rend ${chosenKey} et les autres options incorrects).`]
+              : ['2. **Pièges des distracteurs** (pourquoi les autres options sont des leurres fréquents au CIA).']),
+            '3. **Mot-clé / Réflexe jour J** (comment repérer la réponse en moins de 72 secondes).',
+            '4. **Exemple pratique d’audit** (1 phrase concrète en entreprise).',
+          ].join('\n'),
+    ];
+
+    try {
+      const tutorAi = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+      const response = await tutorAi.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: promptLines.join('\n'),
+      });
+      const text = (response.text || '').trim();
+      if (!text) {
+        res.status(502).json({
+          ok: false,
+          error: 'Réponse vide reçue du modèle Gemini. Veuillez réessayer.',
+        });
+        return;
+      }
+      res.json({
+        ok: true,
+        explanation: text,
+        model: 'gemini-4-hydrogen',
+      });
+    } catch (err) {
+      res.status(502).json({
+        ok: false,
+        error: formatGeminiError(err),
+      });
+    }
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));

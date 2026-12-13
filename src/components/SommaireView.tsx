@@ -7,6 +7,7 @@ import {
   ChevronUp,
   Circle,
   ExternalLink,
+  Layers,
   ListTree,
   Mail,
   MessageCircle,
@@ -18,6 +19,7 @@ import {
 import { CHAPTERS, ChapterId, SoftwareId, SUITE_SOFTWARES, TARGET_ROLES } from '../data/suiteData';
 import { CourseSlideItem, CourseSlideWindow } from './CourseSlideWindow';
 import type { LightboxAsset } from './ScreenshotViewerModal';
+import { SoftwareFeaturesModal } from './SoftwareFeaturesModal';
 
 interface SommaireViewProps {
   completedChapters: ChapterId[];
@@ -45,6 +47,7 @@ export function SommaireView({
   onChangeSlide,
 }: SommaireViewProps) {
   const [selectedRoleId, setSelectedRoleId] = useState<string>(TARGET_ROLES[0].id);
+  const [featuresSoftwareId, setFeaturesSoftwareId] = useState<SoftwareId | null>(null);
   const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({
     suite: true,
     demarrer: true,
@@ -501,23 +504,55 @@ export function SommaireView({
                   )}
                 </div>
                 <p className="mt-0.5 text-xs text-slate-600">{sw.tagline}</p>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  <span className="font-semibold text-slate-700">{sw.keyMetric}</span>
+                  <span aria-hidden="true"> · </span>
+                  <span className="text-emerald-700 font-medium">Avantage : {sw.timeGain}</span>
+                </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onSelectSoftware(sw.id)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0"
-              >
-                {sw.videos.length > 0 && <Video className="h-3.5 w-3.5 text-[#8B0000]" />}
-                <span>
-                  {sw.videos.length > 0 ? 'Présentation & vidéos' : 'Présentation'}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setFeaturesSoftwareId(sw.id)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B0000] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#700000] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  <span>Fonctionnalités</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectSoftware(sw.id)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#8B0000] hover:text-[#8B0000] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {sw.videos.length > 0 && <Video className="h-3.5 w-3.5 text-[#8B0000]" />}
+                  <span>
+                    {sw.videos.length > 0 ? 'Présentation & vidéos' : 'Présentation'}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           ))}
         </div>
       </section>
+
+      {featuresSoftwareId && (
+        <SoftwareFeaturesModal
+          isOpen={true}
+          onClose={() => setFeaturesSoftwareId(null)}
+          software={
+            SUITE_SOFTWARES.find((s) => s.id === featuresSoftwareId) ?? SUITE_SOFTWARES[0]
+          }
+          onSelectSoftware={(id) => setFeaturesSoftwareId(id)}
+          onOpenLightbox={onOpenLightbox}
+          onOpenAtelier={() => {
+            setFeaturesSoftwareId(null);
+            onSelectChapter('atelier');
+          }}
+        />
+      )}
 
       <CourseSlideWindow
         isOpen={slideOpen}

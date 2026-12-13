@@ -1,6 +1,6 @@
 # Architecture Globale — Kit d’Intégration Onboarding & Formation E-audit
 
-Ce document décrit l’**architecture globale** de l’application **E-audit learning** afin qu’un agent de code ou un développeur puisse intégrer proprement tout ou partie des **13 sous-dossiers** dans le **projet principal E-audit**.
+Ce document décrit l’**architecture globale** de l’application **E-audit learning** afin qu’un agent de code ou un développeur puisse intégrer proprement tout ou partie des **14 sous-dossiers** dans le **projet principal E-audit**.
 
 Il explique en particulier **comment fonctionne le passage fluide d’une section à une autre grâce au composant de navigation (`PageNavigationTabs` + `AppNavigationContext`)** affiché dans toutes les sections et fenêtres d’onboarding.
 
@@ -40,7 +40,7 @@ Hors Dashboard CIA (qui prend 100 % du viewport quand `dashboardCiaMode === true
    - **Droite (`KeyInfoSidebar`)** : mémo permanent des règles d’or E-audit + lien PDF Menu Démarrer (`hidden xl:block`).
 3. **Couche Overlays & Modales racine** (montées en haut niveau par-dessus le shell) :
    - `PageHeroOverlay` (`z-50`) : porte d’entrée onboarding (`Présentation`, `Atelier Live`, `Atelier pratique`) ;
-   - Overlays spécialisés : `CourseSlideWindow`, `ExamenCiaHeroOverlay`, `ExamenBlancCiaHeroOverlay`, `EtudeCasHeroOverlay`, `FaqHeroOverlay`, `QcmHeroOverlay` ;
+   - Overlays spécialisés : `CourseSlideWindow`, `SoftwareFeaturesModal` (`z-[70]`), `ExamenCiaHeroOverlay`, `ExamenBlancCiaHeroOverlay`, `EtudeCasHeroOverlay`, `FaqHeroOverlay`, `QcmHeroOverlay` ;
    - Modales/Docks transversaux : `ScreenshotViewerModal`, `ProductDemoOverlay`, `SwitchSettingsModal`, `YouTubeLibraryModal`, `CiaNoteModal`, `GeminiLiveDock`.
 
 ---
@@ -161,7 +161,7 @@ En complément de `PageNavigationTabs`, 3 autres mécanismes déclenchent des ch
 2. L’utilisateur dispose immédiatement du shell autonome complet avec barre latérale, Page Hero d’onboarding et navigation croisée.
 
 ### Remarques importantes lors de la copie des fichiers
-- Les fichiers copiés dans les 13 sous-dossiers proviennent directement de `src/` : lorsque vous les déplacez dans l’arborescence du projet principal, conservez la structure relative (`components/`, `components/atelier/`, `components/cia-motion/`, `components/execution/`, `contexts/`, `data/`, `hooks/`, `types/`, `utils/`) ou mettez à jour les imports relatifs (`../contexts/...`, `../data/...`, `../../Ressources logiciel/...`).
+- Les fichiers copiés dans les 14 sous-dossiers proviennent directement de `src/` : lorsque vous les déplacez dans l’arborescence du projet principal, conservez la structure relative (`components/`, `components/atelier/`, `components/cia-motion/`, `components/execution/`, `contexts/`, `data/`, `hooks/`, `types/`, `utils/`) ou mettez à jour les imports relatifs (`../contexts/...`, `../data/...`, `../../Ressources logiciel/...`).
 - Vérifier que `tsconfig.json` n’inclut pas de dossiers de documentation pure dans la compilation TypeScript.
 
 ---
@@ -227,6 +227,6 @@ En complément de `PageNavigationTabs`, 3 autres mécanismes déclenchent des ch
 - [ ] Tous les Providers de `main.tsx` sont montés dans le bon ordre autour des vues E-audit.
 - [ ] `AppNavigationContext.Provider` expose l’ensemble des méthodes et met à jour `currentPageId`.
 - [ ] Le clic sur chaque entrée du menu déroulant `Navigation` (`PageNavigationTabs`) bascule correctement d’une section/overlay à une autre et ferme les overlays précédents (`heroOpen`, modales).
-- [ ] Les variables CSS `--theme-*`, `.theme-dark` et `.eaudit-comet-orbit` sont bien présentes dans la feuille CSS globale.
+- [ ] Les variables CSS `--theme-*`, `.theme-dark`, `.theme-light-overlay` et les animations orbitales (`eaudit-comet-orbit`, `eaudit-comet-orbit-reverse`, `eaudit-float-soft`) sont bien présentes dans la feuille CSS globale.
 - [ ] Les assets `/public/assets/`, `/public/audio/`, `/public/scripts/menu.js` et le JSON CIA Section A sont accessibles.
 - [ ] `tsc --noEmit` et `vite build` passent sans erreur.

@@ -4,6 +4,9 @@ import {
   ArrowRight,
   Check,
   Copy,
+  Layers,
+  PanelLeftClose,
+  PanelLeftOpen,
   Presentation,
   Table2,
   Terminal,
@@ -22,6 +25,7 @@ import { HERO_SLIDES, HeroExplorerStep } from '../data/heroSlidesData';
 import {
   MISSION_STEP_DATA_MAP,
 } from '../data/missionStepData';
+import { SoftwareId, SUITE_SOFTWARES } from '../data/suiteData';
 import type { GeneratedCommand } from '../types/execution';
 import { SlideAudioTrack, useSlideAudioPlayer } from '../hooks/useSlideAudioPlayer';
 import { HeroAtelierWorkspace } from './atelier/HeroAtelierWorkspace';
@@ -29,6 +33,8 @@ import { ElearningAudioBar } from './ElearningAudioBar';
 import { CommandExecutionView } from './execution/CommandExecutionView';
 import { MissionStepDataView } from './MissionStepDataView';
 import { PageNavigationTabs } from './PageNavigationTabs';
+import type { LightboxAsset } from './ScreenshotViewerModal';
+import { SoftwareFeaturesModal } from './SoftwareFeaturesModal';
 import { ToolsMenuButton } from './ToolsMenuButton';
 
 export type HeroTab = 'presentation' | 'atelier-live' | 'atelier-pratique';
@@ -54,6 +60,7 @@ interface PageHeroOverlayProps {
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
   onClose: () => void;
+  onOpenLightbox?: (asset: LightboxAsset) => void;
   navigationRequest?: HeroNavigationRequest | null;
   onTabChange?: (tab: HeroTab) => void;
 }
@@ -62,6 +69,7 @@ export function PageHeroOverlay({
   isOpen,
   theme = 'dark',
   onClose,
+  onOpenLightbox,
   navigationRequest = null,
   onTabChange,
 }: PageHeroOverlayProps) {
@@ -79,6 +87,8 @@ export function PageHeroOverlay({
   const [slideIndex, setSlideIndex] = useState(0);
   const [heroTab, setHeroTab] = useState<HeroTab>('presentation');
   const [explorerOpen, setExplorerOpen] = useState(false);
+  const [featuresSoftwareId, setFeaturesSoftwareId] = useState<SoftwareId | null>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const isPresentation = heroTab === 'presentation';
   const isAtelierLive = heroTab === 'atelier-live';
@@ -200,8 +210,11 @@ export function PageHeroOverlay({
   useEffect(() => {
     if (isOpen) {
       applyAutoFullscreenForView();
-      registerFullscreenHost(overlayRef.current);
+      if (!featuresSoftwareId) {
+        registerFullscreenHost(overlayRef.current);
+      }
     } else {
+      setFeaturesSoftwareId(null);
       registerFullscreenHost(null);
       if (typeof document !== 'undefined' && document.fullscreenElement) {
         document.exitFullscreen?.().catch(() => {});
@@ -210,7 +223,7 @@ export function PageHeroOverlay({
     return () => {
       registerFullscreenHost(null);
     };
-  }, [isOpen, applyAutoFullscreenForView, registerFullscreenHost]);
+  }, [isOpen, featuresSoftwareId, applyAutoFullscreenForView, registerFullscreenHost]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -322,7 +335,7 @@ export function PageHeroOverlay({
   }, [explorerOpen, explorerSlideIndex, explorerStepIndex]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || featuresSoftwareId) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       const targetTag = (e.target as HTMLElement | null)?.tagName;
       const isTyping =
@@ -378,6 +391,7 @@ export function PageHeroOverlay({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
     isOpen,
+    featuresSoftwareId,
     isPresentation,
     explorerOpen,
     explorerStepIndex,
@@ -645,7 +659,14 @@ export function PageHeroOverlay({
               }`}
               style={{ transform: `translateX(-${slideIndex * 100}%)` }}
             >
-              {HERO_SLIDES.map((slide, idx) => (
+              {HERO_SLIDES.map((slide, idx) => {
+                const primarySw =
+                  SUITE_SOFTWARES.find((s) => s.id === slide.softwareId) ?? SUITE_SOFTWARES[0];
+                const secondarySw = slide.secondarySoftwareId
+                  ? SUITE_SOFTWARES.find((s) => s.id === slide.secondarySoftwareId) ?? null
+                  : null;
+
+                return (
                 <section
                   key={slide.id}
                   className={`grid w-full shrink-0 grid-cols-1 md:grid-cols-2 ${
@@ -696,22 +717,31 @@ export function PageHeroOverlay({
                       {slide.description}
                     </p>
 
-                    <ul className={isFullscreen ? 'space-y-2.5' : 'space-y-1.5'}>
-                      {slide.bullets.map((item) => (
-                        <li
-                          key={item}
-                          className={`flex items-start gap-2.5 leading-snug text-[#e5e5e5] ${
-                            isFullscreen ? 'text-sm lg:text-base' : 'text-xs sm:text-sm'
-                          }`}
-                        >
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#ec4899]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="space-y-1.5">
+                      <p className="font-mono text-[10px] font-bold tracking-wider text-[#a8a8a8] uppercase">
+                        Caractéristiques clés
+                      </p>
+                      <ul className={isFullscreen ? 'space-y-2' : 'space-y-1.5'}>
+                        {slide.bullets.map((item) => (
+                          <li
+                            key={item}
+                            className={`flex items-start gap-2.5 leading-snug text-[#e5e5e5] ${
+                              isFullscreen ? 'text-sm lg:text-base' : 'text-xs sm:text-sm'
+                            }`}
+                          >
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#ec4899]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
                     {slide.statValue && slide.statLabel && (
-                      <div className="inline-flex items-baseline gap-2 self-start rounded-xl border border-[#2c2c2c] bg-[#141414]/60 px-4 py-2 text-xs text-[#a8a8a8] sm:text-sm">
+                      <div className="inline-flex flex-wrap items-baseline gap-2 self-start rounded-xl border border-[#2c2c2c] bg-[#141414]/60 px-4 py-2 text-xs text-[#a8a8a8] sm:text-sm">
+                        <span className="font-mono text-[10px] font-bold tracking-wider text-emerald-400 uppercase">
+                          Avantage clé
+                        </span>
+                        <span aria-hidden="true">·</span>
                         <strong
                           className={`whitespace-nowrap font-bold text-[#f5f5f5] tabular-nums ${
                             isFullscreen ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'
@@ -723,28 +753,46 @@ export function PageHeroOverlay({
                       </div>
                     )}
 
-                    <div className="mt-1 flex flex-wrap items-center gap-3">
-                      {slide.showStartCta && (
+                    <div className="mt-1 flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setFeaturesSoftwareId(primarySw.id)}
+                        className={`inline-flex items-center gap-2 rounded-lg bg-[#ec4899] font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0 cursor-pointer ${
+                          isFullscreen
+                            ? 'px-5 py-2.5 text-xs sm:text-sm sm:py-3'
+                            : 'px-4 py-2 text-xs sm:py-2.5'
+                        }`}
+                      >
+                        <Layers className="h-3.5 w-3.5" />
+                        <span>
+                          {secondarySw
+                            ? `Fonctionnalités ${primarySw.shortName}`
+                            : 'Fonctionnalités'}
+                        </span>
+                      </button>
+
+                      {secondarySw && (
                         <button
                           type="button"
-                          onClick={onClose}
-                          className={`rounded-lg bg-[#ec4899] font-bold text-white transition-colors hover:bg-[#db2777] whitespace-nowrap shrink-0 ${
+                          onClick={() => setFeaturesSoftwareId(secondarySw.id)}
+                          className={`inline-flex items-center gap-2 rounded-lg border border-[#ec4899] bg-[#ec4899]/15 font-bold text-[#f5f5f5] transition-colors hover:bg-[#ec4899] hover:text-white whitespace-nowrap shrink-0 cursor-pointer ${
                             isFullscreen
-                              ? 'px-5 py-2.5 text-sm sm:px-6 sm:py-3'
-                              : 'px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm'
+                              ? 'px-4 py-2.5 text-xs sm:text-sm sm:py-3'
+                              : 'px-3.5 py-2 text-xs sm:py-2.5'
                           }`}
                         >
-                          Commencer avec E-audit
+                          <Layers className="h-3.5 w-3.5" />
+                          <span>Fonctionnalités {secondarySw.shortName}</span>
                         </button>
                       )}
 
                       <button
                         type="button"
                         onClick={() => openExplorer(idx)}
-                        className={`inline-flex items-center gap-2 rounded-lg border border-[#ec4899] font-bold text-[#f5f5f5] transition-colors hover:bg-[#ec4899] hover:text-white whitespace-nowrap shrink-0 ${
+                        className={`inline-flex items-center gap-2 rounded-lg border border-[#ec4899] font-bold text-[#f5f5f5] transition-colors hover:bg-[#ec4899] hover:text-white whitespace-nowrap shrink-0 cursor-pointer ${
                           isFullscreen
-                            ? 'px-5 py-2.5 text-xs sm:text-sm sm:py-3'
-                            : 'px-4 py-2 text-xs sm:py-2.5'
+                            ? 'px-4 py-2.5 text-xs sm:text-sm sm:py-3'
+                            : 'px-3.5 py-2 text-xs sm:py-2.5'
                         }`}
                       >
                         <span>{slide.browseLabel}</span>
@@ -757,7 +805,7 @@ export function PageHeroOverlay({
                           setExplorerOpen(false);
                           setHeroTab('atelier-live');
                         }}
-                        className={`inline-flex items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#141414] font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] hover:text-white whitespace-nowrap shrink-0 ${
+                        className={`inline-flex items-center gap-2 rounded-lg border border-[#2c2c2c] bg-[#141414] font-semibold text-[#f5f5f5] transition-colors hover:border-[#ec4899] hover:text-white whitespace-nowrap shrink-0 cursor-pointer ${
                           isFullscreen
                             ? 'px-4 py-2.5 text-xs sm:text-sm sm:py-3'
                             : 'px-3.5 py-2 text-xs sm:py-2.5'
@@ -766,10 +814,25 @@ export function PageHeroOverlay({
                         <Table2 className="h-3.5 w-3.5 text-[#ec4899]" />
                         <span>Atelier Pratique Live</span>
                       </button>
+
+                      {slide.showStartCta && (
+                        <button
+                          type="button"
+                          onClick={onClose}
+                          className={`rounded-lg border border-[#2c2c2c] bg-[#262626] font-bold text-[#f5f5f5] transition-colors hover:border-[#f5f5f5] whitespace-nowrap shrink-0 cursor-pointer ${
+                            isFullscreen
+                              ? 'px-4 py-2.5 text-xs sm:text-sm sm:py-3'
+                              : 'px-3.5 py-2 text-xs sm:py-2.5'
+                          }`}
+                        >
+                          Commencer avec E-audit
+                        </button>
+                      )}
                     </div>
                   </div>
                 </section>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -802,13 +865,43 @@ export function PageHeroOverlay({
               aria-label={`${explorerSlide.tag} — ${explorerSlide.explorerTitle}`}
             >
               <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-4 sm:px-6">
-                <div>
-                  <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase">
-                    {explorerSlide.tag}
-                  </span>
-                  <h3 className="text-base font-bold text-[#f5f5f5] sm:text-lg">
-                    {explorerSlide.explorerTitle}
-                  </h3>
+                <div className="flex min-w-0 items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSidebarCollapsed((prev) => !prev)}
+                    aria-expanded={!sidebarCollapsed}
+                    title={
+                      sidebarCollapsed
+                        ? 'Afficher le sommaire des étapes'
+                        : 'Rétracter le sommaire des étapes'
+                    }
+                    aria-label={
+                      sidebarCollapsed
+                        ? 'Afficher le sommaire des étapes'
+                        : 'Rétracter le sommaire des étapes'
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      sidebarCollapsed
+                        ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                        : 'border-[#2c2c2c] bg-[#141414] text-[#d4d4d4] hover:border-[#ec4899] hover:text-white'
+                    }`}
+                  >
+                    {sidebarCollapsed ? (
+                      <PanelLeftOpen className="h-3.5 w-3.5 text-[#ec4899]" />
+                    ) : (
+                      <PanelLeftClose className="h-3.5 w-3.5 text-[#ec4899]" />
+                    )}
+                    <span>{sidebarCollapsed ? 'Sommaire' : 'Rétracter'}</span>
+                  </button>
+
+                  <div>
+                    <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase">
+                      {explorerSlide.tag}
+                    </span>
+                    <h3 className="text-base font-bold text-[#f5f5f5] sm:text-lg">
+                      {explorerSlide.explorerTitle}
+                    </h3>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -855,7 +948,14 @@ export function PageHeroOverlay({
                 </div>
               </div>
 
-              <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[260px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+              <div
+                className={`grid min-h-0 flex-1 overflow-hidden ${
+                  sidebarCollapsed
+                    ? 'grid-cols-1 grid-rows-[minmax(0,1fr)]'
+                    : 'grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[260px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]'
+                }`}
+              >
+                {!sidebarCollapsed && (
                 <aside className="min-h-0 max-h-44 overflow-y-auto overscroll-contain border-b border-[#2c2c2c] p-3 md:h-full md:max-h-none md:border-r md:border-b-0">
                   {groupedPhases.map((group) => (
                     <div key={group.phase} className="mb-3 last:mb-0">
@@ -884,6 +984,7 @@ export function PageHeroOverlay({
                     </div>
                   ))}
                 </aside>
+                )}
 
                 <div
                   ref={detailScrollRef}
@@ -1086,6 +1187,23 @@ export function PageHeroOverlay({
         </>
         )}
       </div>
+
+      {featuresSoftwareId && (
+        <SoftwareFeaturesModal
+          isOpen={true}
+          onClose={() => setFeaturesSoftwareId(null)}
+          software={
+            SUITE_SOFTWARES.find((s) => s.id === featuresSoftwareId) ?? SUITE_SOFTWARES[0]
+          }
+          onSelectSoftware={(id) => setFeaturesSoftwareId(id)}
+          onOpenLightbox={(asset) => onOpenLightbox?.(asset)}
+          onOpenAtelier={() => {
+            setFeaturesSoftwareId(null);
+            setExplorerOpen(false);
+            setHeroTab('atelier-pratique');
+          }}
+        />
+      )}
     </div>
   );
 }

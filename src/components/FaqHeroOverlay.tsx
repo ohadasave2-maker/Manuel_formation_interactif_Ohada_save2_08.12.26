@@ -7,6 +7,8 @@ import {
   ChevronRight,
   Copy,
   HelpCircle,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   X,
 } from 'lucide-react';
@@ -72,6 +74,7 @@ export function FaqHeroOverlay({
   const [searchQuery, setSearchQuery] = useState('');
   const [onlyWithCommand, setOnlyWithCommand] = useState(false);
   const [copiedNumero, setCopiedNumero] = useState<number | null>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const touchStartX = useRef<number | null>(null);
   const detailScrollRef = useRef<HTMLDivElement | null>(null);
@@ -565,17 +568,47 @@ export function FaqHeroOverlay({
             >
               {/* Explorer Header */}
               <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5 sm:px-6">
-                <div className="min-w-0">
-                  <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase tabular-nums">
-                    {currentEntry
-                      ? `Domaine ${String(currentEntry.domain.domaine_numero).padStart(2, '0')} · ${
-                          currentEntry.domain.plage_questions
-                        }`
-                      : `Manuel FAQ · ${FAQ_MANUAL_DATA.total_questions} questions`}
-                  </span>
-                  <h3 className="truncate text-base font-bold text-[#f5f5f5] sm:text-lg">
-                    {currentEntry ? currentEntry.domain.titre : 'Top 100 Questions & Réponses'}
-                  </h3>
+                <div className="flex min-w-0 items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSidebarCollapsed((prev) => !prev)}
+                    aria-expanded={!sidebarCollapsed}
+                    title={
+                      sidebarCollapsed
+                        ? 'Afficher le sommaire FAQ'
+                        : 'Rétracter le sommaire FAQ'
+                    }
+                    aria-label={
+                      sidebarCollapsed
+                        ? 'Afficher le sommaire FAQ'
+                        : 'Rétracter le sommaire FAQ'
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      sidebarCollapsed
+                        ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                        : 'border-[#2c2c2c] bg-[#141414] text-[#d4d4d4] hover:border-[#ec4899] hover:text-white'
+                    }`}
+                  >
+                    {sidebarCollapsed ? (
+                      <PanelLeftOpen className="h-3.5 w-3.5 text-[#ec4899]" />
+                    ) : (
+                      <PanelLeftClose className="h-3.5 w-3.5 text-[#ec4899]" />
+                    )}
+                    <span>{sidebarCollapsed ? 'Sommaire' : 'Rétracter'}</span>
+                  </button>
+
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase tabular-nums">
+                      {currentEntry
+                        ? `Domaine ${String(currentEntry.domain.domaine_numero).padStart(2, '0')} · ${
+                            currentEntry.domain.plage_questions
+                          }`
+                        : `Manuel FAQ · ${FAQ_MANUAL_DATA.total_questions} questions`}
+                    </span>
+                    <h3 className="truncate text-base font-bold text-[#f5f5f5] sm:text-lg">
+                      {currentEntry ? currentEntry.domain.titre : 'Top 100 Questions & Réponses'}
+                    </h3>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -616,8 +649,15 @@ export function FaqHeroOverlay({
               </div>
 
               {/* Explorer Body: Search + Collapsible Sliding Sidebar + Detail View */}
-              <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+              <div
+                className={`grid min-h-0 flex-1 overflow-hidden ${
+                  sidebarCollapsed
+                    ? 'grid-cols-1 grid-rows-[minmax(0,1fr)]'
+                    : 'grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]'
+                }`}
+              >
                 {/* Left Sliding Collapsible Menu */}
+                {!sidebarCollapsed && (
                 <aside className="flex min-h-0 max-h-52 flex-col overflow-hidden border-b border-[#2c2c2c] bg-[#141414]/60 md:h-full md:max-h-none md:border-r md:border-b-0">
                   <div className="shrink-0 space-y-2 border-b border-[#2c2c2c] p-3">
                     <div className="relative">
@@ -767,6 +807,7 @@ export function FaqHeroOverlay({
                     )}
                   </div>
                 </aside>
+                )}
 
                 {/* Right Detail Panel */}
                 <div className="flex min-h-0 h-full flex-col overflow-hidden">

@@ -44,7 +44,7 @@ export function ScreenshotViewerModal({ asset, onClose }: ScreenshotViewerModalP
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs ${
+      className={`fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/75 backdrop-blur-xs ${
         isFullscreen ? 'p-0' : 'p-4'
       }`}
       role="dialog"

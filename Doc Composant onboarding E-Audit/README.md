@@ -6,7 +6,7 @@ Dossier de référence et d’extraction modulaire destiné à l’intégration 
 
 ---
 
-## Cartographie des 13 sous-dossiers
+## Cartographie des 14 sous-dossiers
 
 | # | Sous-dossier | Section / Périmètre | Mémo dédié |
 |---|---|---|---|
@@ -23,3 +23,4 @@ Dossier de référence et d’extraction modulaire destiné à l’intégration 
 | 11 | `11_Manuel_FAQ` | Manuel FAQ Top 100 Questions & Réponses (10 domaines, vue inline + overlay) | [`MEMO_ARCHITECTURE.md`](./11_Manuel_FAQ/MEMO_ARCHITECTURE.md) |
 | 12 | `12_QCM_Evaluation` | QCM & Évaluation en liste unique avec switch Mode résultat (Immédiat / Plus tard) | [`MEMO_ARCHITECTURE.md`](./12_QCM_Evaluation/MEMO_ARCHITECTURE.md) |
 | 13 | `13_Product_Demo_Tour_Gemini_Live_et_Recorder` | Product Demo Tour (`data-demo-id`), Gemini Live Agent WS/MCP, Screen Recorder YouTube & IndexedDB | [`MEMO_ARCHITECTURE.md`](./13_Product_Demo_Tour_Gemini_Live_et_Recorder/MEMO_ARCHITECTURE.md) |
+| 14 | `14_Features_Logiciels_Scenes_Animees` | Fenêtre Features & Avantages des 6 logiciels (`SoftwareFeaturesModal`, 36 scènes animées multi-icônes & Vue Exécutive) | [`MEMO_ARCHITECTURE.md`](./14_Features_Logiciels_Scenes_Animees/MEMO_ARCHITECTURE.md) |

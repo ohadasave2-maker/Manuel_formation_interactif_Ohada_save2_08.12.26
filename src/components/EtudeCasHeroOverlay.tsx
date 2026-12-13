@@ -8,6 +8,8 @@ import {
   ChevronDown,
   ChevronRight,
   Copy,
+  PanelLeftClose,
+  PanelLeftOpen,
   RotateCcw,
   Search,
   X,
@@ -81,6 +83,7 @@ export function EtudeCasHeroOverlay({
   const [selectedChoices, setSelectedChoices] = useState<Record<string, EtudeCasChoiceKey>>({});
   const [revealedCases, setRevealedCases] = useState<Record<string, boolean>>({});
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const touchStartX = useRef<number | null>(null);
   const detailScrollRef = useRef<HTMLDivElement | null>(null);
@@ -574,19 +577,49 @@ export function EtudeCasHeroOverlay({
             >
               {/* Explorer Header */}
               <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#2c2c2c] px-5 py-3.5 sm:px-6">
-                <div className="min-w-0">
-                  <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase tabular-nums">
-                    {currentEntry
-                      ? `${currentEntry.software.logiciel} · ${currentEntry.item.Phase} · ${currentEntry.item.Etape_de_mission}`
-                      : `Études de cas · ${TOTAL_ETUDE_CAS} cas`}
-                  </span>
-                  <h3 className="truncate text-base font-bold text-[#f5f5f5] sm:text-lg">
-                    {currentEntry
-                      ? `Cas #${String(currentEntry.item.QCM_no).padStart(2, '0')} — ${
-                          currentEntry.item.Etape_de_mission
-                        }`
-                      : 'Études de cas pratiques par logiciel'}
-                  </h3>
+                <div className="flex min-w-0 items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSidebarCollapsed((prev) => !prev)}
+                    aria-expanded={!sidebarCollapsed}
+                    title={
+                      sidebarCollapsed
+                        ? 'Afficher le sommaire des cas'
+                        : 'Rétracter le sommaire des cas'
+                    }
+                    aria-label={
+                      sidebarCollapsed
+                        ? 'Afficher le sommaire des cas'
+                        : 'Rétracter le sommaire des cas'
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      sidebarCollapsed
+                        ? 'border-[#ec4899] bg-[#ec4899]/15 text-[#f5f5f5]'
+                        : 'border-[#2c2c2c] bg-[#141414] text-[#d4d4d4] hover:border-[#ec4899] hover:text-white'
+                    }`}
+                  >
+                    {sidebarCollapsed ? (
+                      <PanelLeftOpen className="h-3.5 w-3.5 text-[#ec4899]" />
+                    ) : (
+                      <PanelLeftClose className="h-3.5 w-3.5 text-[#ec4899]" />
+                    )}
+                    <span>{sidebarCollapsed ? 'Sommaire' : 'Rétracter'}</span>
+                  </button>
+
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold tracking-wider text-[#ec4899] uppercase tabular-nums">
+                      {currentEntry
+                        ? `${currentEntry.software.logiciel} · ${currentEntry.item.Phase} · ${currentEntry.item.Etape_de_mission}`
+                        : `Études de cas · ${TOTAL_ETUDE_CAS} cas`}
+                    </span>
+                    <h3 className="truncate text-base font-bold text-[#f5f5f5] sm:text-lg">
+                      {currentEntry
+                        ? `Cas #${String(currentEntry.item.QCM_no).padStart(2, '0')} — ${
+                            currentEntry.item.Etape_de_mission
+                          }`
+                        : 'Études de cas pratiques par logiciel'}
+                    </h3>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -627,8 +660,15 @@ export function EtudeCasHeroOverlay({
               </div>
 
               {/* Explorer Body */}
-              <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+              <div
+                className={`grid min-h-0 flex-1 overflow-hidden ${
+                  sidebarCollapsed
+                    ? 'grid-cols-1 grid-rows-[minmax(0,1fr)]'
+                    : 'grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[310px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]'
+                }`}
+              >
                 {/* Left Sliding Collapsible Software & Case Menu */}
+                {!sidebarCollapsed && (
                 <aside className="flex min-h-0 max-h-52 flex-col overflow-hidden border-b border-[#2c2c2c] bg-[#141414]/60 md:h-full md:max-h-none md:border-r md:border-b-0">
                   <div className="shrink-0 space-y-2 border-b border-[#2c2c2c] p-3">
                     <div className="relative">
@@ -770,6 +810,7 @@ export function EtudeCasHeroOverlay({
                     )}
                   </div>
                 </aside>
+                )}
 
                 {/* Right Detail Panel */}
                 <div className="flex min-h-0 h-full flex-col overflow-hidden">

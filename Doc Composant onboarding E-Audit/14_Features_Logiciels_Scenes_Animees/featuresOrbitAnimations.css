@@ -1,0 +1,57 @@
+/* ============================================================================
+ * Animations CSS requises pour la scène orbitale dynamique des Features
+ * Extrait de src/index.css — À inclure dans le CSS global du projet cible
+ * ============================================================================ */
+
+@keyframes eaudit-comet-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eaudit-comet-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes eaudit-float-soft {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+.eaudit-comet-orbit {
+  animation: eaudit-comet-orbit 6s linear infinite;
+}
+
+.eaudit-comet-orbit-reverse {
+  animation: eaudit-comet-orbit-reverse 11s linear infinite;
+}
+
+.eaudit-float-soft {
+  animation: eaudit-float-soft 3.6s ease-in-out infinite;
+}
+
+.eaudit-orbit-paused,
+.eaudit-orbit-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eaudit-comet-orbit,
+  .eaudit-comet-orbit-reverse,
+  .eaudit-float-soft {
+    animation: none !important;
+  }
+}

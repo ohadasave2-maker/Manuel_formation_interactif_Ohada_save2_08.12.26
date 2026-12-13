@@ -84,6 +84,12 @@ function loadSwitchSettings(): SwitchSettingsMap {
   }
 }
 
+export interface ScreenshotNotice {
+  dataUrl: string;
+  filename: string;
+  capturedAt: string;
+}
+
 interface ScreenRecorderContextValue {
   recorderEnabled: boolean;
   setRecorderEnabled: (enabled: boolean) => void;
@@ -113,6 +119,11 @@ interface ScreenRecorderContextValue {
   currentMeta: RecordingTargetMeta;
   recorderNotice: string | null;
   clearNotice: () => void;
+
+  isCapturingScreenshot: boolean;
+  screenshotNotice: ScreenshotNotice | null;
+  clearScreenshotNotice: () => void;
+  takeScreenshot: () => Promise<void>;
 
   videos: RecordedVideoItem[];
   libraryOpen: boolean;
@@ -174,10 +185,13 @@ export function ScreenRecorderProvider({ children }: { children: ReactNode }) {
     linkedName: 'E-audit Pro',
   });
   const [recorderNotice, setRecorderNotice] = useState<string | null>(null);
+  const [isCapturingScreenshot, setIsCapturingScreenshot] = useState(false);
+  const [screenshotNotice, setScreenshotNotice] = useState<ScreenshotNotice | null>(null);
   const [videos, setVideos] = useState<RecordedVideoItem[]>([]);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [lastSavedVideo, setLastSavedVideo] = useState<RecordedVideoItem | null>(null);
 
+  const screenshotTimerRef = useRef<number | null>(null);
   const recorderRef = useRef<RecordRTC | null>(null);
   const activeStreamRef = useRef<MediaStream | null>(null);
   const displayStreamRef = useRef<MediaStream | null>(null);
@@ -933,6 +947,119 @@ export function ScreenRecorderProvider({ children }: { children: ReactNode }) {
     setRecorderNotice(null);
   }, []);
 
+  const clearScreenshotNotice = useCallback(() => {
+    if (screenshotTimerRef.current) {
+      window.clearTimeout(screenshotTimerRef.current);
+      screenshotTimerRef.current = null;
+    }
+    setScreenshotNotice(null);
+  }, []);
+
+  const takeScreenshot = useCallback(async () => {
+    if (isCapturingScreenshot || typeof document === 'undefined') return;
+    setIsCapturingScreenshot(true);
+    try {
+      // Laisser le menu Outils se refermer proprement avant la capture
+      await new Promise((resolve) => window.setTimeout(resolve, 160));
+
+      const openDialogs = Array.from(
+        document.querySelectorAll<HTMLElement>('[role="dialog"]:not([data-recorder-ignore="true"])')
+      ).filter((el) => {
+        const style = window.getComputedStyle(el);
+        return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetWidth > 0;
+      });
+
+      const topmostDialog = openDialogs.length > 0 ? openDialogs[openDialogs.length - 1] : null;
+      const rawTarget =
+        captureTargetRef.current && document.contains(captureTargetRef.current)
+          ? captureTargetRef.current
+          : topmostDialog ?? document.body;
+
+      const isRootTarget = rawTarget === document.body || rawTarget === document.documentElement;
+      const rect = rawTarget.getBoundingClientRect();
+      const targetW = Math.max(
+        Math.round(isRootTarget ? window.innerWidth : rect.width || window.innerWidth),
+        320
+      );
+      const targetH = Math.max(
+        Math.round(isRootTarget ? window.innerHeight : rect.height || window.innerHeight),
+        240
+      );
+
+      const isDark =
+        document.documentElement.classList.contains('theme-dark') ||
+        Boolean(
+          rawTarget.closest('[role="dialog"]:not(.theme-light-overlay)') ||
+            (rawTarget.matches('[role="dialog"]') &&
+              !rawTarget.classList.contains('theme-light-overlay'))
+        );
+
+      const capturedCanvas = await domToCanvas(rawTarget, {
+        width: targetW,
+        height: targetH,
+        scale: Math.min(window.devicePixelRatio || 1, 2),
+        backgroundColor: isDark ? '#141414' : '#F8FAFC',
+        filter: (node) => {
+          if (node instanceof HTMLElement && node.dataset.recorderIgnore === 'true') {
+            return false;
+          }
+          return true;
+        },
+      });
+
+      const dataUrl = capturedCanvas.toDataURL('image/png');
+      const now = new Date();
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(
+        now.getHours()
+      )}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+      const slug = (currentMetaRef.current.section || 'eaudit')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 32);
+      const filename = `capture-${slug || 'eaudit'}-${stamp}.png`;
+
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      try {
+        if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+          const blob = await new Promise<Blob | null>((resolve) =>
+            capturedCanvas.toBlob((b) => resolve(b), 'image/png')
+          );
+          if (blob) {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          }
+        }
+      } catch {
+        // Ignorer si la copie presse-papiers est restreinte par l'iframe
+      }
+
+      if (screenshotTimerRef.current) {
+        window.clearTimeout(screenshotTimerRef.current);
+      }
+      setScreenshotNotice({
+        dataUrl,
+        filename,
+        capturedAt: now.toISOString(),
+      });
+      screenshotTimerRef.current = window.setTimeout(() => {
+        setScreenshotNotice(null);
+      }, 7000);
+    } catch {
+      setRecorderNotice("Impossible de générer la capture d'écran sur cette vue.");
+    } finally {
+      setIsCapturingScreenshot(false);
+    }
+  }, [isCapturingScreenshot]);
+
   return (
     <ScreenRecorderContext.Provider
       value={{
@@ -960,6 +1087,10 @@ export function ScreenRecorderProvider({ children }: { children: ReactNode }) {
         currentMeta,
         recorderNotice,
         clearNotice,
+        isCapturingScreenshot,
+        screenshotNotice,
+        clearScreenshotNotice,
+        takeScreenshot,
         videos,
         libraryOpen,
         setLibraryOpen,

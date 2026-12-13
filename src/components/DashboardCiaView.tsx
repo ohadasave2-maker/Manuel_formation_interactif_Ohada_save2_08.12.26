@@ -5,6 +5,8 @@ import {
   Award,
   BarChart3,
   BookOpen,
+  Brain,
+  CalendarClock,
   Check,
   ChevronDown,
   ClipboardCheck,
@@ -12,6 +14,7 @@ import {
   Compass,
   Download,
   FileSpreadsheet,
+  GitBranch,
   Layers,
   Palette,
   Pause,
@@ -21,7 +24,9 @@ import {
   Save,
   Search,
   SlidersHorizontal,
+  Sparkles,
   StickyNote,
+  Target,
   Timer,
   Trash2,
   X,
@@ -52,6 +57,12 @@ import {
   CIA_EXAM_PARTIE_SPECS,
   EXAMEN_BLANC_PARTIE_1_SECTIONS,
 } from '../data/examenBlancCiaData';
+import { EXAMEN_CIA_DATA } from '../data/examenCiaData';
+import {
+  computeStudyPlannerMetrics,
+  getAllCiaFlashcards,
+  isCardDue,
+} from '../utils/ciaPrepEngine';
 import { PageNavigationTabs } from './PageNavigationTabs';
 import { ToolsMenuButton } from './ToolsMenuButton';
 import {
@@ -175,6 +186,10 @@ export function DashboardCiaView() {
     clearTelemetry,
     exportTelemetryCsv,
     exportTelemetryJson,
+    prepState,
+    readyScore,
+    activeErrorVaultEntries,
+    purgedErrorVaultEntries,
   } = useCiaToolbox();
 
   const [activeTab, setActiveTab] = useState<DashboardTab>('vue-globale');
@@ -192,6 +207,28 @@ export function DashboardCiaView() {
   const themeMenuRef = useRef<HTMLDivElement | null>(null);
 
   const isDark = polarity === 'dark';
+
+  const allFlashcards = useMemo(() => getAllCiaFlashcards(), []);
+  const dueFlashcardsCount = useMemo(
+    () => allFlashcards.filter((card) => isCardDue(prepState.sm2States[card.id])).length,
+    [allFlashcards, prepState.sm2States]
+  );
+  const plannerMetrics = useMemo(
+    () =>
+      computeStudyPlannerMetrics({
+        config: prepState.studyPlanner,
+        uniqueCoursDone: aggregated.uniqueCoursCount,
+        totalCoursAvailable: EXAMEN_CIA_DATA.total_cours,
+        totalQcmAnswered: readyScore.totalAnswered,
+        readyScore: readyScore.score,
+      }),
+    [
+      prepState.studyPlanner,
+      aggregated.uniqueCoursCount,
+      readyScore.totalAnswered,
+      readyScore.score,
+    ]
+  );
 
   useEffect(() => {
     try {
@@ -1541,6 +1578,166 @@ export function DashboardCiaView() {
         {/* TAB: VUE ANALYTIQUE (Default Dashboard inspired by D1 & D2) */}
         {activeTab === 'vue-globale' && (
           <>
+            {/* Préparation CIA : ReadySCORE /750, Compte à rebours J-XX, Carnet d'erreurs & Flashcards SM-2 */}
+            <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {/* 1. ReadySCORE CIA */}
+              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span>Indice ReadySCORE CIA</span>
+                    <Target className="h-4 w-4 text-[#8B0000]" />
+                  </div>
+                  <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
+                    <span className="font-mono text-2xl font-bold text-slate-900">
+                      {readyScore.score}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-400">/ 750</span>
+                    <span
+                      className={`ml-auto text-[11px] font-bold ${
+                        readyScore.score >= readyScore.passThreshold
+                          ? 'text-emerald-700'
+                          : readyScore.totalAnswered > 0
+                            ? 'text-amber-700'
+                            : 'text-slate-500'
+                      }`}
+                    >
+                      {readyScore.statusLabel}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
+                    Seuil IIA : {readyScore.passThreshold} · Couverture : {readyScore.coveragePct} % ({readyScore.totalUniqueSeen} Q)
+                  </p>
+                </div>
+                {nav && (
+                  <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => nav.goToExamenCia('statique', true, 'diagnostic-quiz')}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8B0000] hover:underline cursor-pointer"
+                    >
+                      <span>Diagnostic 30 Q &amp; Smart Quiz →</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 2. Compte à rebours & Study Planner */}
+              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span>Compte à rebours examen</span>
+                    <CalendarClock className="h-4 w-4 text-[#8B0000]" />
+                  </div>
+                  <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
+                    <span className="font-mono text-2xl font-bold text-slate-900">
+                      J-{plannerMetrics.daysRemaining}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">
+                      ({plannerMetrics.weeksRemaining} sem.)
+                    </span>
+                    <span
+                      className={`ml-auto text-[11px] font-bold ${
+                        plannerMetrics.paceStatus === 'En avance'
+                          ? 'text-emerald-700'
+                          : plannerMetrics.paceStatus === 'Accélération conseillée'
+                            ? 'text-amber-700'
+                            : 'text-slate-600'
+                      }`}
+                    >
+                      {plannerMetrics.paceStatus}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
+                    Rythme cible : {plannerMetrics.recommendedMinutesPerDay} min/j · {plannerMetrics.recommendedQcmPerDay} QCM/j
+                  </p>
+                </div>
+                {nav && (
+                  <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => nav.goToExamenCia('statique', true, 'vault-planner')}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8B0000] hover:underline cursor-pointer"
+                    >
+                      <span>Planificateur d&apos;étude →</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 3. Carnet d'erreurs & Rejeu automatique */}
+              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span>Carnet d&apos;erreurs CIA</span>
+                    <RotateCcw className="h-4 w-4 text-[#8B0000]" />
+                  </div>
+                  <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
+                    <span className="font-mono text-2xl font-bold text-slate-900">
+                      {activeErrorVaultEntries.length}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">actives</span>
+                    <span className="ml-auto text-[11px] font-semibold text-emerald-700">
+                      {purgedErrorVaultEntries.length} maîtrisées (2/2)
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    Purge auto. après 2 réussites consécutives
+                  </p>
+                </div>
+                {nav && (
+                  <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => nav.goToExamenCia('statique', true, 'vault-planner')}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8B0000] hover:underline cursor-pointer"
+                    >
+                      <span>Lancer le rejeu ciblé →</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 4. Flashcards SM-2 & Mind Maps */}
+              <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span>Flashcards SM-2 &amp; Mind Maps</span>
+                    <Brain className="h-4 w-4 text-[#8B0000]" />
+                  </div>
+                  <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
+                    <span className="font-mono text-2xl font-bold text-slate-900">
+                      {dueFlashcardsCount}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">
+                      / {allFlashcards.length} dues aujourd&apos;hui
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    Répétition espacée par chapitre · Cartes mentales A–D
+                  </p>
+                </div>
+                {nav && (
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => nav.goToExamenCia('statique', true, 'flashcards')}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8B0000] hover:underline cursor-pointer"
+                    >
+                      <span>Réviser Flashcards →</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => nav.goToExamenCia('statique', true, 'mind-maps')}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-[#8B0000] cursor-pointer"
+                    >
+                      <GitBranch className="h-3 w-3" />
+                      <span>Mind Maps</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </section>
+
             {/* Row 1 Charts: Left = Recharts Donut, Right = D3.js Matrix Section × Activité */}
             {(visibleWidgets.donutStatut || visibleWidgets.matrixSection) && (
             <div
@@ -3050,6 +3247,146 @@ export function DashboardCiaView() {
                 })}
               </div>
             </div>
+
+            {/* Section Features CIA intégrée à la Toolbox CIA */}
+            {nav && (
+              <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="flex flex-col justify-between gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-center">
+                  <div className="flex items-center gap-2">
+                    <div className="grid h-8 w-8 place-items-center rounded-lg bg-rose-50 text-[#8B0000]">
+                      <Sparkles className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <h3 className="text-xs font-bold text-slate-900 sm:text-sm">
+                        Section Features CIA — Outils avancés de réussite
+                      </h3>
+                      <p className="text-[11px] text-slate-600">
+                        Accédez en un clic aux modules d&apos;entraînement, de mémorisation SM-2, de diagnostic et de pilotage ReadySCORE.
+                      </p>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs font-bold text-[#8B0000] tabular-nums">
+                    ReadySCORE : {readyScore.score}/750 · J-{plannerMetrics.daysRemaining}
+                  </span>
+                </div>
+
+                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  <button
+                    type="button"
+                    onClick={() => nav.goToExamenCia('statique', true, 'mind-maps')}
+                    className="flex items-start justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 text-left transition-colors hover:border-[#8B0000] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                        <GitBranch className="h-3.5 w-3.5 text-[#8B0000]" />
+                        <span>Mind Maps par section (A–D)</span>
+                      </p>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        Cartes mentales GIAS 2025, pièges d&apos;examen et liens fiches.
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] font-bold text-[#8B0000]">
+                      4
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => nav.goToExamenCia('statique', true, 'diagnostic-quiz')}
+                    className="flex items-start justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 text-left transition-colors hover:border-[#8B0000] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                        <Target className="h-3.5 w-3.5 text-[#8B0000]" />
+                        <span>Diagnostic 30 Q &amp; Smart Quiz</span>
+                      </p>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        Évaluation pondérée IIA et générateur ciblé sur vos faiblesses.
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] font-bold text-[#8B0000]">
+                      150 Q
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => nav.goToExamenCia('statique', true, 'flashcards')}
+                    className="flex items-start justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 text-left transition-colors hover:border-[#8B0000] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                        <Brain className="h-3.5 w-3.5 text-[#8B0000]" />
+                        <span>Flashcards SM-2 (Anki)</span>
+                      </p>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        Répétition espacée par chapitre et cartes sur erreurs.
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] font-bold text-[#8B0000] tabular-nums">
+                      {dueFlashcardsCount} dues
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => nav.goToExamenCia('statique', true, 'vault-planner')}
+                    className="flex items-start justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 text-left transition-colors hover:border-[#8B0000] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                        <RotateCcw className="h-3.5 w-3.5 text-[#8B0000]" />
+                        <span>Carnet d&apos;erreurs &amp; Rejeu</span>
+                      </p>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        Banque d&apos;erreurs avec purge automatique après 2 réussites.
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] font-bold text-[#8B0000] tabular-nums">
+                      {activeErrorVaultEntries.length} act.
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => nav.goToExamenCia('statique', true, 'vault-planner')}
+                    className="flex items-start justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 text-left transition-colors hover:border-[#8B0000] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                        <CalendarClock className="h-3.5 w-3.5 text-[#8B0000]" />
+                        <span>Planificateur &amp; ReadySCORE</span>
+                      </p>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        Compte à rebours examen et rythme quotidien cible.
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] font-bold text-[#8B0000] tabular-nums">
+                      J-{plannerMetrics.daysRemaining}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => nav.goToExamenBlancCia(true)}
+                    className="flex items-start justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 text-left transition-colors hover:border-[#8B0000] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                        <ClipboardCheck className="h-3.5 w-3.5 text-[#8B0000]" />
+                        <span>Révision finale &amp; Tuteur IA</span>
+                      </p>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        Marquage, rature, revue pré-soumission et Tuteur IA Newt.
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] font-bold text-[#8B0000]">
+                      125 Q
+                    </span>
+                  </button>
+                </div>
+              </div>
+            )}
           </section>
         )}
       </div>
