@@ -1,0 +1,40 @@
+{
+  "Sous-section A": "Sous-section A : Fondamentaux de l'audit interne (35 %)",
+  "Sub-items": [
+    {
+      "Sub-item A1": "A1 : Des trois lignes de défense au Modèle des trois lignes (IIA 2020)",
+      "Items": [
+        {
+          "Item A1.1": "A1.1 : Finalité de la transition vers le Modèle des trois lignes",
+          "Rubrique": "Définition",
+          "Contenu": "Publié par l'IIA en juillet 2020, le Modèle des trois lignes remplace l'ancien modèle des « trois lignes de défense » (2013). Il abandonne une posture purement défensive centrée sur l'évitement des pertes pour promouvoir la création et la protection de la valeur grâce à une coordination active entre l'organe directeur (le Conseil), le management (1re et 2e lignes) et l'audit interne (3e ligne)."
+        },
+        {
+          "Item A1.2": "A1.2 : Répartition des rôles entre Conseil, 1re, 2e et 3e ligne",
+          "Rubrique": "Tenant et aboutissants",
+          "Contenu": "- Organe directeur (Conseil) : assure la gouvernance, définit l'appétence pour le risque, nomme le Responsable de l'audit interne (RAI) et supervise les 3 lignes.\n- 1re ligne (Direction opérationnelle) : gère directement les risques au quotidien et exécute les contrôles de premier niveau.\n- 2e ligne (Fonctions de conformité, gestion des risques, contrôle interne, RSSI) : apporte une expertise, des cadres méthodologiques et une surveillance.\n- 3e ligne (Audit interne) : fournit au Conseil et au management une assurance et des conseils indépendants et objectifs, sans exercer de responsabilité managériale."
+        },
+        {
+          "Item A1.3": "A1.3 : Piège examen — Collaboration sans perte d'indépendance",
+          "Rubrique": "Comparaison & Piège CIA",
+          "Contenu": "Le Modèle des trois lignes encourage la collaboration et le partage d'informations entre la 2e et la 3e ligne (par exemple sur la cartographie des risques), mais interdit à l'audit interne d'assumer des décisions opérationnelles ou de concevoir les contrôles permanents. Piège fréquent à l'examen CIA : si l'audit interne valide ou gère un contrôle de 2e ligne, il compromet son indépendance et doit respecter une période de refroidissement (GIAS Norme 7.1)."
+        }
+      ]
+    },
+    {
+      "Sub-item A5": "A5 : Mandat et Charte d'audit interne (GIAS 2025 · Normes 6.1 & 6.2)",
+      "Items": [
+        {
+          "Item A5.1": "A5.1 : Distinction entre Mandat d'audit interne (6.1) et Charte (6.2)",
+          "Rubrique": "Norme GIAS",
+          "Contenu": "Nouveauté structurante des GIAS 2025 (Domaine III, Principe 6) : la Norme 6.1 distingue formellement le « mandat » (l'autorité, le rôle et les responsabilités accordés par le Conseil et reflétés par les attentes des parties prenantes) de la « charte d'audit interne » (Norme 6.2), qui est le document formel écrit consignant ce mandat, l'objet, le périmètre, les types de prestations et le rattachement hiérarchique et fonctionnel."
+        },
+        {
+          "Item A5.2": "A5.2 : Rôle du Conseil dans l'approbation et la revue périodique",
+          "Rubrique": "Principes clés",
+          "Contenu": "Le Responsable de l'audit interne (RAI) discute du mandat et du projet de charte avec la Direction générale et le Conseil, mais seul le Conseil (organe directeur / Comité d'audit) détient l'autorité d'approuver officiellement la Charte d'audit interne et de la réexaminer périodiquement."
+        }
+      ]
+    }
+  ]
+}

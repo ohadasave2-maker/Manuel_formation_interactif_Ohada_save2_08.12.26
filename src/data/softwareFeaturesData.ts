@@ -1425,38 +1425,39 @@ export const SOFTWARE_FEATURES_MAP: Record<SoftwareId, SoftwareFeatureShowcase> 
     monogram: 'CI',
     accentHex: '#ec4899',
     headline: 'E-CIA Exam · Fonctionnalités & Avantages',
-    subheadline: 'Préparation complète à l’examen CIA en français · Parties 1, 2 & 3 · 3 000 Q&R & Tuteur IA',
+    subheadline:
+      'Suite complète de préparation CIA en français · 19 modules spécialisés (1 fiche dédiée par fonctionnalité)',
     keyCharacteristicsSummary: [
-      'Cours synthétisés et structurés en français pour les Parties 1, 2 et 3 du programme officiel IIA',
-      'Simulateur pratique de 1 000 questions-réponses commentées par partie (3 000 Q&R au total)',
-      'Suite complète d’outils CIA intégrés : Mind Maps, ReadySCORE /750, Diagnostic 30 Q, Flashcards SM-2, Carnet d’erreurs & Examen Blanc 125 Q',
-      'Tuteur IA contextuel « Explique-moi cette question » et lecture audio E-learning intégrée',
+      'Cours FR GIAS 2025, QCM commentés, Triple Modélisation (SVG, 3D Three.js, Paper.js), E-learning Audio HD, Mode Dynamique API n8n & Espace Vidéos Login',
+      'Mind Maps Sections A–D, Diagnostic initial 30 Q, Smart Quiz Builder, Indice ReadySCORE /750 & Tuteur IA contextuel « Explique-moi cette question »',
+      'Flashcards SM-2 (Anki), Carnet d’erreurs à purge 2/2 & Planificateur dynamique Study Planner (J-XX)',
+      'Examen Blanc 125 Q (Flag & Strikeout), Révision pré-soumission, Dashboard CIA & Stats descriptives, Toolbox & Chrono, Paramètres des switchs & Mes Notes',
     ],
     keyAdvantagesSummary: [
-      'Préparer et réussir l’examen CIA en français sans devoir déchiffrer des manuels anglophones massifs',
-      'Maximiser la réussite dès la première tentative grâce au score prédictif et au ciblage des faiblesses',
-      'Rythme de révision optimisé (mode examen réel 72 s/question + répétition espacée SM-2)',
+      'Une fiche claire et complète pour chacun des 19 outils développés pour l’examen CIA, sans aucun regroupement approximatif',
+      'Couverture de bout en bout : assimilation multimodale, diagnostic, élimination des faiblesses, ancrage SM-2 et simulation Pearson VUE',
+      'Accès direct en 1 clic depuis chaque fiche vers le module CIA correspondant dans l’application',
     ],
     slides: [
       {
         id: 'ci-overview',
-        stepTitle: 'Caractéristiques & Avantages clés',
+        stepTitle: 'Vue d’ensemble · Suite E-CIA Exam',
         eyebrow: 'VUE EXÉCUTIVE · CERTIFICATION CIA EN FRANÇAIS',
-        title: 'Tout l’écosystème pour réussir l’examen CIA au premier essai',
+        title: 'Tout l’écosystème développé pour réussir l’examen CIA au 1er essai',
         badgeCode: '01',
         categoryLabel: 'Synthèse Logiciel',
         summary:
-          'E-CIA Exam combine des cours synthétisés en français sur les 3 parties, 1 000 Q&R par partie, des cartes mentales, un simulateur d’examen blanc et un coaching adaptatif.',
+          'E-CIA Exam réunit 19 outils spécialisés dans une architecture unifiée : chaque fonctionnalité dispose désormais de sa propre fiche dédiée dans ce parcours pour explorer précisément son rôle et y accéder en un clic.',
         caracteristiques: [
-          'Couverture intégrale des Parties 1, 2 et 3 du programme officiel de l’IIA (Normes GIAS 2025 incluses).',
-          'Banque de 1 000 questions-réponses commentées par partie avec explications détaillées des distracteurs.',
-          'Outils avancés intégrés : Diagnostic 30 Q, Smart Quiz Builder, Indice ReadySCORE /750, Flashcards SM-2, Carnet d’erreurs et Mind Maps A–D.',
-          'Mode Examen Blanc Pearson VUE complet (125 Q · 2 h 30, marquage Flag, rature Strikeout, écran de révision pré-soumission) et Tuteur IA.',
+          'Apprentissage & Médias : Cours FR & QCM (105 fiches), Triple Modélisation SVG/3D/Paper, Audio HD & Scripts, Mode Dynamique n8n et Vidéos CIA (Page Login).',
+          'Évaluation & Coaching : Mind Maps A–D, Diagnostic 30 Q, Smart Quiz Builder, Indice ReadySCORE /750 et Tuteur IA « Explique-moi cette question ».',
+          'Ancrage & Discipline : Flashcards SM-2 (Anki), Carnet d’erreurs (Purge 2/2) et Study Planner dynamique (J-XX).',
+          'Passage & Pilotage : Examen Blanc 125 Q (Flag/Strikeout), Révision pré-soumission, Dashboard CIA, Toolbox & Chrono, Paramètres Switchs et Mes Notes.',
         ],
         avantages: [
-          'Gain de temps massif : évite de lire des centaines de pages en anglais grâce à des fiches ciblées en français.',
-          'Concentration directe sur vos lacunes via le Carnet d’erreurs et le générateur ciblé de QCM.',
-          'Conditions psychologiques et chronométriques identiques au jour de l’examen officiel IIA.',
+          'Zéro outil externe requis : chaque composant alimente en temps réel votre ReadySCORE /750 et votre Dashboard CIA.',
+          'Navigation fluide d’une fonctionnalité à l’autre via le menu coulissant (20 fiches dédiées) et la barre de progression.',
+          'Lancement immédiat du module réel correspondant depuis le bouton d’action contextuel de chaque fiche.',
         ],
         guides: [
           {
@@ -1464,169 +1465,567 @@ export const SOFTWARE_FEATURES_MAP: Record<SoftwareId, SoftwareFeatureShowcase> 
             labelColorClass: 'text-emerald-400',
             title: 'Seuil cible · ReadySCORE ≥ 600 / 750',
             description:
-              'L’indice prédictif suit votre progression par section pondérée (A 35 %, B 20 %, C 30 %, D 15 %) jusqu’au seuil officiel de réussite.',
+              'Chaque QCM de cours, Diagnostic 30 Q, Smart Quiz et Examen Blanc met à jour votre score prédictif pondéré A (35 %), B (20 %), C (30 %) et D (15 %).',
           },
           {
             dotColor: '#ec4899',
             labelColorClass: 'text-[#ec4899]',
-            title: 'Stratégie conseillée · Une partie à la fois',
+            title: 'Parcours détaillé · 1 fiche par fonctionnalité',
             description:
-              'Passez les 3 parties sur des mois séparés en validant systématiquement ≥ 75 % sur les séries chronométrées avant de planifier votre date.',
+              'Utilisez « Menu fonctionnalités » ou « Suivant » pour inspecter individuellement chacune des 19 fonctionnalités CIA.',
           },
         ],
         visualType: 'kpi-grid',
-        visualHeaderLabel: 'ICÔNE DYNAMIQUE · FEATURES E-CIA EXAM',
+        visualHeaderLabel: 'ICÔNE DYNAMIQUE · ÉCOSYSTÈME E-CIA EXAM',
         visualPayload: {
           orbit: {
-            sectionKicker: 'E-CIA EXAM · ARCHITECTURE DES FEATURES',
-            headline: 'Préparation adaptative, Mind Maps & simulateur Pearson VUE',
-            centerLabel: '3 000',
-            centerSub: 'Q&R Parties 1–3',
+            sectionKicker: 'E-CIA EXAM · 19 OUTILS SPÉCIALISÉS',
+            headline: 'Cours 3D, Audio, n8n, Mind Maps, IA Newt™, SM-2, Vault & Pearson VUE',
+            centerLabel: '19',
+            centerSub: 'Features CIA',
             iconType: 'award',
             satelliteIcons: ['brain', 'book-open'],
             accentTone: 'pink',
             ringItems: [
               {
-                code: '01 · A–D',
-                label: 'Cours & Mind Maps',
-                detail: 'Fiches GIAS 2025, audio HD & cartes mentales.',
+                code: '01 · COURS',
+                label: 'Cours, 3D & Audio',
+                detail: 'Fiches FR, Three.js 3D, Audio HD, n8n & Vidéos.',
               },
               {
-                code: '02 · SM-2',
-                label: 'Quiz & Flashcards',
-                detail: 'Diagnostic 30 Q, Smart Quiz & répétition espacée.',
+                code: '02 · PREP',
+                label: 'IA, Quiz & SM-2',
+                detail: 'Mind Maps, 30 Q, Smart Quiz, ReadySCORE & Vault.',
               },
               {
-                code: '03 · 600+',
-                label: 'ReadySCORE & Examen',
-                detail: 'Simulation 125 Q · 2 h 30 en conditions réelles.',
+                code: '03 · EXAM',
+                label: 'Pearson & Stats',
+                detail: '125 Q, Pré-revue, Dashboard, Toolbox & Notes.',
               },
             ],
           },
           kpis: [
             {
               label: 'Banque d’entraînement',
-              value: '3 000',
-              sublabel: '1 000 Q&R par partie (P1, P2, P3)',
+              value: '3 000 Q&R',
+              sublabel: 'Fiches FR GIAS 2025, Modélisations 3D & Audio HD',
               accent: 'pink',
             },
             {
-              label: 'Simulation officielle',
-              value: '125 Q',
-              sublabel: '2 h 30 (72 s/Q) façon Pearson VUE',
+              label: 'Modules Prep dédiés',
+              value: '9 Outils IA',
+              sublabel: 'Mind Maps, Diagnostic 30 Q, Smart Quiz, SM-2 & Vault',
               accent: 'sky',
             },
             {
-              label: 'Score de réussite',
-              value: '600 / 750',
-              sublabel: 'Indice prédictif ReadySCORE temps réel',
+              label: 'Simulateur officiel',
+              value: '125 Q · 2 h 30',
+              sublabel: 'Flag, Strikeout, Révision pré-soumission & ReadySCORE',
               accent: 'emerald',
             },
             {
-              label: 'Sections Partie 1',
-              value: 'A · B · C · D',
-              sublabel: 'Cours, Mind Maps & Flashcards SM-2',
+              label: 'Pilotage & Confort',
+              value: 'D3 · Switchs · Notes',
+              sublabel: 'Dashboard CIA, Chrono, YouTube épuré & Cahier de notes',
               accent: 'amber',
             },
           ],
         },
       },
+
       {
-        id: 'ci-cours-mindmaps',
-        stepTitle: 'Cours Synthétisés & Mind Maps Sections A–D',
-        eyebrow: 'CARACTÉRISTIQUE N°1 · ASSIMILATION VISUELLE',
-        title: 'Fiches structurées en français + Cartes mentales interactives',
+        id: 'ci-cours-qcm',
+        stepTitle: 'Cours intégral FR & QCM commentés (GIAS 2025)',
+        eyebrow: 'FEATURE 01 · RÉFÉRENTIEL PÉDAGOGIQUE EN FRANÇAIS',
+        title: '105 fiches de cours structurées & QCM commentés conformes GIAS 2025',
         badgeCode: '02',
-        categoryLabel: 'Cours & Mind Maps',
+        categoryLabel: 'Cours & QCM',
         summary:
-          'Maîtrisez rapidement l’architecture des normes GIAS 2025 grâce à des fiches ciblées (Définition, Enjeux, Pièges examen) et des cartes mentales par section.',
+          'Maîtrisez l’intégralité du programme CIA (Parties 1 à 3) en français avec rubriques normalisées, recherche instantanée, filtres Cours/QCM et mode de correction Immédiat ou Plus tard.',
         caracteristiques: [
-          'Cours intégral structuré par chapitres (ex. Section A 35 %, Section B 20 %, Section C 30 %, Section D 15 %).',
-          'Mind Maps interactives par section visualisant les concepts clés, les liens normatifs et les pièges récurrents.',
-          'Audio HD E-learning intégré avec transcription synchronisée pour réviser même en déplacement.',
+          '105 fiches classées par domaines et chapitres (A1 à D4) selon les Normes Internationales d’Audit Interne GIAS 2025.',
+          'Structure homogène par fiche : Définition, Enjeux opérationnels, Portée pratique, Lien avec les normes et Pièges d’examen.',
+          'Double mode de restitution QCM : correction « Immédiat » après chaque clic ou « Plus tard » en fin de série pour simuler l’effort continu.',
+          'Barre de recherche plein texte sur les normes, notions et numéros de fiches + mémorisation automatique des lectures.',
         ],
         avantages: [
-          'Assimilation 2× plus rapide des nuances normatives souvent testées dans les énoncés pièges de l’IIA.',
-          'Révision globale d’une section entière en quelques minutes avant une série de QCM.',
+          'Supprime la barrière linguistique des manuels exclusivement anglophones tout en conservant la terminologie officielle IIA.',
+          'Permet d’alterner instantanément théorie normative et validation pratique sur QCM.',
         ],
         guides: [
           {
             dotColor: '#ec4899',
             labelColorClass: 'text-[#ec4899]',
-            title: 'Navigation fluide Cours ↔ Mind Map ↔ QCM',
+            title: 'Astuce résultat « Immédiat » vs « Plus tard »',
             description:
-              'Passez d’un nœud de carte mentale directement à la fiche de cours ou au quiz ciblé correspondant.',
+              'Utilisez « Immédiat » lors de la première découverte d’un chapitre, puis passez en « Plus tard » lors des révisions actives.',
           },
         ],
         visualType: 'motion-orbit',
-        visualHeaderLabel: 'ARCHITECTURE PROGRAMME · SECTIONS A À D',
+        visualHeaderLabel: 'FICHE DÉDIÉE · COURS FR & QCM GIAS 2025',
         visualPayload: {
           orbit: {
-            sectionKicker: 'PROGRAMME OFFICIEL IIA · E-CIA EXAM',
-            headline: 'Pondération exacte des domaines et cours synthétisés',
-            centerLabel: '100 %',
-            centerSub: 'Programme Partie 1',
+            sectionKicker: 'E-CIA EXAM · COURS INTÉGRAL & QCM',
+            headline: '105 fiches structurées, recherche instantanée & correction flexible',
+            centerLabel: '105',
+            centerSub: 'Fiches & QCM FR',
             iconType: 'book-open',
-            satelliteIcons: ['network', 'play-circle'],
-            accentTone: 'violet',
+            satelliteIcons: ['file-search', 'check-circle'],
+            accentTone: 'pink',
             ringItems: [
-              { code: 'A·35%', label: 'Fondements', detail: 'Trois lignes, mandat, normes GIAS' },
-              { code: 'B·20%', label: 'Indépendance', detail: 'Objectivité, sauvegardes & conflits' },
-              { code: 'C·30%', label: 'Compétence', detail: 'Diligence, QAIP & amélioration' },
+              { code: 'A1–D4', label: 'Normes GIAS', detail: 'Programme complet classé par chapitre' },
+              { code: 'RUBR.', label: '5 Rubriques', detail: 'Définition, Enjeux, Portée & Pièges' },
+              { code: 'QCM', label: '2 Modes', detail: 'Correction Immédiate ou Différée' },
             ],
           },
         },
       },
+
       {
-        id: 'ci-qcm-readyscore',
-        stepTitle: 'Simulateur 1 000 Q&R, Diagnostic & ReadySCORE',
-        eyebrow: 'CARACTÉRISTIQUE N°2 · ENTRAÎNEMENT ADAPTATIF',
-        title: 'Diagnostic 30 Q, Smart Quiz Builder & Score prédictif sur 750',
+        id: 'ci-modelisations-3d',
+        stepTitle: 'Triple Modélisation interactive (SVG · 3D Three.js · Paper.js)',
+        eyebrow: 'FEATURE 02 · VISUALISATION SPATIALE & SCHÉMAS ANIMÉS',
+        title: 'Comprendre visuellement chaque norme en SVG, 3D Three.js et Paper.js',
         badgeCode: '03',
-        categoryLabel: 'QCM & ReadySCORE',
+        categoryLabel: 'Modélisations 3D',
         summary:
-          'Mesurez votre niveau de départ en 30 questions, générez des QCM ciblés sur vos sections fragiles et suivez votre indice ReadySCORE vers les 600 points.',
+          'Le moteur CiaMotionPanel génère pour les fiches de cours et QCM trois vues animées complémentaires — schéma vectoriel SVG, scène 3D orientable Three.js et diagramme Paper.js — afin de visualiser les relations de gouvernance et de contrôle.',
         caracteristiques: [
-          '1 000 Q&R par partie avec correction détaillée expliquant pourquoi chaque mauvaise option est erronée.',
-          'Diagnostic initial rapide (30 questions) établissant votre profil instantané par section.',
-          'Smart Quiz Builder générant des séries adaptées à vos faiblesses et un indice ReadySCORE prédictif sur 750 points.',
+          'Mode SVG vectoriel : diagrammes nets et annotés (Modèle des Trois Lignes, cycle QAIP, cartographie des rôles).',
+          'Mode 3D Three.js : scène WebGL interactive permettant de faire pivoter l’architecture conceptuelle dans l’espace.',
+          'Mode Paper.js : animation dynamique de flux et d’interactions entre Conseil, Direction Générale, 2e ligne et Audit Interne.',
         ],
         avantages: [
-          'Vous savez toujours exactement combien de points il vous manque et sur quelle section travailler.',
-          'Évite de perdre du temps sur les chapitres déjà maîtrisés à > 85 %.',
+          'Transforme les concepts théoriques complexes des normes GIAS 2025 en modèles mentaux visuels mémorables.',
+          'Accélère la rétention pour les profils visuels sans quitter la fiche de cours ou le QCM en cours.',
+        ],
+        guides: [
+          {
+            dotColor: '#a855f7',
+            labelColorClass: 'text-violet-400',
+            title: 'Sélecteur SVG · 3D · Paper sur chaque fiche modélisée',
+            description:
+              'Cliquez sur l’onglet de modélisation de votre choix en haut du panneau visuel pour passer instantanément en 3D.',
+          },
+        ],
+        visualType: 'motion-orbit',
+        visualHeaderLabel: 'FICHE DÉDIÉE · TRIPLE MODÉLISATION 3D / SVG / PAPER',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · MOTEUR CIAMOTIONPANEL',
+            headline: 'Trois moteurs graphiques intégrés aux cours et QCM',
+            centerLabel: '3 VUES',
+            centerSub: 'SVG · 3D · Paper',
+            iconType: 'layers',
+            satelliteIcons: ['compass', 'network'],
+            accentTone: 'violet',
+            ringItems: [
+              { code: 'SVG', label: 'Vectoriel', detail: 'Schémas analytiques haute précision' },
+              { code: '3D', label: 'Three.js WebGL', detail: 'Scènes spatiales interactives' },
+              { code: 'PAPER', label: 'Paper.js Live', detail: 'Flux animés et dynamiques' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-elearning-audio',
+        stepTitle: 'E-learning Audio HD, Script formateur & Auto-Advance',
+        eyebrow: 'FEATURE 03 · APPRENTISSAGE AUDIO & MAINS LIBRES',
+        title: 'Narration audio HD, transcription formateur & défilement automatique',
+        badgeCode: '04',
+        categoryLabel: 'E-learning Audio',
+        summary:
+          'Activez la lecture audio guidée sur n’importe quelle fiche CIA (y compris en plein écran) avec barre de progression, affichage optionnel du script formateur et passage automatique à la fiche suivante.',
+        caracteristiques: [
+          'Lecteur ElearningAudioBar intégré en haut de l’espace de cours et dans le carrousel plein écran.',
+          'Option « Script audio CIA » affichant en synchronisation la transcription complète du formateur sous le lecteur.',
+          'Switch « Défilement auto des fiches » (Auto-Advance) passant automatiquement au module suivant à la fin de l’audio.',
+          'Sélecteur de média Audio / Vidéo (préparé pour les capsules synchronisées).',
+        ],
+        avantages: [
+          'Permet d’écouter tout un chapitre CIA en mobilité ou sans fatigue oculaire tout en conservant le rythme.',
+          'Synchronisation parfaite entre lecture vocale, script écrit et progression enregistrée.',
+        ],
+        guides: [
+          {
+            dotColor: '#38bdf8',
+            labelColorClass: 'text-sky-400',
+            title: 'Activation directe depuis Outils → Toolbox CIA',
+            description:
+              'Activez ou masquez Audio guidé CIA, Script audio et Défilement auto depuis le menu Outils ou les Paramètres des switchs.',
+          },
+        ],
+        visualType: 'motion-orbit',
+        visualHeaderLabel: 'FICHE DÉDIÉE · E-LEARNING AUDIO HD & SCRIPTS',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · LECTEUR AUDIO FORMATEUR',
+            headline: 'Voix HD, transcription synchronisée & enchaînement automatique',
+            centerLabel: 'AUDIO',
+            centerSub: 'Script + Auto',
+            iconType: 'play-circle',
+            satelliteIcons: ['book-open', 'timer'],
+            accentTone: 'sky',
+            ringItems: [
+              { code: 'HD', label: 'Voix Guidée', detail: 'Lecture fluide sur chaque fiche CIA' },
+              { code: 'TEXTE', label: 'Script Live', detail: 'Transcription formateur dépliable' },
+              { code: 'AUTO', label: 'Auto-Advance', detail: 'Enchaînement continu des fiches' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-mode-dynamique-n8n',
+        stepTitle: 'Mode Dynamique · API & Webhooks n8n',
+        eyebrow: 'FEATURE 04 · CONNEXION TEMPS RÉEL EXTERNE',
+        title: 'Synchroniser des banques de cours & QCM vivantes via API webhook n8n',
+        badgeCode: '05',
+        categoryLabel: 'Mode Dynamique n8n',
+        summary:
+          'En complément du Mode Statique embarqué hors-ligne, le Mode Dynamique connecte E-CIA Exam à votre endpoint webhook n8n pour charger en direct de nouveaux cours, QCM ou mises à jour documentaires.',
+        caracteristiques: [
+          'Endpoint webhook n8n configurable et mémorisé localement (eaudit_cia_n8n_endpoint_v1) avec bouton de rafraîchissement.',
+          'Normalisation automatique des payloads JSON n8n (normalizeDynamicCiaPayload) vers l’interface native Cours/QCM.',
+          'Bascule en 1 clic entre Mode Statique (230+ contenus embarqués) et Mode Dynamique temps réel.',
+        ],
+        avantages: [
+          'Évolutivité illimitée : ajoutez de nouvelles séries Parties 2 et 3 ou des cas sectoriels sans redéployer l’application.',
+          'Réutilisation immédiate de toute votre infrastructure d’automatisation n8n et de vos bases documentaires.',
         ],
         guides: [
           {
             dotColor: '#10b981',
             labelColorClass: 'text-emerald-400',
-            title: 'Tuteur IA « Explique-moi cette question »',
+            title: 'Accessible depuis la barre E-CIA ou Navigation',
             description:
-              'En cas d’incompréhension sur un piège normatif, demandez instantanément une explication pédagogique contextualisée.',
+              'Cliquez sur « Mode dynamique · API n8n » dans l’en-tête E-CIA EXAM ou via Navigation → E-CIA EXAM · Dynamique.',
+          },
+        ],
+        visualType: 'workflow-steps',
+        visualHeaderLabel: 'FICHE DÉDIÉE · MODE DYNAMIQUE API N8N',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · FLUX API N8N',
+            headline: 'Réception de chapitres & quiz dynamiques via webhook n8n',
+            centerLabel: 'API n8n',
+            centerSub: 'Flux Live JSON',
+            iconType: 'database',
+            satelliteIcons: ['radar', 'folder-git'],
+            accentTone: 'emerald',
+            ringItems: [
+              { code: 'URL', label: 'Webhook n8n', detail: 'Endpoint configurable & mémorisé' },
+              { code: 'NORM', label: 'Normalisation', detail: 'Mapping auto vers Cours & QCM' },
+              { code: 'SYNC', label: 'Mise à jour', detail: 'Actualisation immédiate en session' },
+            ],
+          },
+          workflow: {
+            title: 'Pipeline d’alimentation dynamique via n8n',
+            subtitle: 'Connexion temps réel sans redéploiement applicatif',
+            commandExample: 'E-CIA EXAM → Mode dynamique · API n8n → Chargement Webhook',
+            steps: [
+              { step: '01', title: 'Configuration de l’URL n8n', detail: 'Saisie et sauvegarde de l’endpoint webhook dans votre navigateur' },
+              { step: '02', title: 'Requête HTTP temps réel', detail: 'Appel sécurisé du workflow n8n pour récupérer les fiches' },
+              { step: '03', title: 'Normalisation du payload', detail: 'Conversion automatique vers le format Cours & QCM E-CIA' },
+              { step: '04', title: 'Affichage & Suivi unifiés', detail: 'Utilisation immédiate avec recherche et collecte Dashboard' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-video-login',
+        stepTitle: 'Espace Vidéos CIA & Page Login authentifiée',
+        eyebrow: 'FEATURE 05 · PORTAIL VIDÉO CLIENT DÉDIÉ',
+        title: 'Authentification dédiée & accès aux vidéos de formation CIA',
+        badgeCode: '06',
+        categoryLabel: 'Vidéos & Page Login',
+        summary:
+          'Un espace dédié accessible via une Page Login authentifiée (CiaLoginView) permet aux candidats inscrits de consulter les capsules vidéo explicatives du programme CIA.',
+        caracteristiques: [
+          'Écran de connexion dédié CiaLoginView avec gestion de session utilisateur authentifiée (ClientUser).',
+          'Interface vidéo intégrée à l’environnement E-CIA EXAM pour retrouver cours illustrés et synthèses filmées.',
+          'Séparation nette entre les ressources documentaires ouvertes et l’espace vidéo réservé aux inscrits.',
+        ],
+        avantages: [
+          'Offre une expérience de plateforme e-learning professionnelle avec contrôle d’accès pour vos cohortes.',
+          'Accessible directement depuis Navigation → E-CIA EXAM · Vidéos (Page Login) ou depuis les onglets E-CIA.',
+        ],
+        guides: [
+          {
+            dotColor: '#ec4899',
+            labelColorClass: 'text-[#ec4899]',
+            title: 'Entrée directe « Vidéos CIA (Page Login) »',
+            description:
+              'Retrouvez cet espace dans le menu déroulant Navigation globale et dans la barre d’onglets de E-CIA Statique.',
+          },
+        ],
+        visualType: 'motion-orbit',
+        visualHeaderLabel: 'FICHE DÉDIÉE · ESPACE VIDÉOS & PAGE LOGIN',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · PORTAIL VIDÉOS CLIENT',
+            headline: 'Page Login dédiée pour le catalogue vidéo de préparation CIA',
+            centerLabel: 'VIDÉOS',
+            centerSub: 'Accès Login CIA',
+            iconType: 'user-check',
+            satelliteIcons: ['play-circle', 'shield'],
+            accentTone: 'crimson',
+            ringItems: [
+              { code: 'AUTH', label: 'Page Login', detail: 'Portail de connexion CiaLoginView' },
+              { code: 'MEDIA', label: 'Capsules HD', detail: 'Modules vidéo explicatifs CIA' },
+              { code: 'DIRECT', label: 'Onglet dédié', detail: 'Accès depuis E-CIA & Navigation' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-mindmaps',
+        stepTitle: 'Mind Maps interactives par Section (A · B · C · D)',
+        eyebrow: 'FEATURE 06 · CARTOGRAPHIE MENTALE GIAS 2025',
+        title: 'Visualiser chaque domaine, ses pièges IIA et sauter aux fiches clés',
+        badgeCode: '07',
+        categoryLabel: 'Mind Maps A–D',
+        summary:
+          'Les 4 Mind Maps interactives (CiaMindMapView) structurent l’ensemble des normes GIAS 2025 par section pondérée et relient chaque nœud conceptuel à sa fiche de cours et à son quiz ciblé.',
+        caracteristiques: [
+          'Couverture intégrale des 4 domaines de la Partie 1 : Section A (35 %), Section B (20 %), Section C (30 %) et Section D (15 %).',
+          'Nœuds cliquables exposant les distinctions normatives essentielles (Trois Lignes, Charte, QAIP, Risques & Fraude) et les pièges d’examen.',
+          'Boutons d’action directe sur chaque nœud pour ouvrir immédiatement la fiche de cours associée ou lancer un quiz sur la section.',
+        ],
+        avantages: [
+          'Mémorisation spatiale globale d’une section complète en moins de 3 minutes avant une série de QCM.',
+          'Élimine les confusions entre rôles du Conseil, de la Direction Générale et de l’Audit Interne.',
+        ],
+        guides: [
+          {
+            dotColor: '#a855f7',
+            labelColorClass: 'text-violet-400',
+            title: 'Navigation Mind Map ↔ Fiche Cours ↔ Quiz Section',
+            description:
+              'Dépliez n’importe quelle branche dans CiaMindMapView et cliquez sur « Voir la fiche » ou « Quiz sur la section ».',
+          },
+        ],
+        visualType: 'motion-orbit',
+        visualHeaderLabel: 'FICHE DÉDIÉE · MIND MAPS SECTIONS A À D',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · CARTES MENTALES GIAS 2025',
+            headline: '4 Mind Maps interactives reliées aux fiches & aux quiz',
+            centerLabel: '4 MAPS',
+            centerSub: 'Sections A · B · C · D',
+            iconType: 'git-branch',
+            satelliteIcons: ['network', 'compass'],
+            accentTone: 'violet',
+            ringItems: [
+              { code: 'A · 35%', label: 'Fondements', detail: 'Mandat, Trois Lignes & GIAS 2025' },
+              { code: 'B · 20%', label: 'Indépendance', detail: 'Objectivité, conflits & sauvegardes' },
+              { code: 'C+D 45%', label: 'Compétence & GRC', detail: 'QAIP, diligence, risques & fraude' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-diagnostic-30q',
+        stepTitle: 'Diagnostic initial rapide (30 Questions pondérées)',
+        eyebrow: 'FEATURE 07 · BILAN DE NIVEAU INITIAL A–D',
+        title: 'Mesurer votre niveau de départ en 30 questions calibrées IIA',
+        badgeCode: '08',
+        categoryLabel: 'Diagnostic 30 Q',
+        summary:
+          'Avant d’attaquer des centaines de pages, le Diagnostic rapide de 30 questions pondérées évalue objectivement votre maîtrise sur les Sections A, B, C et D et fixe votre ligne de base.',
+        caracteristiques: [
+          'Batterie dédiée de 30 questions représentatives des 4 sections officielles de l’examen CIA Partie 1.',
+          'Chronomètre de session et barre de progression question par question avec correction détaillée.',
+          'Enregistrement automatique du bilan dans l’historique (diagnosticLogs) pour comparer vos progrès dans le temps.',
+        ],
+        avantages: [
+          'Identifie dès la première heure vos domaines déjà acquis et ceux où concentrer vos efforts en priorité.',
+          'Génère immédiatement un premier score de référence ReadySCORE sans attendre un examen complet de 125 questions.',
+        ],
+        guides: [
+          {
+            dotColor: '#38bdf8',
+            labelColorClass: 'text-sky-400',
+            title: 'Premier réflexe recommandé à l’ouverture',
+            description:
+              'Lancez un Diagnostic 30 Q dès votre arrivée puis comparez votre progression après une semaine de révision.',
+          },
+        ],
+        visualType: 'matrix-preview',
+        visualHeaderLabel: 'FICHE DÉDIÉE · DIAGNOSTIC RAPIDE 30 QUESTIONS',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · DIAGNOSTIC INITIAL 30 Q',
+            headline: 'Audit initial de votre préparation sur les 4 sections A, B, C & D',
+            centerLabel: '30 Q',
+            centerSub: 'Bilan initial A–D',
+            iconType: 'radar',
+            satelliteIcons: ['gauge', 'clipboard-list'],
+            accentTone: 'sky',
+            ringItems: [
+              { code: 'CALIB', label: '30 Questions', detail: 'Échantillon pondéré A, B, C & D' },
+              { code: 'PROFIL', label: 'Forces/Faiblesses', detail: 'Score instantané par domaine' },
+              { code: 'HISTO', label: 'Journalisé', detail: 'Comparaison de vos diagnostics' },
+            ],
+          },
+          matrix: {
+            title: 'Restitution par section issue du Diagnostic 30 Q',
+            subtitle: 'Ventilation des priorités de révision générée dès la fin du test',
+            columns: ['Poids IIA', 'Score type', 'Action'],
+            rows: [
+              {
+                label: 'Section A · Fondements',
+                cells: [
+                  { text: '35 %', tone: 'info' },
+                  { text: '72 %', tone: 'good' },
+                  { text: 'Consolider', tone: 'good' },
+                ],
+                total: 'Priorité #2',
+              },
+              {
+                label: 'Section B · Indépendance',
+                cells: [
+                  { text: '20 %', tone: 'info' },
+                  { text: '54 %', tone: 'warn' },
+                  { text: 'Smart Quiz', tone: 'warn' },
+                ],
+                total: 'Priorité #1',
+              },
+              {
+                label: 'Section C · Compétence',
+                cells: [
+                  { text: '30 %', tone: 'info' },
+                  { text: '68 %', tone: 'info' },
+                  { text: 'Flashcards', tone: 'info' },
+                ],
+                total: 'Priorité #3',
+              },
+              {
+                label: 'Section D · GRC & Fraude',
+                cells: [
+                  { text: '15 %', tone: 'info' },
+                  { text: '48 %', tone: 'critical' },
+                  { text: 'Rejeu Vault', tone: 'critical' },
+                ],
+                total: 'Urgent',
+              },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-smart-quiz',
+        stepTitle: 'Smart Quiz Builder (Ciblage des faiblesses)',
+        eyebrow: 'FEATURE 08 · GÉNÉRATEUR DE QUIZ ADAPTATIF',
+        title: 'Composer des séries ciblées sur vos sections fragiles & erreurs actives',
+        badgeCode: '09',
+        categoryLabel: 'Smart Quiz Builder',
+        summary:
+          'Le Smart Quiz Builder génère à la volée des batteries de questions sur mesure (10, 20, 30 ou 50 questions) en ciblant automatiquement vos sections en dessous de 75 % ou le chapitre de votre choix.',
+        caracteristiques: [
+          'Choix du volume de questions (10 Q express jusqu’à 50 Q intensif) et sélection libre de la section (Toutes, A, B, C ou D).',
+          'Mode intelligent « Faiblesses prioritaires » qui pioche en priorité dans vos domaines sous 75 % et vos erreurs récentes.',
+          'Banque dédiée de 150+ questions commentées avec affichage instantané des justifications et accès direct au Tuteur IA.',
+        ],
+        avantages: [
+          'Élimine les révisions redondantes sur ce que vous savez déjà pour investir 100 % du temps sur les points rentables.',
+          'Idéal pour des sessions ciblées de 10 à 15 minutes entre deux réunions.',
+        ],
+        guides: [
+          {
+            dotColor: '#ec4899',
+            labelColorClass: 'text-[#ec4899]',
+            title: 'Raccourci « Smart Quiz (faiblesses) » dans Outils',
+            description:
+              'Lancez une batterie ciblée depuis Outils → Features CIA → Smart Quiz ou depuis les Mind Maps.',
+          },
+        ],
+        visualType: 'workflow-steps',
+        visualHeaderLabel: 'FICHE DÉDIÉE · SMART QUIZ BUILDER ADAPTATIF',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · SMART QUIZ BUILDER',
+            headline: 'Paramétrage instantané par section, volume et faiblesses < 75 %',
+            centerLabel: 'SMART',
+            centerSub: 'Quiz sur mesure',
+            iconType: 'sliders',
+            satelliteIcons: ['radar', 'check-circle'],
+            accentTone: 'pink',
+            ringItems: [
+              { code: 'CIBLE', label: 'Faiblesses < 75%', detail: 'Sélection auto des lacunes' },
+              { code: '10–50 Q', label: 'Format libre', detail: 'Séries express ou approfondies' },
+              { code: 'A–D', label: 'Filtre Section', detail: 'Focus sur un domaine précis' },
+            ],
+          },
+          workflow: {
+            title: 'Paramétrage et exécution du Smart Quiz Builder',
+            subtitle: 'Disponible dans Features CIA → Diagnostic & Smart Quiz',
+            commandExample: 'Smart Quiz → Mode « Faiblesses » → Section cible → Lancer la série',
+            steps: [
+              { step: '01', title: 'Choix du ciblage', detail: 'Mode Faiblesses automatiques (< 75 %) ou Section A/B/C/D' },
+              { step: '02', title: 'Calibrage du volume', detail: '10, 20, 30 ou 50 questions selon le temps disponible' },
+              { step: '03', title: 'Entraînement commenté', detail: 'Réponses en direct, Tuteur IA et enregistrement des erreurs' },
+              { step: '04', title: 'Recalcul ReadySCORE', detail: 'Mise à jour immédiate de votre indice de préparation CIA' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-readyscore',
+        stepTitle: 'Indice prédictif ReadySCORE CIA (250–750 pts)',
+        eyebrow: 'FEATURE 09 · SCORE PRÉDICTIF OFFICIEL SUR 750 PTS',
+        title: 'Mesurer en temps réel votre probabilité de réussite au seuil 600 / 750',
+        badgeCode: '10',
+        categoryLabel: 'ReadySCORE /750',
+        summary:
+          'Inspiré des meilleurs simulateurs internationaux, l’indice ReadySCORE CIA consolide l’ensemble de vos réponses sur l’échelle officielle IIA de 250 à 750 points avec un seuil de validation clair à 600 points.',
+        caracteristiques: [
+          'Calcul pondéré fidèle au barème de l’examen CIA Partie 1 : Section A (35 %), Section B (20 %), Section C (30 %), Section D (15 %).',
+          'Agrégation en direct de vos résultats issus des QCM de cours, du Diagnostic 30 Q, des Smart Quiz et des Examens Blancs.',
+          'Statut lisible (« En progression », « Proche du seuil », « Prêt pour l’examen ≥ 600 ») affiché en direct dans le menu Outils et le Dashboard CIA.',
+        ],
+        avantages: [
+          'Remplace les pourcentages bruts trompeurs par une projection fidèle à l’échelle officielle Pearson VUE / IIA.',
+          'Indique précisément quand vous êtes prêt à réserver votre date de passage officiel.',
+        ],
+        guides: [
+          {
+            dotColor: '#10b981',
+            labelColorClass: 'text-emerald-400',
+            title: 'Visez ≥ 600 / 750 de façon stable sur 3 sessions',
+            description:
+              'Consultez la ventilation par section dans le Dashboard CIA pour vérifier qu’aucun domaine n’est sous les 60 %.',
           },
         ],
         visualType: 'donut-breakdown',
-        visualHeaderLabel: 'PONDÉRATION EXAMEN CIA · PARTIE 1',
+        visualHeaderLabel: 'FICHE DÉDIÉE · INDICE PRÉDICTIF READYSCORE /750',
         visualPayload: {
           orbit: {
-            sectionKicker: 'QCM ADAPTATIF & IA · E-CIA EXAM',
-            headline: 'Diagnostic 30 Q, Smart Quiz Builder & Indice ReadySCORE /750',
+            sectionKicker: 'E-CIA EXAM · MOTEUR READYSCORE CIA',
+            headline: 'Échelle officielle 250 à 750 points pondérée selon l’IIA',
             centerLabel: '750 pts',
-            centerSub: 'Cible ≥ 600 CIA',
+            centerSub: 'Seuil ≥ 600 CIA',
             iconType: 'gauge',
-            satelliteIcons: ['brain', 'pie-chart'],
+            satelliteIcons: ['pie-chart', 'award'],
             accentTone: 'emerald',
             ringItems: [
-              { code: '30 Q', label: 'Diagnostic', detail: 'Cartographie instantanée A–D' },
-              { code: 'SMART', label: 'Quiz Ciblé', detail: 'Focus automatique sur vos faiblesses' },
-              { code: 'IA', label: 'Tuteur Newt', detail: 'Explication pédagogique instantanée' },
+              { code: '250–750', label: 'Échelle IIA', detail: 'Projection calibrée sur le barème' },
+              { code: '≥ 600', label: 'Seuil Succès', detail: 'Statut « Prêt pour l’examen »' },
+              { code: 'LIVE', label: 'Temps réel', detail: 'Recalculé après chaque réponse' },
             ],
           },
           donut: {
-            title: 'Pondération officielle utilisée dans ReadySCORE',
-            subtitle: 'Calcul pondéré aligné sur le barème IIA (250 à 750 pts)',
+            title: 'Pondération officielle appliquée au ReadySCORE CIA',
+            subtitle: 'Poids des 4 domaines de la Partie 1 dans le calcul du score /750',
             centerValue: '600+',
             centerCaption: 'Seuil CIA',
-            rightSummary: 'Sections A, B, C & D couvertes',
+            rightSummary: 'Pondération officielle IIA',
             segments: [
               { name: 'Section A · Fondements de l’audit', value: 35, detail: '35 %', color: '#ec4899' },
               { name: 'Section C · Compétence & Diligence', value: 30, detail: '30 %', color: '#0ea5e9' },
@@ -1636,191 +2035,637 @@ export const SOFTWARE_FEATURES_MAP: Record<SoftwareId, SoftwareFeatureShowcase> 
           },
         },
       },
+
       {
-        id: 'ci-flashcards-vault',
-        stepTitle: 'Flashcards SM-2, Carnet d’erreurs & Study Planner',
-        eyebrow: 'CARACTÉRISTIQUE N°3 · MÉMORISATION LONG TERME',
-        title: 'Répétition espacée, rejeu automatique des erreurs & planificateur',
-        badgeCode: '04',
-        categoryLabel: 'Rétention & Planning',
+        id: 'ci-ai-tutor',
+        stepTitle: 'Tuteur IA « Explique-moi cette question » (façon Newt™)',
+        eyebrow: 'FEATURE 10 · COACHING IA CONTEXTUEL INTÉGRÉ',
+        title: 'Décryptage pédagogique instantané de chaque question & distracteur',
+        badgeCode: '11',
+        categoryLabel: 'Tuteur IA Newt™',
         summary:
-          'Ancrage mémoriel scientifique grâce aux Flashcards SM-2, élimination automatique de vos points faibles via le Carnet d’erreurs (purge après 2/2 succès) et compte à rebours d’examen.',
+          'Inspiré de Becker Newt™, le Tuteur IA contextuel (CiaAiTutorPanel) analyse la question exacte que vous travaillez pour expliquer la logique IIA, déconstruire les pièges et justifier chaque option.',
         caracteristiques: [
-          'Paquets de Flashcards à répétition espacée (algorithme SM-2) classés par section.',
-          'Carnet d’erreurs automatique enregistrant chaque QCM raté avec rejeu ciblé et purge après 2 réussites consécutives.',
-          'Study Planner dynamique calculant vos objectifs quotidiens selon votre date d’examen (J-XX).',
+          'Bouton contextuel « Explique-moi cette question » intégré directement sous les QCM de cours, le Smart Quiz et l’Examen Blanc.',
+          'Analyse structurée : principe normatif testé (GIAS 2025), raison précise de la bonne réponse et réfutation de chacun des 3 distracteurs.',
+          'Mise en évidence des mots-clés pièges de l’IIA (« TOUJOURS », « PRIORITAIREMENT », « D’ABORD ») et conseil mnémotechnique.',
         ],
         avantages: [
-          'Ne plus jamais retomber deux fois dans le même piège le jour J.',
-          'Maintien d’une cadence réaliste jusqu’à la date d’examen sans surcharge mentale.',
-        ],
-        guides: [
-          {
-            dotColor: '#f59e0b',
-            labelColorClass: 'text-amber-400',
-            title: 'Règle de purge 2/2 du Carnet d’erreurs',
-            description:
-              'Une question ratée n’est retirée de votre coffre qu’après deux validations réussies successives lors des sessions de rejeu.',
-          },
-        ],
-        visualType: 'workflow-steps',
-        visualHeaderLabel: 'BOUCLE DE PROGRESSION · PRÉPARATION CIA',
-        visualPayload: {
-          orbit: {
-            sectionKicker: 'RÉTENTION SM-2 & VAULT · E-CIA EXAM',
-            headline: 'Flashcards espacées, Carnet d’erreurs 2/2 & Study Planner',
-            centerLabel: 'SM-2',
-            centerSub: 'Purge 2/2 Erreurs',
-            iconType: 'brain',
-            satelliteIcons: ['layers', 'check-circle'],
-            accentTone: 'amber',
-            ringItems: [
-              { code: 'ANKI', label: 'Flashcards SM-2', detail: 'Répétition espacée par chapitre' },
-              { code: 'VAULT', label: 'Carnet Erreurs', detail: 'Rejeu auto jusqu’à 2/2 succès' },
-              { code: 'J-XX', label: 'Study Planner', detail: 'Objectifs quotidiens dynamiques' },
-            ],
-          },
-          workflow: {
-            title: 'Parcours optimisé jusqu’à la réussite',
-            subtitle: 'Enchaînement recommandé dans l’espace Features CIA',
-            commandExample: 'Menu Outils → Features CIA → ReadySCORE / Vault / Examen Blanc',
-            steps: [
-              { step: '01', title: 'Diagnostic initial (30 Q)', detail: 'Mesurer votre niveau de départ sur A, B, C et D' },
-              { step: '02', title: 'Cours + Mind Maps + SM-2', detail: 'Consolider les notions faibles et mémoriser les règles' },
-              { step: '03', title: 'Carnet d’erreurs (rejeu 2/2)', detail: 'Purger systématiquement chaque question manquée' },
-              { step: '04', title: 'Examen Blanc 125 Q · 2 h 30', detail: 'Valider ≥ 600 / 750 en conditions Pearson VUE' },
-            ],
-          },
-        },
-      },
-      {
-        id: 'ci-pearson-vue',
-        stepTitle: 'Examen Blanc 125 Q & Révision Pré-soumission',
-        eyebrow: 'CARACTÉRISTIQUE N°4 · SIMULATION RÉELLE',
-        title: 'Interface fidèle au centre d’examen officiel Pearson VUE',
-        badgeCode: '05',
-        categoryLabel: 'Examen Blanc',
-        summary:
-          'Entraînez-vous sur 125 questions en 2 h 30 avec marquage de questions, rature des options éliminées et grille finale de révision avant validation.',
-        caracteristiques: [
-          'Chronomètre officiel de 2 h 30 (cadence cible 72 s/question) avec alertes de gestion du temps.',
-          'Fonctions Flag (marquer pour révision) et Strikeout (barrer les réponses éliminées).',
-          'Écran de révision finale pré-soumission filtrant les questions non répondues ou marquées.',
-        ],
-        avantages: [
-          'Supprime le stress de l’interface inconnue et maîtrise la gestion du chronomètre le jour de l’examen.',
-        ],
-        guides: [
-          {
-            dotColor: '#38bdf8',
-            labelColorClass: 'text-sky-400',
-            title: 'Cadence optimale ≤ 72 s / question',
-            description:
-              'Le tableau de bord CIA mesure votre rythme exact question par question pour vous éviter de manquer de temps sur le dernier quart.',
-          },
-        ],
-        visualType: 'matrix-preview',
-        visualHeaderLabel: 'GRILLE DE CONTRÔLE · PRÉ-SOUMISSION EXAMEN BLANC',
-        visualPayload: {
-          orbit: {
-            sectionKicker: 'SIMULATEUR OFFICIEL · PEARSON VUE',
-            headline: 'Examen Blanc 125 Q en 2 h 30 avec Flag, Strikeout & Révision',
-            centerLabel: '125 Q',
-            centerSub: '2 h 30 · 72 s/Q',
-            iconType: 'timer',
-            satelliteIcons: ['list-checks', 'gauge'],
-            accentTone: 'sky',
-            ringItems: [
-              { code: 'FLAG', label: 'Marquage Flag', detail: 'Repérer les questions à revoir' },
-              { code: 'STRK', label: 'Strikeout', detail: 'Barrer les distracteurs éliminés' },
-              { code: 'PRE', label: 'Pré-Soumission', detail: 'Écran de révision finale avant validation' },
-            ],
-          },
-          matrix: {
-            title: 'Statut de préparation par outil de révision',
-            subtitle: 'Critères de validation avant passage au centre Pearson VUE',
-            columns: ['Cible CIA', 'Outil clé', 'Validation'],
-            rows: [
-              {
-                label: 'ReadySCORE',
-                cells: [
-                  { text: '≥ 600 / 750', tone: 'good' },
-                  { text: 'Dashboard CIA', tone: 'info' },
-                  { text: 'Prêt', tone: 'good' },
-                ],
-                total: 'Requis',
-              },
-              {
-                label: 'Cadence Examen',
-                cells: [
-                  { text: '≤ 72 s / Q', tone: 'good' },
-                  { text: 'Examen Blanc 125 Q', tone: 'info' },
-                  { text: 'Maîtrisée', tone: 'good' },
-                ],
-                total: 'Requis',
-              },
-              {
-                label: 'Carnet d’erreurs',
-                cells: [
-                  { text: '0 en attente', tone: 'warn' },
-                  { text: 'Rejeu 2/2', tone: 'info' },
-                  { text: 'À purger', tone: 'warn' },
-                ],
-                total: 'Continu',
-              },
-            ],
-          },
-        },
-      },
-      {
-        id: 'ci-deliverable',
-        stepTitle: 'Aperçu Module & Vidéo de Présentation',
-        eyebrow: 'CARACTÉRISTIQUE N°5 · PRISE EN MAIN',
-        title: 'Interface complète cours, quiz et suivi de progression',
-        badgeCode: '06',
-        categoryLabel: 'Livrable & Atelier',
-        summary:
-          'Découvrez un aperçu de la fiche de révision structurée et accédez à l’Atelier ou aux Features CIA en un clic.',
-        caracteristiques: [
-          'Fiches synthétiques, vidéos intégrées, mode statique et mode dynamique dans un même espace.',
-          'Accès direct depuis Menu Démarrer : E-CIA exam part 1 / 2 / 3.',
-        ],
-        avantages: [
-          'Tout le nécessaire pour préparer la certification CIA sans disperser vos notes sur plusieurs supports.',
+          'Transforme immédiatement chaque hésitation ou erreur en compréhension durable sans quitter l’écran du quiz.',
+          'Remplace la recherche fastidieuse dans les manuels par une explication claire en quelques secondes.',
         ],
         guides: [
           {
             dotColor: '#ec4899',
             labelColorClass: 'text-[#ec4899]',
-            title: 'Disponible dans Outils → Features CIA',
+            title: 'Disponible dans Cours QCM, Smart Quiz & Examen Blanc',
             description:
-              'Retrouvez à tout moment le Diagnostic, les Mind Maps, les Flashcards SM-2 et le Carnet d’erreurs dans le menu Outils.',
+              'Dès qu’une réponse est affichée ou corrigée, dépliez le panneau Tuteur IA pour approfondir la justification normative.',
+          },
+        ],
+        visualType: 'workflow-steps',
+        visualHeaderLabel: 'FICHE DÉDIÉE · TUTEUR IA « EXPLIQUE-MOI CETTE QUESTION »',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'TUTEUR IA CONTEXTUEL · FAÇON NEWT™',
+            headline: 'Explication ciblée de l’énoncé, des pièges et de chaque distracteur',
+            centerLabel: 'IA NEWT',
+            centerSub: 'Coaching Question',
+            iconType: 'brain',
+            satelliteIcons: ['file-search', 'check-circle'],
+            accentTone: 'pink',
+            ringItems: [
+              { code: 'NORME', label: 'Ancrage GIAS', detail: 'Règle exacte du référentiel IIA' },
+              { code: 'PIÈGE', label: 'Mots-clés IIA', detail: 'Décryptage de l’intention du jury' },
+              { code: 'A·B·C·D', label: '4 Options', detail: 'Justification + réfutation distracteurs' },
+            ],
+          },
+          workflow: {
+            title: 'Démarche pédagogique « Explique-moi cette question »',
+            subtitle: 'Panneau contextuel CiaAiTutorPanel activable à la demande',
+            commandExample: 'Question QCM / Examen Blanc → Bouton « Explique-moi cette question »',
+            steps: [
+              { step: '01', title: 'Lecture guidée de l’énoncé', detail: 'Mise en évidence du contexte et du verbe directeur IIA' },
+              { step: '02', title: 'Référence normative GIAS', detail: 'Rappel du domaine, principe ou norme applicable' },
+              { step: '03', title: 'Validation de la bonne option', detail: 'Démonstration claire de la réponse attendue par l’IIA' },
+              { step: '04', title: 'Élimination des distracteurs', detail: 'Explication du défaut logique de chacune des 3 autres options' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-flashcards-sm2',
+        stepTitle: 'Flashcards à Répétition Espacée (Algorithme SM-2 / Anki)',
+        eyebrow: 'FEATURE 11 · ANCRAGE MÉMORIEL SCIENTIFIQUE',
+        title: 'Paquets de Flashcards par section pilotés par l’algorithme SM-2',
+        badgeCode: '12',
+        categoryLabel: 'Flashcards SM-2',
+        summary:
+          'Mémorisez durablement définitions, seuils, responsabilités et normes grâce aux paquets de Flashcards interactives (CiaFlashcardsView) utilisant l’algorithme de répétition espacée SM-2 (Anki).',
+        caracteristiques: [
+          'Paquets thématiques filtrables par section (A, B, C, D) avec compteur en direct des cartes « dues aujourd’hui ».',
+          'Interface recto / verso fluide avec auto-évaluation en 4 niveaux SM-2 : À revoir (1), Difficile (2), Bien (3), Facile (4).',
+          'Recalcul automatique du facteur de facilité (EF) et du prochain intervalle (1 j, 6 j, puis exponentiel) persisté localement.',
+        ],
+        avantages: [
+          'Ancrage à long terme des points précis (délais QAIP, charte d’audit, typologie des risques) avec un effort quotidien minimal.',
+          'Révisions rapides de 5 à 10 minutes par jour pour garder tout le programme actif jusqu’au jour de l’examen.',
+        ],
+        guides: [
+          {
+            dotColor: '#a855f7',
+            labelColorClass: 'text-violet-400',
+            title: 'Compteur de cartes dues visible dans Outils',
+            description:
+              'Le badge « X dues » dans Outils → Features CIA vous rappelle immédiatement les cartes à réviser ce jour.',
+          },
+        ],
+        visualType: 'motion-orbit',
+        visualHeaderLabel: 'FICHE DÉDIÉE · FLASHCARDS SM-2 (ANKI)',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · RÉPÉTITION ESPACÉE SM-2',
+            headline: 'Paquets de flashcards par section & planification SM-2 intégrée',
+            centerLabel: 'SM-2',
+            centerSub: 'Algorithme Anki',
+            iconType: 'layers',
+            satelliteIcons: ['brain', 'timer'],
+            accentTone: 'violet',
+            ringItems: [
+              { code: 'RECTO', label: 'Rappel Actif', detail: 'Concept clé, norme ou scénario' },
+              { code: '4 NIV.', label: 'Auto-notation', detail: 'À revoir · Difficile · Bien · Facile' },
+              { code: 'EF × I', label: 'Intervalle Auto', detail: 'Reprogrammation anti-courbe d’oubli' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-error-vault',
+        stepTitle: 'Carnet d’Erreurs & Rejeu automatique (Purge 2/2)',
+        eyebrow: 'FEATURE 12 · WRONG ANSWER VAULT',
+        title: 'Capturer chaque erreur et la rejouer jusqu’à 2 succès consécutifs',
+        badgeCode: '13',
+        categoryLabel: 'Carnet d’erreurs',
+        summary:
+          'Le Carnet d’erreurs (Wrong Answer Vault) enregistre automatiquement toute question ratée (cours, quiz ou examen blanc) et impose de la réussir 2 fois de suite (2/2) en mode rejeu avant de la considérer acquise.',
+        caracteristiques: [
+          'Capture silencieuse et automatique des mauvaises réponses avec stockage de votre choix initial, de la bonne option et du motif.',
+          'Mode Rejeu automatique ciblé permettant de repasser uniquement les questions actives non encore maîtrisées.',
+          'Règle de purge stricte 2/2 : 2 validations réussies d’affilée transfèrent la question dans l’onglet « Maîtrisées » (tout échec remet à 0/2).',
+        ],
+        avantages: [
+          'Garantit qu’aucune faiblesse découverte durant votre préparation ne reste sans correction validée.',
+          'Évite l’illusion de compétence due à la chance sur une seule bonne réponse isolée.',
+        ],
+        guides: [
+          {
+            dotColor: '#f59e0b',
+            labelColorClass: 'text-amber-400',
+            title: 'Règle d’or : 0 erreur active avant l’examen',
+            description:
+              'Vidéz votre compteur d’erreurs actives au fil de l’eau grâce à des micro-sessions de rejeu de 10 questions.',
+          },
+        ],
+        visualType: 'workflow-steps',
+        visualHeaderLabel: 'FICHE DÉDIÉE · CARNET D’ERREURS (PURGE 2/2)',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · WRONG ANSWER VAULT',
+            headline: 'Collecte automatique des erreurs & validation stricte par double succès',
+            centerLabel: '2 / 2',
+            centerSub: 'Purge Carnet',
+            iconType: 'alert-triangle',
+            satelliteIcons: ['list-checks', 'check-circle'],
+            accentTone: 'amber',
+            ringItems: [
+              { code: 'CAPTURE', label: 'Collecte Auto', detail: 'Chaque QCM / Examen raté ajouté' },
+              { code: 'REJEU', label: 'Session Ciblée', detail: 'Batterie exclusive sur erreurs actives' },
+              { code: '2 / 2', label: 'Purge Stricte', detail: '2 succès d’affilée requis pour purger' },
+            ],
+          },
+          workflow: {
+            title: 'Cycle de résolution définitive dans le Carnet d’erreurs',
+            subtitle: 'Capture continue depuis Cours, Smart Quiz, Diagnostic et Examen Blanc',
+            commandExample: 'Erreur QCM → Ajout Vault (0/2) → Rejeu 1 (1/2) → Rejeu 2 (2/2 Maîtrisée)',
+            steps: [
+              { step: '01', title: 'Capture automatique', detail: 'Toute mauvaise réponse rejoint la file active du Carnet' },
+              { step: '02', title: 'Analyse & Tuteur IA', detail: 'Relecture du justificatif pour comprendre l’erreur' },
+              { step: '03', title: 'Validation 1/2 puis 2/2', detail: 'Deux réussites consécutives purgent la fiche vers « Maîtrisées »' },
+              { step: '04', title: 'Zéro Angle Mort', detail: 'Rejeu à la demande jusqu’à vider la file active avant le jour J' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-study-planner',
+        stepTitle: 'Study Planner dynamique & Compte à rebours (J-XX)',
+        eyebrow: 'FEATURE 13 · PLANIFICATEUR D’EXAMEN DYNAMIQUE',
+        title: 'Calibrer vos quotas quotidiens jusqu’à votre date Pearson VUE (J-XX)',
+        badgeCode: '14',
+        categoryLabel: 'Study Planner J-XX',
+        summary:
+          'Renseignez votre date d’examen cible et votre volume hebdomadaire : le Study Planner calcule votre compte à rebours J-XX, mesure votre avance ou retard et ajuste votre objectif quotidien de fiches et de QCM.',
+        caracteristiques: [
+          'Configuration de la date officielle d’examen CIA et des heures disponibles par semaine.',
+          'Calcul dynamique des jours restants (J-XX), du pourcentage de progression cours et du quota quotidien restant pour finir à temps.',
+          'Indicateur d’avance / retard mis à jour automatiquement au fil des fiches lues et des QCM validés.',
+        ],
+        avantages: [
+          'Transforme un programme dense de 3 000 questions en objectifs journaliers réalistes et mesurables.',
+          'Évite le bachotage de dernière minute grâce au lissage continu de la charge de travail.',
+        ],
+        guides: [
+          {
+            dotColor: '#10b981',
+            labelColorClass: 'text-emerald-400',
+            title: 'Badge J-XX permanent dans Outils & Features CIA',
+            description:
+              'Gardez en permanence un œil sur votre compte à rebours depuis le menu Outils et le bandeau supérieur Features CIA.',
+          },
+        ],
+        visualType: 'matrix-preview',
+        visualHeaderLabel: 'FICHE DÉDIÉE · STUDY PLANNER DYNAMIQUE (J-XX)',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · STUDY PLANNER J-XX',
+            headline: 'Objectifs journaliers recalculés selon votre date d’examen cible',
+            centerLabel: 'J-XX',
+            centerSub: 'Planning Adaptatif',
+            iconType: 'compass',
+            satelliteIcons: ['timer', 'bar-chart'],
+            accentTone: 'emerald',
+            ringItems: [
+              { code: 'DATE', label: 'Échéance Cible', detail: 'Compte à rebours J-XX temps réel' },
+              { code: 'QUOTA', label: 'Rythme / Jour', detail: 'Fiches & QCM restants par jour' },
+              { code: 'AVANCE', label: 'Statut Cadence', detail: 'Alerte immédiate en cas de retard' },
+            ],
+          },
+          matrix: {
+            title: 'Exemple de pilotage généré par le Study Planner',
+            subtitle: 'Recalcul dynamique à chaque fiche terminée ou QCM validé',
+            columns: ['Cible fixée', 'Réalisé', 'Rythme ajusté'],
+            rows: [
+              {
+                label: 'Fiches de cours FR',
+                cells: [
+                  { text: '105 fiches', tone: 'info' },
+                  { text: '68 fiches', tone: 'good' },
+                  { text: '2 fiches / j', tone: 'good' },
+                ],
+                total: '65 %',
+              },
+              {
+                label: 'Volume QCM & Quiz',
+                cells: [
+                  { text: '1 200 Q', tone: 'info' },
+                  { text: '740 Q', tone: 'info' },
+                  { text: '25 Q / j', tone: 'info' },
+                ],
+                total: 'En cadence',
+              },
+              {
+                label: 'ReadySCORE cible',
+                cells: [
+                  { text: '≥ 600 / 750', tone: 'info' },
+                  { text: '585 pts', tone: 'warn' },
+                  { text: '+15 pts requis', tone: 'warn' },
+                ],
+                total: 'J-18',
+              },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-examen-blanc',
+        stepTitle: 'Examen Blanc 125 Q · 2 h 30 (Flag & Strikeout)',
+        eyebrow: 'FEATURE 14 · SIMULATEUR OFFICIEL PEARSON VUE',
+        title: 'S’entraîner sur 125 questions en 2 h 30 avec marquage Flag & rature Strikeout',
+        badgeCode: '15',
+        categoryLabel: 'Examen Blanc 125 Q',
+        summary:
+          'Reproduisez fidèlement l’épreuve officielle du centre Pearson VUE : 125 questions pondérées, chronomètre de 2 h 30 (72 s/question), drapeau Flag de relecture, rature Strikeout des distracteurs et sauvegarde brouillon.',
+        caracteristiques: [
+          'Épreuve complète chronométrée de 2 h 30 (cadence cible 72 s/question) avec pause/reprise et brouillon automatique.',
+          'Marquage Flag sur toute question nécessitant une seconde lecture sans casser votre rythme.',
+          'Outil Strikeout permettant de barrer visuellement les options A/B/C/D déjà éliminées par déduction.',
+          'Choix du mode de résultat « Plus tard » (réel examen) ou « Immédiat » (entraînement), avec bilan par section A–D.',
+        ],
+        avantages: [
+          'Développe votre endurance cognitive sur 125 questions et supprime le stress du chronomètre le jour J.',
+          'La combinaison Flag + Strikeout reproduit exactement les réflexes de l’interface Pearson VUE.',
+        ],
+        guides: [
+          {
+            dotColor: '#38bdf8',
+            labelColorClass: 'text-sky-400',
+            title: 'Règle des 72 secondes par question',
+            description:
+              'Ne bloquez jamais plus de 90 secondes : éliminez deux options au Strikeout, cochez un Flag et avancez.',
+          },
+        ],
+        visualType: 'matrix-preview',
+        visualHeaderLabel: 'FICHE DÉDIÉE · EXAMEN BLANC 125 Q (FLAG & STRIKEOUT)',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · SIMULATEUR PEARSON VUE',
+            headline: '125 questions, chrono 2 h 30, drapeau Flag & rature Strikeout',
+            centerLabel: '125 Q',
+            centerSub: '2 h 30 · Pearson',
+            iconType: 'timer',
+            satelliteIcons: ['clipboard-list', 'sliders'],
+            accentTone: 'sky',
+            ringItems: [
+              { code: '2H30', label: 'Chrono Officiel', detail: '72 s / question · Pause & Brouillon' },
+              { code: 'FLAG', label: 'Marquage Flag', detail: 'Repérer les questions à revoir' },
+              { code: 'STRK', label: 'Strikeout A–D', detail: 'Barrer les options éliminées' },
+            ],
+          },
+          matrix: {
+            title: 'Paramètres officiels reproduits dans le Simulateur 125 Q',
+            subtitle: 'Conformité structurelle avec l’épreuve IIA Partie 1',
+            columns: ['Paramètre', 'Outil intégré', 'Rôle jour J'],
+            rows: [
+              {
+                label: 'Volume & Durée',
+                cells: [
+                  { text: '125 Q · 150 min', tone: 'info' },
+                  { text: 'Chrono 72 s/Q', tone: 'good' },
+                  { text: 'Maîtrise rythme', tone: 'good' },
+                ],
+                total: 'Officiel',
+              },
+              {
+                label: 'Élimination options',
+                cells: [
+                  { text: 'Options A–D', tone: 'info' },
+                  { text: 'Rature Strikeout', tone: 'good' },
+                  { text: 'Focus sur 2 choix', tone: 'good' },
+                ],
+                total: 'Pearson',
+              },
+              {
+                label: 'Questions douteuses',
+                cells: [
+                  { text: 'Relecture fin', tone: 'info' },
+                  { text: 'Drapeau Flag', tone: 'warn' },
+                  { text: 'Zéro blocage', tone: 'good' },
+                ],
+                total: 'Pearson',
+              },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-pre-submission',
+        stepTitle: 'Écran de révision finale pré-soumission (Examen Blanc)',
+        eyebrow: 'FEATURE 15 · CONTRÔLE FINAL AVANT REMISE DE COPIE',
+        title: 'Grille interactive de vérification (Toutes · Non répondues · Flag)',
+        badgeCode: '16',
+        categoryLabel: 'Pré-soumission',
+        summary:
+          'Avant de soumettre définitivement votre copie d’Examen Blanc, l’écran CiaPreSubmissionReviewModal affiche l’état complet des 125 questions pour vérifier en un coup d’œil vos omissions et vos drapeaux Flag.',
+        caracteristiques: [
+          'Grille récapitulative interactive des 125 numéros avec code couleur immédiat (Répondue, Non répondue, Marquée Flag).',
+          'Filtres instantanés : « Toutes », « Non répondues uniquement » et « Marquées Flag uniquement ».',
+          'Clic direct sur n’importe quel numéro de la grille pour revenir à la question exacte avant confirmation finale.',
+        ],
+        avantages: [
+          'Empêche de laisser une question sans réponse par erreur (aucun point négatif à l’examen CIA).',
+          'Reproduit fidèlement le Review Screen final du logiciel d’examen officiel Pearson VUE.',
+        ],
+        guides: [
+          {
+            dotColor: '#ec4899',
+            labelColorClass: 'text-[#ec4899]',
+            title: 'Gardez 10 minutes finales pour l’écran pré-soumission',
+            description:
+              'Filtrez d’abord « Non répondues », puis traitez sereinement vos questions « Marquées Flag ».',
+          },
+        ],
+        visualType: 'workflow-steps',
+        visualHeaderLabel: 'FICHE DÉDIÉE · ÉCRAN DE RÉVISION PRÉ-SOUMISSION',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · REVIEW SCREEN PRÉ-SOUMISSION',
+            headline: 'Vérification complète des 125 questions avant validation finale',
+            centerLabel: 'REVIEW',
+            centerSub: 'Pré-soumission',
+            iconType: 'list-checks',
+            satelliteIcons: ['check-circle', 'alert-triangle'],
+            accentTone: 'pink',
+            ringItems: [
+              { code: 'GRILLE', label: '125 Numéros', detail: 'Vue panoramique de toute la copie' },
+              { code: 'FILTRE', label: 'Vides & Flag', detail: 'Isolation immédiate des oublis' },
+              { code: 'SAUT', label: 'Retour 1 clic', detail: 'Accès direct à la question cible' },
+            ],
+          },
+          workflow: {
+            title: 'Protocole de contrôle avant soumission définitive',
+            subtitle: 'Intégré à CiaPreSubmissionReviewModal dans ExamenBlancCiaView',
+            commandExample: 'Fin Examen Blanc → Écran Révision Pré-soumission → Confirmer la copie',
+            steps: [
+              { step: '01', title: 'Bilan instantané des compteurs', detail: 'Affichage du total répondues, vides et marquées Flag' },
+              { step: '02', title: 'Filtre « Non répondues »', detail: 'Correction rapide de toute question laissée blanche' },
+              { step: '03', title: 'Filtre « Marquées Flag »', detail: 'Relecture ciblée des questions mises en attente' },
+              { step: '04', title: 'Soumission & Corrigé A–D', detail: 'Calcul du score final, ajout au Dashboard et au Vault' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-dashboard-cia',
+        stepTitle: 'Dashboard CIA & Statistiques descriptives (Recharts & D3)',
+        eyebrow: 'FEATURE 16 · PILOTAGE ANALYTIQUE DE LA RÉVISION',
+        title: 'Suivre temps, cadence, taux de réussite & statistiques descriptives détaillées',
+        badgeCode: '17',
+        categoryLabel: 'Dashboard CIA',
+        summary:
+          'Le Dashboard CIA centralise automatiquement vos sessions Cours, QCM, Examens Blancs et Chronomètre à travers des graphiques Recharts & D3.js, une modale de Statistiques descriptives et des widgets personnalisables.',
+        caracteristiques: [
+          'Vues multiples : Vue globale, Journal des sessions, Activité, Partie, Chapitre et gestion Toolbox intégrée.',
+          'Visualisations graphiques Recharts et D3.js (cadence chronométrique, répartition par statut, performance par chapitre).',
+          'Modale dédiée « Statistiques descriptives » (moyenne, médiane, min/max, dispersion de vos durées et scores).',
+          'Configuration des widgets visibles (DashboardCiaSettingsModal) pour épurer l’affichage selon vos priorités.',
+        ],
+        avantages: [
+          'Objectivité totale sur votre volume réel de travail et l’évolution de votre vitesse moyenne par question.',
+          'Exports et filtres croisés par activité (Cours, QCM, Examen Blanc, Chrono) et statut.',
+        ],
+        guides: [
+          {
+            dotColor: '#ec4899',
+            labelColorClass: 'text-[#ec4899]',
+            title: 'Widgets & Statistiques descriptives configurables',
+            description:
+              'Cliquez sur « Statistiques descriptives » ou l’icône Paramètres en haut du Dashboard CIA pour ajuster vos graphiques.',
           },
         ],
         visualType: 'deliverable-preview',
-        visualHeaderLabel: 'APERÇU MODULE RÉEL · E-CIA EXAM',
+        visualHeaderLabel: 'FICHE DÉDIÉE · DASHBOARD CIA & STATS DESCRIPTIVES',
         visualPayload: {
           orbit: {
-            sectionKicker: 'ESPACE FORMATION FR · E-CIA EXAM',
-            headline: 'Cours français, audio HD & Toolbox CIA intégrée',
-            centerLabel: '3 000',
-            centerSub: 'Q&R Commentées',
-            iconType: 'play-circle',
-            satelliteIcons: ['book-open', 'award'],
+            sectionKicker: 'E-CIA EXAM · DASHBOARD ANALYTIQUE D3 & RECHARTS',
+            headline: 'Courbes, cadence D3, statistiques descriptives & widgets personnalisables',
+            centerLabel: 'D3 + KPI',
+            centerSub: 'Dashboard CIA',
+            iconType: 'bar-chart',
+            satelliteIcons: ['pie-chart', 'calculator'],
             accentTone: 'pink',
             ringItems: [
-              { code: 'P1–P3', label: '3 Parties IIA', detail: 'Programme complet GIAS 2025 en FR' },
-              { code: 'AUDIO', label: 'E-Learning HD', detail: 'Écoute & transcription synchronisée' },
-              { code: 'TOOLS', label: 'Features CIA', detail: 'Accès direct via le menu Outils' },
+              { code: 'RECHARTS', label: 'Vues Croisées', detail: 'Activité, Partie, Chapitre & Sessions' },
+              { code: 'D3.JS', label: 'Cadence Temps', detail: 'Analyse des durées & vitesses QCM' },
+              { code: 'STATS', label: 'Descriptives', detail: 'Moyenne, médiane, écarts & widgets' },
             ],
           },
           deliverable: {
-            title: 'Support de cours & entraînement E-CIA Exam',
-            subtitle: 'Capture réelle du module de formation CIA en français',
+            title: 'Tableau de bord E-CIA Exam · Suivi complet des révisions',
+            subtitle: 'Toutes vos métriques Cours, QCM, Chrono & Examen Blanc centralisées',
             caption:
-              'Structure synthétique en français orientée réussite rapide aux Parties 1, 2 et 3 du CIA.',
-            formats: ['Fiches FR', '1 000 Q&R/partie', 'Mind Maps & SM-2'],
-            commandUsed: '[Command] = Module formation CIA',
+              'Visualisation unifiée des performances, temps passés, ReadySCORE et statistiques descriptives.',
+            formats: ['Recharts', 'D3.js Cadence', 'Stats Descriptives'],
+            commandUsed: 'Navigation → Dashboard CIA',
+          },
+        },
+      },
+
+      {
+        id: 'ci-toolbox-chrono',
+        stepTitle: 'Toolbox CIA & Chronomètre de révision (Menu Outils)',
+        eyebrow: 'FEATURE 17 · COLLECTE DE DONNÉES & CHRONO LIVE',
+        title: 'Piloter l’enregistrement des sessions et chronométrer chaque étude',
+        badgeCode: '18',
+        categoryLabel: 'Toolbox & Chrono',
+        summary:
+          'Logée dans le menu coulissant Outils, la Toolbox CIA regroupe les interrupteurs de collecte vers le Dashboard (Cours, QCM, Examen Blanc, Chrono) ainsi qu’un chronomètre de révision en direct.',
+        caracteristiques: [
+          '4 switchs dédiés de collecte Dashboard : Session Cours, Session QCM, Examen Blanc et Chronomètre.',
+          'Chronomètre de révision intégré directement dans Outils → Toolbox CIA : Démarrer, Pause, Reprendre, Réinitialiser et bouton « Log » pour enregistrer la session.',
+          'Accès rapide aux modes résultat (Immédiat / Plus tard) pour QCM et Examen Blanc ainsi qu’aux réglages E-learning CIA.',
+        ],
+        avantages: [
+          'Vous contrôlez à la seconde près quelles sessions alimentent vos statistiques Dashboard.',
+          'Permet de mesurer même vos révisions hors-ligne ou lectures papier grâce au bouton « Log » du chronomètre.',
+        ],
+        guides: [
+          {
+            dotColor: '#38bdf8',
+            labelColorClass: 'text-sky-400',
+            title: 'Disponible sur toutes les pages via le bouton « Outils »',
+            description:
+              'Ouvrez Outils → Toolbox CIA à tout moment pour lancer ou consigner votre chronomètre de révision.',
+          },
+        ],
+        visualType: 'workflow-steps',
+        visualHeaderLabel: 'FICHE DÉDIÉE · TOOLBOX CIA & CHRONOMÈTRE LIVE',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · TOOLBOX CIA & CHRONOMÈTRE',
+            headline: 'Switchs d’enregistrement des sessions & chronomètre intégré au menu Outils',
+            centerLabel: 'CHRONO',
+            centerSub: 'Toolbox CIA',
+            iconType: 'timer',
+            satelliteIcons: ['sliders', 'bar-chart'],
+            accentTone: 'sky',
+            ringItems: [
+              { code: 'COLLECTE', label: '4 Switchs', detail: 'Cours, QCM, Examen Blanc & Chrono' },
+              { code: 'LIVE', label: 'Chrono Outils', detail: 'Play, Pause, Reset & Log Dashboard' },
+              { code: 'MODES', label: 'Corrections', detail: 'Réglage Immédiat ou Plus tard' },
+            ],
+          },
+          workflow: {
+            title: 'Utilisation du Chronomètre & des Switchs Toolbox CIA',
+            subtitle: 'Intégré au menu déroulant Outils sur l’ensemble de l’application',
+            commandExample: 'Bouton Outils → Toolbox CIA → Démarrer Chrono → Log vers Dashboard',
+            steps: [
+              { step: '01', title: 'Choix des flux collectés', detail: 'Activez/désactivez Cours, QCM, Examen Blanc et Chrono' },
+              { step: '02', title: 'Lancement du Chronomètre', detail: 'Démarrez ou mettez en pause le chrono depuis le menu Outils' },
+              { step: '03', title: 'Enregistrement (Log)', detail: 'Un clic sur « Log » envoie la durée mesurée au Dashboard CIA' },
+              { step: '04', title: 'Suivi agrégé', detail: 'La session horodatée apparaît immédiatement dans les graphiques' },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-switch-settings',
+        stepTitle: 'Paramètres des switchs & Préréglage YouTube épuré',
+        eyebrow: 'FEATURE 18 · PERSONNALISATION DES MENUS & ENREGISTREMENT',
+        title: 'Configurer l’état initial et la visibilité de chaque switch à l’écran',
+        badgeCode: '19',
+        categoryLabel: 'Paramètres Switchs',
+        summary:
+          'La fenêtre Paramètres des switchs (SwitchSettingsModal) vous laisse définir quelles options s’activent d’office au démarrage et quels interrupteurs restent visibles ou masqués, incluant le préréglage « YouTube épuré ».',
+        caracteristiques: [
+          'Contrôle fin pour E-learning Audio, Défilement auto, Plein écran auto/manuel, Screen Recorder YouTube, Discussion Live Gemini et Toolbox CIA.',
+          'Réglage indépendant pour chaque option : « Activé d’office » au lancement et « Visible à l’écran » dans les en-têtes.',
+          'Bouton préréglage rapide « Tout activer d’office & masquer à l’écran (YouTube épuré) » pour filmer des tutoriels sans boutons superflus.',
+        ],
+        avantages: [
+          'Interface ultra-propre prête pour la capture vidéo YouTube ou l’enregistrement de cours en un seul clic.',
+          'Adapté aussi bien au candidat concentré qu’au formateur qui diffuse ses sessions.',
+        ],
+        guides: [
+          {
+            dotColor: '#a855f7',
+            labelColorClass: 'text-violet-400',
+            title: 'Préréglage « YouTube épuré » réversible en 1 clic',
+            description:
+              'Activez le mode épuré pour enregistrer, puis cliquez sur « Réglages par défaut » quand vous souhaitez réafficher les switchs.',
+          },
+        ],
+        visualType: 'matrix-preview',
+        visualHeaderLabel: 'FICHE DÉDIÉE · PARAMÈTRES DES SWITCHS & YOUTUBE ÉPURÉ',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · SWITCHSETTINGSMODAL',
+            headline: 'Personnalisation complète des menus coulissants & mode YouTube épuré',
+            centerLabel: 'SWITCH',
+            centerSub: 'Menus & YouTube',
+            iconType: 'sliders',
+            satelliteIcons: ['play-circle', 'shield'],
+            accentTone: 'violet',
+            ringItems: [
+              { code: 'DÉFAUT', label: 'État Initial', detail: 'Options actives dès l’ouverture' },
+              { code: 'VISIB.', label: 'Écran Épuré', detail: 'Afficher ou masquer les boutons' },
+              { code: 'PRESET', label: 'YouTube Épuré', detail: 'Mode studio en 1 seul clic' },
+            ],
+          },
+          matrix: {
+            title: 'Modes rapides disponibles dans Paramètres des switchs',
+            subtitle: 'Ouverture directe depuis Outils → Paramètres ou ci-dessous',
+            columns: ['État d’office', 'Visibilité UI', 'Usage cible'],
+            rows: [
+              {
+                label: 'YouTube épuré',
+                cells: [
+                  { text: 'Tout actif', tone: 'good' },
+                  { text: 'Switchs masqués', tone: 'info' },
+                  { text: 'Capture vidéo', tone: 'good' },
+                ],
+                total: '1 clic',
+              },
+              {
+                label: 'Mode Standard',
+                cells: [
+                  { text: 'Personnalisable', tone: 'info' },
+                  { text: 'Switchs visibles', tone: 'good' },
+                  { text: 'Révision solo', tone: 'good' },
+                ],
+                total: 'Défaut',
+              },
+              {
+                label: 'Collecte CIA',
+                cells: [
+                  { text: 'Cours/QCM/Exam', tone: 'good' },
+                  { text: 'Toolbox CIA', tone: 'info' },
+                  { text: 'Analytics D3', tone: 'good' },
+                ],
+                total: 'Actif',
+              },
+            ],
+          },
+        },
+      },
+
+      {
+        id: 'ci-mes-notes',
+        stepTitle: 'Prise de notes rapide & Cahier « Mes Notes »',
+        eyebrow: 'FEATURE 19 · CAHIER PERSONNEL DE RÉVISION CIA',
+        title: 'Annoter chaque cours, QCM ou examen & organiser vos fiches par tags',
+        badgeCode: '20',
+        categoryLabel: 'Mes Notes',
+        summary:
+          'Capturez vos synthèses personnelles sans quitter votre révision grâce au bouton contextuel « Note » (CiaNoteModal), puis retrouvez et filtrez toutes vos notes dans l’espace dédié « Mes Notes ».',
+        caracteristiques: [
+          'Bouton « Note » présent sur les fiches de cours, les QCM, l’Examen Blanc et le menu Outils → Toolbox CIA.',
+          'Pré-remplissage automatique du contexte (Partie, Section, Chapitre, Titre de la fiche en cours) lors de l’ouverture.',
+          'Classement par tags intelligents (Important, À revoir, Astuce, Synthèse) + recherche et filtres dans la page Mes Notes (NotesView).',
+        ],
+        avantages: [
+          'Remplace les carnets papier dispersés par des notes immédiatement rattachées aux fiches officielles.',
+          'Permet d’isoler en 1 clic toutes vos notes taguées « À revoir » la veille de l’examen.',
+        ],
+        guides: [
+          {
+            dotColor: '#ec4899',
+            labelColorClass: 'text-[#ec4899]',
+            title: 'Raccourci « + Ajouter » & Compteur dans Outils',
+            description:
+              'Créez une note depuis n’importe quelle page via Outils → Toolbox CIA → Note ou ouvrez directement Mes Notes.',
+          },
+        ],
+        visualType: 'deliverable-preview',
+        visualHeaderLabel: 'FICHE DÉDIÉE · PRISE DE NOTES & MES NOTES',
+        visualPayload: {
+          orbit: {
+            sectionKicker: 'E-CIA EXAM · NOTES CONTEXTUELLES & MES NOTES',
+            headline: 'Éditeur contextuel par fiche + bibliothèque filtrable par tags',
+            centerLabel: 'NOTES',
+            centerSub: 'Tags & Contexte',
+            iconType: 'file-text',
+            satelliteIcons: ['file-check', 'book-open'],
+            accentTone: 'pink',
+            ringItems: [
+              { code: 'FICHE', label: 'Contexte Auto', detail: 'Partie, Section & Titre rattachés' },
+              { code: 'TAGS', label: '4 Étiquettes', detail: 'Important, À revoir, Astuce, Synthèse' },
+              { code: 'CAHIER', label: 'Mes Notes', detail: 'Recherche, filtres & édition live' },
+            ],
+          },
+          deliverable: {
+            title: 'Bibliothèque « Mes Notes » · Fiches personnelles taguées',
+            subtitle: 'Centralisation automatique de vos annotations Cours, QCM & Examens',
+            caption:
+              'Retrouvez, filtrez par tag et mettez à jour toutes vos fiches personnelles de révision CIA.',
+            formats: ['Contexte Auto', 'Tags Couleur', 'Filtre Mes Notes'],
+            commandUsed: 'Bouton Note sur fiche ou Navigation → Mes Notes',
           },
         },
       },

@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doc Motion Design Feature SVG — E-audit Suite (50 scènes animées)</title>
+  <style>
+
+:root {
+  --theme-bg: #111111;
+  --theme-surface: #1b1b1b;
+  --theme-surface-glass: rgba(22, 22, 22, 0.95);
+  --theme-subsurface: #18181b;
+  --theme-subsurface-muted: #141414;
+  --theme-hover: #262626;
+  --theme-border: #2c2c2c;
+  --theme-border-strong: #3f3f46;
+  --theme-text: #f5f5f5;
+  --theme-text-secondary: #d4d4d4;
+  --theme-text-muted: #a8a8a8;
+  --theme-text-subtle: #737373;
+  --theme-accent: #f472b6;
+  --theme-accent-hover: #ec4899;
+  --theme-accent-soft: rgba(236, 72, 153, 0.15);
+  --theme-accent-soft-border: rgba(236, 72, 153, 0.45);
+  --theme-accent-btn-bg: #ec4899;
+  --theme-accent-btn-hover: #db2777;
+  --theme-accent-btn-text: #ffffff;
+  --theme-accent-glow-10: rgba(244, 114, 182, 0.10);
+  --theme-accent-glow-15: rgba(244, 114, 182, 0.15);
+  --theme-accent-glow-22: rgba(244, 114, 182, 0.22);
+  --theme-accent-glow-24: rgba(244, 114, 182, 0.24);
+  --theme-accent-glow-32: rgba(244, 114, 182, 0.32);
+  --theme-accent-glow-55: rgba(244, 114, 182, 0.55);
+  --theme-accent-glow-68: rgba(244, 114, 182, 0.68);
+  --theme-accent-glow-85: rgba(244, 114, 182, 0.85);
+  --orbit-stage-bg: radial-gradient(circle at 50% 44%, var(--theme-surface) 0%, var(--theme-subsurface) 60%, var(--theme-bg) 100%);
+  --orbit-medallion-bg: radial-gradient(circle at 50% 34%, var(--theme-surface) 0%, var(--theme-subsurface-muted) 74%, var(--theme-bg) 100%);
+  --orbit-medallion-border: var(--theme-accent);
+  --orbit-medallion-fg: var(--theme-text);
+  --orbit-medallion-sub: var(--theme-accent);
+  --orbit-sat-fg: var(--theme-text);
+  --orbit-sat2-fg: var(--theme-text-secondary);
+  --orbit-card-bg: rgba(255, 255, 255, 0.04);
+}
+
+html.theme-light {
+  --orbit-stage-bg: radial-gradient(circle at 50% 44%, var(--theme-surface) 0%, var(--theme-subsurface) 66%, var(--theme-subsurface-muted) 100%);
+  --orbit-medallion-bg: radial-gradient(circle at 50% 30%, var(--theme-accent-btn-bg) 0%, var(--theme-accent-btn-hover) 88%);
+  --orbit-medallion-border: var(--theme-surface);
+  --orbit-medallion-fg: var(--theme-accent-btn-text);
+  --orbit-medallion-sub: rgba(255, 255, 255, 0.88);
+  --orbit-sat-fg: var(--theme-accent);
+  --orbit-sat2-fg: var(--theme-accent-hover);
+  --orbit-card-bg: var(--theme-surface);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  line-height: 1.5;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@keyframes eaudit-comet-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes eaudit-comet-orbit-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes eaudit-float-soft {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+
+.eaudit-comet-orbit {
+  animation: eaudit-comet-orbit 6s linear infinite;
+}
+
+.eaudit-comet-orbit-reverse {
+  animation: eaudit-comet-orbit-reverse 11s linear infinite;
+}
+
+.eaudit-float-soft {
+  animation: eaudit-float-soft 3.6s ease-in-out infinite;
+}
+
+.eaudit-orbit-paused,
+.eaudit-orbit-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eaudit-comet-orbit,
+  .eaudit-comet-orbit-reverse,
+  .eaudit-float-soft {
+    animation: none !important;
+  }
+}
+
+/* Header badge comet icon */
+.feature-header-badge {
+  position: relative;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--theme-accent-soft-border);
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+  box-shadow: 0 0 10px var(--theme-accent-glow-32);
+}
+
+.feature-header-badge-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  border-top-color: var(--theme-accent);
+  border-right-color: var(--theme-accent-glow-32);
+  pointer-events: none;
+}
+
+.feature-header-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Orbital Feature Stage */
+.orbit-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--theme-border);
+  background: var(--orbit-stage-bg);
+  padding: 20px;
+  color: var(--theme-text);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.22);
+}
+
+.orbit-star {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.orbit-top {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.orbit-kicker {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theme-accent);
+}
+
+.orbit-headline {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--theme-text);
+}
+
+.orbit-status-pill {
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid var(--theme-accent-soft-border);
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.eaudit-orbit-paused .orbit-status-pill {
+  background: var(--theme-subsurface-muted);
+  border-color: var(--theme-border-strong);
+  color: var(--theme-text-muted);
+}
+
+.orbit-stage {
+  position: relative;
+  margin: 12px auto;
+  height: 248px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-equator-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  height: 126px;
+  width: 100%;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.orbit-sat-left,
+.orbit-sat-right {
+  position: absolute;
+  top: 50%;
+  margin-top: -30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.orbit-sat-left {
+  left: 16px;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--theme-accent-soft-border);
+  background: radial-gradient(circle at 38% 35%, var(--theme-accent-glow-24), var(--theme-surface) 80%);
+  box-shadow: 0 0 18px var(--theme-accent-glow-24);
+  color: var(--orbit-sat-fg);
+}
+
+.orbit-sat-left svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 0 6px var(--theme-accent-glow-55));
+}
+
+.orbit-sat-right {
+  right: 48px;
+  margin-top: -26px;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--theme-border-strong);
+  background: radial-gradient(circle at 60% 35%, var(--theme-accent-glow-22), var(--theme-surface) 80%);
+  box-shadow: 0 0 16px var(--theme-accent-glow-15);
+  color: var(--orbit-sat2-fg);
+  animation-delay: 1.2s;
+}
+
+.orbit-sat-right svg {
+  width: 19px;
+  height: 19px;
+  filter: drop-shadow(0 0 5px var(--theme-accent-glow-32));
+}
+
+.orbit-sat-ring-rev {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  border-top-color: var(--theme-accent);
+  border-left-color: var(--theme-accent-glow-32);
+}
+
+.orbit-sat-ring-fwd {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--theme-accent);
+  border-right-color: var(--theme-accent-glow-32);
+}
+
+.orbit-ambient-halo {
+  position: absolute;
+  width: 208px;
+  height: 208px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 50%, var(--theme-accent-glow-24), rgba(244, 114, 182, 0.05) 54%, transparent 74%);
+  pointer-events: none;
+}
+
+.orbit-outer-ring {
+  position: absolute;
+  width: 218px;
+  height: 218px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.orbit-outer-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+.orbit-tracer-dot {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background-color: var(--theme-accent);
+  box-shadow: 0 0 10px var(--theme-accent-glow-85);
+}
+
+.orbit-inner-ring {
+  position: absolute;
+  width: 186px;
+  height: 186px;
+  border-radius: 9999px;
+  border: 1px solid var(--theme-border-strong);
+  border-bottom-color: var(--theme-accent);
+  border-top-color: var(--theme-accent-glow-32);
+  pointer-events: none;
+}
+
+.orbit-medallion {
+  position: relative;
+  z-index: 10;
+  width: 152px;
+  height: 152px;
+  border-radius: 9999px;
+  border: 4px solid var(--orbit-medallion-border);
+  background: var(--orbit-medallion-bg);
+  box-shadow: 0 0 28px var(--theme-accent-glow-32), inset 0 0 22px var(--theme-accent-glow-15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+}
+
+.orbit-medallion svg {
+  width: 42px;
+  height: 42px;
+  color: var(--orbit-medallion-fg);
+  filter: drop-shadow(0 0 10px var(--theme-accent-glow-55));
+}
+
+.orbit-medallion-label {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orbit-medallion-fg);
+  line-height: 1.15;
+}
+
+.orbit-medallion-sub {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--orbit-medallion-sub);
+  line-height: 1.2;
+}
+
+.orbit-pause-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid var(--theme-border-strong);
+  background: var(--theme-surface);
+  color: var(--theme-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.orbit-pause-btn:hover {
+  border-color: var(--theme-accent);
+}
+
+.orbit-pause-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.orbit-nodes-grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .orbit-nodes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.orbit-node-card {
+  border-radius: 8px;
+  border: 1px solid var(--theme-border);
+  background: var(--orbit-card-bg);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.orbit-node-code {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--theme-accent);
+}
+
+.orbit-node-label {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--theme-text);
+}
+
+.orbit-node-detail {
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--theme-text-secondary);
+}
+
+/* LogoShootingStar styles */
+.logo-comet-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-comet-xl { width: 144px; height: 144px; }
+.logo-comet-lg { width: 96px; height: 96px; }
+.logo-comet-md { width: 64px; height: 64px; }
+.logo-comet-sm { width: 40px; height: 40px; }
+
+.logo-comet-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px var(--theme-accent));
+}
+
+.logo-comet-core {
+  position: relative;
+  z-index: 10;
+  border-radius: 9999px;
+  border: 1px solid var(--theme-accent-soft-border);
+  background: var(--theme-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.logo-comet-xl .logo-comet-core { width: 96px; height: 96px; padding: 6px; }
+.logo-comet-lg .logo-comet-core { width: 64px; height: 64px; padding: 4px; }
+.logo-comet-md .logo-comet-core { width: 44px; height: 44px; padding: 2px; }
+.logo-comet-sm .logo-comet-core { width: 28px; height: 28px; padding: 2px; }
+
+.logo-comet-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9999px;
+}
+
+.logo-comet-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #8B0000 0%, #ec4899 100%);
+  color: #ffffff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--theme-border);
+  background: var(--theme-surface-glass);
+  backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.monogram-box {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-subsurface);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-btn, .ctrl-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  text-decoration: none;
+}
+
+.ctrl-btn:hover, .ctrl-select:hover {
+  border-color: var(--theme-accent);
+}
+
+.ctrl-btn.active {
+  background: var(--theme-accent-btn-bg);
+  border-color: var(--theme-accent-btn-bg);
+  color: var(--theme-accent-btn-text);
+}
+
+.ctrl-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.progress-strip {
+  max-width: 780px;
+  width: 100%;
+  margin: 12px auto 0;
+  padding: 0 20px;
+}
+
+.progress-bars {
+  display: flex;
+  gap: 5px;
+}
+
+.progress-bar-seg {
+  height: 6px;
+  flex: 1;
+  border-radius: 4px;
+  border: none;
+  background: var(--theme-border-strong);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease;
+}
+
+.progress-bar-seg.active {
+  background: var(--theme-accent-btn-bg);
+}
+
+.progress-bar-seg.done {
+  background: var(--theme-accent-soft-border);
+}
+
+.progress-caption {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--theme-text-muted);
+}
+
+.theater-wrap {
+  flex: 1;
+  max-width: 1320px;
+  width: 100%;
+  margin: 14px auto;
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.theater-card {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  border-radius: 18px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+
+@media (max-width: 960px) {
+  .theater-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.theater-left {
+  padding: 20px;
+  border-right: 1px solid var(--theme-border);
+  background: var(--theme-subsurface-muted);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .theater-left {
+    border-right: none;
+    border-bottom: 1px solid var(--theme-border);
+  }
+}
+
+.theater-right {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.exec-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-accent);
+}
+
+.exec-title {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.exec-summary {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--theme-text-secondary);
+}
+
+.exec-box {
+  border-radius: 12px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-subsurface);
+  padding: 12px 14px;
+}
+
+.exec-box-title {
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--theme-text-muted);
+}
+
+.exec-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exec-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--theme-text-secondary);
+}
+
+.exec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--theme-accent);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kpi-card {
+  border-radius: 12px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-subsurface-muted);
+  padding: 12px;
+}
+
+.kpi-val {
+  margin: 4px 0 2px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--theme-accent);
+}
+
+.theater-footer {
+  border-top: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Gallery Grid */
+.gallery-wrap {
+  max-width: 1420px;
+  width: 100%;
+  margin: 18px auto;
+  padding: 0 20px 32px;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(490px, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+
+.gallery-card {
+  border-radius: 16px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gallery-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 60;
+  background: var(--theme-accent-btn-bg);
+  color: var(--theme-accent-btn-text);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="monogram-box font-mono" id="hdr-monogram">EP</div>
+        <div style="min-width:0;">
+          <h1 style="margin:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="hdr-title">
+            Motion Design SVG · Fonctionnalités Hero
+          </h1>
+          <p style="margin:0;font-size:11px;color:var(--theme-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="hdr-sub">
+            Toutes les animations orbitales SVG des 6 logiciels (50 scènes) + LogoShootingStar
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" class="ctrl-btn active" id="btn-mode-theater">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg" ><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z"/><path d="M12 17v4"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+          <span>Vue Théâtre Hero</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-mode-gallery">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg" ><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span>Galerie (50 scènes)</span>
+        </button>
+
+        <select id="sel-software" class="ctrl-select" aria-label="Choisir un logiciel"></select>
+        <select id="sel-theme" class="ctrl-select" aria-label="Choisir un thème"></select>
+
+        <button type="button" class="ctrl-btn" id="btn-global-pause">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg" ><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
+          <span id="lbl-global-pause">Pause globale</span>
+        </button>
+
+        <a href="toutes_animations_static.html" class="ctrl-btn" title="Ouvrir la version statique HTML + CSS pur">
+          <span>Version Statique Pure</span>
+        </a>
+      </div>
+    </header>
+
+    <div id="theater-view">
+      <div class="progress-strip">
+        <div class="progress-bars" id="progress-bars"></div>
+        <p class="progress-caption font-mono" id="progress-caption"></p>
+      </div>
+
+      <main class="theater-wrap">
+        <div class="theater-card">
+          <div class="theater-left" id="theater-left"></div>
+          <div class="theater-right" id="theater-right"></div>
+        </div>
+      </main>
+
+      <footer class="theater-footer">
+        <button type="button" class="ctrl-btn" id="btn-prev">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg" ><path d="m15 18-6-6 6-6"/></svg>
+          <span>Précédent</span>
+        </button>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <select id="sel-slide" class="ctrl-select" aria-label="Choisir une fonctionnalité"></select>
+          <button type="button" class="ctrl-btn active" id="btn-copy-current">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg" ><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Copier HTML/SVG de cette scène</span>
+          </button>
+        </div>
+
+        <button type="button" class="ctrl-btn active" id="btn-next">
+          <span>Suivant</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg" ><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </footer>
+    </div>
+
+    <div id="gallery-view" class="gallery-wrap" style="display:none;">
+      <div class="gallery-filters" id="gallery-filters"></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Code HTML + SVG + CSS copié dans le presse-papiers !</div>
+
+  <script>
+  (function () {
+    const SOFTWARES = [{"id":"e-audit-pro","name":"E-audit Pro","shortName":"E-audit Pro","monogram":"EP","subheadline":"Conduite intégrale des missions d’audit interne & contrôle interne (méthodologie IIA / CRIPP)","objet":"C’est le logiciel principal pour exécuter les missions d’audit ou de contrôle interne avec sa base de 1 000 contrôles classés par cycles, objectifs et risques, et une automatisation intégrale des FRAP et rapports conformément à la méthodologie IIA (préparation, réalisation, conclusion).","menuDemarrerLabel":"Menu Démarrer : E-audit pro","normes":"Conforme méthodologie IIA & CRIPP","slides":[{"id":"eap-overview","stepTitle":"Caractéristiques & Avantages clés","eyebrow":"VUE EXÉCUTIVE · CARACTÉRISTIQUES & AVANTAGES","title":"Conduire toute la mission d’audit de bout en bout","badgeCode":"01","categoryLabel":"Synthèse Logiciel","summary":"E-audit Pro centralise l’exécution méthodologique de l’audit interne : de la lettre de mission jusqu’à la clôture des recommandations, avec rédaction automatisée des livrables.","caracteristiques":["Base structurée de 1 000 contrôles opérationnels répartis par cycles, objectifs d’audit et risques associés.","Cycle méthodologique complet conforme aux normes IIA : 3 phases (Préparation, Réalisation, Conclusion) déclinées en 15 étapes.","Missions thématiques et spécifiques incluses : évaluation du contrôle interne, détection de fraude, management des risques, gouvernance.","Compatibilité totale avec vos programmes de travail existants par importation directe et export Word / PDF modifiable."],"avantages":["Réduction spectaculaire du cycle de mission : passage de 2 semaines à 3 jours en moyenne.","Augmentation de +40 % du nombre de missions réalisables sur le plan annuel d’audit.","Conformité native au CRIPP et réduction significative du temps d’encadrement des juniors.","Visibilité en temps réel pour le chef de mission sur l’avancement par auditeur et par étape."],"visualHeaderLabel":"ICÔNE DYNAMIQUE · FEATURES E-AUDIT PRO","visualType":"kpi-grid","orbit":{"sectionKicker":"E-AUDIT PRO · ARCHITECTURE DES FEATURES","headline":"Exécution complète de la mission en 3 phases & 15 étapes","centerLabel":"1 000","centerSub":"Contrôles IIA","iconType":"shield","satelliteIcons":["layers","file-check"],"accentTone":"pink","ringItems":[{"code":"01 · IIA 3/15","label":"Parcours Méthodologique","detail":"Préparation, Réalisation & Conclusion guidées."},{"code":"02 · FRAP","label":"Livrables Automatisés","detail":"Tests, feuilles de travail & rapports Word/PDF."},{"code":"03 · +40 %","label":"Gain de Productivité","detail":"Missions bouclées en 3 jours au lieu de 2 semaines."}]},"kpis":[{"label":"Référentiel intégré","value":"1 000","sublabel":"Contrôles classés par cycles & risques","accent":"pink"},{"label":"Architecture IIA","value":"3 / 15","sublabel":"3 phases · 15 étapes normatives","accent":"sky"},{"label":"Capacité annuelle","value":"+40 %","sublabel":"Missions supplémentaires par an","accent":"emerald"},{"label":"Durée de mission","value":"3 jours","sublabel":"Au lieu de 2 semaines en moyenne","accent":"amber"}]},{"id":"eap-methodology","stepTitle":"Méthodologie IIA · 3 Phases & 15 Étapes","eyebrow":"CARACTÉRISTIQUE N°1 · ARCHITECTURE NORMATIVE","title":"Parcours guidé conforme au CRIPP & aux Normes 2025","badgeCode":"02","categoryLabel":"Méthodologie IIA","summary":"Chaque mission suit la progression stricte Préparation → Réalisation → Conclusion avec contrôles de cohérence entre chaque étape.","caracteristiques":["Phase Préparation : prise de connaissance, découpage en objets auditables, évaluation des risques et programme de travail.","Phase Réalisation : réunion d’ouverture, exécution des tests d’audit, collecte des preuves et rédaction des FRAP.","Phase Conclusion : projet de rapport, validation contradictoire, rapport définitif et plan de suivi des recommandations.","Chaînage contextuel via [Etape précédente] pour réutiliser automatiquement les travaux antérieurs."],"avantages":["Élimine les oublis d’étapes obligatoires lors des revues qualité externes (EQA / Normes IIA).","Permet aux auditeurs juniors de produire dès les premières semaines des dossiers au standard du cabinet.","Assure une piste d’audit homogène d’un cycle et d’une filiale à l’autre."],"visualHeaderLabel":"CYCLE MÉTHODOLOGIQUE · 3 PHASES & 15 ÉTAPES","visualType":"motion-orbit","orbit":{"sectionKicker":"MÉTHODOLOGIE IIA · E-AUDIT PRO","headline":"Cycle complet de conduite de mission en 3 phases","centerLabel":"15 Étapes","centerSub":"Normes IIA · CRIPP","iconType":"git-branch","satelliteIcons":["list-checks","shield"],"accentTone":"sky","ringItems":[{"code":"P1","label":"Préparation","detail":"Prise de connaissance, risques & programme"},{"code":"P2","label":"Réalisation","detail":"Tests terrain, preuves & rédaction FRAP"},{"code":"P3","label":"Conclusion","detail":"Projet rapport, définitif & suivi reco."}]},"kpis":null},{"id":"eap-controls-db","stepTitle":"Base de 1 000 Contrôles & Importation","eyebrow":"CARACTÉRISTIQUE N°2 · RÉFÉRENTIEL & PROGRAMMES","title":"1 000 contrôles prêts à l’emploi et import de vos modèles","badgeCode":"03","categoryLabel":"Base de Contrôles","summary":"Accédez à une bibliothèque multi-cycles (Achats, Trésorerie, Ventes, Stocks, RH, SI, Fraude) tout en conservant vos propres programmes internes.","caracteristiques":["1 000 contrôles pré-structurés par cycles opérationnels, processus, objectifs de contrôle interne et risques.","Couverture étendue aux thématiques pointues : lutte contre la fraude, environnement de contrôle, gouvernance et ERM.","Module d’importation permettant d’intégrer vos fichiers Excel ou programmes de travail internes existants."],"avantages":["Aucun démarrage à partir d’une page blanche : les contrôles pertinents sont prêts en quelques secondes.","Capitalisation directe sur votre historique maison sans perdre vos spécificités sectorielles.","Couverture plus exhaustive des zones d’anomalies souvent négligées faute de temps."],"visualHeaderLabel":"VENTILATION DE LA BASE · 1 000 CONTRÔLES","visualType":"donut-breakdown","orbit":{"sectionKicker":"BASE DE CONTRÔLES · E-AUDIT PRO","headline":"1 000 contrôles multi-cycles & import de vos modèles","centerLabel":"1 000","centerSub":"Contrôles classés","iconType":"database","satelliteIcons":["sliders","file-search"],"accentTone":"sky","ringItems":[{"code":"FIN","label":"Cycles Financiers","detail":"320 contrôles trésorerie & compta"},{"code":"OPS","label":"Achats & Stocks","detail":"280 contrôles flux opérationnels"},{"code":"FRD","label":"Fraude & Gouv.","detail":"400 contrôles fraude, SI & ERM"}]},"kpis":null},{"id":"eap-frap-automation","stepTitle":"Automatisation FRAP & Rapports Word/PDF","eyebrow":"CARACTÉRISTIQUE N°3 · RÉDACTION AUTOMATISÉE","title":"Génération intégrale des FRAP et rapports structurés","badgeCode":"04","categoryLabel":"Rédaction & Export","summary":"Transformez vos constats terrain en Feuilles de Révélation et d’Analyse de Problème (FRAP) complètes puis consolidez-les en rapport officiel.","caracteristiques":["Algorithme structurant automatiquement chaque FRAP en 5 rubriques : Problème, Constat, Causes, Conséquences et Recommandations.","Agrégation directe des FRAP validées dans la trame du projet de rapport et du rapport définitif.","Export en un clic au format Word (.docx) entièrement modifiable et PDF figé daté pour diffusion et archivage."],"avantages":["Supprime les heures de mise en forme et d’harmonisation stylistique en fin de mission.","Garantit des recommandations actionnables, rattachées à des causes racines clairement démontrées.","Accélère la tenue de la réunion de clôture grâce à des supports immédiatement présentables."],"visualHeaderLabel":"CHAÎNE D’AUTOMATISATION · CONSTAT → RAPPORT","visualType":"workflow-steps","orbit":{"sectionKicker":"RÉDACTION AUTOMATISÉE · E-AUDIT PRO","headline":"De la saisie terrain à la FRAP et au rapport Word/PDF","centerLabel":"5 Blocs","centerSub":"FRAP · Word · PDF","iconType":"file-text","satelliteIcons":["list-checks","file-check"],"accentTone":"emerald","ringItems":[{"code":"01","label":"Constats","detail":"Faits terrain & causes racines IIA"},{"code":"02","label":"FRAP Auto","detail":"Synthèse structurée en 5 rubriques"},{"code":"03","label":"Export 1-Clic","detail":"Rapports Word éditables & PDF figés"}]},"kpis":null},{"id":"eap-dashboard-reco","stepTitle":"Tableau de bord & Suivi des Recommandations","eyebrow":"CARACTÉRISTIQUE N°4 · PILOTAGE & SUIVI","title":"Suivi temps réel des travaux, performances & recommandations","badgeCode":"05","categoryLabel":"Pilotage & KPI","summary":"Pilotez l’avancement des auditeurs sur chaque étape et suivez automatiquement la mise en œuvre des recommandations issues de chaque mission.","caracteristiques":["Tableau de bord consolidé mesurant les indicateurs de performance par mission et par auditeur.","Tableau automatisé de suivi des recommandations : responsable, échéance, criticité et taux d’avancement.","Vue d’état immédiate des travaux en cours, en retard ou en attente de revue manager."],"avantages":["Le Directeur d’Audit et les managers visualisent les points de blocage sans réunions de point chronophages.","Réduit drastiquement les recommandations échues non soldées grâce au suivi structuré par mission.","Fournit des indicateurs prêts à présenter en Comité d’Audit."],"visualHeaderLabel":"MATRICE PILOTAGE · SUIVI DES MISSIONS & RECOMMANDATIONS","visualType":"matrix-preview","orbit":{"sectionKicker":"PILOTAGE & KPI · E-AUDIT PRO","headline":"Avancement des missions & suivi des recommandations","centerLabel":"Temps Réel","centerSub":"KPI & Relances","iconType":"bar-chart","satelliteIcons":["alert-triangle","check-circle"],"accentTone":"amber","ringItems":[{"code":"KPI","label":"Performance","detail":"Heures & étapes par auditeur"},{"code":"CRIT","label":"Priorisation","detail":"Remontée des risques critiques"},{"code":"CLÔT","label":"Clôture Reco","detail":"Taux d’exécution & preuves"}]},"kpis":null},{"id":"eap-deliverable","stepTitle":"Livrables réels & Atelier Pratique","eyebrow":"CARACTÉRISTIQUE N°5 · MISE EN PRATIQUE IMMÉDIATE","title":"Des tableaux normalisés directement exploitables en mission","badgeCode":"06","categoryLabel":"Livrable & Atelier","summary":"Visualisez un livrable réel produit par E-audit Pro et testez immédiatement les commandes du manuel dans l’Atelier Pratique.","caracteristiques":["Tableaux standardisés (Programme de travail, FRAP, Feuilles de test) avec colonnes normalisées IIA.","Commande unifiée via Menu Démarrer ou syntaxe structurée [Command] = Etape de mission.","Compatible avec l’exécution dynamique (API n8n) et la revue interactive dans l’espace de travail."],"avantages":["Prise en main en moins de 30 secondes via le Menu Démarrer sans apprentissage technique préalable.","Résultats homogènes et auditables dès la première commande exécutée."],"visualHeaderLabel":"APERÇU LIVRABLE RÉEL · E-AUDIT PRO","visualType":"deliverable-preview","orbit":{"sectionKicker":"ATELIER & LIVRABLE · E-AUDIT PRO","headline":"Tableaux normalisés IIA exécutables en 30 secondes","centerLabel":"30 sec","centerSub":"Menu Démarrer","iconType":"file-check","satelliteIcons":["play-circle","clipboard-list"],"accentTone":"pink","ringItems":[{"code":"CMD","label":"Menu Démarrer","detail":"Sélection guidée sans syntaxe"},{"code":"TAB","label":"Livrable IIA","detail":"Tableaux tâches clés & contrôles"},{"code":"LIVE","label":"Atelier Live","detail":"Exécution statique & dynamique API"}]},"kpis":null}]},{"id":"e-controle","name":"E-Surveillance Permanente (contrôles niveaux 1 & 2)","shortName":"E-Contrôle","monogram":"EC","subheadline":"Contrôles permanents Niveaux 1 & 2, inspection réseau & évaluation du contrôle interne","objet":"Il permet d’exécuter les missions de surveillance permanente sur les niveaux de contrôle 1 (opérationnels) & 2 (contrôle permanent indépendant), et les missions thématiques d’évaluation du contrôle interne avec sa base de 1 200 contrôles.","menuDemarrerLabel":"Menu Démarrer : E-contrôle interne","normes":"Contrôles permanents Niveaux 1 & 2 · CRIPP","slides":[{"id":"ec-overview","stepTitle":"Caractéristiques & Avantages clés","eyebrow":"VUE EXÉCUTIVE · SURVEILLANCE PERMANENTE N1 & N2","title":"Piloter les contrôles opérationnels et indépendants sans angle mort","badgeCode":"01","categoryLabel":"Synthèse Logiciel","summary":"Conçu pour les équipes d’inspection, de conformité et de contrôle permanent afin de sécuriser les opérations quotidiennes et mensuelles sur tout le réseau.","caracteristiques":["Bibliothèque spécialisée de 1 200 contrôles permanents structurés par cycles, objectifs et risques.","Prise en charge native des contrôles de Niveau 1 (auto-contrôle hiérarchique quotidien) et de Niveau 2 (contrôle permanent mensuel/indépendant).","Importation de vos checklists et programmes de surveillance déjà en vigueur dans l’entreprise ou la banque.","Disponible en version standard prête à l’emploi ou personnalisée selon vos procédures internes."],"avantages":["Clarifie le rôle de chaque ligne de maîtrise et alimente objectivement le plan d’audit interne (Niveau 3).","Identifie immédiatement sur le tableau de bord les agences ou services récurrents en anomalie.","Réduit fortement le délai de consolidation des campagnes multi-sites et multi-agences."],"visualHeaderLabel":"ICÔNE DYNAMIQUE · FEATURES E-CONTRÔLE","visualType":"kpi-grid","orbit":{"sectionKicker":"E-CONTRÔLE · ARCHITECTURE DES FEATURES","headline":"Dispositif complet de contrôle permanent N1 & N2","centerLabel":"1 200","centerSub":"Points de contrôle","iconType":"layers","satelliteIcons":["shield","building"],"accentTone":"sky","ringItems":[{"code":"01 · N1 / N2","label":"3 Lignes de Maîtrise","detail":"Contrôle opérationnel & revue permanente."},{"code":"02 · J / M / T","label":"Campagnes Planifiées","detail":"Contrôles quotidiens, mensuels & thématiques."},{"code":"03 · RECO","label":"Suivi & Preuves","detail":"Rapports Word/PDF et plans d’action tracés."}]},"kpis":[{"label":"Base de points de contrôle","value":"1 200","sublabel":"Contrôles N1 & N2 prêts à l’emploi","accent":"sky"},{"label":"Lignes couvertes","value":"N1 & N2","sublabel":"Opérationnel + Contrôle permanent","accent":"emerald"},{"label":"Campagnes supportées","value":"J / M / T","sublabel":"Quotidien, mensuel & thématique","accent":"pink"},{"label":"Formats livrables","value":"Word / PDF","sublabel":"Rapports & suivi reco automatisés","accent":"amber"}]},{"id":"ec-levels","stepTitle":"Architecture Niveaux 1, 2 & Liaison Niveau 3","eyebrow":"CARACTÉRISTIQUE N°1 · MODÈLE DES TROIS LIGNES","title":"Distinction nette entre contrôle de niveau 1 et niveau 2","badgeCode":"02","categoryLabel":"Gouvernance N1/N2","summary":"Séparez rigoureusement les vérifications intégrées aux opérations (Niveau 1) du contrôle permanent indépendant de second niveau (Niveau 2).","caracteristiques":["Grilles dédiées Niveau 1 : contrôles de caisse fin de journée, double signature, validation de pièces avant saisie.","Grilles dédiées Niveau 2 : revue indépendante sur échantillon, contrôle de conformité réglementaire, rapprochements sensibles.","Passerelle analytique vers l’audit interne (Niveau 3) pour prioriser les missions d’inspection."],"avantages":["Évite la confusion des responsabilités entre opérationnels et contrôleurs permanents.","Renforce l’indépendance exigée par les superviseurs bancaires, financiers et les Normes IIA.","Permet au responsable du contrôle permanent de piloter un plan de contrôle mensuel fiable."],"visualHeaderLabel":"ARCHITECTURE · NIVEAUX 1 & 2 VERS AUDIT INTERNE","visualType":"motion-orbit","orbit":{"sectionKicker":"DISPOSITIF DE MAÎTRISE · E-CONTRÔLE","headline":"Complémentarité N1 / N2 et remontée vers le Niveau 3","centerLabel":"1 200","centerSub":"Contrôles N1 & N2","iconType":"network","satelliteIcons":["user-check","shield"],"accentTone":"emerald","ringItems":[{"code":"N1","label":"Niveau 1","detail":"Contrôles quotidiens des managers opérationnels"},{"code":"N2","label":"Niveau 2","detail":"Vérifications indépendantes du contrôle permanent"},{"code":"N3","label":"Lien Audit","detail":"Remontée des failles vers le plan annuel (N3)"}]},"kpis":null},{"id":"ec-reccurrence","stepTitle":"Détection des Agences & Services Récurrents","eyebrow":"CARACTÉRISTIQUE N°2 · TABLEAU DE BORD MULTI-SITES","title":"Repérer instantanément les entités à anomalies répétées","badgeCode":"03","categoryLabel":"Scoring Réseau","summary":"Consolidez vos campagnes de contrôle permanent pour faire ressortir en un regard les agences ou services qui répètent les mêmes écarts.","caracteristiques":["Tableau de bord de performance par mission, par contrôleur et par entité contrôlée.","Historisation des taux d’anomalies d’une campagne mensuelle à la suivante.","Classement automatique des processus les plus exposés dans le réseau."],"avantages":["Cible les inspections inopinées là où la dérive opérationnelle est prouvée.","Mesure objectivement l’amélioration ou la dégradation d’une agence après plan d’action."],"visualHeaderLabel":"MATRICE RÉSEAU · SUIVI DES ANOMALIES PAR ENTITÉ","visualType":"matrix-preview","orbit":{"sectionKicker":"DÉTECTION RÉSEAU · E-CONTRÔLE","headline":"Repérage instantané des agences à anomalies répétées","centerLabel":"Multi-Sites","centerSub":"Alerte Récurrence","iconType":"building","satelliteIcons":["alert-triangle","bar-chart"],"accentTone":"crimson","ringItems":[{"code":"SITES","label":"Réseau Agences","detail":"Comparatif mensuel multi-entités"},{"code":"ALERT","label":"Récurrence","detail":"Détection d’écarts sur 2+ cycles"},{"code":"N3","label":"Escalade Audit","detail":"Ciblage des inspections inopinées"}]},"kpis":null},{"id":"ec-thematic","stepTitle":"Missions Thématiques & Questionnaires CI","eyebrow":"CARACTÉRISTIQUE N°3 · ÉVALUATION DU CONTRÔLE INTERNE","title":"Questionnaires de contrôle interne et missions thématiques ciblées","badgeCode":"04","categoryLabel":"Missions Thématiques","summary":"Complétez la surveillance permanente par des évaluations complètes du contrôle interne sur des cycles sensibles ou réglementaires.","caracteristiques":["Importation et adaptation facile de vos questionnaires de contrôle interne existants.","Répartition équilibrée sur l’ensemble des cycles financiers, opérationnels, conformité et sécurité.","Génération automatique du rapport de synthèse et de la matrice des faiblesses identifiées."],"avantages":["Standardise la qualité des livrables entre tous les contrôleurs permanents.","Produit en un clic les rapports attendus par le Comité des Risques ou le régulateur."],"visualHeaderLabel":"VENTILATION · 1 200 POINTS DE CONTRÔLE","visualType":"donut-breakdown","orbit":{"sectionKicker":"QUESTIONNAIRES CI · E-CONTRÔLE","headline":"1 200 points de contrôle N1 & N2 sur tous vos cycles","centerLabel":"1 200","centerSub":"Points CI · N1/N2","iconType":"clipboard-list","satelliteIcons":["pie-chart","sliders"],"accentTone":"pink","ringItems":[{"code":"35%","label":"Agences N1","detail":"420 points opérationnels quotidiens"},{"code":"28%","label":"Conformité N2","detail":"330 vérifications permanentes"},{"code":"37%","label":"Finances & SI","detail":"450 contrôles compta & habilitations"}]},"kpis":null},{"id":"ec-reco-automation","stepTitle":"Suivi Automatisé des Actions Correctives","eyebrow":"CARACTÉRISTIQUE N°4 · PLANS D’ACTION","title":"Boucler chaque anomalie jusqu’à la preuve de correction","badgeCode":"05","categoryLabel":"Suivi Recommandations","summary":"Ne laissez aucun écart N1/N2 sans porteur : chaque anomalie déclenche une action corrective suivie jusqu’à sa levée.","caracteristiques":["Tableau automatisé généré pour chaque mission de contrôle permanent ou thématique.","Affectation par service, responsable opérationnel, délai cible et statut de vérification.","Export Word et PDF prêt à diffuser aux directions métiers concernées."],"avantages":["Responsabilise les managers de 1ère ligne sur la résolution effective de leurs écarts.","Réduit la charge administrative de relance manuelle sur fichiers Excel dispersés."],"visualHeaderLabel":"WORKFLOW · CAMPAGNE DE SURVEILLANCE PERMANENTE","visualType":"workflow-steps","orbit":{"sectionKicker":"PLANS D’ACTION · E-CONTRÔLE","headline":"Boucle fermée de la constatation jusqu’à la preuve de levée","centerLabel":"100 %","centerSub":"Actions Tracées","iconType":"check-circle","satelliteIcons":["list-checks","file-text"],"accentTone":"emerald","ringItems":[{"code":"01","label":"Porteur Désigné","detail":"Affectation par service & échéance"},{"code":"02","label":"Justificatif","detail":"Dépôt de la pièce corrective"},{"code":"03","label":"Validation N2","detail":"Clôture contrôlée & rapport Word/PDF"}]},"kpis":null},{"id":"ec-deliverable","stepTitle":"Aperçu Questionnaire & Livrable Réel","eyebrow":"CARACTÉRISTIQUE N°5 · EXEMPLE CONCRET","title":"Questionnaire structuré de contrôle interne prêt pour le terrain","badgeCode":"06","categoryLabel":"Livrable & Atelier","summary":"Consultez un extrait réel de questionnaire CI généré et lancez vos propres tests depuis l’Atelier Pratique.","caracteristiques":["Colonnes normées : Objectif de contrôle, Risque couvert, Question clé, Preuve attendue, Conclusion.","Lancement direct depuis le Menu Démarrer : E-contrôle interne."],"avantages":["Harmonisation immédiate des dossiers entre contrôleurs juniors et confirmés.","Gain de temps considérable sur la préparation des campagnes périodiques."],"visualHeaderLabel":"APERÇU LIVRABLE RÉEL · QUESTIONNAIRE CI","visualType":"deliverable-preview","orbit":{"sectionKicker":"LIVRABLE TERRAIN · E-CONTRÔLE","headline":"Grilles de contrôle permanent prêtes à déployer","centerLabel":"N1 / N2","centerSub":"Grille Terrain","iconType":"file-search","satelliteIcons":["play-circle","clipboard-list"],"accentTone":"sky","ringItems":[{"code":"STD","label":"Standard / Perso","detail":"Adaptable à vos seuils internes"},{"code":"PREUVE","label":"Traçabilité","detail":"Preuves, constats & conclusions"},{"code":"EXPORT","label":"Word & PDF","detail":"Livrable immédiat Comité Risques"}]},"kpis":null}]},{"id":"e-cartographie","name":"E-Cartographie","shortName":"E-Cartographie","monogram":"CG","subheadline":"Évaluation de maîtrise des risques, calcul de criticité & programme de travail en 1 minute","objet":"À partir de l’évaluation du dispositif de maîtrise des risques, le logiciel calcule la criticité (probabilité × impact), produit la cartographie avec le plan d’action, identifie jusqu’à 1 000 risques par cycle et génère le programme de travail.","menuDemarrerLabel":"Menu Démarrer : E-cartographie","normes":"Approche par les risques · Norme 13.2","slides":[{"id":"cg-overview","stepTitle":"Caractéristiques & Avantages clés","eyebrow":"VUE EXÉCUTIVE · CARTOGRAPHIE DES RISQUES EN 1 MINUTE","title":"Transformer l’analyse de risques en programme d’audit actionnable","badgeCode":"01","categoryLabel":"Synthèse Logiciel","summary":"E-Cartographie automatise la chaîne complète : recensement des risques, cotation de maîtrise, matrice de criticité couleur et traduction immédiate en programme de travail.","caracteristiques":["Capacité de modélisation jusqu’à 1 000 risques détaillés par cycles opérationnels et processus.","Évaluation intégrée du dispositif de maîtrise des risques existant (contrôles clés présents ou absents).","Moteur de calcul automatique : Criticité brute & résiduelle = Probabilité × Impact.","Génération couplée de la cartographie couleur, du plan d’action et du programme de travail des contrôles."],"avantages":["Réduit 2 semaines d’ateliers et de consolidation tableur à 1 minute d’exécution guidée.","Garantit la conformité à l’approche par les risques des Normes IIA (Norme 13.2).","Assure qu’aucun risque critique non maîtrisé n’échappe au programme de tests de l’auditeur."],"visualHeaderLabel":"ICÔNE DYNAMIQUE · FEATURES E-CARTOGRAPHIE","visualType":"kpi-grid","orbit":{"sectionKicker":"E-CARTOGRAPHIE · ARCHITECTURE DES FEATURES","headline":"Identification, cotation P × I & programmes de travail","centerLabel":"1 000","centerSub":"Risques / cycle","iconType":"radar","satelliteIcons":["alert-triangle","list-checks"],"accentTone":"amber","ringItems":[{"code":"01 · P × I","label":"Moteur de Cotation","detail":"Risque brut, contrôle clé & risque résiduel."},{"code":"02 · 1 MIN","label":"Génération Instantanée","detail":"Cartographie & tâches d’audit sans délai."},{"code":"03 · 13.2","label":"Approche Risques IIA","detail":"Lien direct entre risques critiques et tests."}]},"kpis":[{"label":"Capacité par cycle","value":"1 000","sublabel":"Risques identifiables par processus","accent":"amber"},{"label":"Vitesse de génération","value":"1 min","sublabel":"Au lieu de 2 semaines manuelles","accent":"emerald"},{"label":"Formule moteur","value":"P × I","sublabel":"Probabilité × Impact + maîtrise","accent":"pink"},{"label":"Référentiel","value":"Norme 13.2","sublabel":"Approche par les risques IIA","accent":"sky"}]},{"id":"cg-scoring","stepTitle":"Évaluation de Maîtrise & Calcul P × I","eyebrow":"CARACTÉRISTIQUE N°1 · MOTEUR DE COTATION","title":"Calcul automatique du risque brut, contrôle clé et risque résiduel","badgeCode":"02","categoryLabel":"Cotation Risques","summary":"Évaluez objectivement la solidité des dispositifs de maîtrise afin de calculer la criticité réelle de chaque scénario de risque.","caracteristiques":["Cotation structurée de la probabilité de survenance et de la gravité d’impact (financier, conformité, réputation).","Prise en compte du niveau de conception et d’efficacité du dispositif de maîtrise en place.","Classification immédiate en zones Critique, Élevée, Modérée ou Faible."],"avantages":["Supprime les cotations arbitraires grâce à une grille homogène entre tous les cycles.","Met immédiatement en évidence les risques résiduels nécessitant un renforcement du contrôle interne."],"visualHeaderLabel":"MATRICE DE CRITICITÉ · PROBABILITÉ × IMPACT","visualType":"matrix-preview","orbit":{"sectionKicker":"MOTEUR DE COTATION · E-CARTOGRAPHIE","headline":"Calcul automatique Risque Brut, Maîtrise & Risque Résiduel","centerLabel":"P × I","centerSub":"Cotation Objective","iconType":"grid","satelliteIcons":["scale","shield"],"accentTone":"crimson","ringItems":[{"code":"BRUT","label":"Exposition","detail":"Probabilité × gravité d’impact"},{"code":"CTRL","label":"Maîtrise Clé","detail":"Conception & efficacité en place"},{"code":"NET","label":"Résiduel","detail":"Classement Critique → Faible"}]},"kpis":null},{"id":"cg-library","stepTitle":"1 000 Risques par Cycles & Processus","eyebrow":"CARACTÉRISTIQUE N°2 · UNIVERS DES RISQUES","title":"Couverture fine jusqu’à 1 000 risques opérationnels","badgeCode":"03","categoryLabel":"Base Risques","summary":"Ne manquez aucun scénario d’erreur ou de fraude grâce à une taxonomie couvrant les principaux processus métier.","caracteristiques":["Catalogue couvrant jusqu’à 1 000 risques répartis par cycles opérationnels et sous-processus.","Description claire de chaque risque, de ses causes typiques et de son impact potentiel.","Adaptable aux secteurs industriels, commerciaux, bancaires, assurances et services."],"avantages":["Accélère drastiquement les entretiens de prise de connaissance avec les opérationnels.","Évite les angles morts lors de l’audit d’un nouveau processus peu connu de l’auditeur."],"visualHeaderLabel":"RÉPARTITION · UNIVERS DES 1 000 RISQUES","visualType":"donut-breakdown","orbit":{"sectionKicker":"UNIVERS DES RISQUES · E-CARTOGRAPHIE","headline":"Taxonomie complète jusqu’à 1 000 risques par cycle","centerLabel":"1 000","centerSub":"Risques / Cycle","iconType":"alert-triangle","satelliteIcons":["database","pie-chart"],"accentTone":"pink","ringItems":[{"code":"36%","label":"Opérationnel","detail":"Risques métier & scénarios fraude"},{"code":"28%","label":"Financier","detail":"Fiabilité comptable & trésorerie"},{"code":"36%","label":"Conformité & SI","detail":"Réglementation & gouvernance"}]},"kpis":null},{"id":"cg-workprogram","stepTitle":"Génération Auto du Programme de Travail","eyebrow":"CARACTÉRISTIQUE N°3 · LIEN DIRECT NORME 13.2","title":"Du risque critique à la ligne de contrôle à tester sur le terrain","badgeCode":"04","categoryLabel":"Programme d’Audit","summary":"Chaque cartographie générée produit automatiquement le plan d’action et le programme de travail structuré avec les contrôles à réaliser.","caracteristiques":["Traduction automatique des risques priorisés en tâches clés et contrôles terrain.","Production simultanée du plan d’action d’atténuation pour les directions opérationnelles.","Commande dédiée : [Command] = /Cartographie des risques."],"avantages":["Justifie objectivement l’étendue des travaux auprès des audités et du Comité d’Audit.","Économise des heures de mise en correspondance manuelle entre cartographie et tests."],"visualHeaderLabel":"WORKFLOW · CARTOGRAPHIE → PROGRAMME DE TRAVAIL","visualType":"workflow-steps","orbit":{"sectionKicker":"PROGRAMME DE TRAVAIL · NORME 13.2","headline":"Transformation directe des risques critiques en tests terrain","centerLabel":"1 min","centerSub":"Risque → Test","iconType":"list-checks","satelliteIcons":["git-branch","file-check"],"accentTone":"emerald","ringItems":[{"code":"01","label":"Cycle Ciblé","detail":"Périmètre & objectifs d’audit"},{"code":"02","label":"Matrice Couleur","detail":"Hiérarchisation P × I + actions"},{"code":"03","label":"Tâches Clés","detail":"Programme de travail généré"}]},"kpis":null},{"id":"cg-methodology-orbit","stepTitle":"Alignement Norme 13.2 & Plan d’Audit","eyebrow":"CARACTÉRISTIQUE N°4 · CONFORMITÉ CRIPP","title":"Alimenter directement E-Audit Plan et les missions E-audit Pro","badgeCode":"05","categoryLabel":"Interconnexion Suite","summary":"Vos cartographies alimentent directement le plan annuel d’audit (E-Audit Plan) et l’exécution des missions (E-audit Pro).","caracteristiques":["Structure compatible avec l’importation Excel dans E-Audit Plan.","Alignement natif avec la Norme 13.2 (Évaluation des risques de la mission) et la Norme 9.4 (Plan d’audit)."],"avantages":["Continuité numérique parfaite entre cartographie macro, plan annuel et dossiers de travail."],"visualHeaderLabel":"INTERCONNEXION · SUITE E-AUDIT","visualType":"motion-orbit","orbit":{"sectionKicker":"APPROCHE PAR LES RISQUES · NORME 13.2","headline":"De la cartographie au plan annuel puis à l’exécution terrain","centerLabel":"1 min","centerSub":"Carto & Programme","iconType":"network","satelliteIcons":["radar","compass"],"accentTone":"sky","ringItems":[{"code":"01","label":"Cartographie","detail":"Évaluation des risques & criticité P × I"},{"code":"02","label":"Plan Annuel","detail":"Export direct vers E-Audit Plan"},{"code":"03","label":"Mission Terrain","detail":"Programme prêt dans E-audit Pro"}]},"kpis":null},{"id":"cg-deliverable","stepTitle":"Aperçu Cartographie Réelle & Atelier","eyebrow":"CARACTÉRISTIQUE N°5 · EXEMPLE DE LIVRABLE","title":"Cartographie couleur générée et prête pour présentation","badgeCode":"06","categoryLabel":"Livrable & Atelier","summary":"Observez un livrable réel de cartographie des risques produit par E-Cartographie et testez la commande dans l’Atelier.","caracteristiques":["Tableau coloré hiérarchisé avec codes risques, criticité brute/nette, contrôles clés et actions.","Commande directe : [Command] = /Cartographie des risques."],"avantages":["Support visuel immédiatement compréhensible par les opérationnels et le Comité d’Audit."],"visualHeaderLabel":"APERÇU LIVRABLE RÉEL · E-CARTOGRAPHIE","visualType":"deliverable-preview","orbit":{"sectionKicker":"CARTOGRAPHIE COULEUR · E-CARTOGRAPHIE","headline":"Livrable visuel exécutif prêt pour le Comité d’Audit","centerLabel":"Matrice","centerSub":"Excel · Word · PDF","iconType":"file-check","satelliteIcons":["play-circle","grid"],"accentTone":"amber","ringItems":[{"code":"HEAT","label":"Matrice Couleur","detail":"Vue immédiate des zones critiques"},{"code":"PLAN","label":"Plan d’Action","detail":"Mesures d’atténuation associées"},{"code":"CMD","label":"/Cartographie","detail":"Test direct dans l’Atelier Live"}]},"kpis":null}]},{"id":"e-cia-exam","name":"E-CIA Exam","shortName":"E-CIA Exam","monogram":"CI","subheadline":"Suite complète de préparation CIA en français · 19 modules spécialisés (1 fiche dédiée par fonctionnalité)","objet":"Il permet de se préparer efficacement à l’examen CIA et de réussir au premier essai, avec des cours synthétisés en français sur les parties 1, 2 et 3 et un simulateur de 1 000 questions-réponses par partie.","menuDemarrerLabel":"Menu Démarrer : E-CIA exam part 1 / 2 / 3","normes":"Programme officiel IIA (Parties 1, 2 & 3)","slides":[{"id":"ci-overview","stepTitle":"Vue d’ensemble · Suite E-CIA Exam","eyebrow":"VUE EXÉCUTIVE · CERTIFICATION CIA EN FRANÇAIS","title":"Tout l’écosystème développé pour réussir l’examen CIA au 1er essai","badgeCode":"01","categoryLabel":"Synthèse Logiciel","summary":"E-CIA Exam réunit 19 outils spécialisés dans une architecture unifiée : chaque fonctionnalité dispose désormais de sa propre fiche dédiée dans ce parcours pour explorer précisément son rôle et y accéder en un clic.","caracteristiques":["Apprentissage & Médias : Cours FR & QCM (105 fiches), Triple Modélisation SVG/3D/Paper, Audio HD & Scripts, Mode Dynamique n8n et Vidéos CIA (Page Login).","Évaluation & Coaching : Mind Maps A–D, Diagnostic 30 Q, Smart Quiz Builder, Indice ReadySCORE /750 et Tuteur IA « Explique-moi cette question ».","Ancrage & Discipline : Flashcards SM-2 (Anki), Carnet d’erreurs (Purge 2/2) et Study Planner dynamique (J-XX).","Passage & Pilotage : Examen Blanc 125 Q (Flag/Strikeout), Révision pré-soumission, Dashboard CIA, Toolbox & Chrono, Paramètres Switchs et Mes Notes."],"avantages":["Zéro outil externe requis : chaque composant alimente en temps réel votre ReadySCORE /750 et votre Dashboard CIA.","Navigation fluide d’une fonctionnalité à l’autre via le menu coulissant (20 fiches dédiées) et la barre de progression.","Lancement immédiat du module réel correspondant depuis le bouton d’action contextuel de chaque fiche."],"visualHeaderLabel":"ICÔNE DYNAMIQUE · ÉCOSYSTÈME E-CIA EXAM","visualType":"kpi-grid","orbit":{"sectionKicker":"E-CIA EXAM · 19 OUTILS SPÉCIALISÉS","headline":"Cours 3D, Audio, n8n, Mind Maps, IA Newt™, SM-2, Vault & Pearson VUE","centerLabel":"19","centerSub":"Features CIA","iconType":"award","satelliteIcons":["brain","book-open"],"accentTone":"pink","ringItems":[{"code":"01 · COURS","label":"Cours, 3D & Audio","detail":"Fiches FR, Three.js 3D, Audio HD, n8n & Vidéos."},{"code":"02 · PREP","label":"IA, Quiz & SM-2","detail":"Mind Maps, 30 Q, Smart Quiz, ReadySCORE & Vault."},{"code":"03 · EXAM","label":"Pearson & Stats","detail":"125 Q, Pré-revue, Dashboard, Toolbox & Notes."}]},"kpis":[{"label":"Banque d’entraînement","value":"3 000 Q&R","sublabel":"Fiches FR GIAS 2025, Modélisations 3D & Audio HD","accent":"pink"},{"label":"Modules Prep dédiés","value":"9 Outils IA","sublabel":"Mind Maps, Diagnostic 30 Q, Smart Quiz, SM-2 & Vault","accent":"sky"},{"label":"Simulateur officiel","value":"125 Q · 2 h 30","sublabel":"Flag, Strikeout, Révision pré-soumission & ReadySCORE","accent":"emerald"},{"label":"Pilotage & Confort","value":"D3 · Switchs · Notes","sublabel":"Dashboard CIA, Chrono, YouTube épuré & Cahier de notes","accent":"amber"}]},{"id":"ci-cours-qcm","stepTitle":"Cours intégral FR & QCM commentés (GIAS 2025)","eyebrow":"FEATURE 01 · RÉFÉRENTIEL PÉDAGOGIQUE EN FRANÇAIS","title":"105 fiches de cours structurées & QCM commentés conformes GIAS 2025","badgeCode":"02","categoryLabel":"Cours & QCM","summary":"Maîtrisez l’intégralité du programme CIA (Parties 1 à 3) en français avec rubriques normalisées, recherche instantanée, filtres Cours/QCM et mode de correction Immédiat ou Plus tard.","caracteristiques":["105 fiches classées par domaines et chapitres (A1 à D4) selon les Normes Internationales d’Audit Interne GIAS 2025.","Structure homogène par fiche : Définition, Enjeux opérationnels, Portée pratique, Lien avec les normes et Pièges d’examen.","Double mode de restitution QCM : correction « Immédiat » après chaque clic ou « Plus tard » en fin de série pour simuler l’effort continu.","Barre de recherche plein texte sur les normes, notions et numéros de fiches + mémorisation automatique des lectures."],"avantages":["Supprime la barrière linguistique des manuels exclusivement anglophones tout en conservant la terminologie officielle IIA.","Permet d’alterner instantanément théorie normative et validation pratique sur QCM."],"visualHeaderLabel":"FICHE DÉDIÉE · COURS FR & QCM GIAS 2025","visualType":"motion-orbit","orbit":{"sectionKicker":"E-CIA EXAM · COURS INTÉGRAL & QCM","headline":"105 fiches structurées, recherche instantanée & correction flexible","centerLabel":"105","centerSub":"Fiches & QCM FR","iconType":"book-open","satelliteIcons":["file-search","check-circle"],"accentTone":"pink","ringItems":[{"code":"A1–D4","label":"Normes GIAS","detail":"Programme complet classé par chapitre"},{"code":"RUBR.","label":"5 Rubriques","detail":"Définition, Enjeux, Portée & Pièges"},{"code":"QCM","label":"2 Modes","detail":"Correction Immédiate ou Différée"}]},"kpis":null},{"id":"ci-modelisations-3d","stepTitle":"Triple Modélisation interactive (SVG · 3D Three.js · Paper.js)","eyebrow":"FEATURE 02 · VISUALISATION SPATIALE & SCHÉMAS ANIMÉS","title":"Comprendre visuellement chaque norme en SVG, 3D Three.js et Paper.js","badgeCode":"03","categoryLabel":"Modélisations 3D","summary":"Le moteur CiaMotionPanel génère pour les fiches de cours et QCM trois vues animées complémentaires — schéma vectoriel SVG, scène 3D orientable Three.js et diagramme Paper.js — afin de visualiser les relations de gouvernance et de contrôle.","caracteristiques":["Mode SVG vectoriel : diagrammes nets et annotés (Modèle des Trois Lignes, cycle QAIP, cartographie des rôles).","Mode 3D Three.js : scène WebGL interactive permettant de faire pivoter l’architecture conceptuelle dans l’espace.","Mode Paper.js : animation dynamique de flux et d’interactions entre Conseil, Direction Générale, 2e ligne et Audit Interne."],"avantages":["Transforme les concepts théoriques complexes des normes GIAS 2025 en modèles mentaux visuels mémorables.","Accélère la rétention pour les profils visuels sans quitter la fiche de cours ou le QCM en cours."],"visualHeaderLabel":"FICHE DÉDIÉE · TRIPLE MODÉLISATION 3D / SVG / PAPER","visualType":"motion-orbit","orbit":{"sectionKicker":"E-CIA EXAM · MOTEUR CIAMOTIONPANEL","headline":"Trois moteurs graphiques intégrés aux cours et QCM","centerLabel":"3 VUES","centerSub":"SVG · 3D · Paper","iconType":"layers","satelliteIcons":["compass","network"],"accentTone":"violet","ringItems":[{"code":"SVG","label":"Vectoriel","detail":"Schémas analytiques haute précision"},{"code":"3D","label":"Three.js WebGL","detail":"Scènes spatiales interactives"},{"code":"PAPER","label":"Paper.js Live","detail":"Flux animés et dynamiques"}]},"kpis":null},{"id":"ci-elearning-audio","stepTitle":"E-learning Audio HD, Script formateur & Auto-Advance","eyebrow":"FEATURE 03 · APPRENTISSAGE AUDIO & MAINS LIBRES","title":"Narration audio HD, transcription formateur & défilement automatique","badgeCode":"04","categoryLabel":"E-learning Audio","summary":"Activez la lecture audio guidée sur n’importe quelle fiche CIA (y compris en plein écran) avec barre de progression, affichage optionnel du script formateur et passage automatique à la fiche suivante.","caracteristiques":["Lecteur ElearningAudioBar intégré en haut de l’espace de cours et dans le carrousel plein écran.","Option « Script audio CIA » affichant en synchronisation la transcription complète du formateur sous le lecteur.","Switch « Défilement auto des fiches » (Auto-Advance) passant automatiquement au module suivant à la fin de l’audio.","Sélecteur de média Audio / Vidéo (préparé pour les capsules synchronisées)."],"avantages":["Permet d’écouter tout un chapitre CIA en mobilité ou sans fatigue oculaire tout en conservant le rythme.","Synchronisation parfaite entre lecture vocale, script écrit et progression enregistrée."],"visualHeaderLabel":"FICHE DÉDIÉE · E-LEARNING AUDIO HD & SCRIPTS","visualType":"motion-orbit","orbit":{"sectionKicker":"E-CIA EXAM · LECTEUR AUDIO FORMATEUR","headline":"Voix HD, transcription synchronisée & enchaînement automatique","centerLabel":"AUDIO","centerSub":"Script + Auto","iconType":"play-circle","satelliteIcons":["book-open","timer"],"accentTone":"sky","ringItems":[{"code":"HD","label":"Voix Guidée","detail":"Lecture fluide sur chaque fiche CIA"},{"code":"TEXTE","label":"Script Live","detail":"Transcription formateur dépliable"},{"code":"AUTO","label":"Auto-Advance","detail":"Enchaînement continu des fiches"}]},"kpis":null},{"id":"ci-mode-dynamique-n8n","stepTitle":"Mode Dynamique · API & Webhooks n8n","eyebrow":"FEATURE 04 · CONNEXION TEMPS RÉEL EXTERNE","title":"Synchroniser des banques de cours & QCM vivantes via API webhook n8n","badgeCode":"05","categoryLabel":"Mode Dynamique n8n","summary":"En complément du Mode Statique embarqué hors-ligne, le Mode Dynamique connecte E-CIA Exam à votre endpoint webhook n8n pour charger en direct de nouveaux cours, QCM ou mises à jour documentaires.","caracteristiques":["Endpoint webhook n8n configurable et mémorisé localement (eaudit_cia_n8n_endpoint_v1) avec bouton de rafraîchissement.","Normalisation automatique des payloads JSON n8n (normalizeDynamicCiaPayload) vers l’interface native Cours/QCM.","Bascule en 1 clic entre Mode Statique (230+ contenus embarqués) et Mode Dynamique temps réel."],"avantages":["Évolutivité illimitée : ajoutez de nouvelles séries Parties 2 et 3 ou des cas sectoriels sans redéployer l’application.","Réutilisation immédiate de toute votre infrastructure d’automatisation n8n et de vos bases documentaires."],"visualHeaderLabel":"FICHE DÉDIÉE · MODE DYNAMIQUE API N8N","visualType":"workflow-steps","orbit":{"sectionKicker":"E-CIA EXAM · FLUX API N8N","headline":"Réception de chapitres & quiz dynamiques via webhook n8n","centerLabel":"API n8n","centerSub":"Flux Live JSON","iconType":"database","satelliteIcons":["radar","folder-git"],"accentTone":"emerald","ringItems":[{"code":"URL","label":"Webhook n8n","detail":"Endpoint configurable & mémorisé"},{"code":"NORM","label":"Normalisation","detail":"Mapping auto vers Cours & QCM"},{"code":"SYNC","label":"Mise à jour","detail":"Actualisation immédiate en session"}]},"kpis":null},{"id":"ci-video-login","stepTitle":"Espace Vidéos CIA & Page Login authentifiée","eyebrow":"FEATURE 05 · PORTAIL VIDÉO CLIENT DÉDIÉ","title":"Authentification dédiée & accès aux vidéos de formation CIA","badgeCode":"06","categoryLabel":"Vidéos & Page Login","summary":"Un espace dédié accessible via une Page Login authentifiée (CiaLoginView) permet aux candidats inscrits de consulter les capsules vidéo explicatives du programme CIA.","caracteristiques":["Écran de connexion dédié CiaLoginView avec gestion de session utilisateur authentifiée (ClientUser).","Interface vidéo intégrée à l’environnement E-CIA EXAM pour retrouver cours illustrés et synthèses filmées.","Séparation nette entre les ressources documentaires ouvertes et l’espace vidéo réservé aux inscrits."],"avantages":["Offre une expérience de plateforme e-learning professionnelle avec contrôle d’accès pour vos cohortes.","Accessible directement depuis Navigation → E-CIA EXAM · Vidéos (Page Login) ou depuis les onglets E-CIA."],"visualHeaderLabel":"FICHE DÉDIÉE · ESPACE VIDÉOS & PAGE LOGIN","visualType":"motion-orbit","orbit":{"sectionKicker":"E-CIA EXAM · PORTAIL VIDÉOS CLIENT","headline":"Page Login dédiée pour le catalogue vidéo de préparation CIA","centerLabel":"VIDÉOS","centerSub":"Accès Login CIA","iconType":"user-check","satelliteIcons":["play-circle","shield"],"accentTone":"crimson","ringItems":[{"code":"AUTH","label":"Page Login","detail":"Portail de connexion CiaLoginView"},{"code":"MEDIA","label":"Capsules HD","detail":"Modules vidéo explicatifs CIA"},{"code":"DIRECT","label":"Onglet dédié","detail":"Accès depuis E-CIA & Navigation"}]},"kpis":null},{"id":"ci-mindmaps","stepTitle":"Mind Maps interactives par Section (A · B · C · D)","eyebrow":"FEATURE 06 · CARTOGRAPHIE MENTALE GIAS 2025","title":"Visualiser chaque domaine, ses pièges IIA et sauter aux fiches clés","badgeCode":"07","categoryLabel":"Mind Maps A–D","summary":"Les 4 Mind Maps interactives (CiaMindMapView) structurent l’ensemble des normes GIAS 2025 par section pondérée et relient chaque nœud conceptuel à sa fiche de cours et à son quiz ciblé.","caracteristiques":["Couverture intégrale des 4 domaines de la Partie 1 : Section A (35 %), Section B (20 %), Section C (30 %) et Section D (15 %).","Nœuds cliquables exposant les distinctions normatives essentielles (Trois Lignes, Charte, QAIP, Risques & Fraude) et les pièges d’examen.","Boutons d’action directe sur chaque nœud pour ouvrir immédiatement la fiche de cours associée ou lancer un quiz sur la section."],"avantages":["Mémorisation spatiale globale d’une section complète en moins de 3 minutes avant une série de QCM.","Élimine les confusions entre rôles du Conseil, de la Direction Générale et de l’Audit Interne."],"visualHeaderLabel":"FICHE DÉDIÉE · MIND MAPS SECTIONS A À D","visualType":"motion-orbit","orbit":{"sectionKicker":"E-CIA EXAM · CARTES MENTALES GIAS 2025","headline":"4 Mind Maps interactives reliées aux fiches & aux quiz","centerLabel":"4 MAPS","centerSub":"Sections A · B · C · D","iconType":"git-branch","satelliteIcons":["network","compass"],"accentTone":"violet","ringItems":[{"code":"A · 35%","label":"Fondements","detail":"Mandat, Trois Lignes & GIAS 2025"},{"code":"B · 20%","label":"Indépendance","detail":"Objectivité, conflits & sauvegardes"},{"code":"C+D 45%","label":"Compétence & GRC","detail":"QAIP, diligence, risques & fraude"}]},"kpis":null},{"id":"ci-diagnostic-30q","stepTitle":"Diagnostic initial rapide (30 Questions pondérées)","eyebrow":"FEATURE 07 · BILAN DE NIVEAU INITIAL A–D","title":"Mesurer votre niveau de départ en 30 questions calibrées IIA","badgeCode":"08","categoryLabel":"Diagnostic 30 Q","summary":"Avant d’attaquer des centaines de pages, le Diagnostic rapide de 30 questions pondérées évalue objectivement votre maîtrise sur les Sections A, B, C et D et fixe votre ligne de base.","caracteristiques":["Batterie dédiée de 30 questions représentatives des 4 sections officielles de l’examen CIA Partie 1.","Chronomètre de session et barre de progression question par question avec correction détaillée.","Enregistrement automatique du bilan dans l’historique (diagnosticLogs) pour comparer vos progrès dans le temps."],"avantages":["Identifie dès la première heure vos domaines déjà acquis et ceux où concentrer vos efforts en priorité.","Génère immédiatement un premier score de référence ReadySCORE sans attendre un examen complet de 125 questions."],"visualHeaderLabel":"FICHE DÉDIÉE · DIAGNOSTIC RAPIDE 30 QUESTIONS","visualType":"matrix-preview","orbit":{"sectionKicker":"E-CIA EXAM · DIAGNOSTIC INITIAL 30 Q","headline":"Audit initial de votre préparation sur les 4 sections A, B, C & D","centerLabel":"30 Q","centerSub":"Bilan initial A–D","iconType":"radar","satelliteIcons":["gauge","clipboard-list"],"accentTone":"sky","ringItems":[{"code":"CALIB","label":"30 Questions","detail":"Échantillon pondéré A, B, C & D"},{"code":"PROFIL","label":"Forces/Faiblesses","detail":"Score instantané par domaine"},{"code":"HISTO","label":"Journalisé","detail":"Comparaison de vos diagnostics"}]},"kpis":null},{"id":"ci-smart-quiz","stepTitle":"Smart Quiz Builder (Ciblage des faiblesses)","eyebrow":"FEATURE 08 · GÉNÉRATEUR DE QUIZ ADAPTATIF","title":"Composer des séries ciblées sur vos sections fragiles & erreurs actives","badgeCode":"09","categoryLabel":"Smart Quiz Builder","summary":"Le Smart Quiz Builder génère à la volée des batteries de questions sur mesure (10, 20, 30 ou 50 questions) en ciblant automatiquement vos sections en dessous de 75 % ou le chapitre de votre choix.","caracteristiques":["Choix du volume de questions (10 Q express jusqu’à 50 Q intensif) et sélection libre de la section (Toutes, A, B, C ou D).","Mode intelligent « Faiblesses prioritaires » qui pioche en priorité dans vos domaines sous 75 % et vos erreurs récentes.","Banque dédiée de 150+ questions commentées avec affichage instantané des justifications et accès direct au Tuteur IA."],"avantages":["Élimine les révisions redondantes sur ce que vous savez déjà pour investir 100 % du temps sur les points rentables.","Idéal pour des sessions ciblées de 10 à 15 minutes entre deux réunions."],"visualHeaderLabel":"FICHE DÉDIÉE · SMART QUIZ BUILDER ADAPTATIF","visualType":"workflow-steps","orbit":{"sectionKicker":"E-CIA EXAM · SMART QUIZ BUILDER","headline":"Paramétrage instantané par section, volume et faiblesses < 75 %","centerLabel":"SMART","centerSub":"Quiz sur mesure","iconType":"sliders","satelliteIcons":["radar","check-circle"],"accentTone":"pink","ringItems":[{"code":"CIBLE","label":"Faiblesses < 75%","detail":"Sélection auto des lacunes"},{"code":"10–50 Q","label":"Format libre","detail":"Séries express ou approfondies"},{"code":"A–D","label":"Filtre Section","detail":"Focus sur un domaine précis"}]},"kpis":null},{"id":"ci-readyscore","stepTitle":"Indice prédictif ReadySCORE CIA (250–750 pts)","eyebrow":"FEATURE 09 · SCORE PRÉDICTIF OFFICIEL SUR 750 PTS","title":"Mesurer en temps réel votre probabilité de réussite au seuil 600 / 750","badgeCode":"10","categoryLabel":"ReadySCORE /750","summary":"Inspiré des meilleurs simulateurs internationaux, l’indice ReadySCORE CIA consolide l’ensemble de vos réponses sur l’échelle officielle IIA de 250 à 750 points avec un seuil de validation clair à 600 points.","caracteristiques":["Calcul pondéré fidèle au barème de l’examen CIA Partie 1 : Section A (35 %), Section B (20 %), Section C (30 %), Section D (15 %).","Agrégation en direct de vos résultats issus des QCM de cours, du Diagnostic 30 Q, des Smart Quiz et des Examens Blancs.","Statut lisible (« En progression », « Proche du seuil », « Prêt pour l’examen ≥ 600 ») affiché en direct dans le menu Outils et le Dashboard CIA."],"avantages":["Remplace les pourcentages bruts trompeurs par une projection fidèle à l’échelle officielle Pearson VUE / IIA.","Indique précisément quand vous êtes prêt à réserver votre date de passage officiel."],"visualHeaderLabel":"FICHE DÉDIÉE · INDICE PRÉDICTIF READYSCORE /750","visualType":"donut-breakdown","orbit":{"sectionKicker":"E-CIA EXAM · MOTEUR READYSCORE CIA","headline":"Échelle officielle 250 à 750 points pondérée selon l’IIA","centerLabel":"750 pts","centerSub":"Seuil ≥ 600 CIA","iconType":"gauge","satelliteIcons":["pie-chart","award"],"accentTone":"emerald","ringItems":[{"code":"250–750","label":"Échelle IIA","detail":"Projection calibrée sur le barème"},{"code":"≥ 600","label":"Seuil Succès","detail":"Statut « Prêt pour l’examen »"},{"code":"LIVE","label":"Temps réel","detail":"Recalculé après chaque réponse"}]},"kpis":null},{"id":"ci-ai-tutor","stepTitle":"Tuteur IA « Explique-moi cette question » (façon Newt™)","eyebrow":"FEATURE 10 · COACHING IA CONTEXTUEL INTÉGRÉ","title":"Décryptage pédagogique instantané de chaque question & distracteur","badgeCode":"11","categoryLabel":"Tuteur IA Newt™","summary":"Inspiré de Becker Newt™, le Tuteur IA contextuel (CiaAiTutorPanel) analyse la question exacte que vous travaillez pour expliquer la logique IIA, déconstruire les pièges et justifier chaque option.","caracteristiques":["Bouton contextuel « Explique-moi cette question » intégré directement sous les QCM de cours, le Smart Quiz et l’Examen Blanc.","Analyse structurée : principe normatif testé (GIAS 2025), raison précise de la bonne réponse et réfutation de chacun des 3 distracteurs.","Mise en évidence des mots-clés pièges de l’IIA (« TOUJOURS », « PRIORITAIREMENT », « D’ABORD ») et conseil mnémotechnique."],"avantages":["Transforme immédiatement chaque hésitation ou erreur en compréhension durable sans quitter l’écran du quiz.","Remplace la recherche fastidieuse dans les manuels par une explication claire en quelques secondes."],"visualHeaderLabel":"FICHE DÉDIÉE · TUTEUR IA « EXPLIQUE-MOI CETTE QUESTION »","visualType":"workflow-steps","orbit":{"sectionKicker":"TUTEUR IA CONTEXTUEL · FAÇON NEWT™","headline":"Explication ciblée de l’énoncé, des pièges et de chaque distracteur","centerLabel":"IA NEWT","centerSub":"Coaching Question","iconType":"brain","satelliteIcons":["file-search","check-circle"],"accentTone":"pink","ringItems":[{"code":"NORME","label":"Ancrage GIAS","detail":"Règle exacte du référentiel IIA"},{"code":"PIÈGE","label":"Mots-clés IIA","detail":"Décryptage de l’intention du jury"},{"code":"A·B·C·D","label":"4 Options","detail":"Justification + réfutation distracteurs"}]},"kpis":null},{"id":"ci-flashcards-sm2","stepTitle":"Flashcards à Répétition Espacée (Algorithme SM-2 / Anki)","eyebrow":"FEATURE 11 · ANCRAGE MÉMORIEL SCIENTIFIQUE","title":"Paquets de Flashcards par section pilotés par l’algorithme SM-2","badgeCode":"12","categoryLabel":"Flashcards SM-2","summary":"Mémorisez durablement définitions, seuils, responsabilités et normes grâce aux paquets de Flashcards interactives (CiaFlashcardsView) utilisant l’algorithme de répétition espacée SM-2 (Anki).","caracteristiques":["Paquets thématiques filtrables par section (A, B, C, D) avec compteur en direct des cartes « dues aujourd’hui ».","Interface recto / verso fluide avec auto-évaluation en 4 niveaux SM-2 : À revoir (1), Difficile (2), Bien (3), Facile (4).","Recalcul automatique du facteur de facilité (EF) et du prochain intervalle (1 j, 6 j, puis exponentiel) persisté localement."],"avantages":["Ancrage à long terme des points précis (délais QAIP, charte d’audit, typologie des risques) avec un effort quotidien minimal.","Révisions rapides de 5 à 10 minutes par jour pour garder tout le programme actif jusqu’au jour de l’examen."],"visualHeaderLabel":"FICHE DÉDIÉE · FLASHCARDS SM-2 (ANKI)","visualType":"motion-orbit","orbit":{"sectionKicker":"E-CIA EXAM · RÉPÉTITION ESPACÉE SM-2","headline":"Paquets de flashcards par section & planification SM-2 intégrée","centerLabel":"SM-2","centerSub":"Algorithme Anki","iconType":"layers","satelliteIcons":["brain","timer"],"accentTone":"violet","ringItems":[{"code":"RECTO","label":"Rappel Actif","detail":"Concept clé, norme ou scénario"},{"code":"4 NIV.","label":"Auto-notation","detail":"À revoir · Difficile · Bien · Facile"},{"code":"EF × I","label":"Intervalle Auto","detail":"Reprogrammation anti-courbe d’oubli"}]},"kpis":null},{"id":"ci-error-vault","stepTitle":"Carnet d’Erreurs & Rejeu automatique (Purge 2/2)","eyebrow":"FEATURE 12 · WRONG ANSWER VAULT","title":"Capturer chaque erreur et la rejouer jusqu’à 2 succès consécutifs","badgeCode":"13","categoryLabel":"Carnet d’erreurs","summary":"Le Carnet d’erreurs (Wrong Answer Vault) enregistre automatiquement toute question ratée (cours, quiz ou examen blanc) et impose de la réussir 2 fois de suite (2/2) en mode rejeu avant de la considérer acquise.","caracteristiques":["Capture silencieuse et automatique des mauvaises réponses avec stockage de votre choix initial, de la bonne option et du motif.","Mode Rejeu automatique ciblé permettant de repasser uniquement les questions actives non encore maîtrisées.","Règle de purge stricte 2/2 : 2 validations réussies d’affilée transfèrent la question dans l’onglet « Maîtrisées » (tout échec remet à 0/2)."],"avantages":["Garantit qu’aucune faiblesse découverte durant votre préparation ne reste sans correction validée.","Évite l’illusion de compétence due à la chance sur une seule bonne réponse isolée."],"visualHeaderLabel":"FICHE DÉDIÉE · CARNET D’ERREURS (PURGE 2/2)","visualType":"workflow-steps","orbit":{"sectionKicker":"E-CIA EXAM · WRONG ANSWER VAULT","headline":"Collecte automatique des erreurs & validation stricte par double succès","centerLabel":"2 / 2","centerSub":"Purge Carnet","iconType":"alert-triangle","satelliteIcons":["list-checks","check-circle"],"accentTone":"amber","ringItems":[{"code":"CAPTURE","label":"Collecte Auto","detail":"Chaque QCM / Examen raté ajouté"},{"code":"REJEU","label":"Session Ciblée","detail":"Batterie exclusive sur erreurs actives"},{"code":"2 / 2","label":"Purge Stricte","detail":"2 succès d’affilée requis pour purger"}]},"kpis":null},{"id":"ci-study-planner","stepTitle":"Study Planner dynamique & Compte à rebours (J-XX)","eyebrow":"FEATURE 13 · PLANIFICATEUR D’EXAMEN DYNAMIQUE","title":"Calibrer vos quotas quotidiens jusqu’à votre date Pearson VUE (J-XX)","badgeCode":"14","categoryLabel":"Study Planner J-XX","summary":"Renseignez votre date d’examen cible et votre volume hebdomadaire : le Study Planner calcule votre compte à rebours J-XX, mesure votre avance ou retard et ajuste votre objectif quotidien de fiches et de QCM.","caracteristiques":["Configuration de la date officielle d’examen CIA et des heures disponibles par semaine.","Calcul dynamique des jours restants (J-XX), du pourcentage de progression cours et du quota quotidien restant pour finir à temps.","Indicateur d’avance / retard mis à jour automatiquement au fil des fiches lues et des QCM validés."],"avantages":["Transforme un programme dense de 3 000 questions en objectifs journaliers réalistes et mesurables.","Évite le bachotage de dernière minute grâce au lissage continu de la charge de travail."],"visualHeaderLabel":"FICHE DÉDIÉE · STUDY PLANNER DYNAMIQUE (J-XX)","visualType":"matrix-preview","orbit":{"sectionKicker":"E-CIA EXAM · STUDY PLANNER J-XX","headline":"Objectifs journaliers recalculés selon votre date d’examen cible","centerLabel":"J-XX","centerSub":"Planning Adaptatif","iconType":"compass","satelliteIcons":["timer","bar-chart"],"accentTone":"emerald","ringItems":[{"code":"DATE","label":"Échéance Cible","detail":"Compte à rebours J-XX temps réel"},{"code":"QUOTA","label":"Rythme / Jour","detail":"Fiches & QCM restants par jour"},{"code":"AVANCE","label":"Statut Cadence","detail":"Alerte immédiate en cas de retard"}]},"kpis":null},{"id":"ci-examen-blanc","stepTitle":"Examen Blanc 125 Q · 2 h 30 (Flag & Strikeout)","eyebrow":"FEATURE 14 · SIMULATEUR OFFICIEL PEARSON VUE","title":"S’entraîner sur 125 questions en 2 h 30 avec marquage Flag & rature Strikeout","badgeCode":"15","categoryLabel":"Examen Blanc 125 Q","summary":"Reproduisez fidèlement l’épreuve officielle du centre Pearson VUE : 125 questions pondérées, chronomètre de 2 h 30 (72 s/question), drapeau Flag de relecture, rature Strikeout des distracteurs et sauvegarde brouillon.","caracteristiques":["Épreuve complète chronométrée de 2 h 30 (cadence cible 72 s/question) avec pause/reprise et brouillon automatique.","Marquage Flag sur toute question nécessitant une seconde lecture sans casser votre rythme.","Outil Strikeout permettant de barrer visuellement les options A/B/C/D déjà éliminées par déduction.","Choix du mode de résultat « Plus tard » (réel examen) ou « Immédiat » (entraînement), avec bilan par section A–D."],"avantages":["Développe votre endurance cognitive sur 125 questions et supprime le stress du chronomètre le jour J.","La combinaison Flag + Strikeout reproduit exactement les réflexes de l’interface Pearson VUE."],"visualHeaderLabel":"FICHE DÉDIÉE · EXAMEN BLANC 125 Q (FLAG & STRIKEOUT)","visualType":"matrix-preview","orbit":{"sectionKicker":"E-CIA EXAM · SIMULATEUR PEARSON VUE","headline":"125 questions, chrono 2 h 30, drapeau Flag & rature Strikeout","centerLabel":"125 Q","centerSub":"2 h 30 · Pearson","iconType":"timer","satelliteIcons":["clipboard-list","sliders"],"accentTone":"sky","ringItems":[{"code":"2H30","label":"Chrono Officiel","detail":"72 s / question · Pause & Brouillon"},{"code":"FLAG","label":"Marquage Flag","detail":"Repérer les questions à revoir"},{"code":"STRK","label":"Strikeout A–D","detail":"Barrer les options éliminées"}]},"kpis":null},{"id":"ci-pre-submission","stepTitle":"Écran de révision finale pré-soumission (Examen Blanc)","eyebrow":"FEATURE 15 · CONTRÔLE FINAL AVANT REMISE DE COPIE","title":"Grille interactive de vérification (Toutes · Non répondues · Flag)","badgeCode":"16","categoryLabel":"Pré-soumission","summary":"Avant de soumettre définitivement votre copie d’Examen Blanc, l’écran CiaPreSubmissionReviewModal affiche l’état complet des 125 questions pour vérifier en un coup d’œil vos omissions et vos drapeaux Flag.","caracteristiques":["Grille récapitulative interactive des 125 numéros avec code couleur immédiat (Répondue, Non répondue, Marquée Flag).","Filtres instantanés : « Toutes », « Non répondues uniquement » et « Marquées Flag uniquement ».","Clic direct sur n’importe quel numéro de la grille pour revenir à la question exacte avant confirmation finale."],"avantages":["Empêche de laisser une question sans réponse par erreur (aucun point négatif à l’examen CIA).","Reproduit fidèlement le Review Screen final du logiciel d’examen officiel Pearson VUE."],"visualHeaderLabel":"FICHE DÉDIÉE · ÉCRAN DE RÉVISION PRÉ-SOUMISSION","visualType":"workflow-steps","orbit":{"sectionKicker":"E-CIA EXAM · REVIEW SCREEN PRÉ-SOUMISSION","headline":"Vérification complète des 125 questions avant validation finale","centerLabel":"REVIEW","centerSub":"Pré-soumission","iconType":"list-checks","satelliteIcons":["check-circle","alert-triangle"],"accentTone":"pink","ringItems":[{"code":"GRILLE","label":"125 Numéros","detail":"Vue panoramique de toute la copie"},{"code":"FILTRE","label":"Vides & Flag","detail":"Isolation immédiate des oublis"},{"code":"SAUT","label":"Retour 1 clic","detail":"Accès direct à la question cible"}]},"kpis":null},{"id":"ci-dashboard-cia","stepTitle":"Dashboard CIA & Statistiques descriptives (Recharts & D3)","eyebrow":"FEATURE 16 · PILOTAGE ANALYTIQUE DE LA RÉVISION","title":"Suivre temps, cadence, taux de réussite & statistiques descriptives détaillées","badgeCode":"17","categoryLabel":"Dashboard CIA","summary":"Le Dashboard CIA centralise automatiquement vos sessions Cours, QCM, Examens Blancs et Chronomètre à travers des graphiques Recharts & D3.js, une modale de Statistiques descriptives et des widgets personnalisables.","caracteristiques":["Vues multiples : Vue globale, Journal des sessions, Activité, Partie, Chapitre et gestion Toolbox intégrée.","Visualisations graphiques Recharts et D3.js (cadence chronométrique, répartition par statut, performance par chapitre).","Modale dédiée « Statistiques descriptives » (moyenne, médiane, min/max, dispersion de vos durées et scores).","Configuration des widgets visibles (DashboardCiaSettingsModal) pour épurer l’affichage selon vos priorités."],"avantages":["Objectivité totale sur votre volume réel de travail et l’évolution de votre vitesse moyenne par question.","Exports et filtres croisés par activité (Cours, QCM, Examen Blanc, Chrono) et statut."],"visualHeaderLabel":"FICHE DÉDIÉE · DASHBOARD CIA & STATS DESCRIPTIVES","visualType":"deliverable-preview","orbit":{"sectionKicker":"E-CIA EXAM · DASHBOARD ANALYTIQUE D3 & RECHARTS","headline":"Courbes, cadence D3, statistiques descriptives & widgets personnalisables","centerLabel":"D3 + KPI","centerSub":"Dashboard CIA","iconType":"bar-chart","satelliteIcons":["pie-chart","calculator"],"accentTone":"pink","ringItems":[{"code":"RECHARTS","label":"Vues Croisées","detail":"Activité, Partie, Chapitre & Sessions"},{"code":"D3.JS","label":"Cadence Temps","detail":"Analyse des durées & vitesses QCM"},{"code":"STATS","label":"Descriptives","detail":"Moyenne, médiane, écarts & widgets"}]},"kpis":null},{"id":"ci-toolbox-chrono","stepTitle":"Toolbox CIA & Chronomètre de révision (Menu Outils)","eyebrow":"FEATURE 17 · COLLECTE DE DONNÉES & CHRONO LIVE","title":"Piloter l’enregistrement des sessions et chronométrer chaque étude","badgeCode":"18","categoryLabel":"Toolbox & Chrono","summary":"Logée dans le menu coulissant Outils, la Toolbox CIA regroupe les interrupteurs de collecte vers le Dashboard (Cours, QCM, Examen Blanc, Chrono) ainsi qu’un chronomètre de révision en direct.","caracteristiques":["4 switchs dédiés de collecte Dashboard : Session Cours, Session QCM, Examen Blanc et Chronomètre.","Chronomètre de révision intégré directement dans Outils → Toolbox CIA : Démarrer, Pause, Reprendre, Réinitialiser et bouton « Log » pour enregistrer la session.","Accès rapide aux modes résultat (Immédiat / Plus tard) pour QCM et Examen Blanc ainsi qu’aux réglages E-learning CIA."],"avantages":["Vous contrôlez à la seconde près quelles sessions alimentent vos statistiques Dashboard.","Permet de mesurer même vos révisions hors-ligne ou lectures papier grâce au bouton « Log » du chronomètre."],"visualHeaderLabel":"FICHE DÉDIÉE · TOOLBOX CIA & CHRONOMÈTRE LIVE","visualType":"workflow-steps","orbit":{"sectionKicker":"E-CIA EXAM · TOOLBOX CIA & CHRONOMÈTRE","headline":"Switchs d’enregistrement des sessions & chronomètre intégré au menu Outils","centerLabel":"CHRONO","centerSub":"Toolbox CIA","iconType":"timer","satelliteIcons":["sliders","bar-chart"],"accentTone":"sky","ringItems":[{"code":"COLLECTE","label":"4 Switchs","detail":"Cours, QCM, Examen Blanc & Chrono"},{"code":"LIVE","label":"Chrono Outils","detail":"Play, Pause, Reset & Log Dashboard"},{"code":"MODES","label":"Corrections","detail":"Réglage Immédiat ou Plus tard"}]},"kpis":null},{"id":"ci-switch-settings","stepTitle":"Paramètres des switchs & Préréglage YouTube épuré","eyebrow":"FEATURE 18 · PERSONNALISATION DES MENUS & ENREGISTREMENT","title":"Configurer l’état initial et la visibilité de chaque switch à l’écran","badgeCode":"19","categoryLabel":"Paramètres Switchs","summary":"La fenêtre Paramètres des switchs (SwitchSettingsModal) vous laisse définir quelles options s’activent d’office au démarrage et quels interrupteurs restent visibles ou masqués, incluant le préréglage « YouTube épuré ».","caracteristiques":["Contrôle fin pour E-learning Audio, Défilement auto, Plein écran auto/manuel, Screen Recorder YouTube, Discussion Live Gemini et Toolbox CIA.","Réglage indépendant pour chaque option : « Activé d’office » au lancement et « Visible à l’écran » dans les en-têtes.","Bouton préréglage rapide « Tout activer d’office & masquer à l’écran (YouTube épuré) » pour filmer des tutoriels sans boutons superflus."],"avantages":["Interface ultra-propre prête pour la capture vidéo YouTube ou l’enregistrement de cours en un seul clic.","Adapté aussi bien au candidat concentré qu’au formateur qui diffuse ses sessions."],"visualHeaderLabel":"FICHE DÉDIÉE · PARAMÈTRES DES SWITCHS & YOUTUBE ÉPURÉ","visualType":"matrix-preview","orbit":{"sectionKicker":"E-CIA EXAM · SWITCHSETTINGSMODAL","headline":"Personnalisation complète des menus coulissants & mode YouTube épuré","centerLabel":"SWITCH","centerSub":"Menus & YouTube","iconType":"sliders","satelliteIcons":["play-circle","shield"],"accentTone":"violet","ringItems":[{"code":"DÉFAUT","label":"État Initial","detail":"Options actives dès l’ouverture"},{"code":"VISIB.","label":"Écran Épuré","detail":"Afficher ou masquer les boutons"},{"code":"PRESET","label":"YouTube Épuré","detail":"Mode studio en 1 seul clic"}]},"kpis":null},{"id":"ci-mes-notes","stepTitle":"Prise de notes rapide & Cahier « Mes Notes »","eyebrow":"FEATURE 19 · CAHIER PERSONNEL DE RÉVISION CIA","title":"Annoter chaque cours, QCM ou examen & organiser vos fiches par tags","badgeCode":"20","categoryLabel":"Mes Notes","summary":"Capturez vos synthèses personnelles sans quitter votre révision grâce au bouton contextuel « Note » (CiaNoteModal), puis retrouvez et filtrez toutes vos notes dans l’espace dédié « Mes Notes ».","caracteristiques":["Bouton « Note » présent sur les fiches de cours, les QCM, l’Examen Blanc et le menu Outils → Toolbox CIA.","Pré-remplissage automatique du contexte (Partie, Section, Chapitre, Titre de la fiche en cours) lors de l’ouverture.","Classement par tags intelligents (Important, À revoir, Astuce, Synthèse) + recherche et filtres dans la page Mes Notes (NotesView)."],"avantages":["Remplace les carnets papier dispersés par des notes immédiatement rattachées aux fiches officielles.","Permet d’isoler en 1 clic toutes vos notes taguées « À revoir » la veille de l’examen."],"visualHeaderLabel":"FICHE DÉDIÉE · PRISE DE NOTES & MES NOTES","visualType":"deliverable-preview","orbit":{"sectionKicker":"E-CIA EXAM · NOTES CONTEXTUELLES & MES NOTES","headline":"Éditeur contextuel par fiche + bibliothèque filtrable par tags","centerLabel":"NOTES","centerSub":"Tags & Contexte","iconType":"file-text","satelliteIcons":["file-check","book-open"],"accentTone":"pink","ringItems":[{"code":"FICHE","label":"Contexte Auto","detail":"Partie, Section & Titre rattachés"},{"code":"TAGS","label":"4 Étiquettes","detail":"Important, À revoir, Astuce, Synthèse"},{"code":"CAHIER","label":"Mes Notes","detail":"Recherche, filtres & édition live"}]},"kpis":null}]},{"id":"e-audit-manager","name":"E-Audit Plan (E-Audit Manager)","shortName":"E-Audit Plan","monogram":"EM","subheadline":"Élaboration du Plan Annuel d’Audit par les risques en 1 minute · Normes 2010 & 9.4 CRIPP","objet":"Le logiciel importe vos cartographies Excel, cote, priorise et hiérarchise les risques, puis formule le plan annuel d’audit selon la criticité en respectant les normes 2010 / MPA 2010-1 et 9.4 Plan d’audit interne du CRIPP.","menuDemarrerLabel":"Menu Démarrer : E-audit plan","normes":"Norme 2010, MPA 2010-1 & Norme 9.4 CRIPP","slides":[{"id":"em-overview","stepTitle":"Caractéristiques & Avantages clés","eyebrow":"VUE EXÉCUTIVE · PLAN ANNUEL PAR LES RISQUES","title":"Construire et justifier votre Plan Annuel d’Audit en 1 minute","badgeCode":"01","categoryLabel":"Synthèse Logiciel","summary":"Conçu pour les Directeurs de l’Audit Interne (DAI) et responsables de planification : transformez vos cartographies Excel en un plan annuel arbitré, chiffré et conforme au CRIPP.","caracteristiques":["Importation directe de vos cartographies des risques au format Excel quelle que soit leur taille.","Algorithme automatique de cotation, pondération, priorisation et hiérarchisation des risques.","Formulation du Plan Annuel d’Audit complet, du plan d’audit par risques critiques et du référentiel des missions.","Génération des programmes de travail de base directement dérivés des missions retenues au plan."],"avantages":["Réduit 1 à 2 mois de travail d’arbitrage annuel à 1 minute d’exécution automatisée.","Fournit au DAI un plan chiffré et incontestable face au Comité d’Audit (avec liste explicite des risques critiques non couverts).","Cible les ressources d’audit là où la probabilité d’anomalie est maximale plutôt que par rotation systématique."],"visualHeaderLabel":"ICÔNE DYNAMIQUE · FEATURES E-AUDIT PLAN","visualType":"kpi-grid","orbit":{"sectionKicker":"E-AUDIT PLAN · ARCHITECTURE DES FEATURES","headline":"Priorisation par les risques & arbitrage Comité d’Audit","centerLabel":"1 min","centerSub":"Plan annuel IIA","iconType":"compass","satelliteIcons":["scale","bar-chart"],"accentTone":"emerald","ringItems":[{"code":"01 · SCORING","label":"Import Cartographie","detail":"Hiérarchisation pondérée de l’univers d’audit."},{"code":"02 · CAPACITÉ","label":"Allocation Jours/H","detail":"Couverture budgétaire & missions critiques."},{"code":"03 · COMITÉ","label":"Justification 2010","detail":"Arbitrage risques couverts vs non couverts."}]},"kpis":[{"label":"Durée d’élaboration","value":"1 min","sublabel":"Au lieu de 1 à 2 mois manuels","accent":"emerald"},{"label":"Source d’entrée","value":"Excel / Carto","sublabel":"Importation directe de vos matrices","accent":"sky"},{"label":"Conformité CRIPP","value":"2010 & 9.4","sublabel":"MPA 2010-1 & Plan par les risques","accent":"pink"},{"label":"Arbitrage Comité","value":"100 % tracé","sublabel":"Risques couverts vs non couverts","accent":"amber"}]},{"id":"em-import-rank","stepTitle":"Import Cartographies & Hiérarchisation","eyebrow":"CARACTÉRISTIQUE N°1 · SCORING DE PRIORISATION","title":"Cotation et classement automatique de votre univers d’audit","badgeCode":"02","categoryLabel":"Import & Ranking","summary":"Importez votre cartographie des risques Excel et laissez E-Audit Plan scorer, pondérer et hiérarchiser chaque entité ou processus auditable.","caracteristiques":["Lecture automatisée des fichiers de cartographie Excel multi-entités et multi-processus.","Pondération combinant criticité intrinsèque, dernière date d’audit, incidents récents et changements majeurs.","Classement ordonné du score maximal au score minimal avec justification de rang."],"avantages":["Élimine les biais subjectifs dans le choix des missions annuelles.","Valorise immédiatement les cartographies déjà réalisées dans l’organisation."],"visualHeaderLabel":"CLASSEMENT AUTOMATIQUE · UNIVERS D’AUDIT PRIORISÉ","visualType":"matrix-preview","orbit":{"sectionKicker":"SCORING DE PRIORISATION · E-AUDIT PLAN","headline":"Importation Excel & classement objectif de l’univers d’audit","centerLabel":"P1–P3","centerSub":"Ranking Multi-Critères","iconType":"bar-chart","satelliteIcons":["spreadsheet","sliders"],"accentTone":"amber","ringItems":[{"code":"XLS","label":"Import Carto","detail":"Lecture directe matrices Excel"},{"code":"SCORE","label":"Pondération","detail":"Criticité, ancienneté & incidents"},{"code":"RANG","label":"Classement","detail":"Priorités P1, P2 & P3 justifiées"}]},"kpis":null},{"id":"em-cripp-alignment","stepTitle":"Conformité Normes 2010 / 9.4 & Comité d’Audit","eyebrow":"CARACTÉRISTIQUE N°2 · GOUVERNANCE & NORMES","title":"Justification réglementaire et gestion des risques non couverts","badgeCode":"03","categoryLabel":"Norme 9.4 CRIPP","summary":"Conforme aux exigences du CRIPP : présentez au Comité d’Audit les missions retenues ainsi que l’impact explicite des contraintes d’effectifs.","caracteristiques":["Structuration conforme à la Norme 2010 (Planification), MPA 2010-1 et Norme 9.4 (Plan d’audit interne).","Édition automatique de la liste des risques critiques non couverts en raison de la capacité limitée.","Génération du référentiel d’audit annuel et du planning prévisionnel par trimestre."],"avantages":["Protège la responsabilité du DAI en documentant formellement les arbitrages de ressources avec le Conseil.","Facilite les demandes d’augmentation de budget ou de renfort d’effectif grâce à des preuves chiffrées."],"visualHeaderLabel":"ALIGNEMENT NORMATIF · NORMES 2010 & 9.4","visualType":"motion-orbit","orbit":{"sectionKicker":"GOUVERNANCE AUDIT · E-AUDIT PLAN","headline":"Cycle complet de planification fondée sur les risques","centerLabel":"Norme 9.4","centerSub":"Plan Annuel CRIPP","iconType":"scale","satelliteIcons":["compass","shield"],"accentTone":"sky","ringItems":[{"code":"01","label":"Import Carto","detail":"Collecte Excel & univers des risques"},{"code":"02","label":"Priorisation","detail":"Cotation et couverture capacitaire"},{"code":"03","label":"Comité Audit","detail":"Validation & risques non couverts"}]},"kpis":null},{"id":"em-workprograms","stepTitle":"Génération Référentiel & Programmes Dérivés","eyebrow":"CARACTÉRISTIQUE N°3 · PASSAGE À L’EXÉCUTION","title":"Du plan annuel validé aux programmes de travail prêts à lancer","badgeCode":"04","categoryLabel":"Référentiel Audit","summary":"Ne vous arrêtez pas au planning : générez le référentiel d’audit annuel et pré-construisez les programmes de travail des missions planifiées.","caracteristiques":["Production automatique de la fiche de cadrage de chaque mission inscrite au plan.","Association des objectifs d’audit, risques prioritaires et programmes de contrôle préliminaires."],"avantages":["Permet aux chefs de mission de démarrer T1/T2 sans délai administratif dès approbation du plan."],"visualHeaderLabel":"PIPELINE · CARTOGRAPHIE EXCEL → PLAN ANNUEL","visualType":"workflow-steps","orbit":{"sectionKicker":"PASSAGE À L’EXÉCUTION · E-AUDIT PLAN","headline":"Du plan annuel validé aux fiches de cadrage & programmes","centerLabel":"T1–T4","centerSub":"Référentiel Audit","iconType":"git-branch","satelliteIcons":["clipboard-list","file-check"],"accentTone":"emerald","ringItems":[{"code":"CADRE","label":"Fiches Cadrage","detail":"Objectifs & risques par mission"},{"code":"PROG","label":"Programmes","detail":"Contrôles préliminaires générés"},{"code":"PRO","label":"Lien E-audit Pro","detail":"Démarrage immédiat sans ressaisie"}]},"kpis":null},{"id":"em-coverage","stepTitle":"Répartition & Couverture du Plan Annuel","eyebrow":"CARACTÉRISTIQUE N°4 · ANALYSE DE COUVERTURE","title":"Visualiser l’allocation exacte de vos jours-auditeurs","badgeCode":"05","categoryLabel":"Capacité & Allocation","summary":"Équilibrez le budget temps disponible entre missions critiques obligatoires, missions thématiques et réserve pour missions imprévues.","caracteristiques":["Ventilation des jours-hommes disponibles par niveau de criticité de risque.","Réserve dédiée pour les enquêtes spéciales ou demandes urgentes de la Direction Générale."],"avantages":["Optimise le taux de réalisation annuel du plan d’audit sans surcharge des équipes."],"visualHeaderLabel":"ALLOCATION · BUDGET CAPACITAIRE DU PLAN ANNUEL","visualType":"donut-breakdown","orbit":{"sectionKicker":"CAPACITÉ & ALLOCATION · E-AUDIT PLAN","headline":"Arbitrage des jours-auditeurs entre risques critiques & réserve","centerLabel":"100 %","centerSub":"Capacité Arbitrée","iconType":"pie-chart","satelliteIcons":["timer","scale"],"accentTone":"pink","ringItems":[{"code":"48%","label":"Risques Critiques","detail":"Priorité absolue du plan annuel"},{"code":"42%","label":"Élevés & Réglem.","detail":"Conformité, QAIP & rotation"},{"code":"10%","label":"Réserve Urgence","detail":"Missions imprévues Direction"}]},"kpis":null},{"id":"em-deliverable","stepTitle":"Synthèse Plan Annuel & Vidéo Démo","eyebrow":"CARACTÉRISTIQUE N°5 · EXEMPLE DE LIVRABLE","title":"Tableau de synthèse prêt pour présentation au Comité d’Audit","badgeCode":"06","categoryLabel":"Livrable & Atelier","summary":"Consultez un extrait réel de synthèse générée par E-Audit Plan et expérimentez la priorisation des risques dans l’Atelier.","caracteristiques":["Tableaux clairs : rang de priorité, processus, score, justification, trimestres et ressources.","Commande associée : [Command] = Priorisation des risques."],"avantages":["Qualité de présentation exécutive immédiate sans retraitement graphique manuel."],"visualHeaderLabel":"APERÇU LIVRABLE RÉEL · E-AUDIT PLAN","visualType":"deliverable-preview","orbit":{"sectionKicker":"SYNTHÈSE COMITÉ · E-AUDIT PLAN","headline":"Tableau exécutif prêt pour validation en Comité d’Audit","centerLabel":"Comité","centerSub":"Normes 2010 & 9.4","iconType":"file-check","satelliteIcons":["play-circle","compass"],"accentTone":"emerald","ringItems":[{"code":"1 MIN","label":"Synthèse Plan","detail":"Génération sans retraitement manuel"},{"code":"ASSUMÉ","label":"Risques Écartés","detail":"Traçabilité des limitations budget"},{"code":"VIDEO","label":"Démo Vidéo","detail":"Import Excel illustré étape par étape"}]},"kpis":null}]},{"id":"e-revision","name":"E-Audit Révision","shortName":"E-Audit Révision","monogram":"ER","subheadline":"Révision comptable, CAC & contrôle interne comptable · 25 cycles · 253 feuilles · 966 contrôles","objet":"Conçu pour les auditeurs comptables, financiers (avant le passage du CAC) et commissaires aux comptes : 123 feuilles de base (480 contrôles), 64 banque (260 contrôles) et 66 assurance (226 contrôles), Lead Balance, dossier permanent et revue manager en direct.","menuDemarrerLabel":"Menu Démarrer : E-revision","normes":"SYSCOHADA révisé · Méthodologie Cabinet Audit Financier","slides":[{"id":"er-overview","stepTitle":"Caractéristiques & Avantages clés","eyebrow":"VUE EXÉCUTIVE · RÉVISION COMPTABLE & CAC","title":"Le référentiel complet d’audit comptable, financier & CAC","badgeCode":"01","categoryLabel":"Synthèse Logiciel","summary":"Conçu pour les auditeurs financiers, directions comptables préparant l’arrêté annuel et commissaires aux comptes : une méthodologie cabinet complète intégrant balances, feuilles de test et revue manager temps réel.","caracteristiques":["Couverture exceptionnelle : 25 cycles comptables, 253 feuilles de test et 966 contrôles (Tout secteur, Banque et Assurance).","Importation directe des balances générales N et N-1 générant instantanément Lead Balance et Leadsheets avec variations.","Mode Papier de travail professionnel : renvois X-Ref (verticaux, horizontaux, libres), schémas de calcul, pointages, signatures et totalisation.","Double architecture : Dossier de mission (exercice en cours) + Dossier permanent (données durables) + Revue manager en direct."],"avantages":["Identifie et corrige les erreurs de clôture comptable avant l’arrivée du commissaire aux comptes.","Accélère les missions de commissariat aux comptes grâce aux feuilles de test prêtes à l’emploi.","Le manager suit en temps réel l’avancement et valide chaque feuille sans attendre la fin de mission."],"visualHeaderLabel":"ICÔNE DYNAMIQUE · FEATURES E-AUDIT RÉVISION","visualType":"kpi-grid","orbit":{"sectionKicker":"E-AUDIT RÉVISION · ARCHITECTURE DES FEATURES","headline":"25 cycles comptables, leadsheets & révision SYSCOHADA","centerLabel":"966","centerSub":"Contrôles · 253 FT","iconType":"spreadsheet","satelliteIcons":["calculator","user-check"],"accentTone":"crimson","ringItems":[{"code":"01 · 25 CYCLES","label":"Base · Banque · Assur.","detail":"253 feuilles de travail sectorielles prêtes."},{"code":"02 · AA–DD","label":"Feuilles Maîtresses","detail":"Contrôle écarts N/N-1 & assertions SYSCOHADA."},{"code":"03 · DOSSIER","label":"Audit & CAC","detail":"Synthèse des ajustements, pointages & FRAP."}]},"kpis":[{"label":"Cycles & Secteurs","value":"25 / 3","sublabel":"Base, Banque & Assurance couverts","accent":"pink"},{"label":"Feuilles de test","value":"253","sublabel":"123 Base · 64 Banque · 66 Assurance","accent":"sky"},{"label":"Contrôles détaillés","value":"966","sublabel":"480 Base · 260 Banque · 226 Assur.","accent":"emerald"},{"label":"Codes programmes","value":"AA–DD","sublabel":"Design DD155, Leadsheet & Tests","accent":"amber"}]},{"id":"er-sectors","stepTitle":"25 Cycles · Tout Secteur, Banque & Assurance","eyebrow":"CARACTÉRISTIQUE N°1 · COUVERTURE SECTORIELLE","title":"966 contrôles spécialisés sur 3 univers comptables complets","badgeCode":"02","categoryLabel":"3 Secteurs Couverts","summary":"Disposez d’un jeu complet de feuilles de travail adaptées aussi bien aux entreprises commerciales et industrielles qu’aux établissements bancaires et compagnies d’assurance.","caracteristiques":["Tout secteur (123 feuilles · 480 contrôles) : Immobilisations, Stocks, Achats-Fournisseurs, Ventes-Clients, Trésorerie, Paie, Impôts.","Secteur Banque (64 feuilles · 260 contrôles) : Opérations interbancaires, Crédits clientèle, Provisions, Ratios prudentiels.","Secteur Assurance (66 feuilles · 226 contrôles) : Primes émises, Provisions techniques, Sinistres, Réassurance."],"avantages":["Zéro bricolage sur des feuilles généralistes lors d’un mandat bancaire ou assurance.","Standardise la démarche d’audit comptable à travers tous les portefeuilles clients ou filiales."],"visualHeaderLabel":"VENTILATION · 966 CONTRÔLES PAR SECTEUR","visualType":"donut-breakdown","orbit":{"sectionKicker":"3 SECTEURS COMPTABLES · E-AUDIT RÉVISION","headline":"966 contrôles répartis sur Base, Banque et Assurance","centerLabel":"25 / 3","centerSub":"25 Cycles · 3 Secteurs","iconType":"pie-chart","satelliteIcons":["building","spreadsheet"],"accentTone":"pink","ringItems":[{"code":"BASE","label":"Tout Secteur","detail":"123 feuilles · 480 contrôles"},{"code":"BANQ","label":"Secteur Banque","detail":"64 feuilles · 260 contrôles"},{"code":"ASSU","label":"Assurance","detail":"66 feuilles · 226 contrôles"}]},"kpis":null},{"id":"er-leadbalance","stepTitle":"Lead Balance, Leadsheet & Revue Analytique","eyebrow":"CARACTÉRISTIQUE N°2 · IMPORT BALANCES N / N-1","title":"Génération automatique des feuilles maîtresses et variations","badgeCode":"03","categoryLabel":"Lead Balance","summary":"Importez vos balances N et N-1 : E-Audit Révision génère instantanément la Lead Balance globale et chaque Leadsheet par cycle avec calcul des écarts.","caracteristiques":["Importation directe des balances générales comparatives N et N-1.","Calcul automatique des variations en valeur absolue et en pourcentage par poste.","Liaison directe entre les soldes de la Leadsheet et les feuilles de contrôle détaillées (AA, BB, CC, DD)."],"avantages":["Économise des heures de retraitement Excel lors de chaque clôture ou intérim.","Met immédiatement en exergue les variations inhabituelles exigeant une justification comptable."],"visualHeaderLabel":"CHAÎNE DE RÉVISION · BALANCE N/N-1 → CONCLUSION","visualType":"workflow-steps","orbit":{"sectionKicker":"LEAD BALANCE & ANALYTIQUE · E-AUDIT RÉVISION","headline":"Import balances N / N-1, Leadsheets & contrôles AA–DD","centerLabel":"N / N-1","centerSub":"Lead Balance Auto","iconType":"calculator","satelliteIcons":["spreadsheet","file-search"],"accentTone":"sky","ringItems":[{"code":"LEAD","label":"Leadsheets","detail":"Variations valeur & % automatiques"},{"code":"CC145","label":"Tests CUMP","detail":"Rapprochements, cut-off & stocks"},{"code":"DD155","label":"Design","detail":"Conception & implémentation amont"}]},"kpis":null},{"id":"er-workpaper","stepTitle":"Mode Papier de Travail, X-Ref & Matrice R1/R2/R3","eyebrow":"CARACTÉRISTIQUE N°3 · TRAÇABILITÉ CABINET","title":"Schémas de calcul, renvois croisés X-Ref et légendes normalisées","badgeCode":"04","categoryLabel":"Papier de Travail","summary":"Documentez chaque feuille de travail avec la rigueur d’un grand cabinet : renvois croisés verticaux/horizontaux/libres, schémas de calcul, pointages et signature.","caracteristiques":["Outils X-Ref complets : renvois verticaux (totaux), horizontaux (tableaux liés) et libres entre feuilles du dossier.","Schéma de calcul explicite, totalisation automatique et légendes normalisées de pointage (« + », écart, justificatif).","Matrice de contrôle R1 / R2 / R3 et séparation stricte entre Dossier de mission et Dossier permanent."],"avantages":["Dossiers de travail irréprochables lors des contrôles qualité (ordre des experts / H3C / pairs).","Capitalisation durable des documents permanents (statuts, baux, contrats clés) d’un exercice sur l’autre."],"visualHeaderLabel":"MATRICE CONTRÔLE COMPTABLE · DESIGN & TESTS","visualType":"matrix-preview","orbit":{"sectionKicker":"PAPIER DE TRAVAIL · E-AUDIT RÉVISION","headline":"Renvois croisés X-Ref, schémas de calcul & matrice R1/R2/R3","centerLabel":"X-Ref","centerSub":"Dossier Normé CAC","iconType":"folder-git","satelliteIcons":["grid","file-check"],"accentTone":"emerald","ringItems":[{"code":"X-REF","label":"Renvois Croisés","detail":"Verticaux, horizontaux & libres"},{"code":"R1–R3","label":"Matrice Risque","detail":"Design DD155 & contrôles substance"},{"code":"PERM","label":"Double Dossier","detail":"Mission annuelle + Permanent"}]},"kpis":null},{"id":"er-realtime-review","stepTitle":"Revue Manager en Temps Réel & Export","eyebrow":"CARACTÉRISTIQUE N°4 · SUPERVISION DIRECTE","title":"Débloquer les juniors en direct sans attendre la fin de mission","badgeCode":"05","categoryLabel":"Revue Manager","summary":"Activez la revue manager directement sur les feuilles de travail en cours afin de commenter, corriger et valider en continu.","caracteristiques":["Mode Revue Manager activable instantanément ([Revue] = Activate) sur chaque papier de travail.","Suivi des notes de revue, réponses du collaborateur et statut de clôture par feuille.","Export automatisé des synthèses et recommandations de contrôle interne comptable en Word ou PDF."],"avantages":["Supprime les goulots d’étranglement de fin de mission avant signature du rapport.","Réduit les erreurs récurrentes des auditeurs juniors dès les premiers jours d’intervention."],"visualHeaderLabel":"ARCHITECTURE DOSSIER · REVUE EN TEMPS RÉEL","visualType":"motion-orbit","orbit":{"sectionKicker":"SUPERVISION CABINET · E-AUDIT RÉVISION","headline":"Collaboration continue entre préparateur, senior et manager","centerLabel":"Direct","centerSub":"Revue Manager Live","iconType":"user-check","satelliteIcons":["spreadsheet","check-circle"],"accentTone":"amber","ringItems":[{"code":"P1","label":"Préparateur","detail":"Import balances, pointages & X-Ref"},{"code":"P2","label":"Revue Manager","detail":"Notes de revue en direct & déblocage"},{"code":"P3","label":"Clôture","detail":"Feuille couverture & export Word/PDF"}]},"kpis":null},{"id":"er-deliverable","stepTitle":"Aperçu Lead Balance & Vidéos Démo (4)","eyebrow":"CARACTÉRISTIQUE N°5 · LIVRABLE RÉEL","title":"Lead Balance & feuilles de test conformes au format cabinet","badgeCode":"06","categoryLabel":"Livrable & Atelier","summary":"Visualisez une Lead Balance réelle produite par E-Audit Révision et testez les scénarios DD155, DD040 et CC145 dans l’Atelier.","caracteristiques":["Tableaux comparatifs N / N-1, variations %, références croisées et statut de revue.","4 vidéos pas-à-pas incluses dans la présentation complète du logiciel."],"avantages":["Prêt pour le contrôle interne avant CAC et les missions de commissariat aux comptes."],"visualHeaderLabel":"APERÇU LIVRABLE RÉEL · LEAD BALANCE","visualType":"deliverable-preview","orbit":{"sectionKicker":"ATELIER & VIDÉOS CAC · E-AUDIT RÉVISION","headline":"Lead Balance réelle & 3 exercices SYSCOHADA prêts à tester","centerLabel":"4 Vidéos","centerSub":"DD155 · DD040 · CC145","iconType":"file-check","satelliteIcons":["play-circle","calculator"],"accentTone":"crimson","ringItems":[{"code":"EX 1","label":"Design DD155","detail":"Évaluation de conception du contrôle"},{"code":"EX 2","label":"Stocks CC145","detail":"Test de valorisation CUMP SYSCOHADA"},{"code":"COUV","label":"Couverture","detail":"Synthèse écarts, X-Ref & conclusion"}]},"kpis":null}]}];
+    const THEMES = [{"id":"normal","label":"Normal","polarity":"light","dotColor":"#8B0000","dotBorder":"#8B0000","vars":{"bg":"#F1F5F9","surface":"#ffffff","surfaceGlass":"rgba(255, 255, 255, 0.95)","sidebar":"#ffffff","subsurface":"#f8fafc","subsurfaceMuted":"#f1f5f9","hover":"#f1f5f9","activeBg":"#fff1f2","border":"#e2e8f0","borderSoft":"#f1f5f9","borderStrong":"#cbd5e1","text":"#0f172a","textSecondary":"#334155","textMuted":"#64748b","textSubtle":"#94a3b8","accent":"#8B0000","accentHover":"#700000","accentSoft":"rgba(139, 0, 0, 0.08)","accentSoftBorder":"rgba(139, 0, 0, 0.25)","accentBtnBg":"#8B0000","accentBtnHover":"#700000","accentBtnText":"#ffffff","scrollTrack":"#f1f5f9","scrollThumb":"#cbd5e1","scrollThumbHover":"#94a3b8"}},{"id":"bordeaux","label":"Bordeaux","polarity":"light","dotColor":"#6b1818","dotBorder":"#541111","vars":{"bg":"#faf4f1","surface":"#ffffff","surfaceGlass":"rgba(250, 244, 241, 0.96)","sidebar":"#f6ede9","subsurface":"#f4e9e4","subsurfaceMuted":"#efe0da","hover":"#f0e2dc","activeBg":"#e8d4cd","border":"#e5d4cd","borderSoft":"#efe3dd","borderStrong":"#d4bcb4","text":"#1f1412","textSecondary":"#47332e","textMuted":"#735a53","textSubtle":"#9b827a","accent":"#6b1818","accentHover":"#521111","accentSoft":"rgba(107, 24, 24, 0.1)","accentSoftBorder":"rgba(107, 24, 24, 0.32)","accentBtnBg":"#6b1818","accentBtnHover":"#521111","accentBtnText":"#ffffff","scrollTrack":"#f5ece8","scrollThumb":"#d6bdb4","scrollThumbHover":"#b8978b"}},{"id":"clair","label":"Clair","polarity":"light","dotColor":"#f1f5f9","dotBorder":"#94a3b8","vars":{"bg":"#ffffff","surface":"#ffffff","surfaceGlass":"rgba(255, 255, 255, 0.96)","sidebar":"#f8fafc","subsurface":"#f8fafc","subsurfaceMuted":"#f1f5f9","hover":"#eef2f6","activeBg":"#e6ebf2","border":"#e2e8f0","borderSoft":"#f1f5f9","borderStrong":"#cbd5e1","text":"#0f172a","textSecondary":"#334155","textMuted":"#64748b","textSubtle":"#94a3b8","accent":"#7a1c1c","accentHover":"#5e1313","accentSoft":"rgba(122, 28, 28, 0.08)","accentSoftBorder":"rgba(122, 28, 28, 0.28)","accentBtnBg":"#7a1c1c","accentBtnHover":"#5e1313","accentBtnText":"#ffffff","scrollTrack":"#f8fafc","scrollThumb":"#cbd5e1","scrollThumbHover":"#94a3b8"}},{"id":"claire","label":"Claire","polarity":"light","dotColor":"#ffffff","dotBorder":"#a1a1aa","vars":{"bg":"#ffffff","surface":"#ffffff","surfaceGlass":"rgba(255, 255, 255, 0.96)","sidebar":"#fcfcfd","subsurface":"#f7f7f8","subsurfaceMuted":"#f1f1f4","hover":"#f1f1f4","activeBg":"#e6e7eb","border":"#e4e4e7","borderSoft":"#f4f4f5","borderStrong":"#d4d4d8","text":"#18181b","textSecondary":"#3f3f46","textMuted":"#71717a","textSubtle":"#a1a1aa","accent":"#18181b","accentHover":"#27272a","accentSoft":"rgba(24, 24, 27, 0.08)","accentSoftBorder":"rgba(24, 24, 27, 0.25)","accentBtnBg":"#18181b","accentBtnHover":"#27272a","accentBtnText":"#ffffff","scrollTrack":"#f4f4f5","scrollThumb":"#d4d4d8","scrollThumbHover":"#a1a1aa"}},{"id":"gris-clair","label":"Gris clair","polarity":"light","dotColor":"#e5e4df","dotBorder":"#a8a7a0","vars":{"bg":"#fafaf7","surface":"#ffffff","surfaceGlass":"rgba(250, 250, 247, 0.96)","sidebar":"#f3f3ee","subsurface":"#f3f3ee","subsurfaceMuted":"#eaeae4","hover":"#eaeae4","activeBg":"#e2e2db","border":"#e2e1da","borderSoft":"#ecebe5","borderStrong":"#cecdc4","text":"#18181b","textSecondary":"#3f3f43","textMuted":"#686862","textSubtle":"#97978f","accent":"#1f1f22","accentHover":"#35353a","accentSoft":"rgba(31, 31, 34, 0.08)","accentSoftBorder":"rgba(31, 31, 34, 0.25)","accentBtnBg":"#27272a","accentBtnHover":"#18181b","accentBtnText":"#ffffff","scrollTrack":"#f3f3ee","scrollThumb":"#cecdc4","scrollThumbHover":"#a8a79d"}},{"id":"gris-moyen","label":"Gris moyen","polarity":"light","dotColor":"#c4c3bc","dotBorder":"#8c8b84","vars":{"bg":"#f0efeb","surface":"#f7f6f3","surfaceGlass":"rgba(240, 239, 235, 0.96)","sidebar":"#e7e6e1","subsurface":"#e9e8e3","subsurfaceMuted":"#dfded8","hover":"#dfded8","activeBg":"#d5d4cd","border":"#d6d5ce","borderSoft":"#e2e1da","borderStrong":"#bebdb5","text":"#18181b","textSecondary":"#36363a","textMuted":"#5b5b56","textSubtle":"#85857e","accent":"#18181b","accentHover":"#2c2c30","accentSoft":"rgba(24, 24, 27, 0.09)","accentSoftBorder":"rgba(24, 24, 27, 0.28)","accentBtnBg":"#27272a","accentBtnHover":"#18181b","accentBtnText":"#ffffff","scrollTrack":"#e7e6e1","scrollThumb":"#bdbcb4","scrollThumbHover":"#9a9991"}},{"id":"marron","label":"Marron","polarity":"light","dotColor":"#5e361c","dotBorder":"#472713","vars":{"bg":"#f6f0e8","surface":"#fbf7f2","surfaceGlass":"rgba(246, 240, 232, 0.96)","sidebar":"#efe6da","subsurface":"#efe6da","subsurfaceMuted":"#e6dacb","hover":"#e8dccd","activeBg":"#e1d0bc","border":"#dfd1bf","borderSoft":"#eae0d2","borderStrong":"#cbb8a1","text":"#24170e","textSecondary":"#4a3222","textMuted":"#725744","textSubtle":"#9c826f","accent":"#5e361c","accentHover":"#472713","accentSoft":"rgba(94, 54, 28, 0.1)","accentSoftBorder":"rgba(94, 54, 28, 0.32)","accentBtnBg":"#5e361c","accentBtnHover":"#472713","accentBtnText":"#ffffff","scrollTrack":"#efe6da","scrollThumb":"#cbb8a1","scrollThumbHover":"#ab947a"}},{"id":"sombre","label":"Sombre","polarity":"dark","dotColor":"#ec4899","dotBorder":"#db2777","vars":{"bg":"#111111","surface":"#1b1b1b","surfaceGlass":"rgba(22, 22, 22, 0.95)","sidebar":"#151515","subsurface":"#18181b","subsurfaceMuted":"#141414","hover":"#262626","activeBg":"rgba(236, 72, 153, 0.16)","border":"#2c2c2c","borderSoft":"#242424","borderStrong":"#3f3f46","text":"#f5f5f5","textSecondary":"#d4d4d4","textMuted":"#a8a8a8","textSubtle":"#737373","accent":"#f472b6","accentHover":"#ec4899","accentSoft":"rgba(236, 72, 153, 0.15)","accentSoftBorder":"rgba(236, 72, 153, 0.45)","accentBtnBg":"#ec4899","accentBtnHover":"#db2777","accentBtnText":"#ffffff","scrollTrack":"#1f1f23","scrollThumb":"#52525b","scrollThumbHover":"#71717a"}},{"id":"gris-fonce","label":"Gris foncé","polarity":"dark","dotColor":"#52525b","dotBorder":"#71717a","vars":{"bg":"#282828","surface":"#2f2f2f","surfaceGlass":"rgba(38, 38, 38, 0.95)","sidebar":"#222222","subsurface":"#2b2b2b","subsurfaceMuted":"#242424","hover":"#383838","activeBg":"#3c3c3c","border":"#3e3e3e","borderSoft":"#333333","borderStrong":"#52525b","text":"#f4f4f5","textSecondary":"#d4d4d8","textMuted":"#a1a1aa","textSubtle":"#71717a","accent":"#e4e4e7","accentHover":"#ffffff","accentSoft":"rgba(228, 228, 231, 0.12)","accentSoftBorder":"rgba(228, 228, 231, 0.3)","accentBtnBg":"#52525b","accentBtnHover":"#63636e","accentBtnText":"#ffffff","scrollTrack":"#222222","scrollThumb":"#52525b","scrollThumbHover":"#71717a"}},{"id":"noir","label":"Noir","polarity":"dark","dotColor":"#27272a","dotBorder":"#52525b","vars":{"bg":"#1b1b1b","surface":"#222222","surfaceGlass":"rgba(27, 27, 27, 0.95)","sidebar":"#171717","subsurface":"#1f1f1f","subsurfaceMuted":"#161616","hover":"#2b2b2b","activeBg":"#2e2e2e","border":"#303030","borderSoft":"#262626","borderStrong":"#444444","text":"#f5f5f5","textSecondary":"#d4d4d4","textMuted":"#a3a3a3","textSubtle":"#737373","accent":"#e4e4e7","accentHover":"#ffffff","accentSoft":"rgba(255, 255, 255, 0.1)","accentSoftBorder":"rgba(255, 255, 255, 0.24)","accentBtnBg":"#3f3f46","accentBtnHover":"#52525b","accentBtnText":"#ffffff","scrollTrack":"#18181b","scrollThumb":"#4a4a52","scrollThumbHover":"#6b6b76"}},{"id":"noir-fonce","label":"Noir foncé","polarity":"dark","dotColor":"#0d0d0d","dotBorder":"#3f3f46","vars":{"bg":"#101010","surface":"#171717","surfaceGlass":"rgba(18, 18, 18, 0.96)","sidebar":"#121212","subsurface":"#161616","subsurfaceMuted":"#0e0e0e","hover":"#222222","activeBg":"#252525","border":"#262626","borderSoft":"#1e1e1e","borderStrong":"#383838","text":"#f5f5f5","textSecondary":"#d4d4d4","textMuted":"#9ca3af","textSubtle":"#6b7280","accent":"#e4e4e7","accentHover":"#ffffff","accentSoft":"rgba(255, 255, 255, 0.09)","accentSoftBorder":"rgba(255, 255, 255, 0.22)","accentBtnBg":"#333338","accentBtnHover":"#45454c","accentBtnText":"#ffffff","scrollTrack":"#141414","scrollThumb":"#3f3f46","scrollThumbHover":"#52525b"}}];
+    const ICONS = {"shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","radar":"<path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\"/><path d=\"M4 6h.01\"/><path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\"/><path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\"/><path d=\"M12 18h.01\"/><path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"m13.41 10.59 5.66-5.66\"/>","award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","compass":"<path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","spreadsheet":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","git-branch":"<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/>","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","file-text":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","bar-chart":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","file-check":"<path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"m3 15 2 2 4-4\"/>","building":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","check-circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","file-search":"<path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3\"/><path d=\"m9 18-1.5-1.5\"/><circle cx=\"5\" cy=\"14\" r=\"3\"/>","grid":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","alert-triangle":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","network":"<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>","book-open":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","sliders":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","scale":"<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"M7 21h10\"/><path d=\"M12 3v18\"/><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"/>","pie-chart":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","folder-git":"<path d=\"M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5\"/><circle cx=\"13\" cy=\"12\" r=\"2\"/><path d=\"M18 19c-2.8 0-5-2.2-5-5v8\"/><circle cx=\"20\" cy=\"19\" r=\"2\"/>","user-check":"<path d=\"m16 11 2 2 4-4\"/><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","play-circle":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","chevron-left":"<path d=\"m15 18-6-6 6-6\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","monitor-play":"<path d=\"M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/>"};
+    const STARS = [{"left":"10%","top":"16%","size":2,"opacity":0.45},{"left":"22%","top":"32%","size":1.5,"opacity":0.35},{"left":"37%","top":"13%","size":2,"opacity":0.4},{"left":"66%","top":"18%","size":1.5,"opacity":0.5},{"left":"80%","top":"26%","size":2,"opacity":0.38},{"left":"89%","top":"44%","size":1.5,"opacity":0.45},{"left":"15%","top":"74%","size":1.5,"opacity":0.4},{"left":"75%","top":"79%","size":2,"opacity":0.45},{"left":"50%","top":"87%","size":1.5,"opacity":0.3}];
+    const BASE_CSS = "\n:root {\n  --theme-bg: #111111;\n  --theme-surface: #1b1b1b;\n  --theme-surface-glass: rgba(22, 22, 22, 0.95);\n  --theme-subsurface: #18181b;\n  --theme-subsurface-muted: #141414;\n  --theme-hover: #262626;\n  --theme-border: #2c2c2c;\n  --theme-border-strong: #3f3f46;\n  --theme-text: #f5f5f5;\n  --theme-text-secondary: #d4d4d4;\n  --theme-text-muted: #a8a8a8;\n  --theme-text-subtle: #737373;\n  --theme-accent: #f472b6;\n  --theme-accent-hover: #ec4899;\n  --theme-accent-soft: rgba(236, 72, 153, 0.15);\n  --theme-accent-soft-border: rgba(236, 72, 153, 0.45);\n  --theme-accent-btn-bg: #ec4899;\n  --theme-accent-btn-hover: #db2777;\n  --theme-accent-btn-text: #ffffff;\n  --theme-accent-glow-10: rgba(244, 114, 182, 0.10);\n  --theme-accent-glow-15: rgba(244, 114, 182, 0.15);\n  --theme-accent-glow-22: rgba(244, 114, 182, 0.22);\n  --theme-accent-glow-24: rgba(244, 114, 182, 0.24);\n  --theme-accent-glow-32: rgba(244, 114, 182, 0.32);\n  --theme-accent-glow-55: rgba(244, 114, 182, 0.55);\n  --theme-accent-glow-68: rgba(244, 114, 182, 0.68);\n  --theme-accent-glow-85: rgba(244, 114, 182, 0.85);\n  --orbit-stage-bg: radial-gradient(circle at 50% 44%, var(--theme-surface) 0%, var(--theme-subsurface) 60%, var(--theme-bg) 100%);\n  --orbit-medallion-bg: radial-gradient(circle at 50% 34%, var(--theme-surface) 0%, var(--theme-subsurface-muted) 74%, var(--theme-bg) 100%);\n  --orbit-medallion-border: var(--theme-accent);\n  --orbit-medallion-fg: var(--theme-text);\n  --orbit-medallion-sub: var(--theme-accent);\n  --orbit-sat-fg: var(--theme-text);\n  --orbit-sat2-fg: var(--theme-text-secondary);\n  --orbit-card-bg: rgba(255, 255, 255, 0.04);\n}\n\nhtml.theme-light {\n  --orbit-stage-bg: radial-gradient(circle at 50% 44%, var(--theme-surface) 0%, var(--theme-subsurface) 66%, var(--theme-subsurface-muted) 100%);\n  --orbit-medallion-bg: radial-gradient(circle at 50% 30%, var(--theme-accent-btn-bg) 0%, var(--theme-accent-btn-hover) 88%);\n  --orbit-medallion-border: var(--theme-surface);\n  --orbit-medallion-fg: var(--theme-accent-btn-text);\n  --orbit-medallion-sub: rgba(255, 255, 255, 0.88);\n  --orbit-sat-fg: var(--theme-accent);\n  --orbit-sat2-fg: var(--theme-accent-hover);\n  --orbit-card-bg: var(--theme-surface);\n}\n\n* { box-sizing: border-box; }\n\nbody {\n  margin: 0;\n  font-family: \"DM Sans\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  background-color: var(--theme-bg);\n  color: var(--theme-text);\n  line-height: 1.5;\n}\n\n.font-mono {\n  font-family: \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n}\n\n@keyframes eaudit-comet-orbit {\n  from { transform: rotate(0deg); }\n  to { transform: rotate(360deg); }\n}\n\n@keyframes eaudit-comet-orbit-reverse {\n  from { transform: rotate(360deg); }\n  to { transform: rotate(0deg); }\n}\n\n@keyframes eaudit-float-soft {\n  0%, 100% { transform: translateY(0px) scale(1); }\n  50% { transform: translateY(-4px) scale(1.03); }\n}\n\n.eaudit-comet-orbit {\n  animation: eaudit-comet-orbit 6s linear infinite;\n}\n\n.eaudit-comet-orbit-reverse {\n  animation: eaudit-comet-orbit-reverse 11s linear infinite;\n}\n\n.eaudit-float-soft {\n  animation: eaudit-float-soft 3.6s ease-in-out infinite;\n}\n\n.eaudit-orbit-paused,\n.eaudit-orbit-paused * {\n  animation-play-state: paused !important;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .eaudit-comet-orbit,\n  .eaudit-comet-orbit-reverse,\n  .eaudit-float-soft {\n    animation: none !important;\n  }\n}\n\n/* Header badge comet icon */\n.feature-header-badge {\n  position: relative;\n  display: inline-flex;\n  width: 22px;\n  height: 22px;\n  flex-shrink: 0;\n  align-items: center;\n  justify-content: center;\n  border-radius: 9999px;\n  border: 1px solid var(--theme-accent-soft-border);\n  background: var(--theme-accent-soft);\n  color: var(--theme-accent);\n  box-shadow: 0 0 10px var(--theme-accent-glow-32);\n}\n\n.feature-header-badge-ring {\n  position: absolute;\n  inset: -2px;\n  border-radius: 9999px;\n  border: 1px solid transparent;\n  border-top-color: var(--theme-accent);\n  border-right-color: var(--theme-accent-glow-32);\n  pointer-events: none;\n}\n\n.feature-header-badge svg {\n  width: 12px;\n  height: 12px;\n}\n\n/* Orbital Feature Stage */\n.orbit-panel {\n  position: relative;\n  overflow: hidden;\n  border-radius: 16px;\n  border: 1px solid var(--theme-border);\n  background: var(--orbit-stage-bg);\n  padding: 20px;\n  color: var(--theme-text);\n  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.22);\n}\n\n.orbit-star {\n  position: absolute;\n  border-radius: 9999px;\n  pointer-events: none;\n}\n\n.orbit-top {\n  position: relative;\n  z-index: 10;\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n}\n\n.orbit-kicker {\n  margin: 0;\n  font-size: 10px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--theme-accent);\n}\n\n.orbit-headline {\n  margin: 4px 0 0;\n  font-size: 15px;\n  font-weight: 700;\n  line-height: 1.3;\n  color: var(--theme-text);\n}\n\n.orbit-status-pill {\n  flex-shrink: 0;\n  border-radius: 6px;\n  border: 1px solid var(--theme-accent-soft-border);\n  background: var(--theme-accent-soft);\n  color: var(--theme-accent);\n  padding: 2px 8px;\n  font-size: 10px;\n  font-weight: 600;\n}\n\n.eaudit-orbit-paused .orbit-status-pill {\n  background: var(--theme-subsurface-muted);\n  border-color: var(--theme-border-strong);\n  color: var(--theme-text-muted);\n}\n\n.orbit-stage {\n  position: relative;\n  margin: 12px auto;\n  height: 248px;\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.orbit-equator-svg {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 14px;\n  height: 126px;\n  width: 100%;\n  opacity: 0.85;\n  pointer-events: none;\n}\n\n.orbit-sat-left,\n.orbit-sat-right {\n  position: absolute;\n  top: 50%;\n  margin-top: -30px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 9999px;\n  pointer-events: none;\n}\n\n.orbit-sat-left {\n  left: 16px;\n  width: 60px;\n  height: 60px;\n  border: 1px solid var(--theme-accent-soft-border);\n  background: radial-gradient(circle at 38% 35%, var(--theme-accent-glow-24), var(--theme-surface) 80%);\n  box-shadow: 0 0 18px var(--theme-accent-glow-24);\n  color: var(--orbit-sat-fg);\n}\n\n.orbit-sat-left svg {\n  width: 22px;\n  height: 22px;\n  filter: drop-shadow(0 0 6px var(--theme-accent-glow-55));\n}\n\n.orbit-sat-right {\n  right: 48px;\n  margin-top: -26px;\n  width: 52px;\n  height: 52px;\n  border: 1px solid var(--theme-border-strong);\n  background: radial-gradient(circle at 60% 35%, var(--theme-accent-glow-22), var(--theme-surface) 80%);\n  box-shadow: 0 0 16px var(--theme-accent-glow-15);\n  color: var(--orbit-sat2-fg);\n  animation-delay: 1.2s;\n}\n\n.orbit-sat-right svg {\n  width: 19px;\n  height: 19px;\n  filter: drop-shadow(0 0 5px var(--theme-accent-glow-32));\n}\n\n.orbit-sat-ring-rev {\n  position: absolute;\n  inset: -4px;\n  border-radius: 9999px;\n  border: 1px solid transparent;\n  border-top-color: var(--theme-accent);\n  border-left-color: var(--theme-accent-glow-32);\n}\n\n.orbit-sat-ring-fwd {\n  position: absolute;\n  inset: -4px;\n  border-radius: 9999px;\n  border: 1px solid transparent;\n  border-bottom-color: var(--theme-accent);\n  border-right-color: var(--theme-accent-glow-32);\n}\n\n.orbit-ambient-halo {\n  position: absolute;\n  width: 208px;\n  height: 208px;\n  border-radius: 9999px;\n  background: radial-gradient(circle at 50% 50%, var(--theme-accent-glow-24), rgba(244, 114, 182, 0.05) 54%, transparent 74%);\n  pointer-events: none;\n}\n\n.orbit-outer-ring {\n  position: absolute;\n  width: 218px;\n  height: 218px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  pointer-events: none;\n}\n\n.orbit-outer-ring svg {\n  width: 100%;\n  height: 100%;\n}\n\n.orbit-tracer-dot {\n  position: absolute;\n  top: 6px;\n  left: 50%;\n  width: 10px;\n  height: 10px;\n  transform: translateX(-50%);\n  border-radius: 9999px;\n  background-color: var(--theme-accent);\n  box-shadow: 0 0 10px var(--theme-accent-glow-85);\n}\n\n.orbit-inner-ring {\n  position: absolute;\n  width: 186px;\n  height: 186px;\n  border-radius: 9999px;\n  border: 1px solid var(--theme-border-strong);\n  border-bottom-color: var(--theme-accent);\n  border-top-color: var(--theme-accent-glow-32);\n  pointer-events: none;\n}\n\n.orbit-medallion {\n  position: relative;\n  z-index: 10;\n  width: 152px;\n  height: 152px;\n  border-radius: 9999px;\n  border: 4px solid var(--orbit-medallion-border);\n  background: var(--orbit-medallion-bg);\n  box-shadow: 0 0 28px var(--theme-accent-glow-32), inset 0 0 22px var(--theme-accent-glow-15);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  padding: 8px;\n}\n\n.orbit-medallion svg {\n  width: 42px;\n  height: 42px;\n  color: var(--orbit-medallion-fg);\n  filter: drop-shadow(0 0 10px var(--theme-accent-glow-55));\n}\n\n.orbit-medallion-label {\n  margin-top: 6px;\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--orbit-medallion-fg);\n  line-height: 1.15;\n}\n\n.orbit-medallion-sub {\n  margin-top: 2px;\n  font-size: 10px;\n  font-weight: 500;\n  color: var(--orbit-medallion-sub);\n  line-height: 1.2;\n}\n\n.orbit-pause-btn {\n  position: absolute;\n  right: 0;\n  top: 50%;\n  transform: translateY(-50%);\n  z-index: 20;\n  width: 38px;\n  height: 38px;\n  border-radius: 9999px;\n  border: 1px solid var(--theme-border-strong);\n  background: var(--theme-surface);\n  color: var(--theme-accent);\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);\n  transition: border-color 0.2s ease, transform 0.2s ease;\n}\n\n.orbit-pause-btn:hover {\n  border-color: var(--theme-accent);\n}\n\n.orbit-pause-btn svg {\n  width: 15px;\n  height: 15px;\n  fill: currentColor;\n}\n\n.orbit-nodes-grid {\n  position: relative;\n  z-index: 10;\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n}\n\n@media (max-width: 640px) {\n  .orbit-nodes-grid {\n    grid-template-columns: 1fr;\n  }\n}\n\n.orbit-node-card {\n  border-radius: 8px;\n  border: 1px solid var(--theme-border);\n  background: var(--orbit-card-bg);\n  padding: 8px 10px;\n  text-align: left;\n}\n\n.orbit-node-code {\n  margin: 0;\n  font-size: 10px;\n  font-weight: 700;\n  color: var(--theme-accent);\n}\n\n.orbit-node-label {\n  margin: 2px 0 0;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--theme-text);\n}\n\n.orbit-node-detail {\n  margin: 2px 0 0;\n  font-size: 11px;\n  line-height: 1.35;\n  color: var(--theme-text-secondary);\n}\n\n/* LogoShootingStar styles */\n.logo-comet-box {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n}\n.logo-comet-xl { width: 144px; height: 144px; }\n.logo-comet-lg { width: 96px; height: 96px; }\n.logo-comet-md { width: 64px; height: 64px; }\n.logo-comet-sm { width: 40px; height: 40px; }\n\n.logo-comet-svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n  filter: drop-shadow(0 0 4px var(--theme-accent));\n}\n\n.logo-comet-core {\n  position: relative;\n  z-index: 10;\n  border-radius: 9999px;\n  border: 1px solid var(--theme-accent-soft-border);\n  background: var(--theme-surface);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  overflow: hidden;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);\n}\n.logo-comet-xl .logo-comet-core { width: 96px; height: 96px; padding: 6px; }\n.logo-comet-lg .logo-comet-core { width: 64px; height: 64px; padding: 4px; }\n.logo-comet-md .logo-comet-core { width: 44px; height: 44px; padding: 2px; }\n.logo-comet-sm .logo-comet-core { width: 28px; height: 28px; padding: 2px; }\n\n.logo-comet-core img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  border-radius: 9999px;\n}\n\n.logo-comet-fallback {\n  width: 100%;\n  height: 100%;\n  border-radius: 9999px;\n  background: linear-gradient(135deg, #8B0000 0%, #ec4899 100%);\n  color: #ffffff;\n  font-weight: 800;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 22px;\n}\n";
+
+    let viewMode = 'theater'; // 'theater' | 'gallery'
+    let activeSwIdx = 0;
+    let activeSlideIdx = 0;
+    let galleryFilter = 'all';
+    let globalPaused = false;
+    let activeThemeId = 'sombre';
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function iconSvg(kind, cls) {
+      const inner = ICONS[kind] || ICONS['shield'];
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : '') + '>' + inner + '</svg>';
+    }
+
+    function hexToRgba(hex, alpha) {
+      const n = String(hex || '').replace('#', '').trim();
+      if (/^[0-9a-fA-F]{6}$/.test(n)) {
+        const r = parseInt(n.slice(0, 2), 16);
+        const g = parseInt(n.slice(2, 4), 16);
+        const b = parseInt(n.slice(4, 6), 16);
+        return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+      }
+      return hex;
+    }
+
+    function applyTheme(themeId) {
+      activeThemeId = themeId;
+      const t = THEMES.find((x) => x.id === themeId) || THEMES[0];
+      const v = t.vars;
+      const r = document.documentElement;
+      r.classList.toggle('theme-light', t.polarity === 'light');
+      r.style.setProperty('--theme-bg', v.bg);
+      r.style.setProperty('--theme-surface', v.surface);
+      r.style.setProperty('--theme-surface-glass', v.surfaceGlass);
+      r.style.setProperty('--theme-subsurface', v.subsurface);
+      r.style.setProperty('--theme-subsurface-muted', v.subsurfaceMuted);
+      r.style.setProperty('--theme-hover', v.hover);
+      r.style.setProperty('--theme-border', v.border);
+      r.style.setProperty('--theme-border-strong', v.borderStrong);
+      r.style.setProperty('--theme-text', v.text);
+      r.style.setProperty('--theme-text-secondary', v.textSecondary);
+      r.style.setProperty('--theme-text-muted', v.textMuted);
+      r.style.setProperty('--theme-text-subtle', v.textSubtle);
+      r.style.setProperty('--theme-accent', v.accent);
+      r.style.setProperty('--theme-accent-hover', v.accentHover);
+      r.style.setProperty('--theme-accent-soft', v.accentSoft);
+      r.style.setProperty('--theme-accent-soft-border', v.accentSoftBorder);
+      r.style.setProperty('--theme-accent-btn-bg', v.accentBtnBg);
+      r.style.setProperty('--theme-accent-btn-hover', v.accentBtnHover);
+      r.style.setProperty('--theme-accent-btn-text', v.accentBtnText);
+      r.style.setProperty('--theme-accent-glow-10', hexToRgba(v.accent, 0.1));
+      r.style.setProperty('--theme-accent-glow-15', hexToRgba(v.accent, 0.15));
+      r.style.setProperty('--theme-accent-glow-22', hexToRgba(v.accent, 0.22));
+      r.style.setProperty('--theme-accent-glow-24', hexToRgba(v.accent, 0.24));
+      r.style.setProperty('--theme-accent-glow-32', hexToRgba(v.accent, 0.32));
+      r.style.setProperty('--theme-accent-glow-55', hexToRgba(v.accent, 0.55));
+      r.style.setProperty('--theme-accent-glow-68', hexToRgba(v.accent, 0.68));
+      r.style.setProperty('--theme-accent-glow-85', hexToRgba(v.accent, 0.85));
+    }
+
+    function renderOrbitHtml(sw, slide, idx, uid, clickableNodes) {
+      const orbit = slide.orbit;
+      const gradId = 'eq-' + uid;
+      const leftSat = orbit.satelliteIcons && orbit.satelliteIcons[0];
+      const rightSat = orbit.satelliteIcons && orbit.satelliteIcons[1];
+      const stars = STARS.map((pt, i) => {
+        const col = i % 2 === 0 ? 'var(--theme-accent)' : 'var(--theme-text-subtle)';
+        return '<span aria-hidden="true" class="orbit-star" style="left:' + pt.left + ';top:' + pt.top + ';width:' + pt.size + 'px;height:' + pt.size + 'px;background-color:' + col + ';opacity:' + pt.opacity + ';"></span>';
+      }).join('');
+
+      const nodes = (orbit.ringItems || []).map((n, nIdx) => {
+        const canJump = clickableNodes && slide.visualType === 'kpi-grid' && (nIdx + 1) < sw.slides.length;
+        const attrs = canJump ? ' data-jump-slide="' + (nIdx + 1) + '" style="cursor:pointer;"' : '';
+        return '<div class="orbit-node-card"' + attrs + '>' +
+          '<p class="orbit-node-code font-mono">' + esc(n.code) + (canJump ? ' →' : '') + '</p>' +
+          '<p class="orbit-node-label">' + esc(n.label) + '</p>' +
+          '<p class="orbit-node-detail">' + esc(n.detail) + '</p>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="orbit-scene-wrapper">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:0 2px;">' +
+          '<span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">' +
+            '<span class="feature-header-badge">' +
+              '<span class="feature-header-badge-ring eaudit-comet-orbit"></span>' +
+              iconSvg(orbit.iconType) +
+            '</span>' +
+            '<span class="font-mono" style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--theme-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+              esc(slide.visualHeaderLabel || ('ICÔNE DYNAMIQUE · ' + sw.shortName)) +
+            '</span>' +
+          '</span>' +
+          '<span class="font-mono" style="font-size:10px;color:var(--theme-text-muted);flex-shrink:0;">#' + (idx + 1) + '/' + sw.slides.length + '</span>' +
+        '</div>' +
+        '<div class="orbit-panel' + (globalPaused ? ' eaudit-orbit-paused' : '') + '">' +
+          stars +
+          '<div class="orbit-top">' +
+            '<div style="min-width:0;">' +
+              '<p class="orbit-kicker font-mono">' + esc(orbit.sectionKicker) + '</p>' +
+              '<p class="orbit-headline">' + esc(orbit.headline) + '</p>' +
+            '</div>' +
+            '<span class="orbit-status-pill font-mono">' + (globalPaused ? 'PAUSE' : 'ACTIF') + '</span>' +
+          '</div>' +
+          '<div class="orbit-stage">' +
+            '<svg aria-hidden="true" viewBox="0 0 420 140" class="orbit-equator-svg" preserveAspectRatio="none">' +
+              '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+                '<stop offset="0%" stop-color="var(--theme-accent)" stop-opacity="0.1"/>' +
+                '<stop offset="30%" stop-color="var(--theme-accent)" stop-opacity="0.7"/>' +
+                '<stop offset="50%" stop-color="var(--theme-accent)" stop-opacity="1"/>' +
+                '<stop offset="70%" stop-color="var(--theme-accent)" stop-opacity="0.7"/>' +
+                '<stop offset="100%" stop-color="var(--theme-accent)" stop-opacity="0.1"/>' +
+              '</linearGradient></defs>' +
+              '<ellipse cx="210" cy="72" rx="225" ry="44" fill="none" stroke="url(#' + gradId + ')" stroke-width="1.6"/>' +
+            '</svg>' +
+            '<div aria-hidden="true" class="orbit-sat-left eaudit-float-soft">' +
+              '<span class="orbit-sat-ring-rev eaudit-comet-orbit-reverse"></span>' +
+              (leftSat ? iconSvg(leftSat) : '') +
+            '</div>' +
+            '<div aria-hidden="true" class="orbit-sat-right eaudit-float-soft">' +
+              '<span class="orbit-sat-ring-fwd eaudit-comet-orbit"></span>' +
+              (rightSat ? iconSvg(rightSat) : '') +
+            '</div>' +
+            '<div aria-hidden="true" class="orbit-ambient-halo"></div>' +
+            '<div aria-hidden="true" class="orbit-outer-ring eaudit-comet-orbit">' +
+              '<svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="102" fill="none" stroke="var(--theme-accent)" stroke-opacity="0.65" stroke-width="1.6" stroke-dasharray="240 90 120 190" stroke-linecap="round"/></svg>' +
+              '<span class="orbit-tracer-dot"></span>' +
+            '</div>' +
+            '<div aria-hidden="true" class="orbit-inner-ring eaudit-comet-orbit-reverse"></div>' +
+            '<div class="orbit-medallion eaudit-float-soft">' +
+              iconSvg(orbit.iconType) +
+              '<span class="orbit-medallion-label font-mono">' + esc(orbit.centerLabel) + '</span>' +
+              '<span class="orbit-medallion-sub">' + esc(orbit.centerSub) + '</span>' +
+            '</div>' +
+            '<button type="button" class="orbit-pause-btn" data-card-pause aria-label="Lecture / Pause">' +
+              iconSvg(globalPaused ? 'play' : 'pause') +
+            '</button>' +
+          '</div>' +
+          '<div class="orbit-nodes-grid">' + nodes + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function bindPauseButtons(container) {
+      container.querySelectorAll('[data-card-pause]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = btn.closest('.orbit-panel');
+          if (!panel) return;
+          const isPaused = panel.classList.toggle('eaudit-orbit-paused');
+          const pill = panel.querySelector('.orbit-status-pill');
+          if (pill) pill.textContent = isPaused ? 'PAUSE' : 'ACTIF';
+          btn.innerHTML = iconSvg(isPaused ? 'play' : 'pause');
+        });
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copySceneSnippet(sw, slide, idx) {
+      const html = renderOrbitHtml(sw, slide, idx, 'export-' + slide.id, false);
+      const snippet = '<!-- Animation SVG Hero : ' + sw.name + ' / ' + slide.title + ' -->\n<style>\n' + BASE_CSS + '\n</style>\n' + html;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).then(() => showToast('Snippet HTML/SVG copié (' + slide.title + ')')).catch(() => showToast('Copie prête dans la console'));
+      } else {
+        console.log(snippet);
+        showToast('Snippet affiché dans la console navigateur');
+      }
+    }
+
+    function renderTheater() {
+      const sw = SOFTWARES[activeSwIdx];
+      const slide = sw.slides[activeSlideIdx] || sw.slides[0];
+
+      document.getElementById('hdr-monogram').textContent = sw.monogram;
+      document.getElementById('hdr-title').textContent = 'Fonctionnalités · ' + sw.name;
+      document.getElementById('hdr-sub').textContent = sw.subheadline;
+
+      // Progress bars
+      const barsEl = document.getElementById('progress-bars');
+      barsEl.innerHTML = sw.slides.map((s, i) =>
+        '<button type="button" class="progress-bar-seg' + (i === activeSlideIdx ? ' active' : i < activeSlideIdx ? ' done' : '') + '" data-pidx="' + i + '" title="' + esc(s.stepTitle) + '"></button>'
+      ).join('');
+      barsEl.querySelectorAll('[data-pidx]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeSlideIdx = Number(b.getAttribute('data-pidx'));
+          renderTheater();
+        });
+      });
+      document.getElementById('progress-caption').textContent =
+        'Fonctionnalité ' + (activeSlideIdx + 1) + ' sur ' + sw.slides.length + ' · ' + slide.stepTitle;
+
+      // Left visual
+      const leftEl = document.getElementById('theater-left');
+      leftEl.innerHTML = renderOrbitHtml(sw, slide, activeSlideIdx, 'th-' + sw.id + '-' + activeSlideIdx, true);
+      bindPauseButtons(leftEl);
+      leftEl.querySelectorAll('[data-jump-slide]').forEach((node) => {
+        node.addEventListener('click', () => {
+          activeSlideIdx = Number(node.getAttribute('data-jump-slide'));
+          renderTheater();
+        });
+      });
+
+      // Right executive panel
+      const rightEl = document.getElementById('theater-right');
+      const kpisHtml = slide.kpis
+        ? '<div class="kpi-grid">' + slide.kpis.map((k) =>
+            '<div class="kpi-card"><p style="margin:0;font-size:11px;color:var(--theme-text-muted);">' + esc(k.label) + '</p><p class="kpi-val">' + esc(k.value) + '</p><p style="margin:0;font-size:11px;color:var(--theme-text-muted);">' + esc(k.sublabel) + '</p></div>'
+          ).join('') + '</div>'
+        : '';
+
+      rightEl.innerHTML =
+        '<div>' +
+          '<p class="exec-eyebrow font-mono">' + esc(slide.eyebrow) + '</p>' +
+          '<h2 class="exec-title">' + esc(slide.title) + '</h2>' +
+          '<p class="exec-summary">' + esc(slide.summary) + '</p>' +
+        '</div>' +
+        kpisHtml +
+        '<div class="exec-box"><p class="exec-box-title font-mono">Caractéristiques techniques</p><ul class="exec-list">' +
+          slide.caracteristiques.map((c) => '<li><span class="exec-dot"></span><span>' + esc(c) + '</span></li>').join('') +
+        '</ul></div>' +
+        '<div class="exec-box"><p class="exec-box-title font-mono">Avantages &amp; valeur métier</p><ul class="exec-list">' +
+          slide.avantages.map((a) => '<li><span class="exec-dot"></span><span>' + esc(a) + '</span></li>').join('') +
+        '</ul></div>';
+
+      // Slide select
+      const selSlide = document.getElementById('sel-slide');
+      selSlide.innerHTML = sw.slides.map((s, i) =>
+        '<option value="' + i + '"' + (i === activeSlideIdx ? ' selected' : '') + '>#' + (i + 1) + ' · ' + esc(s.stepTitle) + '</option>'
+      ).join('');
+
+      document.getElementById('btn-prev').disabled = activeSlideIdx === 0;
+      document.getElementById('btn-next').disabled = activeSlideIdx === sw.slides.length - 1;
+    }
+
+    function renderGallery() {
+      const filtersEl = document.getElementById('gallery-filters');
+      const total = SOFTWARES.reduce((acc, s) => acc + s.slides.length, 0);
+      const filterBtns = [{ id: 'all', label: 'Tous (' + total + ')' }]
+        .concat(SOFTWARES.map((s) => ({ id: s.id, label: s.shortName + ' (' + s.slides.length + ')' })))
+        .concat([{ id: 'logo', label: 'LogoShootingStar (4)' }]);
+
+      filtersEl.innerHTML = filterBtns.map((f) =>
+        '<button type="button" class="ctrl-btn' + (galleryFilter === f.id ? ' active' : '') + '" data-gfilter="' + f.id + '">' + esc(f.label) + '</button>'
+      ).join('');
+
+      filtersEl.querySelectorAll('[data-gfilter]').forEach((b) => {
+        b.addEventListener('click', () => {
+          galleryFilter = b.getAttribute('data-gfilter');
+          renderGallery();
+        });
+      });
+
+      const gridEl = document.getElementById('gallery-grid');
+      const cards = [];
+      SOFTWARES.forEach((sw, swIdx) => {
+        if (galleryFilter !== 'all' && galleryFilter !== sw.id) return;
+        sw.slides.forEach((sl, slIdx) => {
+          cards.push(
+            '<div class="gallery-card">' +
+              '<div class="gallery-card-head">' +
+                '<div style="min-width:0;">' +
+                  '<p class="font-mono" style="margin:0;font-size:10px;font-weight:700;color:var(--theme-accent);">' + esc(sw.shortName) + ' · #' + (slIdx + 1) + '</p>' +
+                  '<h3 style="margin:2px 0 0;font-size:14px;font-weight:700;">' + esc(sl.title) + '</h3>' +
+                '</div>' +
+                '<button type="button" class="ctrl-btn" data-copy-gal="' + swIdx + ':' + slIdx + '">' + iconSvg('copy') + '<span>Copier</span></button>' +
+              '</div>' +
+              renderOrbitHtml(sw, sl, slIdx, 'gal-' + sw.id + '-' + slIdx, false) +
+            '</div>'
+          );
+        });
+      });
+
+      if (galleryFilter === 'all' || galleryFilter === 'logo') {
+        cards.push(
+          '<div class="gallery-card">' +
+            '<div class="gallery-card-head">' +
+              '<div><p class="font-mono" style="margin:0;font-size:10px;font-weight:700;color:var(--theme-accent);">IDENTITÉ HERO</p><h3 style="margin:2px 0 0;font-size:14px;font-weight:700;">LogoShootingStar (Comète SVG · sm / md / lg / xl)</h3></div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:18px;padding:26px 12px;border-radius:14px;border:1px solid var(--theme-border);background:var(--orbit-stage-bg);">' +
+              "\n<div class=\"logo-comet-box logo-comet-xl\">\n  <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" class=\"logo-comet-svg eaudit-comet-orbit\">\n    <defs>\n      <linearGradient id=\"eaudit-comet-gal-xl\" x1=\"5\" y1=\"50\" x2=\"50\" y2=\"5\" gradientUnits=\"userSpaceOnUse\">\n        <stop offset=\"0%\" stop-color=\"var(--theme-accent-hover)\" stop-opacity=\"0\" />\n        <stop offset=\"50%\" stop-color=\"var(--theme-accent)\" stop-opacity=\"0.45\" />\n        <stop offset=\"88%\" stop-color=\"var(--theme-accent)\" stop-opacity=\"0.95\" />\n        <stop offset=\"100%\" stop-color=\"var(--theme-surface)\" stop-opacity=\"1\" />\n      </linearGradient>\n    </defs>\n    <circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"none\" stroke=\"var(--theme-accent)\" stroke-opacity=\"0.24\" stroke-width=\"1.3\" />\n    <path d=\"M 5 50 A 45 45 0 0 1 50 5\" fill=\"none\" stroke=\"url(#eaudit-comet-gal-xl)\" stroke-width=\"2.8\" stroke-linecap=\"round\" />\n    <circle cx=\"50\" cy=\"5\" r=\"4.2\" fill=\"var(--theme-accent)\" fill-opacity=\"0.55\" />\n    <circle cx=\"50\" cy=\"5\" r=\"2.1\" fill=\"#ffffff\" />\n  </svg>\n  <div class=\"logo-comet-core\">\n    <img src=\"../public/assets/aistudio/logo_e4805bde.png\" alt=\"E-audit\" onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex';\" />\n    <div class=\"logo-comet-fallback\" style=\"display:none;font-size:28px;\">E</div>\n  </div>\n</div>" +
+              "\n<div class=\"logo-comet-box logo-comet-lg\">\n  <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" class=\"logo-comet-svg eaudit-comet-orbit\">\n    <defs>\n      <linearGradient id=\"eaudit-comet-gal-lg\" x1=\"5\" y1=\"50\" x2=\"50\" y2=\"5\" gradientUnits=\"userSpaceOnUse\">\n        <stop offset=\"0%\" stop-color=\"var(--theme-accent-hover)\" stop-opacity=\"0\" />\n        <stop offset=\"50%\" stop-color=\"var(--theme-accent)\" stop-opacity=\"0.45\" />\n        <stop offset=\"88%\" stop-color=\"var(--theme-accent)\" stop-opacity=\"0.95\" />\n        <stop offset=\"100%\" stop-color=\"var(--theme-surface)\" stop-opacity=\"1\" />\n      </linearGradient>\n    </defs>\n    <circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"none\" stroke=\"var(--theme-accent)\" stroke-opacity=\"0.24\" stroke-width=\"1.5\" />\n    <path d=\"M 5 50 A 45 45 0 0 1 50 5\" fill=\"none\" stroke=\"url(#eaudit-comet-gal-lg)\" stroke-width=\"3\" stroke-linecap=\"round\" />\n    <circle cx=\"50\" cy=\"5\" r=\"4.8\" fill=\"var(--theme-accent)\" fill-opacity=\"0.55\" />\n    <circle cx=\"50\" cy=\"5\" r=\"2.4\" fill=\"#ffffff\" />\n  </svg>\n  <div class=\"logo-comet-core\">\n    <img src=\"../public/assets/aistudio/logo_e4805bde.png\" alt=\"E-audit\" onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex';\" />\n    <div class=\"logo-comet-fallback\" style=\"display:none;font-size:20px;\">E</div>\n  </div>\n</div>" +
+              "\n<div class=\"logo-comet-box logo-comet-md\">\n  <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" class=\"logo-comet-svg eaudit-comet-orbit\">\n    <defs>\n      <linearGradient id=\"eaudit-comet-gal-md\" x1=\"5\" y1=\"50\" x2=\"50\" y2=\"5\" gradientUnits=\"userSpaceOnUse\">\n        <stop offset=\"0%\" stop-color=\"var(--theme-accent-hover)\" stop-opacity=\"0\" />\n        <stop offset=\"50%\" stop-color=\"var(--theme-accent)\" stop-opacity=\"0.45\" />\n        <stop offset=\"88%\" stop-color=\"var(--theme-accent)\" stop-opacity=\"0.95\" />\n        <stop offset=\"100%\" stop-color=\"var(--theme-surface)\" stop-opacity=\"1\" />\n      </linearGradient>\n    </defs>\n    <circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"none\" stroke=\"var(--theme-accent)\" stroke-opacity=\"0.24\" stroke-width=\"1.8\" />\n    <path d=\"M 5 50 A 45 45 0 0 1 50 5\" fill=\"none\" stroke=\"url(#eaudit-comet-gal-md)\" stroke-width=\"3.5\" stroke-linecap=\"round\" />\n    <circle cx=\"50\" cy=\"5\" r=\"5.4\" fill=\"var(--theme-accent)\" fill-opacity=\"0.55\" />\n    <circle cx=\"50\" cy=\"5\" r=\"2.8\" fill=\"#ffffff\" />\n  </svg>\n  <div class=\"logo-comet-core\">\n    <img src=\"../public/assets/aistudio/logo_e4805bde.png\" alt=\"E-audit\" onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex';\" />\n    <div class=\"logo-comet-fallback\" style=\"display:none;font-size:14px;\">E</div>\n  </div>\n</div>" +
+              "\n<div class=\"logo-comet-box logo-comet-sm\">\n  <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" class=\"logo-comet-svg eaudit-comet-orbit\">\n    <defs>\n      <linearGradient id=\"eaudit-comet-gal-sm\" x1=\"5\" y1=\"50\" x2=\"50\" y2=\"5\" gradientUnits=\"userSpaceOnUse\">\n        <stop offset=\"0%\" stop-color=\"var(--theme-accent-hover)\" stop-opacity=\"0\" />\n        <stop offset=\"50%\" stop-color=\"var(--theme-accent)\" stop-opacity=\"0.45\" />\n        <stop offset=\"88%\" stop-color=\"var(--theme-accent)\" stop-opacity=\"0.95\" />\n        <stop offset=\"100%\" stop-color=\"var(--theme-surface)\" stop-opacity=\"1\" />\n      </linearGradient>\n    </defs>\n    <circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"none\" stroke=\"var(--theme-accent)\" stroke-opacity=\"0.24\" stroke-width=\"2\" />\n    <path d=\"M 5 50 A 45 45 0 0 1 50 5\" fill=\"none\" stroke=\"url(#eaudit-comet-gal-sm)\" stroke-width=\"4\" stroke-linecap=\"round\" />\n    <circle cx=\"50\" cy=\"5\" r=\"6\" fill=\"var(--theme-accent)\" fill-opacity=\"0.55\" />\n    <circle cx=\"50\" cy=\"5\" r=\"3.2\" fill=\"#ffffff\" />\n  </svg>\n  <div class=\"logo-comet-core\">\n    <img src=\"../public/assets/aistudio/logo_e4805bde.png\" alt=\"E-audit\" onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex';\" />\n    <div class=\"logo-comet-fallback\" style=\"display:none;font-size:10px;\">E</div>\n  </div>\n</div>" +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      gridEl.innerHTML = cards.join('');
+      bindPauseButtons(gridEl);
+      gridEl.querySelectorAll('[data-copy-gal]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const [swI, slI] = b.getAttribute('data-copy-gal').split(':').map(Number);
+          copySceneSnippet(SOFTWARES[swI], SOFTWARES[swI].slides[slI], slI);
+        });
+      });
+    }
+
+    function setView(mode) {
+      viewMode = mode;
+      document.getElementById('btn-mode-theater').classList.toggle('active', mode === 'theater');
+      document.getElementById('btn-mode-gallery').classList.toggle('active', mode === 'gallery');
+      document.getElementById('theater-view').style.display = mode === 'theater' ? '' : 'none';
+      document.getElementById('gallery-view').style.display = mode === 'gallery' ? '' : 'none';
+      if (mode === 'theater') renderTheater();
+      else renderGallery();
+    }
+
+    // Init selects
+    const selSw = document.getElementById('sel-software');
+    selSw.innerHTML = SOFTWARES.map((s, i) =>
+      '<option value="' + i + '">' + esc(s.shortName) + ' (' + s.slides.length + ')</option>'
+    ).join('');
+    selSw.addEventListener('change', () => {
+      activeSwIdx = Number(selSw.value);
+      activeSlideIdx = 0;
+      if (viewMode === 'gallery') {
+        galleryFilter = SOFTWARES[activeSwIdx].id;
+        renderGallery();
+      } else {
+        renderTheater();
+      }
+    });
+
+    const selTheme = document.getElementById('sel-theme');
+    selTheme.innerHTML = THEMES.map((t) =>
+      '<option value="' + t.id + '"' + (t.id === activeThemeId ? ' selected' : '') + '>Thème : ' + esc(t.label) + '</option>'
+    ).join('');
+    selTheme.addEventListener('change', () => applyTheme(selTheme.value));
+
+    document.getElementById('sel-slide').addEventListener('change', (e) => {
+      activeSlideIdx = Number(e.target.value);
+      renderTheater();
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (activeSlideIdx > 0) { activeSlideIdx--; renderTheater(); }
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const max = SOFTWARES[activeSwIdx].slides.length - 1;
+      if (activeSlideIdx < max) { activeSlideIdx++; renderTheater(); }
+    });
+    document.getElementById('btn-copy-current').addEventListener('click', () => {
+      const sw = SOFTWARES[activeSwIdx];
+      copySceneSnippet(sw, sw.slides[activeSlideIdx], activeSlideIdx);
+    });
+    document.getElementById('btn-mode-theater').addEventListener('click', () => setView('theater'));
+    document.getElementById('btn-mode-gallery').addEventListener('click', () => setView('gallery'));
+    document.getElementById('btn-global-pause').addEventListener('click', () => {
+      globalPaused = !globalPaused;
+      document.getElementById('lbl-global-pause').textContent = globalPaused ? 'Tout relancer' : 'Pause globale';
+      if (viewMode === 'theater') renderTheater();
+      else renderGallery();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (viewMode !== 'theater') return;
+      if (e.key === 'ArrowRight') {
+        const max = SOFTWARES[activeSwIdx].slides.length - 1;
+        if (activeSlideIdx < max) { activeSlideIdx++; renderTheater(); }
+      } else if (e.key === 'ArrowLeft') {
+        if (activeSlideIdx > 0) { activeSlideIdx--; renderTheater(); }
+      }
+    });
+
+    applyTheme(activeThemeId);
+    renderTheater();
+  })();
+  </script>
+</body>
+</html>

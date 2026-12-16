@@ -33,6 +33,7 @@ interface PageNavigationTabsProps {
   variant?: 'overlay' | 'default';
   compact?: boolean;
   alignMenu?: 'left' | 'right';
+  onNavigate?: () => void;
 }
 
 interface MainPageDestination {
@@ -48,6 +49,7 @@ export function PageNavigationTabs({
   variant = 'overlay',
   compact = false,
   alignMenu = 'left',
+  onNavigate,
 }: PageNavigationTabsProps) {
   const nav = useAppNavigation();
   const [navOpen, setNavOpen] = useState(false);
@@ -182,6 +184,7 @@ export function PageNavigationTabs({
 
   const runAndClose = (fn: () => void) => {
     setNavOpen(false);
+    onNavigate?.();
     fn();
   };
 
@@ -208,7 +211,10 @@ export function PageNavigationTabs({
               data-demo-id={tab.active ? 'sub-nav-tab-active' : undefined}
               onClick={() => {
                 setNavOpen(false);
-                tab.onClick?.();
+                if (tab.onClick) {
+                  onNavigate?.();
+                  tab.onClick();
+                }
               }}
               className={`inline-flex items-center gap-1.5 rounded-md font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs'

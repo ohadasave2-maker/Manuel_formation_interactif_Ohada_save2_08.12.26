@@ -1,0 +1,92 @@
+{
+  "section": "Section A",
+  "weightPercent": 35,
+  "title": "Fondamentaux de l'audit interne",
+  "centralIdea": "Créer, protéger et pérenniser la valeur de l'organisation grâce à une 3e ligne indépendante gouvernée par les GIAS 2025.",
+  "subtitle": "Architecture GIAS 2025 · Domaines I, III & IV · Modèle des 3 lignes",
+  "branches": [
+    {
+      "id": "branch-a1-model",
+      "code": "A1",
+      "title": "Modèle des trois lignes (IIA 2020)",
+      "summary": "Alignement coordonné entre Conseil, Management (1re & 2e lignes) et Audit interne (3e ligne).",
+      "groupId": "A1",
+      "leaves": [
+        {
+          "id": "leaf-a1-1",
+          "label": "Organe directeur (Conseil)",
+          "detail": "Assure la gouvernance, fixe l'appétence pour le risque et supervise l'indépendance de l'audit interne.",
+          "normRef": "IIA 3 Lignes · Principe 2",
+          "examTrap": "Le Conseil ne gère pas les opérations quotidiennes ; il délègue au management et demande des comptes.",
+          "entryId": "A1.2"
+        },
+        {
+          "id": "leaf-a1-2",
+          "label": "1re et 2e lignes (Management)",
+          "detail": "La 1re ligne détient et gère les risques opérationnels ; la 2e ligne apporte expertise, conformité et surveillance.",
+          "normRef": "IIA 3 Lignes · Principe 3",
+          "examTrap": "La 2e ligne (Risk, Conformité, Contrôle interne) n'est PAS indépendante comme la 3e ligne.",
+          "entryId": "A1.2"
+        },
+        {
+          "id": "leaf-a1-3",
+          "label": "3e ligne (Audit interne)",
+          "detail": "Fournit une assurance et des conseils indépendants et objectifs, avec accès direct au Conseil.",
+          "normRef": "IIA 3 Lignes · Principe 4",
+          "examTrap": "La collaboration avec la 2e ligne est encouragée, sans jamais endosser de rôle opérationnel.",
+          "entryId": "A1.3"
+        }
+      ]
+    },
+    {
+      "id": "branch-a5-mandat-charte",
+      "code": "A5",
+      "title": "Mandat (6.1) & Charte d'audit (6.2)",
+      "summary": "Formalisation écrite de l'autorité, du périmètre et du rattachement de la fonction d'audit interne.",
+      "groupId": "A5",
+      "leaves": [
+        {
+          "id": "leaf-a5-1",
+          "label": "Mandat d'audit interne",
+          "detail": "Autorité, rôle et responsabilités conférés par le Conseil à la fonction d'audit interne (nouvelle distinction GIAS 2025).",
+          "normRef": "GIAS 2025 · Norme 6.1",
+          "examTrap": "Le mandat précède et fonde la charte ; le RAI doit aider le Conseil à le formaliser.",
+          "entryId": "A5.1"
+        },
+        {
+          "id": "leaf-a5-2",
+          "label": "Charte d'audit interne",
+          "detail": "Document formel écrit détaillant mandat, objet, périmètre, prestations d'assurance/conseil et double rattachement.",
+          "normRef": "GIAS 2025 · Norme 6.2",
+          "examTrap": "Seul le Conseil approuve la Charte (la Direction générale est consultée mais n'approuve pas seule).",
+          "entryId": "A5.2"
+        }
+      ]
+    },
+    {
+      "id": "branch-a6-independance",
+      "code": "A6",
+      "title": "Indépendance organisationnelle (7.1)",
+      "summary": "Double rattachement fonctionnel au Conseil et administratif au DG pour préserver l'absence d'ingérence.",
+      "groupId": "A6",
+      "leaves": [
+        {
+          "id": "leaf-a6-1",
+          "label": "Rattachement fonctionnel vs administratif",
+          "detail": "Fonctionnel au Conseil (charte, plan, budget, nomination/rémunération du RAI) ; administratif au DG (logistique, RH).",
+          "normRef": "GIAS 2025 · Norme 7.1",
+          "examTrap": "Le PDG/DG ne doit jamais pouvoir révoquer seul le RAI ni censurer le plan d'audit.",
+          "entryId": "A6.1"
+        },
+        {
+          "id": "leaf-a6-2",
+          "label": "Période de refroidissement",
+          "detail": "Délai minimum (généralement 12 mois) avant qu'un auditeur puisse auditer en assurance une activité qu'il dirigeait.",
+          "normRef": "GIAS 2025 · Norme 7.1 / 2.2",
+          "examTrap": "Une mission de conseil reste possible si les garanties d'objectivité sont communiquées.",
+          "entryId": "A6.2"
+        }
+      ]
+    }
+  ]
+}

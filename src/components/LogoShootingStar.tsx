@@ -25,14 +25,14 @@ const LogoShootingStar: React.FC<LogoShootingStarProps> = ({ size = 'sm', classN
         viewBox="0 0 100 100"
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 w-full h-full eaudit-comet-orbit"
-        style={{ filter: 'drop-shadow(0 0 4px rgba(245, 158, 11, 0.6))' }}
+        style={{ filter: 'drop-shadow(0 0 4px var(--theme-accent, #f59e0b))' }}
       >
         <defs>
           <linearGradient id={gradId} x1="5" y1="50" x2="50" y2="5" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ea580c" stopOpacity="0" />
-            <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.45" />
-            <stop offset="88%" stopColor="#fde047" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="0%" stopColor="var(--theme-accent-hover, #ea580c)" stopOpacity="0" />
+            <stop offset="50%" stopColor="var(--theme-accent, #f59e0b)" stopOpacity="0.45" />
+            <stop offset="88%" stopColor="var(--theme-accent, #fde047)" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="var(--theme-surface, #ffffff)" stopOpacity="1" />
           </linearGradient>
         </defs>
         <circle
@@ -40,8 +40,8 @@ const LogoShootingStar: React.FC<LogoShootingStarProps> = ({ size = 'sm', classN
           cy="50"
           r="45"
           fill="none"
-          stroke="#f59e0b"
-          strokeOpacity="0.22"
+          stroke="var(--theme-accent, #f59e0b)"
+          strokeOpacity="0.24"
           strokeWidth={ringWidth}
         />
         <path
@@ -55,14 +55,14 @@ const LogoShootingStar: React.FC<LogoShootingStarProps> = ({ size = 'sm', classN
           cx="50"
           cy="5"
           r={isXl ? '4.2' : isLg ? '4.8' : isMd ? '5.4' : '6'}
-          fill="#fbbf24"
-          fillOpacity="0.45"
+          fill="var(--theme-accent, #fbbf24)"
+          fillOpacity="0.55"
         />
         <circle
           cx="50"
           cy="5"
           r={isXl ? '2.1' : isLg ? '2.4' : isMd ? '2.8' : '3.2'}
-          fill="#fffbeb"
+          fill="#ffffff"
         />
       </svg>
 
@@ -71,28 +71,44 @@ const LogoShootingStar: React.FC<LogoShootingStarProps> = ({ size = 'sm', classN
           src={LOGO_SRC}
           alt="E-audit"
           referrerPolicy="no-referrer"
-          className="relative z-10 w-24 h-24 rounded-full shadow-lg object-cover bg-white p-1.5 border border-slate-200"
+          className="relative z-10 w-24 h-24 rounded-full shadow-lg object-cover p-1.5 border"
+          style={{
+            backgroundColor: 'var(--theme-surface, #ffffff)',
+            borderColor: 'var(--theme-accent-soft-border, #e2e8f0)',
+          }}
         />
       ) : isLg ? (
         <img
           src={LOGO_SRC}
           alt="E-audit"
           referrerPolicy="no-referrer"
-          className="relative z-10 w-16 h-16 rounded-full shadow-sm object-cover bg-white p-1 border border-slate-200"
+          className="relative z-10 w-16 h-16 rounded-full shadow-sm object-cover p-1 border"
+          style={{
+            backgroundColor: 'var(--theme-surface, #ffffff)',
+            borderColor: 'var(--theme-accent-soft-border, #e2e8f0)',
+          }}
         />
       ) : isMd ? (
         <img
           src={LOGO_SRC}
           alt="E-audit"
           referrerPolicy="no-referrer"
-          className="relative z-10 w-11 h-11 rounded-full shadow-sm object-cover bg-white p-0.5 border border-white/80"
+          className="relative z-10 w-11 h-11 rounded-full shadow-sm object-cover p-0.5 border"
+          style={{
+            backgroundColor: 'var(--theme-surface, #ffffff)',
+            borderColor: 'var(--theme-accent-soft-border, #e2e8f0)',
+          }}
         />
       ) : (
         <img
           src={LOGO_SRC}
           alt="E-audit"
           referrerPolicy="no-referrer"
-          className="relative z-10 w-7 h-7 rounded-full object-cover border border-slate-200 bg-white p-0.5"
+          className="relative z-10 w-7 h-7 rounded-full object-cover border p-0.5"
+          style={{
+            backgroundColor: 'var(--theme-surface, #ffffff)',
+            borderColor: 'var(--theme-accent-soft-border, #e2e8f0)',
+          }}
         />
       )}
     </div>

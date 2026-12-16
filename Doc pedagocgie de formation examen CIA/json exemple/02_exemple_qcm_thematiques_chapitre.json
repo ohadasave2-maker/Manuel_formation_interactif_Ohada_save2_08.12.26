@@ -1,0 +1,29 @@
+[
+  {
+    "Question": "Lors de la revue d'un cycle achats-fournisseurs, un auditeur interne découvre que le responsable des approvisionnements valide régulièrement des factures juste en dessous du seuil de double signature de 10 000 EUR pour un nouveau fournisseur domicilié à l'adresse personnelle d'un membre de son foyer. Selon le Triangle de la fraude de Cressey, quel élément explique principalement la possibilité technique pour ce salarié de perpétrer et dissimuler cet acte ?",
+    "Response A": "La pression financière personnelle liée à un endettement caché",
+    "Response B": "L'opportunité perçue résultant d'une faiblesse de contrôle interne et d'un contournement de seuil",
+    "Response C": "La rationalisation consistant à estimer mériter une compensation après un gel des primes",
+    "Response D": "La collusion systématique entre la direction générale et les commissaires aux comptes",
+    "Bonne reponse": "B",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Dans le Triangle de la fraude de Donald Cressey (Pression, Opportunité, Rationalisation), l'opportunité désigne la faille organisationnelle ou l'absence de contrôle efficace qui permet à l'auteur de commettre la fraude et de croire qu'il ne sera pas détecté (ici, le fractionnement sous le seuil de 10 000 EUR et l'absence de rapprochement entre fichier fournisseurs et fichier RH).\n\nPourquoi les autres sont écartées :\n- A : La pression financière constitue le motif ou l'incitation initiale, mais n'explique pas la faisabilité technique de la dissimulation.\n- C : La rationalisation est le mécanisme psychologique d'auto-justification morale, non une faiblesse de contrôle.\n- D : La collusion avec des organes externes n'est pas caractérisée ici et ne constitue pas l'un des trois sommets génériques du modèle de Cressey.\n\nRéférence liée (Section D – Triangle de la fraude, Opportunité et contrôles)."
+  },
+  {
+    "Question": "Un chef de service comptable refuse systématiquement de prendre ses congés annuels depuis quatre ans, insiste pour effectuer lui-même toutes les écritures de régularisation de fin de mois et manifeste une hostilité marquée dès qu'un auditeur demande les pièces justificatives. Quelle qualification correspond le mieux à cette situation dans une démarche d'audit de la fraude ?",
+    "Response A": "Une preuve irréfutable de détournement d'actifs justifiant un licenciement immédiat par l'auditeur interne",
+    "Response B": "Un faisceau d'indices (signaux d'alerte ou « red flags ») justifiant un approfondissement ciblé des tests d'audit",
+    "Response C": "Un comportement exemplaire de dévouement professionnel ne nécessitant aucune procédure d'audit complémentaire",
+    "Response D": "Une non-conformité exclusive au droit du travail ne concernant pas l'évaluation des risques de fraude",
+    "Bonne reponse": "B",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le refus de prendre des congés, la concentration de tâches incompatibles et l'attitude défensive face aux demandes de pièces sont des signaux d'alerte comportementaux classiques (« red flags »). Ils ne prouvent pas la fraude à eux seuls, mais doivent conduire l'auditeur interne à élargir ses procédures de vérification et à évaluer les contrôles compensatoires.\n\nPourquoi les autres sont écartées :\n- A : L'auditeur interne ne prononce jamais de sanction disciplinaire ni de licenciement, et un signal d'alerte n'équivaut pas à une preuve légale définitive.\n- C : Ce profil est un piège classique à l'examen ; l'apparence de zèle masque souvent la crainte qu'un remplaçant découvre une fraude en cours.\n- D : Si la non-prise de congés a une dimension sociale, elle constitue surtout une alerte majeure de contrôle interne et de risque de fraude.\n\nRéférence liée (Section D – Signaux d'alerte et indicateurs comportementaux de fraude)."
+  },
+  {
+    "Question": "Au cours d'une mission d'assurance sur la paie, un auditeur interne réunit des indices sérieux suggérant qu'un directeur financier a créé des salariés fictifs. Quelle action l'auditeur interne doit-il privilégier dans l'immédiat ?",
+    "Response A": "Convoquer le directeur financier seul pour obtenir des aveux signés avant toute communication interne",
+    "Response B": "Consigner objectivement les éléments probants recueillis et informer sans délai le Responsable de l'audit interne (RAI) selon le protocole d'escalade",
+    "Response C": "Informer directement le directeur financier par courriel des écarts détectés afin qu'il corrige le fichier paie",
+    "Response D": "Interrompre définitivement la mission d'audit sans laisser de trace écrite dans les papiers de travail",
+    "Bonne reponse": "B",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Lorsqu'un auditeur interne identifie des indices sérieux de fraude impliquant un cadre dirigeant, il doit sécuriser les éléments probants de manière objective et escalader immédiatement l'information au Responsable de l'audit interne (RAI), qui déterminera avec le Conseil/Comité d'audit et la fonction juridique la suite à donner (investigation spécialisée, préservation des preuves).\n\nPourquoi les autres sont écartées :\n- A : L'auditeur n'est pas un enquêteur judiciaire et interroger prématurément un suspect dirigeant risque de compromettre les preuves.\n- C : Alerter le suspect présumé l'inciterait à détruire ou falsifier les enregistrements comptables et informatiques.\n- D : La traçabilité des travaux et l'escalade hiérarchique vers le RAI sont impératives selon les Normes GIAS 2025.\n\nRéférence liée (Section D – Rôle de l'auditeur interne et escalade des soupçons de fraude)."
+  }
+]

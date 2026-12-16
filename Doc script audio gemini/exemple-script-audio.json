@@ -1,0 +1,46 @@
+{
+  "titre": "Module Audio Exemple — Synthèse Vocale Gemini TTS",
+  "version": "1.0",
+  "section": "exemple-module",
+  "section_label": "Exemple Module",
+  "description": "Modèle minimal prêt à l'emploi pour générer des fichiers audio .wav via Gemini TTS.",
+  "dossier_scripts": "audio-scripts",
+  "dossier_audio": "audio-archive/exemple",
+  "dossier_public_web": "/audio/exemple",
+  "audio_config": {
+    "model_prefere": "gemini-3.8-flash-tts",
+    "model_fallback": [
+      "gemini-3.8-flash-lite-tts",
+      "gemini-2.5-flash-preview-tts"
+    ],
+    "voice_name": "Zephyr",
+    "style": "Formateur professionnel présentant un module clair, chaleureux et posé en français.",
+    "format": "wav",
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "bits_per_sample": 16
+  },
+  "total_slides": 2,
+  "slides": [
+    {
+      "numero": 1,
+      "id": "intro-module",
+      "code": "MOD-01",
+      "page_titre": "Introduction au module",
+      "headline": "Bienvenue dans ce module interactif.",
+      "duree_cible_secondes": 20,
+      "audio_nom_fichier": "01-introduction.wav",
+      "script_audio": "Bienvenue dans cette présentation. Vous allez découvrir comment automatiser la création de vos fichiers audio haute définition grâce à l'API Gemini, avec une voix naturelle et un enchaînement fluide."
+    },
+    {
+      "numero": 2,
+      "id": "etape-pratique",
+      "code": "MOD-02",
+      "page_titre": "Mise en pratique",
+      "headline": "Du texte brut au fichier WAV prêt pour le web.",
+      "duree_cible_secondes": 20,
+      "audio_nom_fichier": "02-mise-en-pratique.wav",
+      "script_audio": "Chaque diapositive possède son propre script rédigé en langage oral naturel, sans syntaxe markdown. Le générateur produit automatiquement des fichiers audio vingt-quatre kilohertz prêts à être lus dans votre interface web."
+    }
+  ]
+}

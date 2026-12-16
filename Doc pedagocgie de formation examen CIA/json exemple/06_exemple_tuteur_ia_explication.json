@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "model": "gemini-2.5-flash",
+  "items": [
+    {
+      "questionCode": "EB1-001",
+      "section": "Section A",
+      "chapitre": "Domaine I, Mission de l'audit interne",
+      "questionTitle": "Selon le Domaine I des Normes internationales d'audit interne (GIAS 2025), quelle est la finalité première de l'audit interne ?",
+      "choices": {
+        "A": "Garantir l'absence totale d'erreurs dans les états financiers de l'organisation",
+        "B": "Renforcer la capacité de l'organisation à créer de la valeur et à œuvrer pour sa protection et sa pérennité",
+        "C": "Remplacer la direction générale dans la prise des décisions stratégiques à risque",
+        "D": "Assurer le contrôle quotidien des opérations comptables et de trésorerie"
+      },
+      "chosenKey": "A",
+      "correctKey": "B",
+      "blocks": {
+        "whyCorrect": "Le Domaine I des Normes mondiales d'audit interne (GIAS 2025) fixe l'objet même de l'audit interne : renforcer la capacité de l'organisation à créer, protéger et pérenniser sa valeur grâce à une assurance, des conseils et une vision prospective indépendants, objectifs et fondés sur les risques.",
+        "choiceAndDistractorsAnalysis": "Vous avez choisi A, un piège très fréquent qui confond l'assurance raisonnable de l'audit interne avec une garantie absolue ou une certification comptable. Or : (A) relève d'une attente irréaliste et de l'audit externe ; (C) confond conseil au Conseil/management et prise de décision exécutive ; (D) attribue à la 3e ligne des contrôles permanents appartenant à la 1re ligne.",
+        "examDayReflex72s": "Mot-clé jour J : dès qu'une option contient « garantir l'absence totale », « certifier les comptes » ou « remplacer le management », éliminez-la immédiatement. Recherchez toujours les trois piliers GIAS 2025 : « créer, protéger, pérenniser la valeur ».",
+        "auditPracticalExample": "Lors d'un audit du projet de déploiement ERP, l'auditeur ne valide pas les écritures quotidiennes (1re ligne) et ne garantit pas zéro bug : il évalue la gouvernance du projet et recommande des contrôles d'accès pour protéger la continuité d'activité et la valeur de l'investissement."
+      },
+      "explanation": "**1. Pourquoi la bonne réponse s'impose** : Le Domaine I des Normes mondiales d'audit interne (GIAS 2025) fixe l'objet même de l'audit interne : renforcer la capacité de l'organisation à créer, protéger et pérenniser sa valeur grâce à une assurance, des conseils et une vision prospective indépendants, objectifs et fondés sur les risques.\n\n**2. Analyse du choix & des distracteurs** : Vous avez choisi A, un piège très fréquent qui confond l'assurance raisonnable de l'audit interne avec une garantie absolue ou une certification comptable. Or : (A) relève d'une attente irréaliste et de l'audit externe ; (C) confond conseil au Conseil/management et prise de décision exécutive ; (D) attribue à la 3e ligne des contrôles permanents appartenant à la 1re ligne.\n\n**3. Mot-clé / Réflexe jour J (72 secondes)** : Dès qu'une option contient « garantir l'absence totale », « certifier les comptes » ou « remplacer le management », éliminez-la immédiatement. Recherchez les trois piliers GIAS 2025 : « créer, protéger, pérenniser la valeur ».\n\n**4. Exemple pratique d'audit** : Lors d'un audit du projet de déploiement ERP, l'auditeur ne valide pas les écritures quotidiennes (1re ligne) et ne garantit pas zéro bug : il évalue la gouvernance du projet et recommande des contrôles d'accès pour protéger la continuité d'activité.",
+      "quickFollowUps": [
+        "Quelle différence avec l'ancienne définition IPPF 2017 ?",
+        "Donne-moi un piège examen sur la notion d'assurance raisonnable.",
+        "Comment distinguer audit interne et audit externe en 3 critères ?"
+      ]
+    }
+  ]
+}

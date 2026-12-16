@@ -3,19 +3,20 @@
 ## 1. Rôle fonctionnel dans le projet E-audit
 Ce module fournit la **fenêtre modale carrousel plein écran « Fonctionnalités & Avantages »** dédiée aux **6 logiciels de la Suite E-audit** (*E-audit Pro*, *E-Contrôle / E-Surveillance Permanente*, *E-Cartographie*, *E-CIA Exam*, *E-Audit Plan / Manager*, *E-Audit Révision*).
 
-Chaque logiciel dispose d’un parcours coulissant de **6 fonctionnalités (soit 36 slides au total)** structuré en 2 volets :
+Chaque logiciel dispose d’un parcours coulissant (**6 fonctionnalités** pour les logiciels de mission/contrôle, et **20 fiches dédiées** pour *E-CIA Exam* — sans aucune consolidation, 1 fiche dédiée par fonctionnalité CIA — soit **50 slides au total**) structuré en 2 volets :
 - **Panneau gauche — Scène animée multi-icônes (`DynamicFeatureOrbitVisual`)** :
   - Médaillon central lumineux portant une icône sémantique dédiée (`OrbitIconKind`, 30 icônes disponibles), valeur clé et sous-titre ;
   - Deux orbes satellites flottantes portant chacune une icône secondaire (`satelliteIcons: [gauche, droite]`) ;
-  - Anneau externe rotatif avec traceur lumineux (`eaudit-comet-orbit`), anneau contre-rotatif (`eaudit-comet-orbit-reverse`) et courbe équatoriale rouge ;
-  - **6 palettes visuelles** (`OrbitThemeTone`: `sky`, `pink`, `emerald`, `amber`, `violet`, `crimson`) ;
-  - Bouton **Lecture / Pause** (`.eaudit-orbit-paused`) + **3 cartes nœuds** sous l’orbite (cliquables sur le slide #1 pour sauter directement vers les fonctionnalités #2, #3, #4).
+  - Anneau externe rotatif avec traceur lumineux (`eaudit-comet-orbit`), anneau contre-rotatif (`eaudit-comet-orbit-reverse`) et courbe équatoriale ;
+  - **Compatibilité dynamique avec le thème actif (`themeDef.vars`)** : le fond de la scène, les particules, les anneaux orbitaux, la courbe équatoriale SVG, les icônes satellites/centrales, le bouton Lecture/Pause et les cartes nœuds s’adaptent automatiquement aux 11 thèmes clairs et sombres de `ThemeContext` (*Normal*, *Bordeaux*, *Clair*, *Claire*, *Gris clair*, *Gris moyen*, *Marron*, *Sombre*, *Gris foncé*, *Noir*, *Noir foncé*) ;
+  - Bouton **Lecture / Pause** (`.eaudit-orbit-paused`) + **3 cartes nœuds** sous l’orbite (cliquables sur le slide #1 pour sauter directement vers les fonctionnalités #2, #3, #4) ;
+  - Pour **E-CIA Exam**, chaque fiche dispose d’un bouton d’**accès direct contextuel en 1 clic** vers sa vue dédiée (Cours & QCM FR, Modélisations 3D, Audio E-learning, Mode Dynamique n8n, Vidéos Page Login, Mind Maps A–D, Diagnostic 30 Q, Smart Quiz Builder, ReadySCORE /750, Tuteur IA Newt™, Flashcards SM-2, Carnet d’erreurs, Study Planner, Examen Blanc 125 Q, Révision pré-soumission, Dashboard CIA, Toolbox & Chrono, Paramètres Switchs, Mes Notes).
 - **Panneau droit — Vue Exécutive, Visualisations & Guides (`renderExecutiveVisuals`)** :
-  - Intègre directement les **métriques KPI + Positionnement dans la suite** (slide #1), les **graphiques Recharts Donut**, **matrices de criticité / suivi**, **pipelines Workflow en 4 étapes** et **aperçus réels de livrables** (avec boutons *Agrandir* et *Tester dans l’Atelier*) ;
+  - Intègre directement les **métriques KPI + Positionnement dans la suite** (slide #1), les **graphiques Recharts Donut**, **matrices de criticité / suivi**, **pipelines Workflow en 4 étapes** et **aperçus réels de livrables** (avec boutons *Agrandir*, *Ouvrir Dashboard CIA* / *Ouvrir Mes Notes* et *Tester dans l’Atelier*) ;
   - Suivis des sections **Caractéristiques techniques**, **Avantages & gains opérationnels** et **Repères d’utilisation & impact terrain**.
-- **Navigation coulissante intégrée** :
+- **Navigation coulissante & Navigation globale intégrées** :
   - Barre de progression segmentée en haut (clic direct sur chaque étape) ;
-  - Deux menus déroulants dans le header : **`Logiciel : ...`** (basculer entre les 6 logiciels sans fermer la modale) et **`Menu fonctionnalités (X/6)`** ;
+  - Trois menus dans le header : **`Navigation`** (`PageNavigationTabs`, avec `onNavigate={onClose}` pour accéder à toutes les pages principales de l’application tout en fermant la modale), **`Logiciel : ...`** (basculer entre les 6 logiciels sans fermer la modale) et **`Menu fonctionnalités (X/Y)`** (défilable sur `max-h-[70vh]`) ;
   - Raccourcis clavier (`ArrowLeft`, `ArrowRight`, `Escape`) et boutons **Précédent / Suivant** + **Plein écran / Mode normal**.
 
 ---
@@ -24,8 +25,8 @@ Chaque logiciel dispose d’un parcours coulissant de **6 fonctionnalités (soit
 
 | Fichier | Origine dans le projet | Rôle |
 |---|---|---|
-| `SoftwareFeaturesModal.tsx` | `src/components/SoftwareFeaturesModal.tsx` | Modale split-screen complète (`z-[70]`), scène cosmique multi-icônes, menus coulissants, plein écran et panneau Vue Exécutive |
-| `softwareFeaturesData.ts` | `src/data/softwareFeaturesData.ts` | Référentiel des **36 slides** (6 logiciels × 6 fonctionnalités), types `OrbitIconKind`, `OrbitThemeTone`, `SoftwareFeatureSlide`, `getSoftwareFeatureShowcase()` |
+| `SoftwareFeaturesModal.tsx` | `src/components/SoftwareFeaturesModal.tsx` | Modale split-screen complète (`z-[70]`), scène cosmique multi-icônes, menu `Navigation` global (`PageNavigationTabs`), menus coulissants, lanceurs directs CIA, plein écran et panneau Vue Exécutive |
+| `softwareFeaturesData.ts` | `src/data/softwareFeaturesData.ts` | Référentiel des **50 slides** (5 logiciels × 6 slides + E-CIA Exam × 20 fiches dédiées sans consolidation), types `OrbitIconKind`, `OrbitThemeTone`, `SoftwareFeatureSlide`, `getSoftwareFeatureShowcase()` |
 | `featuresOrbitAnimations.css` | Extrait de `src/index.css` | Keyframes GPU (`eaudit-comet-orbit`, `eaudit-comet-orbit-reverse`, `eaudit-float-soft`), `.eaudit-orbit-paused` et règle `prefers-reduced-motion` |
 | `MEMO_ARCHITECTURE.md` | Documentation d’intégration | Guide technique complet pour l’agent de code chargé de l’intégration |
 
@@ -59,7 +60,7 @@ orbit?: {
 };
 ```
 
-> **Note importante sur les visualisations :** sur les 36 slides actuels, `orbit` est toujours renseigné pour piloter la scène animée de gauche, tandis que `kpis`, `donut`, `matrix`, `workflow` ou `deliverable` (selon `visualType`) alimentent automatiquement `renderExecutiveVisuals()` dans le panneau droit.
+> **Note importante sur les visualisations :** sur les **50 slides actuels**, `orbit` est toujours renseigné pour piloter la scène animée de gauche, tandis que `kpis`, `donut`, `matrix`, `workflow` ou `deliverable` (selon `visualType`) alimentent automatiquement `renderExecutiveVisuals()` dans le panneau droit. Les **20 fiches dédiées** de **E-CIA Exam** couvrent sans aucune consolidation : Vue d’ensemble, Cours FR & QCM, Triple Modélisation (SVG/3D/Paper), E-learning Audio HD & Scripts, Mode Dynamique API n8n, Espace Vidéos Page Login, Mind Maps A–D, Diagnostic 30 Q, Smart Quiz Builder, Indice ReadySCORE /750, Tuteur IA Newt™, Flashcards SM-2, Carnet d’erreurs (Purge 2/2), Study Planner J-XX, Examen Blanc 125 Q (Flag & Strikeout), Écran de révision pré-soumission, Dashboard CIA & Stats descriptives, Toolbox & Chrono, Paramètres des switchs (YouTube épuré) et Mes Notes.
 
 ---
 
@@ -77,12 +78,14 @@ Placer :
 - `SoftwareFeaturesModal.tsx` → `src/components/SoftwareFeaturesModal.tsx`
 - `softwareFeaturesData.ts` → `src/data/softwareFeaturesData.ts`
 
-Vérifier les 5 imports internes de `SoftwareFeaturesModal.tsx` selon l’arborescence du projet cible :
+Vérifier les imports internes de `SoftwareFeaturesModal.tsx` selon l’arborescence du projet cible :
 ```ts
+import { useAppNavigation } from '../contexts/AppNavigationContext';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { getSoftwareFeatureShowcase, ... } from '../data/softwareFeaturesData';
 import { SoftwareId, SUITE_SOFTWARES, SuiteSoftware } from '../data/suiteData';
+import { PageNavigationTabs } from './PageNavigationTabs';
 import type { LightboxAsset } from './ScreenshotViewerModal';
 ```
 
@@ -160,13 +163,17 @@ const toggleFullscreenManual = () => {
 ```
 *(Les appels à `applyAutoFullscreenForView()` et `registerFullscreenHost(...)` peuvent alors être supprimés sans impact sur le rendu ni la mise en page.)*
 
+### Remplacement minimal de `PageNavigationTabs` / `useAppNavigation()`
+Si le projet cible ne possède pas `AppNavigationContext` / `PageNavigationTabs`, retirer `<PageNavigationTabs ... />`, `useAppNavigation()` et le bouton contextuel `ciaDirectAction` (ou les relier à votre routeur `navigate()`). `PageNavigationTabs` accepte `onNavigate?: () => void` pour fermer proprement la modale lors d’un saut vers une autre page.
+
 ---
 
 ## 6. Checklist finale de validation post-intégration
-- [ ] Les keyframes `eaudit-comet-orbit`, `eaudit-comet-orbit-reverse` et `eaudit-float-soft` sont chargées et l’orbite tourne fluidement sur les **36 slides**.
+- [ ] Les keyframes `eaudit-comet-orbit`, `eaudit-comet-orbit-reverse` et `eaudit-float-soft` sont chargées et l’orbite tourne fluidement sur les **50 slides** (dont les **20 fiches dédiées** de **E-CIA Exam**).
 - [ ] Le bouton **Lecture / Pause** sur le bord droit de la scène fige/relance bien toutes les animations CSS de la carte.
+- [ ] Le menu **`Navigation`** (`PageNavigationTabs`) s’ouvre dans l’en-tête et ferme automatiquement la modale (`onNavigate={onClose}`) lorsqu’on change de page.
 - [ ] Le sélecteur **`Logiciel : ...`** permet de passer d’un logiciel à l’autre (les 6 logiciels) en réinitialisant proprement l’index sur `#1`.
 - [ ] Le bouton **`Plein écran / Mode normal`** bascule sans couper les boutons `Précédent` / `Suivant` ni la barre d’en-tête.
-- [ ] Sur le slide #1, les **KPIs + Positionnement** s’affichent dans le panneau droit *Vue Exécutive*, et sur les slides #3–#6 les graphiques, matrices, workflows et aperçus livrables restent interactifs à droite.
+- [ ] Sur le slide #1, les **KPIs + Positionnement** s’affichent dans le panneau droit *Vue Exécutive*, et sur les slides suivants les graphiques, matrices, workflows, aperçus livrables et lanceurs directs E-CIA Exam fonctionnent à l’écran.
 - [ ] Le bouton **`Agrandir`** ouvre bien la Lightbox et **`Tester dans l’Atelier`** ferme la modale avant de rediriger vers l’Atelier.
 - [ ] `tsc --noEmit` et `vite build` passent avec 0 erreur.

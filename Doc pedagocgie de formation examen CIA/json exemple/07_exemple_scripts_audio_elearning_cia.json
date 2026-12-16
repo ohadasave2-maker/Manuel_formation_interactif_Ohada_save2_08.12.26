@@ -1,0 +1,25 @@
+{
+  "Sous-section A": "Sous-section A : Fondamentaux de l'audit interne (35 %)",
+  "Sub-items": [
+    {
+      "Sub-item A1": "A1 : Des trois lignes de défense au Modèle des trois lignes (IIA 2020)",
+      "Items": [
+        {
+          "Item A1.1": "A1.1 : Finalité de la transition vers le Modèle des trois lignes",
+          "Rubrique": "Définition",
+          "Contenu": "Commençons ce module par une évolution essentielle du référentiel de l'IIA. En juillet deux mille vingt, l'Institut des auditeurs internes a remplacé l'ancien schéma des trois lignes de défense par le Modèle des trois lignes. Pourquoi ce changement de nom ? Parce que le mot défense donnait l'image d'une fonction uniquement tournée vers la protection contre les pertes. Aujourd'hui, le modèle adopte une vision positive et dynamique. Il montre comment l'organe directeur, la direction opérationnelle et l'audit interne collaborent pour à la fois créer et protéger la valeur de l'organisation. Retenez cette idée directrice pour l'examen, elle structure l'ensemble du Domaine un des normes GIAS."
+        },
+        {
+          "Item A1.2": "A1.2 : Répartition des rôles entre Conseil, 1re, 2e et 3e ligne",
+          "Rubrique": "Tenant et aboutissants",
+          "Contenu": "Voyons maintenant comment se répartissent précisément les responsabilités autour du Modèle des trois lignes. Tout en haut, l'organe directeur, que les normes appellent le Conseil, assure la gouvernance, définit l'appétence pour le risque et veille à l'indépendance de l'audit. Ensuite, la première ligne regroupe les directions opérationnelles. Ce sont elles qui prennent les décisions au quotidien, portent les risques et exécutent les contrôles de premier niveau. La deuxième ligne rassemble les fonctions d'expertise comme la gestion des risques, la conformité ou le contrôle interne. Elle conseille et surveille la première ligne, mais reste rattachée au management. Enfin, la troisième ligne, c'est l'audit interne. Elle apporte au Conseil et à la direction une assurance et des conseils indépendants et objectifs."
+        },
+        {
+          "Item A1.3": "A1.3 : Piège examen — Collaboration sans perte d'indépendance",
+          "Rubrique": "Comparaison & Piège CIA",
+          "Contenu": "Attention à un piège très classique le jour de l'examen CIA. Le Modèle des trois lignes encourage le dialogue et le partage d'informations entre la deuxième et la troisième ligne, par exemple pour aligner le langage sur la cartographie des risques. En revanche, cette collaboration ne doit jamais transformer l'auditeur interne en gestionnaire opérationnel. Si l'audit interne conçoit un contrôle permanent ou valide des opérations de deuxième ligne, il perd son indépendance et tombe dans une situation d'auto-évaluation. En cas de mobilité interne, une période de refroidissement s'impose avant toute mission d'assurance."
+        }
+      ]
+    }
+  ]
+}

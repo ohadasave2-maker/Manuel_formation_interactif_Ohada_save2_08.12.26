@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -36,6 +36,7 @@ import {
   Scale,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   Terminal,
   Timer,
   TrendingUp,
@@ -43,15 +44,16 @@ import {
   X,
 } from 'lucide-react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
+import { useAppNavigation } from '../contexts/AppNavigationContext';
 import { useScreenRecorder } from '../contexts/ScreenRecorderContext';
-import { useTheme } from '../contexts/ThemeContext';
+import { ThemeDefinition, useTheme } from '../contexts/ThemeContext';
 import {
   getSoftwareFeatureShowcase,
   OrbitIconKind,
-  OrbitThemeTone,
   SoftwareFeatureSlide,
 } from '../data/softwareFeaturesData';
 import { SoftwareId, SUITE_SOFTWARES, SuiteSoftware } from '../data/suiteData';
+import { PageNavigationTabs } from './PageNavigationTabs';
 import type { LightboxAsset } from './ScreenshotViewerModal';
 
 interface SoftwareFeaturesModalProps {
@@ -62,6 +64,19 @@ interface SoftwareFeaturesModalProps {
   onSelectSoftware?: (id: SoftwareId) => void;
   onOpenLightbox: (asset: LightboxAsset) => void;
   onOpenAtelier: () => void;
+}
+
+type ThemeVars = ThemeDefinition['vars'];
+
+function hexWithAlpha(hexOrColor: string, alpha: number): string {
+  const normalized = hexOrColor.replace('#', '').trim();
+  if (/^[0-9a-fA-F]{6}$/.test(normalized)) {
+    const r = parseInt(normalized.slice(0, 2), 16);
+    const g = parseInt(normalized.slice(2, 4), 16);
+    const b = parseInt(normalized.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+  return hexOrColor;
 }
 
 const STARFIELD_POINTS = [
@@ -76,188 +91,125 @@ const STARFIELD_POINTS = [
   { left: '50%', top: '87%', size: 1.5, opacity: 0.3 },
 ];
 
-const ORBIT_PALETTE: Record<
-  OrbitThemeTone,
-  {
-    centerGlow: string;
-    ringStroke: string;
-    borderClass: string;
-    accentDotClass: string;
-    kickerClass: string;
-    pillClass: string;
-    codeClass: string;
-    medallionGlow: string;
-    orbitBorder: string;
-  }
-> = {
-  sky: {
-    centerGlow:
-      'radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.28), rgba(30, 64, 175, 0.12) 52%, transparent 72%)',
-    ringStroke: 'rgba(56, 189, 248, 0.65)',
-    borderClass: 'border-sky-200/90',
-    accentDotClass: 'bg-sky-300 shadow-[0_0_10px_rgba(125,211,252,0.9)]',
-    kickerClass: 'text-rose-400',
-    pillClass: 'border-sky-400/30 bg-sky-500/10 text-sky-200',
-    codeClass: 'text-sky-300 group-hover:text-sky-200',
-    medallionGlow:
-      '0 0 30px rgba(125, 211, 252, 0.38), inset 0 0 22px rgba(56, 189, 248, 0.24)',
-    orbitBorder: 'border-sky-400/25 border-b-rose-400/55',
-  },
-  pink: {
-    centerGlow:
-      'radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.26), rgba(56, 189, 248, 0.12) 52%, transparent 72%)',
-    ringStroke: 'rgba(244, 114, 182, 0.65)',
-    borderClass: 'border-pink-200/90',
-    accentDotClass: 'bg-pink-300 shadow-[0_0_10px_rgba(249,168,212,0.9)]',
-    kickerClass: 'text-pink-400',
-    pillClass: 'border-pink-400/35 bg-pink-500/10 text-pink-200',
-    codeClass: 'text-pink-300 group-hover:text-pink-200',
-    medallionGlow:
-      '0 0 30px rgba(244, 114, 182, 0.36), inset 0 0 22px rgba(236, 72, 153, 0.22)',
-    orbitBorder: 'border-pink-400/25 border-b-sky-400/55',
-  },
-  emerald: {
-    centerGlow:
-      'radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.26), rgba(14, 165, 233, 0.1) 52%, transparent 72%)',
-    ringStroke: 'rgba(52, 211, 153, 0.62)',
-    borderClass: 'border-emerald-200/90',
-    accentDotClass: 'bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.9)]',
-    kickerClass: 'text-emerald-400',
-    pillClass: 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200',
-    codeClass: 'text-emerald-300 group-hover:text-emerald-200',
-    medallionGlow:
-      '0 0 30px rgba(52, 211, 153, 0.34), inset 0 0 22px rgba(16, 185, 129, 0.22)',
-    orbitBorder: 'border-emerald-400/25 border-b-sky-400/55',
-  },
-  amber: {
-    centerGlow:
-      'radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.26), rgba(236, 72, 153, 0.1) 52%, transparent 72%)',
-    ringStroke: 'rgba(251, 191, 36, 0.62)',
-    borderClass: 'border-amber-200/90',
-    accentDotClass: 'bg-amber-300 shadow-[0_0_10px_rgba(252,211,77,0.9)]',
-    kickerClass: 'text-amber-400',
-    pillClass: 'border-amber-400/35 bg-amber-500/10 text-amber-200',
-    codeClass: 'text-amber-300 group-hover:text-amber-200',
-    medallionGlow:
-      '0 0 30px rgba(251, 191, 36, 0.34), inset 0 0 22px rgba(245, 158, 11, 0.22)',
-    orbitBorder: 'border-amber-400/25 border-b-rose-400/55',
-  },
-  violet: {
-    centerGlow:
-      'radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.28), rgba(56, 189, 248, 0.12) 52%, transparent 72%)',
-    ringStroke: 'rgba(167, 139, 250, 0.65)',
-    borderClass: 'border-violet-200/90',
-    accentDotClass: 'bg-violet-300 shadow-[0_0_10px_rgba(196,181,253,0.9)]',
-    kickerClass: 'text-violet-300',
-    pillClass: 'border-violet-400/35 bg-violet-500/10 text-violet-200',
-    codeClass: 'text-violet-300 group-hover:text-violet-200',
-    medallionGlow:
-      '0 0 30px rgba(167, 139, 250, 0.36), inset 0 0 22px rgba(139, 92, 246, 0.24)',
-    orbitBorder: 'border-violet-400/25 border-b-pink-400/55',
-  },
-  crimson: {
-    centerGlow:
-      'radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.28), rgba(56, 189, 248, 0.1) 52%, transparent 72%)',
-    ringStroke: 'rgba(251, 113, 133, 0.65)',
-    borderClass: 'border-rose-200/90',
-    accentDotClass: 'bg-rose-300 shadow-[0_0_10px_rgba(253,164,175,0.9)]',
-    kickerClass: 'text-rose-400',
-    pillClass: 'border-rose-400/35 bg-rose-500/10 text-rose-200',
-    codeClass: 'text-rose-300 group-hover:text-rose-200',
-    medallionGlow:
-      '0 0 30px rgba(251, 113, 133, 0.36), inset 0 0 22px rgba(244, 63, 94, 0.24)',
-    orbitBorder: 'border-rose-400/25 border-b-amber-400/55',
-  },
-};
-
-function OrbitIcon({ iconType, className }: { iconType: OrbitIconKind; className?: string }) {
-  const cls =
-    className ??
-    'h-11 w-11 text-white drop-shadow-[0_0_12px_rgba(186,230,253,0.75)]';
+function OrbitIcon({
+  iconType,
+  className,
+  style,
+}: {
+  iconType: OrbitIconKind;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  const cls = className ?? 'h-11 w-11';
   switch (iconType) {
     case 'shield':
-      return <ShieldCheck className={cls} strokeWidth={2} />;
+      return <ShieldCheck className={cls} style={style} strokeWidth={2} />;
     case 'layers':
-      return <Layers className={cls} strokeWidth={2} />;
+      return <Layers className={cls} style={style} strokeWidth={2} />;
     case 'radar':
-      return <Radar className={cls} strokeWidth={2} />;
+      return <Radar className={cls} style={style} strokeWidth={2} />;
     case 'award':
-      return <Award className={cls} strokeWidth={2} />;
+      return <Award className={cls} style={style} strokeWidth={2} />;
     case 'compass':
-      return <Compass className={cls} strokeWidth={2} />;
+      return <Compass className={cls} style={style} strokeWidth={2} />;
     case 'spreadsheet':
-      return <FileSpreadsheet className={cls} strokeWidth={2} />;
+      return <FileSpreadsheet className={cls} style={style} strokeWidth={2} />;
     case 'git-branch':
-      return <GitBranch className={cls} strokeWidth={2} />;
+      return <GitBranch className={cls} style={style} strokeWidth={2} />;
     case 'database':
-      return <Database className={cls} strokeWidth={2} />;
+      return <Database className={cls} style={style} strokeWidth={2} />;
     case 'file-text':
-      return <FileText className={cls} strokeWidth={2} />;
+      return <FileText className={cls} style={style} strokeWidth={2} />;
     case 'bar-chart':
-      return <BarChart3 className={cls} strokeWidth={2} />;
+      return <BarChart3 className={cls} style={style} strokeWidth={2} />;
     case 'file-check':
-      return <FileCheck2 className={cls} strokeWidth={2} />;
+      return <FileCheck2 className={cls} style={style} strokeWidth={2} />;
     case 'building':
-      return <Building2 className={cls} strokeWidth={2} />;
+      return <Building2 className={cls} style={style} strokeWidth={2} />;
     case 'clipboard-list':
-      return <ClipboardList className={cls} strokeWidth={2} />;
+      return <ClipboardList className={cls} style={style} strokeWidth={2} />;
     case 'check-circle':
-      return <CheckCircle2 className={cls} strokeWidth={2} />;
+      return <CheckCircle2 className={cls} style={style} strokeWidth={2} />;
     case 'file-search':
-      return <FileSearch className={cls} strokeWidth={2} />;
+      return <FileSearch className={cls} style={style} strokeWidth={2} />;
     case 'grid':
-      return <Grid3X3 className={cls} strokeWidth={2} />;
+      return <Grid3X3 className={cls} style={style} strokeWidth={2} />;
     case 'alert-triangle':
-      return <AlertTriangle className={cls} strokeWidth={2} />;
+      return <AlertTriangle className={cls} style={style} strokeWidth={2} />;
     case 'list-checks':
-      return <ListChecks className={cls} strokeWidth={2} />;
+      return <ListChecks className={cls} style={style} strokeWidth={2} />;
     case 'network':
-      return <Network className={cls} strokeWidth={2} />;
+      return <Network className={cls} style={style} strokeWidth={2} />;
     case 'book-open':
-      return <BookOpen className={cls} strokeWidth={2} />;
+      return <BookOpen className={cls} style={style} strokeWidth={2} />;
     case 'gauge':
-      return <Gauge className={cls} strokeWidth={2} />;
+      return <Gauge className={cls} style={style} strokeWidth={2} />;
     case 'brain':
-      return <Brain className={cls} strokeWidth={2} />;
+      return <Brain className={cls} style={style} strokeWidth={2} />;
     case 'timer':
-      return <Timer className={cls} strokeWidth={2} />;
+      return <Timer className={cls} style={style} strokeWidth={2} />;
     case 'sliders':
-      return <SlidersHorizontal className={cls} strokeWidth={2} />;
+      return <SlidersHorizontal className={cls} style={style} strokeWidth={2} />;
     case 'scale':
-      return <Scale className={cls} strokeWidth={2} />;
+      return <Scale className={cls} style={style} strokeWidth={2} />;
     case 'pie-chart':
-      return <PieChartIcon className={cls} strokeWidth={2} />;
+      return <PieChartIcon className={cls} style={style} strokeWidth={2} />;
     case 'calculator':
-      return <Calculator className={cls} strokeWidth={2} />;
+      return <Calculator className={cls} style={style} strokeWidth={2} />;
     case 'folder-git':
-      return <FolderGit2 className={cls} strokeWidth={2} />;
+      return <FolderGit2 className={cls} style={style} strokeWidth={2} />;
     case 'user-check':
-      return <UserCheck className={cls} strokeWidth={2} />;
+      return <UserCheck className={cls} style={style} strokeWidth={2} />;
     case 'play-circle':
-      return <PlayCircle className={cls} strokeWidth={2} />;
+      return <PlayCircle className={cls} style={style} strokeWidth={2} />;
   }
 }
 
 function FeatureHeaderIcon({
   slide,
   fallbackOrbitIcon,
+  themeVars,
+  isDark,
 }: {
   slide: SoftwareFeatureSlide;
   fallbackOrbitIcon: OrbitIconKind;
+  themeVars: ThemeVars;
+  isDark: boolean;
 }) {
   const iconKind = slide.visualPayload.orbit?.iconType ?? fallbackOrbitIcon;
 
   if (slide.visualPayload.orbit) {
     return (
-      <span className="relative inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-sky-400/50 bg-[#0b1324] text-sky-300 shadow-[0_0_8px_rgba(56,189,248,0.35)]">
-        <span className="eaudit-comet-orbit pointer-events-none absolute inset-[-2px] rounded-full border border-transparent border-t-[#ec4899]" />
-        <OrbitIcon iconType={iconKind} className="h-3 w-3 text-sky-200" />
+      <span
+        className="relative inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border"
+        style={{
+          backgroundColor: themeVars.accentSoft,
+          borderColor: themeVars.accentSoftBorder,
+          color: themeVars.accent,
+          boxShadow: `0 0 10px ${hexWithAlpha(themeVars.accent, isDark ? 0.32 : 0.18)}`,
+        }}
+      >
+        <span
+          className="eaudit-comet-orbit pointer-events-none absolute inset-[-2px] rounded-full border border-transparent"
+          style={{
+            borderTopColor: themeVars.accent,
+            borderRightColor: hexWithAlpha(themeVars.accent, 0.38),
+          }}
+        />
+        <OrbitIcon iconType={iconKind} className="h-3 w-3" style={{ color: themeVars.accent }} />
       </span>
     );
   }
 
   return (
-    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#ec4899]/40 bg-[#ec4899]/10 text-[#ec4899]">
+    <span
+      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border"
+      style={{
+        backgroundColor: themeVars.accentSoft,
+        borderColor: themeVars.accentSoftBorder,
+        color: themeVars.accent,
+      }}
+    >
       <Activity className="h-3 w-3" />
     </span>
   );
@@ -312,6 +264,8 @@ interface DynamicFeatureOrbitVisualProps {
   canJumpToFeatureSlides: boolean;
   totalSlides: number;
   onJumpToSlide: (slideIndex: number) => void;
+  themeVars: ThemeVars;
+  isDark: boolean;
 }
 
 function DynamicFeatureOrbitVisual({
@@ -321,33 +275,57 @@ function DynamicFeatureOrbitVisual({
   canJumpToFeatureSlides,
   totalSlides,
   onJumpToSlide,
+  themeVars,
+  isDark,
 }: DynamicFeatureOrbitVisualProps) {
-  const palette = ORBIT_PALETTE[orbit.accentTone ?? 'sky'];
+  const gradUid = useId().replace(/:/g, '');
+  const eqGradId = `eauditOrbitEq-${gradUid}`;
   const leftSat = orbit.satelliteIcons?.[0];
   const rightSat = orbit.satelliteIcons?.[1];
 
+  const toneAlphaFactor =
+    orbit.accentTone === 'pink' || orbit.accentTone === 'crimson'
+      ? 1
+      : orbit.accentTone === 'violet' || orbit.accentTone === 'emerald'
+        ? 0.92
+        : 0.85;
+
+  const stageBackground = isDark
+    ? `radial-gradient(circle at 50% 44%, ${themeVars.surface} 0%, ${themeVars.subsurface} 60%, ${themeVars.bg} 100%)`
+    : `radial-gradient(circle at 50% 44%, ${themeVars.surface} 0%, ${themeVars.subsurface} 66%, ${themeVars.subsurfaceMuted} 100%)`;
+
+  const medallionBg = isDark
+    ? `radial-gradient(circle at 50% 34%, ${themeVars.surface} 0%, ${themeVars.subsurfaceMuted} 74%, ${themeVars.bg} 100%)`
+    : `radial-gradient(circle at 50% 30%, ${themeVars.accentBtnBg} 0%, ${themeVars.accentBtnHover} 88%)`;
+
+  const medallionShadow = isDark
+    ? `0 0 28px ${hexWithAlpha(themeVars.accent, 0.34 * toneAlphaFactor)}, inset 0 0 22px ${hexWithAlpha(themeVars.accent, 0.18)}`
+    : `0 0 0 2px ${themeVars.accentSoftBorder}, 0 12px 26px ${hexWithAlpha(themeVars.accent, 0.28)}`;
+
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-[#2c2c2c] p-5 text-[#f5f5f5] shadow-inner ${
+      className={`relative overflow-hidden rounded-2xl border p-5 shadow-inner ${
         paused ? 'eaudit-orbit-paused' : ''
       }`}
       style={{
-        background:
-          'radial-gradient(circle at 50% 45%, #111b2e 0%, #090c14 68%, #05070c 100%)',
+        background: stageBackground,
+        borderColor: themeVars.border,
+        color: themeVars.text,
       }}
     >
-      {/* Subtle Starfield Specks */}
+      {/* Subtle Theme-Harmonized Atmospheric Specks */}
       {STARFIELD_POINTS.map((pt, i) => (
         <span
           key={i}
           aria-hidden="true"
-          className="pointer-events-none absolute rounded-full bg-rose-200"
+          className="pointer-events-none absolute rounded-full"
           style={{
             left: pt.left,
             top: pt.top,
             width: `${pt.size}px`,
             height: `${pt.size}px`,
-            opacity: pt.opacity,
+            backgroundColor: i % 2 === 0 ? themeVars.accent : themeVars.textSubtle,
+            opacity: isDark ? pt.opacity : pt.opacity * 0.65,
           }}
         />
       ))}
@@ -355,23 +333,34 @@ function DynamicFeatureOrbitVisual({
       {/* Top Kicker & Headline */}
       <div className="relative z-10 flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <p className={`font-mono text-[10px] font-bold tracking-wider uppercase ${palette.kickerClass}`}>
+          <p
+            className="font-mono text-[10px] font-bold tracking-wider uppercase"
+            style={{ color: themeVars.accent }}
+          >
             {orbit.sectionKicker}
           </p>
-          <p className="text-sm font-bold leading-snug text-white sm:text-base">
+          <p
+            className="text-sm font-bold leading-snug sm:text-base"
+            style={{ color: themeVars.text }}
+          >
             {orbit.headline}
           </p>
         </div>
         <span
-          className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums ${palette.pillClass}`}
+          className="shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums"
+          style={{
+            backgroundColor: paused ? themeVars.subsurfaceMuted : themeVars.accentSoft,
+            borderColor: paused ? themeVars.borderStrong : themeVars.accentSoftBorder,
+            color: paused ? themeVars.textMuted : themeVars.accent,
+          }}
         >
           {paused ? 'PAUSE' : 'ACTIF'}
         </span>
       </div>
 
-      {/* Cosmic Multi-Icon Orbital Stage */}
+      {/* Theme-Compatible Multi-Icon Orbital Stage */}
       <div className="relative mx-auto my-3 flex h-60 w-full items-center justify-center sm:h-64">
-        {/* Sweeping Red Equatorial Orbit Curve */}
+        {/* Sweeping Equatorial Orbit Curve tinted with Active Theme Accent */}
         <svg
           aria-hidden="true"
           viewBox="0 0 420 140"
@@ -379,12 +368,12 @@ function DynamicFeatureOrbitVisual({
           preserveAspectRatio="none"
         >
           <defs>
-            <linearGradient id="eauditRedOrbit" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(220,38,38,0.15)" />
-              <stop offset="30%" stopColor="rgba(220,38,38,0.85)" />
-              <stop offset="50%" stopColor="rgba(244,63,94,0.95)" />
-              <stop offset="70%" stopColor="rgba(220,38,38,0.85)" />
-              <stop offset="100%" stopColor="rgba(220,38,38,0.15)" />
+            <linearGradient id={eqGradId} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={hexWithAlpha(themeVars.accent, 0.1)} />
+              <stop offset="30%" stopColor={hexWithAlpha(themeVars.accent, 0.7)} />
+              <stop offset="50%" stopColor={themeVars.accent} />
+              <stop offset="70%" stopColor={hexWithAlpha(themeVars.accent, 0.7)} />
+              <stop offset="100%" stopColor={hexWithAlpha(themeVars.accent, 0.1)} />
             </linearGradient>
           </defs>
           <ellipse
@@ -393,46 +382,72 @@ function DynamicFeatureOrbitVisual({
             rx="225"
             ry="44"
             fill="none"
-            stroke="url(#eauditRedOrbit)"
+            stroke={`url(#${eqGradId})`}
             strokeWidth="1.6"
           />
         </svg>
 
-        {/* Left Warm Amber Satellite Orb with Animated Feature Icon */}
+        {/* Left Satellite Orb with Animated Feature Icon */}
         <div
           aria-hidden="true"
-          className="eaudit-float-soft pointer-events-none absolute left-2 top-1/2 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-amber-300/50 sm:left-6 sm:h-16 sm:w-16"
+          className="eaudit-float-soft pointer-events-none absolute left-2 top-1/2 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border sm:left-6 sm:h-16 sm:w-16"
           style={{
-            background:
-              'radial-gradient(circle at 38% 35%, rgba(251, 191, 36, 0.28), rgba(180, 83, 9, 0.14) 65%, transparent)',
-            boxShadow: '0 0 20px rgba(245, 158, 11, 0.22)',
+            background: `radial-gradient(circle at 38% 35%, ${hexWithAlpha(
+              themeVars.accent,
+              isDark ? 0.24 : 0.15
+            )}, ${themeVars.surface} 80%)`,
+            borderColor: themeVars.accentSoftBorder,
+            boxShadow: `0 0 18px ${hexWithAlpha(themeVars.accent, isDark ? 0.25 : 0.16)}`,
           }}
         >
-          <span className="eaudit-comet-orbit-reverse pointer-events-none absolute -inset-1 rounded-full border border-transparent border-t-amber-300/60" />
+          <span
+            className="eaudit-comet-orbit-reverse pointer-events-none absolute -inset-1 rounded-full border border-transparent"
+            style={{
+              borderTopColor: themeVars.accent,
+              borderLeftColor: hexWithAlpha(themeVars.accent, 0.32),
+            }}
+          />
           {leftSat && (
             <OrbitIcon
               iconType={leftSat}
-              className="h-5 w-5 text-amber-200/95 drop-shadow-[0_0_8px_rgba(251,191,36,0.65)] sm:h-6 sm:w-6"
+              className="h-5 w-5 sm:h-6 sm:w-6"
+              style={{
+                color: isDark ? themeVars.text : themeVars.accent,
+                filter: `drop-shadow(0 0 6px ${hexWithAlpha(themeVars.accent, isDark ? 0.55 : 0.25)})`,
+              }}
             />
           )}
         </div>
 
-        {/* Right Cool Indigo Satellite Orb with Animated Feature Icon */}
+        {/* Right Satellite Orb with Animated Feature Icon */}
         <div
           aria-hidden="true"
-          className="eaudit-float-soft pointer-events-none absolute right-6 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-indigo-300/45 sm:right-12 sm:h-14 sm:w-14"
+          className="eaudit-float-soft pointer-events-none absolute right-6 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border sm:right-12 sm:h-14 sm:w-14"
           style={{
-            background:
-              'radial-gradient(circle at 60% 35%, rgba(129, 140, 248, 0.28), rgba(67, 56, 202, 0.14) 65%, transparent)',
-            boxShadow: '0 0 20px rgba(99, 102, 241, 0.24)',
+            background: `radial-gradient(circle at 60% 35%, ${hexWithAlpha(
+              themeVars.accentHover,
+              isDark ? 0.22 : 0.13
+            )}, ${themeVars.surface} 80%)`,
+            borderColor: themeVars.borderStrong,
+            boxShadow: `0 0 16px ${hexWithAlpha(themeVars.accent, isDark ? 0.2 : 0.12)}`,
             animationDelay: '1.2s',
           }}
         >
-          <span className="eaudit-comet-orbit pointer-events-none absolute -inset-1 rounded-full border border-transparent border-b-indigo-300/60" />
+          <span
+            className="eaudit-comet-orbit pointer-events-none absolute -inset-1 rounded-full border border-transparent"
+            style={{
+              borderBottomColor: themeVars.accent,
+              borderRightColor: hexWithAlpha(themeVars.accent, 0.32),
+            }}
+          />
           {rightSat && (
             <OrbitIcon
               iconType={rightSat}
-              className="h-4 w-4 text-indigo-100/95 drop-shadow-[0_0_8px_rgba(165,180,252,0.65)] sm:h-5 sm:w-5"
+              className="h-4 w-4 sm:h-5 sm:w-5"
+              style={{
+                color: isDark ? themeVars.textSecondary : themeVars.accentHover,
+                filter: `drop-shadow(0 0 5px ${hexWithAlpha(themeVars.accent, isDark ? 0.45 : 0.2)})`,
+              }}
             />
           )}
         </div>
@@ -441,7 +456,12 @@ function DynamicFeatureOrbitVisual({
         <div
           aria-hidden="true"
           className="pointer-events-none absolute h-52 w-52 rounded-full"
-          style={{ background: palette.centerGlow }}
+          style={{
+            background: `radial-gradient(circle at 50% 50%, ${hexWithAlpha(
+              themeVars.accent,
+              isDark ? 0.24 : 0.15
+            )}, ${hexWithAlpha(themeVars.accent, 0.05)} 54%, transparent 74%)`,
+          }}
         />
 
         {/* Outer Rotating Segmented Ring + Glowing Tracer Dot */}
@@ -455,37 +475,63 @@ function DynamicFeatureOrbitVisual({
               cy="110"
               r="102"
               fill="none"
-              stroke={palette.ringStroke}
+              stroke={hexWithAlpha(themeVars.accent, isDark ? 0.68 : 0.55)}
               strokeWidth="1.6"
               strokeDasharray="240 90 120 190"
               strokeLinecap="round"
             />
           </svg>
           <span
-            className={`absolute top-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full ${palette.accentDotClass}`}
+            className="absolute top-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full"
+            style={{
+              backgroundColor: themeVars.accent,
+              boxShadow: `0 0 10px ${hexWithAlpha(themeVars.accent, 0.85)}`,
+            }}
           />
         </div>
 
         {/* Counter-Rotating Hairline Accent Ring */}
         <div
           aria-hidden="true"
-          className={`eaudit-comet-orbit-reverse pointer-events-none absolute h-44 w-44 rounded-full border sm:h-48 sm:w-48 ${palette.orbitBorder}`}
+          className="eaudit-comet-orbit-reverse pointer-events-none absolute h-44 w-44 rounded-full border sm:h-48 sm:w-48"
+          style={{
+            borderColor: hexWithAlpha(themeVars.borderStrong, 0.72),
+            borderBottomColor: themeVars.accent,
+            borderTopColor: hexWithAlpha(themeVars.accent, 0.35),
+          }}
         />
 
-        {/* Main Luminous Circular Medallion + Glowing White Icon */}
+        {/* Main Circular Medallion + Theme-Adapted Icon */}
         <div
-          className={`eaudit-float-soft relative z-10 flex h-36 w-36 flex-col items-center justify-center rounded-full border-[4px] text-center sm:h-40 sm:w-40 ${palette.borderClass}`}
+          className="eaudit-float-soft relative z-10 flex h-36 w-36 flex-col items-center justify-center rounded-full border-[4px] text-center sm:h-40 sm:w-40"
           style={{
-            background:
-              'radial-gradient(circle at 50% 35%, #11223d 0%, #091324 72%, #070d19 100%)',
-            boxShadow: palette.medallionGlow,
+            background: medallionBg,
+            borderColor: isDark ? themeVars.accent : themeVars.surface,
+            boxShadow: medallionShadow,
           }}
         >
-          <OrbitIcon iconType={orbit.iconType} />
-          <span className="mt-1.5 font-mono text-xs font-bold tracking-tight text-white tabular-nums">
+          <OrbitIcon
+            iconType={orbit.iconType}
+            className="h-11 w-11"
+            style={{
+              color: isDark ? themeVars.text : themeVars.accentBtnText,
+              filter: isDark
+                ? `drop-shadow(0 0 10px ${hexWithAlpha(themeVars.accent, 0.65)})`
+                : 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))',
+            }}
+          />
+          <span
+            className="mt-1.5 font-mono text-xs font-bold tracking-tight tabular-nums"
+            style={{ color: isDark ? themeVars.text : themeVars.accentBtnText }}
+          >
             {orbit.centerLabel}
           </span>
-          <span className="px-2 text-[10px] font-medium leading-tight text-sky-200/85">
+          <span
+            className="px-2 text-[10px] font-medium leading-tight"
+            style={{
+              color: isDark ? themeVars.accent : 'rgba(255, 255, 255, 0.88)',
+            }}
+          >
             {orbit.centerSub}
           </span>
         </div>
@@ -496,12 +542,17 @@ function DynamicFeatureOrbitVisual({
           onClick={onTogglePause}
           aria-label={paused ? 'Relancer l’animation de l’icône' : 'Mettre en pause l’animation'}
           title={paused ? 'Relancer l’animation' : 'Mettre en pause l’animation'}
-          className="absolute right-0 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/75 text-white shadow-lg transition-colors hover:border-sky-300 hover:bg-[#111c30] cursor-pointer"
+          className="absolute right-0 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border shadow-lg transition-colors hover:border-[#ec4899] cursor-pointer"
+          style={{
+            backgroundColor: themeVars.surface,
+            borderColor: themeVars.borderStrong,
+            color: themeVars.accent,
+          }}
         >
           {paused ? (
-            <Play className="h-4 w-4 translate-x-0.5 fill-white" />
+            <Play className="h-4 w-4 translate-x-0.5 fill-current" />
           ) : (
-            <Pause className="h-4 w-4 fill-white" />
+            <Pause className="h-4 w-4 fill-current" />
           )}
         </button>
       </div>
@@ -511,19 +562,34 @@ function DynamicFeatureOrbitVisual({
         {orbit.ringItems.map((node, idx) => {
           const targetSlide = idx + 1;
           const clickable = canJumpToFeatureSlides && targetSlide < totalSlides;
+          const cardBg = isDark ? 'rgba(255, 255, 255, 0.04)' : themeVars.surface;
           if (clickable) {
             return (
               <button
                 key={node.code}
                 type="button"
                 onClick={() => onJumpToSlide(targetSlide)}
-                className="group rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left transition-colors hover:border-sky-400/60 hover:bg-sky-500/10 cursor-pointer"
+                className="group rounded-lg border px-3 py-2 text-left transition-colors hover:border-[#ec4899] cursor-pointer"
+                style={{
+                  backgroundColor: cardBg,
+                  borderColor: themeVars.border,
+                }}
               >
-                <p className={`font-mono text-[10px] font-bold ${palette.codeClass}`}>
+                <p
+                  className="font-mono text-[10px] font-bold"
+                  style={{ color: themeVars.accent }}
+                >
                   {node.code} →
                 </p>
-                <p className="text-xs font-semibold text-white">{node.label}</p>
-                <p className="mt-0.5 text-[11px] leading-snug text-slate-300">{node.detail}</p>
+                <p className="text-xs font-semibold" style={{ color: themeVars.text }}>
+                  {node.label}
+                </p>
+                <p
+                  className="mt-0.5 text-[11px] leading-snug"
+                  style={{ color: themeVars.textSecondary }}
+                >
+                  {node.detail}
+                </p>
               </button>
             );
           }
@@ -531,13 +597,24 @@ function DynamicFeatureOrbitVisual({
           return (
             <div
               key={node.code}
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2"
+              className="rounded-lg border px-3 py-2"
+              style={{
+                backgroundColor: cardBg,
+                borderColor: themeVars.border,
+              }}
             >
-              <p className={`font-mono text-[10px] font-bold ${palette.codeClass}`}>
+              <p className="font-mono text-[10px] font-bold" style={{ color: themeVars.accent }}>
                 {node.code}
               </p>
-              <p className="text-xs font-semibold text-white">{node.label}</p>
-              <p className="mt-0.5 text-[11px] leading-snug text-slate-300">{node.detail}</p>
+              <p className="text-xs font-semibold" style={{ color: themeVars.text }}>
+                {node.label}
+              </p>
+              <p
+                className="mt-0.5 text-[11px] leading-snug"
+                style={{ color: themeVars.textSecondary }}
+              >
+                {node.detail}
+              </p>
             </div>
           );
         })}
@@ -555,13 +632,16 @@ export function SoftwareFeaturesModal({
   onOpenLightbox,
   onOpenAtelier,
 }: SoftwareFeaturesModalProps) {
-  const { polarity } = useTheme();
+  const { polarity, themeDef } = useTheme();
   const isDark = polarity === 'dark';
+  const themeVars = themeDef.vars;
+  const nav = useAppNavigation();
   const {
     isFullscreen,
     toggleFullscreenManual,
     applyAutoFullscreenForView,
     registerFullscreenHost,
+    setSettingsModalOpen,
   } = useScreenRecorder();
 
   const showcase = getSoftwareFeatureShowcase(software.id);
@@ -660,6 +740,8 @@ export function SoftwareFeaturesModal({
           canJumpToFeatureSlides={slide.visualType === 'kpi-grid'}
           totalSlides={slides.length}
           onJumpToSlide={(idx) => setStepIdx(idx)}
+          themeVars={themeVars}
+          isDark={isDark}
         />
       );
     }
@@ -819,7 +901,10 @@ export function SoftwareFeaturesModal({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-[11px]">
               <thead>
-                <tr className="border-b border-[#2c2c2c] text-left text-[10px] text-[#a8a8a8]">
+                <tr
+                  className="border-b text-left text-[10px] text-[#a8a8a8]"
+                  style={{ borderColor: themeVars.border }}
+                >
                   <th className="py-1.5 pr-2 font-medium">Axe / Entité</th>
                   {matrix.columns.map((col) => (
                     <th key={col} className="px-1 py-1.5 text-center font-medium">
@@ -829,9 +914,13 @@ export function SoftwareFeaturesModal({
                   <th className="py-1.5 pl-2 text-right font-medium">Statut</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2c2c2c]">
-                {matrix.rows.map((row) => (
-                  <tr key={row.label}>
+              <tbody>
+                {matrix.rows.map((row, rowIdx) => (
+                  <tr
+                    key={row.label}
+                    className={rowIdx > 0 ? 'border-t' : ''}
+                    style={rowIdx > 0 ? { borderColor: themeVars.border } : undefined}
+                  >
                     <td className="py-2 pr-2 font-semibold text-[#f5f5f5] whitespace-nowrap">
                       {row.label}
                     </td>
@@ -951,17 +1040,38 @@ export function SoftwareFeaturesModal({
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px]">
             <span className="font-mono text-[#a8a8a8]">{deliv.formats.join(' · ')}</span>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onOpenAtelier();
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#db2777] cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <Terminal className="h-3 w-3" />
-              <span>Tester dans l’Atelier</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {software.id === 'e-cia-exam' && nav && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    if (slide.id === 'ci-mes-notes') {
+                      nav.goToNotes();
+                    } else {
+                      nav.goToDashboardCia();
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#ec4899]/50 bg-[#ec4899]/15 px-2.5 py-1 text-[10px] font-bold text-[#ec4899] hover:bg-[#ec4899]/25 cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <BarChart3 className="h-3 w-3" />
+                  <span>
+                    {slide.id === 'ci-mes-notes' ? 'Ouvrir Mes Notes' : 'Ouvrir Dashboard CIA'}
+                  </span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenAtelier();
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#ec4899] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#db2777] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Terminal className="h-3 w-3" />
+                <span>Tester dans l’Atelier</span>
+              </button>
+            </div>
           </div>
         </div>
       );
@@ -969,6 +1079,111 @@ export function SoftwareFeaturesModal({
 
     return null;
   };
+
+  const getCiaDirectAction = (slideId: string): { label: string; run: () => void } | null => {
+    if (software.id !== 'e-cia-exam' || !nav) return null;
+    switch (slideId) {
+      case 'ci-overview':
+      case 'ci-cours-qcm':
+        return {
+          label: 'Ouvrir Cours & QCM FR',
+          run: () => nav.goToExamenCia('statique', true, 'cours-qcm'),
+        };
+      case 'ci-modelisations-3d':
+        return {
+          label: 'Voir Modélisations 3D',
+          run: () => nav.goToExamenCia('statique', true, 'cours-qcm'),
+        };
+      case 'ci-elearning-audio':
+        return {
+          label: 'Ouvrir Audio E-learning',
+          run: () => nav.goToExamenCia('statique', true, 'cours-qcm'),
+        };
+      case 'ci-mode-dynamique-n8n':
+        return {
+          label: 'Ouvrir Mode Dynamique n8n',
+          run: () => nav.goToExamenCia('dynamique', true),
+        };
+      case 'ci-video-login':
+        return {
+          label: 'Ouvrir Vidéos (Page Login)',
+          run: () => nav.goToExamenCia('statique', true, 'video-login'),
+        };
+      case 'ci-mindmaps':
+        return {
+          label: 'Ouvrir Mind Maps (A–D)',
+          run: () => nav.goToExamenCia('statique', true, 'mind-maps'),
+        };
+      case 'ci-diagnostic-30q':
+        return {
+          label: 'Lancer Diagnostic (30 Q)',
+          run: () => nav.goToExamenCia('statique', true, 'diagnostic-quiz'),
+        };
+      case 'ci-smart-quiz':
+        return {
+          label: 'Ouvrir Smart Quiz Builder',
+          run: () => nav.goToExamenCia('statique', true, 'diagnostic-quiz'),
+        };
+      case 'ci-readyscore':
+        return {
+          label: 'Voir mon ReadySCORE /750',
+          run: () => nav.goToDashboardCia(),
+        };
+      case 'ci-ai-tutor':
+        return {
+          label: 'Tester Tuteur IA (Quiz)',
+          run: () => nav.goToExamenCia('statique', true, 'diagnostic-quiz'),
+        };
+      case 'ci-flashcards-sm2':
+        return {
+          label: 'Ouvrir Flashcards SM-2',
+          run: () => nav.goToExamenCia('statique', true, 'flashcards'),
+        };
+      case 'ci-error-vault':
+        return {
+          label: 'Ouvrir Carnet d’erreurs',
+          run: () => nav.goToExamenCia('statique', true, 'vault-planner'),
+        };
+      case 'ci-study-planner':
+        return {
+          label: 'Ouvrir Study Planner',
+          run: () => nav.goToExamenCia('statique', true, 'vault-planner'),
+        };
+      case 'ci-examen-blanc':
+        return {
+          label: 'Lancer Examen Blanc (125 Q)',
+          run: () => nav.goToExamenBlancCia(true),
+        };
+      case 'ci-pre-submission':
+        return {
+          label: 'Voir Simulateur & Pré-revue',
+          run: () => nav.goToExamenBlancCia(true),
+        };
+      case 'ci-dashboard-cia':
+      case 'ci-toolbox-chrono':
+        return {
+          label:
+            slideId === 'ci-toolbox-chrono'
+              ? 'Ouvrir Toolbox & Chrono CIA'
+              : 'Ouvrir Dashboard CIA',
+          run: () => nav.goToDashboardCia(),
+        };
+      case 'ci-switch-settings':
+        return {
+          label: 'Ouvrir Paramètres Switchs',
+          run: () => setSettingsModalOpen(true),
+        };
+      case 'ci-mes-notes':
+        return {
+          label: 'Ouvrir Mes Notes',
+          run: () => nav.goToNotes(),
+        };
+      default:
+        return null;
+    }
+  };
+
+  const ciaDirectAction = getCiaDirectAction(currentSlide.id);
 
   return (
     <div
@@ -995,6 +1210,22 @@ export function SoftwareFeaturesModal({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0 max-w-full">
+          {/* Global Navigation Menu */}
+          <PageNavigationTabs
+            variant="overlay"
+            compact
+            alignMenu="right"
+            onNavigate={onClose}
+            tabs={[
+              {
+                id: `software-features:${software.id}`,
+                label: `Features · ${software.shortName}`,
+                icon: <Layers className="h-3 w-3" />,
+                active: true,
+              },
+            ]}
+          />
+
           {/* Switch between suite softwares */}
           {onSelectSoftware && (
             <div className="relative">
@@ -1016,7 +1247,7 @@ export function SoftwareFeaturesModal({
               </button>
 
               {softwareMenuOpen && (
-                <div className="absolute right-0 top-full z-40 mt-1.5 w-72 overflow-hidden rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] p-1.5 shadow-2xl">
+                <div className="absolute right-0 top-full z-40 mt-1.5 w-72 max-h-[70vh] overflow-y-auto rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] p-1.5 shadow-2xl">
                   <p className="px-2.5 py-1.5 text-[10px] font-bold tracking-wider text-[#a8a8a8] uppercase">
                     Changer de logiciel ({SUITE_SOFTWARES.length})
                   </p>
@@ -1074,9 +1305,9 @@ export function SoftwareFeaturesModal({
             </button>
 
             {menuOpen && (
-              <div className="absolute right-0 top-full z-40 mt-1.5 w-80 overflow-hidden rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] p-1.5 shadow-2xl">
+              <div className="absolute right-0 top-full z-40 mt-1.5 w-80 sm:w-96 max-h-[70vh] overflow-y-auto rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] p-1.5 shadow-2xl">
                 <p className="px-2.5 py-1.5 text-[10px] font-bold tracking-wider text-[#a8a8a8] uppercase">
-                  Fonctionnalités · {software.shortName}
+                  Fonctionnalités · {software.shortName} ({slides.length})
                 </p>
                 <div className="space-y-0.5">
                   {slides.map((s, idx) => {
@@ -1135,7 +1366,9 @@ export function SoftwareFeaturesModal({
       {/* Segmented Carousel Progress Bar */}
       <div className="w-full min-w-0 shrink-0 px-3 pt-2.5 pb-1.5 sm:px-6">
         <div
-          className={`mx-auto grid w-full gap-1.5 ${isFullscreen ? 'max-w-full' : 'max-w-5xl'}`}
+          className={`mx-auto grid w-full ${slides.length > 10 ? 'gap-1' : 'gap-1.5'} ${
+            isFullscreen ? 'max-w-full' : 'max-w-5xl'
+          }`}
           style={{ gridTemplateColumns: `repeat(${slides.length}, minmax(0, 1fr))` }}
         >
           {slides.map((s, idx) => (
@@ -1145,13 +1378,19 @@ export function SoftwareFeaturesModal({
               onClick={() => setStepIdx(idx)}
               title={`Étape ${idx + 1} : ${s.stepTitle}`}
               aria-label={`Aller à la fonctionnalité ${idx + 1} : ${s.stepTitle}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                idx === safeStep
-                  ? 'bg-[#e5e5e5] shadow-[0_0_8px_rgba(255,255,255,0.45)]'
-                  : idx < safeStep
-                    ? 'bg-[#a8a8a8]/70'
-                    : 'bg-[#2c2c2c] hover:bg-[#3a3a3a]'
-              }`}
+              className="h-1.5 rounded-full transition-all cursor-pointer"
+              style={{
+                backgroundColor:
+                  idx === safeStep
+                    ? themeVars.accent
+                    : idx < safeStep
+                      ? themeVars.textSubtle
+                      : themeVars.borderStrong,
+                boxShadow:
+                  idx === safeStep
+                    ? `0 0 8px ${hexWithAlpha(themeVars.accent, isDark ? 0.55 : 0.35)}`
+                    : undefined,
+              }}
             />
           ))}
         </div>
@@ -1185,7 +1424,12 @@ export function SoftwareFeaturesModal({
           <div className="flex min-h-0 min-w-0 flex-col border-b border-[#2c2c2c] bg-[#141414]/60 p-4 sm:p-5 lg:border-r lg:border-b-0 overflow-y-auto overflow-x-hidden">
             <div className="mb-3 flex items-center justify-between gap-2 text-[11px] font-mono tracking-wider text-[#a8a8a8] uppercase">
               <span className="inline-flex items-center gap-2 min-w-0">
-                <FeatureHeaderIcon slide={currentSlide} fallbackOrbitIcon={fallbackOrbitIcon} />
+                <FeatureHeaderIcon
+                  slide={currentSlide}
+                  fallbackOrbitIcon={fallbackOrbitIcon}
+                  themeVars={themeVars}
+                  isDark={isDark}
+                />
                 <span className="truncate">{currentSlide.visualHeaderLabel}</span>
               </span>
               <span className="tabular-nums shrink-0">
@@ -1198,17 +1442,32 @@ export function SoftwareFeaturesModal({
 
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#2c2c2c] bg-[#1e1e1e] px-3.5 py-2.5 text-[11px]">
                 <span className="font-mono text-[#d4d4d4] truncate">{software.commandPrefix}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenAtelier();
-                  }}
-                  className="inline-flex items-center gap-1 font-semibold text-[#ec4899] hover:underline cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <Terminal className="h-3 w-3" />
-                  <span>Ouvrir dans l’Atelier</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  {ciaDirectAction && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        ciaDirectAction.run();
+                      }}
+                      className="inline-flex items-center gap-1 font-semibold text-[#ec4899] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      <Sparkles className="h-3 w-3" />
+                      <span>{ciaDirectAction.label}</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenAtelier();
+                    }}
+                    className="inline-flex items-center gap-1 font-semibold text-[#ec4899] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Terminal className="h-3 w-3" />
+                    <span>Ouvrir dans l’Atelier</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1242,9 +1501,8 @@ export function SoftwareFeaturesModal({
                 {currentSlide.caracteristiques.map((feat) => (
                   <li key={feat} className="flex items-start gap-2">
                     <CheckCircle2
-                      className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                        isDark ? 'text-sky-400' : 'text-sky-700'
-                      }`}
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                      style={{ color: themeVars.accent }}
                     />
                     <span>{feat}</span>
                   </li>

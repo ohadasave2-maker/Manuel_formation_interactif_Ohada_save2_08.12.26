@@ -1,0 +1,38 @@
+[
+  {
+    "Question": "Selon le Domaine I et le Principe 1 des Normes internationales d'audit interne (GIAS 2025), quelle est la finalité première de l'audit interne au sein d'une organisation ?",
+    "Response A": "Certifier l'exactitude mathématique des états financiers publiés aux marchés",
+    "Response B": "Renforcer la capacité de l'organisation à créer de la valeur et à œuvrer pour sa protection et sa pérennité",
+    "Response C": "Exercer les contrôles opérationnels quotidiens lorsque la première ligne manque de ressources",
+    "Response D": "Remplacer la direction générale dans l'arbitrage de l'appétence pour le risque stratégique",
+    "Bonne reponse": "B",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Le Domaine I des GIAS 2025 définit explicitement l'objet de l'audit interne comme le renforcement de la capacité de l'organisation à créer de la valeur, à la protéger et à assurer sa pérennité en fournissant au Conseil et au management une assurance, des conseils, des perspectives et une vision prospective indépendants, objectifs et fondés sur les risques.\n\nPourquoi les autres sont écartées :\n- A : La certification légale des états financiers relève de l'audit externe (commissaires aux comptes).\n- C : L'exercice des contrôles opérationnels relève de la première ligne et compromettrait l'indépendance de l'audit interne.\n- D : L'appétence pour le risque relève du Conseil et de la direction générale, jamais de l'audit interne.\n\nRéférence liée (Section A – Domaine I, Mission de l'audit interne)."
+  },
+  {
+    "Question": "Un auditeur interne a piloté, six mois plus tôt, la refonte complète du processus de validation des notes de frais lorsqu'il était contrôleur financier. Aujourd'hui affecté à l'audit interne, il est désigné pour réaliser une mission d'assurance sur ce même processus. Quelle règle des GIAS 2025 s'applique ?",
+    "Response A": "Il peut conduire la mission d'assurance seul s'il signe une attestation de bonne foi",
+    "Response B": "Son objectivité est présumée atteinte ; la supervision ou l'exécution de cette mission d'assurance doit être confiée à un autre auditeur ou évaluée sous garantie indépendante pendant la période requise",
+    "Response C": "Il peut uniquement auditer les écritures comptables si le directeur financier donne son accord oral",
+    "Response D": "Aucune restriction ne s'applique dès lors qu'il a changé de service administratif",
+    "Bonne reponse": "B",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. Selon les GIAS 2025 (Domaine II Principe 2 / Norme 2.2 et Domaine III Norme 7.1), un auditeur interne ne doit pas réaliser de mission d'assurance portant sur une activité dont il a eu la responsabilité opérationnelle au cours de la période précédente (typiquement 12 mois). L'atteinte à l'objectivité doit être gérée en réattribuant la mission ou en mettant en place une supervision indépendante appropriée.\n\nPourquoi les autres sont écartées :\n- A : Une simple attestation personnelle ne supprime pas un conflit d'auto-évaluation factuel.\n- C : L'accord du directeur financier ne lève pas une exigence normative d'indépendance/objectivité.\n- D : Le simple changement d'affectation n'efface pas immédiatement l'exposition au risque d'auto-révision.\n\nRéférence liée (Section B – Principe 2 Objectivité, Norme 2.2 Préservation de l'objectivité)."
+  },
+  {
+    "Question": "Dans le référentiel COSO de contrôle interne (2013), quelle composante sert de socle à l'ensemble du système en reflétant l'intégrité, les valeurs éthiques, l'engagement envers la compétence et la structure de gouvernance (« tone at the top ») ?",
+    "Response A": "Les activités de contrôle",
+    "Response B": "L'environnement de contrôle",
+    "Response C": "Les activités de pilotage",
+    "Response D": "L'information et la communication",
+    "Bonne reponse": "B",
+    "Commentaire des reponses": "La bonne réponse est la réponse B. L'environnement de contrôle regroupe les normes, processus et structures qui fournissent le socle de mise en œuvre du contrôle interne dans toute l'organisation (Principes 1 à 5 du COSO 2013), notamment l'exemplarité de la direction et la surveillance exercée par le Conseil.\n\nPourquoi les autres sont écartées :\n- A : Les activités de contrôle (autorisations, rapprochements, séparation des tâches) matérialisent les politiques sur le terrain mais reposent sur l'environnement de contrôle.\n- C : Les activités de pilotage vérifient dans la durée la présence et le fonctionnement des composantes.\n- D : L'information et la communication assurent la circulation ascendante, descendante et transversale des données nécessaires au contrôle.\n\nRéférence liée (Section C – Référentiel COSO 2013, Environnement de contrôle)."
+  },
+  {
+    "Question": "Lors de l'évaluation du dispositif anti-fraude d'une filiale commerciale, quel contrôle de nature PRÉVENTIVE réduit le plus directement l'opportunité de détournement sur les encaissements ?",
+    "Response A": "La séparation stricte entre la fonction d'encaissement physique/bancaire, la comptabilisation des créances clients et le rapprochement bancaire",
+    "Response B": "La réalisation d'un audit surprise de la caisse une fois par an après clôture",
+    "Response C": "L'envoi d'un questionnaire annuel de climat social au personnel comptable",
+    "Response D": "L'analyse statistique trimestrielle des écritures d'avoirs enregistrées au bilan",
+    "Bonne reponse": "A",
+    "Commentaire des reponses": "La bonne réponse est la réponse A. La séparation des tâches incompatibles (exécution, enregistrement, détention d'actifs, contrôle) empêche à la source qu'une seule personne puisse commettre et masquer un détournement (ex. « lapping » ou écrémage), ce qui caractérise un contrôle préventif.\n\nPourquoi les autres sont écartées :\n- B : L'audit surprise est un contrôle détectif intervenant a posteriori.\n- C : Un questionnaire de climat social est un outil RH général, non un contrôle préventif direct sur les encaissements.\n- D : L'analyse trimestrielle a posteriori relève de la détection, non de la prévention immédiate.\n\nRéférence liée (Section D – Contrôles préventifs vs détectifs anti-fraude)."
+  }
+]

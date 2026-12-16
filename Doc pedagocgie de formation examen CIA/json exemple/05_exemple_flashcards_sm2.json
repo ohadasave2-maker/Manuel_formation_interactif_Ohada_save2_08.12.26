@@ -1,0 +1,57 @@
+[
+  {
+    "id": "fc-A1-01",
+    "deckId": "A1",
+    "deckTitle": "A1 · Évolution vers le Modèle des trois lignes",
+    "section": "Section A",
+    "code": "A1.1",
+    "front": "Quelle est la principale évolution du Modèle des trois lignes (2020) par rapport aux « trois lignes de défense » (2013) ?",
+    "back": "Il abandonne une logique purement défensive de protection contre les pertes pour intégrer la création ET la protection de la valeur, avec une collaboration active entre organe directeur, 1re/2e lignes et 3e ligne.",
+    "rubrique": "Distinction",
+    "entryId": "A1.1"
+  },
+  {
+    "id": "fc-A5-01",
+    "deckId": "A5",
+    "deckTitle": "A5 · Mandat et Charte d'audit interne",
+    "section": "Section A",
+    "code": "A5.1",
+    "front": "Quelle distinction les GIAS 2025 établissent-elles entre le Mandat (Norme 6.1) et la Charte (Norme 6.2) ?",
+    "back": "Le Mandat (6.1) représente l'autorité, le rôle et les responsabilités accordés par le Conseil. La Charte (6.2) est le document formel écrit qui consigne ce mandat, le périmètre et le rattachement.",
+    "rubrique": "Norme GIAS",
+    "entryId": "A5.1"
+  },
+  {
+    "id": "fc-A5-02",
+    "deckId": "A5",
+    "deckTitle": "A5 · Mandat et Charte d'audit interne",
+    "section": "Section A",
+    "code": "A5.2",
+    "front": "Qui détient l'autorité finale pour approuver la Charte d'audit interne ?",
+    "back": "Le Conseil (organe directeur / Comité d'audit), après discussion avec le RAI et la Direction générale. Piège CIA : le Directeur Général ne valide jamais seul la Charte.",
+    "rubrique": "Rôle & Gouvernance",
+    "entryId": "A5.2"
+  },
+  {
+    "id": "fc-B2-01",
+    "deckId": "B2",
+    "deckTitle": "B2 · Indépendance et Objectivité",
+    "section": "Section B",
+    "code": "B2.1",
+    "front": "Quelle différence fondamentale sépare l'indépendance de l'objectivité selon les GIAS 2025 ?",
+    "back": "L'indépendance (Domaine III, Norme 7.1) est une caractéristique organisationnelle de la fonction d'audit (rattachement sans ingérence), tandis que l'objectivité (Domaine II, Principe 2) est un état d'esprit individuel impartial de chaque auditeur.",
+    "rubrique": "Piège examen",
+    "entryId": "B2.1"
+  },
+  {
+    "id": "fc-D1-01",
+    "deckId": "D-Fraude",
+    "deckTitle": "Section D · Triangle de la fraude",
+    "section": "Section D",
+    "code": "D1.1",
+    "front": "Sur quel sommet du Triangle de la fraude de Cressey le contrôle interne agit-il le plus directement ?",
+    "back": "L'Opportunité. La pression financière et la rationalisation sont internes à l'individu ; des contrôles efficaces (séparation des tâches, validations, pistes d'audit) réduisent l'opportunité de commettre et masquer une fraude.",
+    "rubrique": "Cas pratique",
+    "entryId": null
+  }
+]
